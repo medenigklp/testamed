@@ -1883,6 +1883,112 @@ body:not(.rd-flow) #top{padding-bottom:11px}
 .qn-foot{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
 .qn-reset{padding:10px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--w);font:700 13.5px var(--body);color:var(--ink2)}
 .qn-foot span{flex:1;min-width:160px;font-size:12.5px;font-weight:600;color:var(--soft);line-height:1.4}
+
+/* ═══ Bağlam temelli soru ═══ */
+.qrow.ctx-root{border-left:4px solid #4338CA;background:#F7F7FF}
+.qrow.ctx-link{margin-left:14px;border-left:3px solid #A5B4FC}
+.qrow .qn.ctx-b{color:#4338CA;font-weight:800}
+.qrow.ctx-root .ctx-tag{flex:1 1 calc(100% - 104px)}
+.ctx-tag{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 11px;border-radius:12px;border:1.5px solid #C7D2FE;background:#EEF2FF;text-align:left;color:#312E81;min-width:0;flex:1 1 auto}
+.ctx-tag b{font:800 13px var(--body)}
+.ctx-tag span{font-size:11.5px;font-weight:600;color:#4F46E5}
+.ctx-tag i{font-style:normal;font-size:11px;font-weight:700;color:#6366F1;text-decoration:underline}
+.ctx-ov{position:fixed;inset:0;z-index:930;background:rgba(14,26,23,.4);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .18s}
+.ctx-ov.on{opacity:1}
+.ctx-dlg{width:100%;max-width:560px;max-height:92vh;display:flex;flex-direction:column;background:var(--bg);border-radius:20px 20px 0 0;transform:translateY(30px);transition:transform .2s;overflow:hidden}
+.ctx-ov.on .ctx-dlg{transform:none}
+.ctx-hd{display:flex;align-items:center;gap:8px;padding:14px 16px 10px;background:var(--w);border-bottom:1px solid var(--line)}
+.ctx-hd b{flex:1;font:800 17px var(--disp);color:var(--ink)}
+.ctx-x{width:34px;height:34px;border-radius:50%;border:none;background:var(--bg);font-size:15px;color:var(--ink2)}
+.ctx-bd{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 18px}
+.ctx-ft{display:flex;align-items:center;gap:8px;padding:10px 16px calc(12px + var(--safe));background:var(--w);border-top:1px solid var(--line)}
+.ctx-ft span{flex:1;font-size:13px;font-weight:700;color:var(--soft)}
+.ctx-ft button{padding:11px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--w);font:700 14px var(--body);color:var(--ink2)}
+.ctx-ft .ctx-ok{background:#4338CA;border-color:#4338CA;color:#fff}
+.ctx-ft .ctx-ok:disabled{opacity:.45}
+.ctx-p{font-size:13.5px;line-height:1.45;color:var(--ink2);font-weight:600;margin:0 2px 12px}
+.ctx-hint{font-size:12.5px;line-height:1.4;color:var(--soft);font-weight:600;margin:7px 2px 0}
+.ctx-lbl{font:800 11.5px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:18px 2px 8px}
+.ctx-root{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:var(--w);border:1.5px solid #C7D2FE;margin-bottom:12px}
+.ctx-root img{width:92px;height:68px;object-fit:contain;background:var(--bg);border-radius:8px;flex:0 0 auto}
+.ctx-root div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ctx-root b{font:800 15px var(--body);color:#312E81}
+.ctx-root small{font-size:12.5px;font-weight:600;color:var(--soft)}
+.ctx-chg{align-self:flex-start;margin-top:3px;padding:5px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--w);font:700 12px var(--body);color:var(--ink2)}
+.ctx-seg{display:flex;gap:3px;padding:3px;border-radius:12px;background:var(--w);border:1.5px solid var(--line)}
+.ctx-seg button{flex:1;padding:9px 4px;border:none;border-radius:9px;background:none;font:700 13px var(--body);color:var(--ink2)}
+.ctx-seg button.on{background:#4338CA;color:#fff}
+.ctx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ctx-card{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;border:1.5px solid var(--line);background:var(--w);text-align:left;min-width:0}
+.ctx-card.on{border-color:#4338CA;box-shadow:0 0 0 2px #4338CA inset;background:#F7F7FF}
+.ctx-card img{width:100%;height:96px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #EEF1EC}
+.ctx-cn{display:flex;align-items:center;gap:7px;font:800 13px var(--body);color:var(--ink)}
+.ctx-ck{width:18px;height:18px;border-radius:6px;border:2px solid #C7CCD6;display:inline-block;position:relative;flex:0 0 auto}
+.ctx-card.on .ctx-ck{background:#4338CA;border-color:#4338CA}
+.ctx-card.on .ctx-ck::after{content:'';position:absolute;left:4px;top:0px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.ctx-all{display:block;margin:10px auto 0;padding:8px 14px;border:none;background:none;font:700 13px var(--body);color:#4338CA;text-decoration:underline}
+.ctx-dirpv{padding:10px 2px;font:800 14px/1.4 var(--body);color:#111}
+.ctx-dirpv.box{padding:10px 13px;border:1.5px solid #333;border-radius:10px;background:#fff}
+.ctx-dirpv i{font-weight:600;color:var(--soft);font-style:normal}
+.ctx-chips{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 9px}
+.ctx-chips button{padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--w);font:700 13px var(--body);color:var(--ink2)}
+.ctx-chips button.on{border-color:#4338CA;background:#EEF2FF;color:#4338CA}
+.ctx-in{width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--w);font:600 14.5px var(--body);color:var(--ink);-webkit-appearance:none;appearance:none}
+.ctx-in:focus{outline:none;border-color:#4338CA}
+.ctx-tog{display:flex;align-items:center;gap:10px;margin-top:12px;font:700 14px var(--body);color:var(--ink)}
+.ctx-tog input{width:20px;height:20px;accent-color:#4338CA}
+.ctx-del{display:block;margin:20px auto 0;padding:9px 14px;border:none;background:none;font:700 13.5px var(--body);color:#B91C1C}
+.tm-dlg .qact button.ctx-act{border-color:#C7D2FE;background:#EEF2FF;color:#312E81}
+#show .sh-ctx{display:block;max-width:100%;max-height:42vh;object-fit:contain;margin:0 auto 12px;border-bottom:2px dashed rgba(0,0,0,.12);padding-bottom:10px}
+
+/* ═══ Önizleme: sayfa taşıma + ölçü ═══ */
+#pages .q-live-box .q-mm{position:absolute;left:50%;top:-22px;transform:translateX(-50%);z-index:32;padding:2px 8px;border-radius:999px;background:var(--or);color:#fff;font:700 10.5px var(--body);white-space:nowrap;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+#qtool .qt-pg button{flex:1}
+#qtool .qt-pg button:disabled{opacity:.4}
+/* ═══ Öğrenci karnesi ═══ */
+.omr-card .kr-btn{display:block;width:100%;margin:12px 0 4px;padding:12px;border-radius:14px;border:none;background:linear-gradient(135deg,#1E7A3C,#17633A);color:#fff;font:800 15px var(--body);box-shadow:0 4px 12px rgba(23,99,58,.22)}
+.omr-acts .kr-all{background:var(--tint);border-color:var(--or);color:var(--or)}
+.kr-ov{position:fixed;inset:0;z-index:10002;background:#0E1A17;display:none;flex-direction:column}
+.kr-ov.on{display:flex}
+.kr-top{display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top));color:#fff}
+.kr-top b{flex:1;font:800 16px var(--disp)}
+.kr-top span{font:700 13px var(--body);opacity:.75}
+.kr-x{width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:16px}
+.kr-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 14px 14px;display:flex;justify-content:center}
+.kr-body img{width:100%;max-width:540px;height:auto;align-self:flex-start;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.kr-bot{display:flex;gap:10px;padding:10px 14px calc(14px + var(--safe))}
+.kr-bot button{padding:13px 16px;border-radius:14px;border:none;background:rgba(255,255,255,.12);color:#fff;font:800 18px var(--body)}
+.kr-bot button.pri{flex:1;background:#1E7A3C;font-size:15px}
+.kr-bot button:disabled{opacity:.3}
+/* ═══ Föy tasarımları ═══ */
+.fd-row{border-color:#C7D2FE!important;background:linear-gradient(135deg,#EEF2FF,#fff)!important}
+.fd-row .rd-ic{background:#E0E7FF!important;color:#4338CA!important}
+.fd-open2{margin:4px 0 8px!important;background:#EEF2FF!important;border-color:#C7D2FE!important;color:#3730A3!important}
+.fd-ov{position:fixed;inset:0;z-index:10002;background:#111827;display:none;flex-direction:column;color:#fff}
+.fd-ov.on{display:flex}
+.fd-top{display:flex;align-items:center;gap:10px;padding:12px 14px 4px;padding-top:calc(12px + env(safe-area-inset-top))}
+.fd-top b{flex:1;font:800 17px var(--disp)}
+.fd-top span{font:700 13px var(--body);opacity:.7}
+.fd-x{width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:16px}
+.fd-sub{margin:0 16px 8px;font-size:13px;font-weight:600;opacity:.75}
+.fd-stage{flex:1;min-height:0;display:flex;align-items:center;gap:6px;padding:0 6px}
+.fd-pg{flex:1;min-width:0;height:100%;display:flex;align-items:center;justify-content:center}
+.fd-pg img{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 12px 34px rgba(0,0,0,.45);background:#fff}
+.fd-wait{font:700 14px var(--body);opacity:.75;text-align:center;padding:30px}
+.fd-ar{flex:0 0 auto;width:36px;height:64px;border-radius:12px;border:none;background:rgba(255,255,255,.1);color:#fff;font:800 24px var(--body)}
+.fd-name{text-align:center;font:800 18px var(--disp);margin:10px 0 6px}
+.fd-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 8px;scrollbar-width:none}
+.fd-chips::-webkit-scrollbar{display:none}
+.fd-chips button{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:7px 12px 7px 7px;border-radius:999px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:700 12.5px var(--body);white-space:nowrap}
+.fd-chips button i{width:20px;height:20px;border-radius:50%;display:block}
+.fd-chips button.on{border-color:#A5B4FC;background:rgba(165,180,252,.18)}
+.fd-bot{display:flex;gap:10px;padding:8px 14px calc(14px + var(--safe))}
+.fd-bot button{padding:13px 16px;border-radius:14px;border:none;font:800 15px var(--body)}
+.fd-cancel{background:rgba(255,255,255,.12);color:#fff}
+.fd-ok{flex:1;background:#6366F1;color:#fff}
+.fd-snack{position:fixed;left:50%;bottom:calc(84px + var(--safe));transform:translate(-50%,20px);z-index:10003;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:14px;background:#1F2937;color:#fff;font:700 14px var(--body);box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transition:all .2s}
+.fd-snack.on{opacity:1;transform:translate(-50%,0)}
+.fd-snack button{padding:8px 12px;border-radius:10px;border:none;background:#A5B4FC;color:#1E1B4B;font:800 13px var(--body)}
 </style>
 <base target="_blank">
 </head>
@@ -2867,6 +2973,10 @@ body:not(.rd-flow) #top{padding-bottom:11px}
           <button onclick="qtAnnot()">✏️ İşaretle</button>
           <button onclick="qtLink()">🔗 Çözüm QR</button>
           <button onclick="qtOC()">🎯 Çıktı</button>
+        </div>
+        <div class="qt-row qt-acts qt-pg">
+          <button onclick="qtPage(-1)" aria-label="Önceki sayfaya taşı">‹ Önceki sayfa</button>
+          <button onclick="qtPage(1)" aria-label="Sonraki sayfaya taşı">Sonraki sayfa ›</button>
         </div>
         <div class="qt-row qt-acts">
           <button onclick="qtMove(-1)" aria-label="Öne al">↑ Öne</button>
@@ -4272,10 +4382,10 @@ function fillSettings(){
 function spread(){
   const total=parseInt($('f-total') && $('f-total').value)||100;
   const each=parseInt($('f-each') && $('f-each').value);
-  const real=qs.filter(q=>q.type!=='note'), n=Math.max(real.length,1);
+  const real=qs.filter(q=>!_noQ(q)), n=Math.max(real.length,1);
   const base=Math.floor(total/n), extra=total-base*n;
   real.forEach((q,i)=>{ q.pt = each>0 ? each : base+(i>=n-extra?1:0); });
-  qs.forEach(q=>{ if(q.type==='note') q.pt=0; });
+  qs.forEach(q=>{ if(_noQ(q)) q.pt=0; });
   drawRows();
   preview();
   drawEditBar();
@@ -5584,9 +5694,10 @@ function packNatural(list,cfg,colW,off){
   const pages=[]; let pg=null, ci=0, y=0, worst=1;
   const start=()=>{ pg={items:[],count:0}; pages.push(pg); ci=0; y=topOf(off+pages.length-1,cfg); };
   start();
-  list.forEach(q=>{
+  list.forEach((q,_qi)=>{
     if(q.pageBreak && pg.count > 0) start();
     let d=qDims(q,cfg,colW,1);
+    const _cx=_ctxNextBh(list,_qi,cfg,colW);
     // tek başına bir sayfaya bile sığmayan çok uzun soru: sayfaya sığacak kadar küçült
     if(!d.note){
       const capH=availOf(1,cfg)-(d.bh-d.h);
@@ -5594,7 +5705,7 @@ function packNatural(list,cfg,colW,off){
     }
     let guard=0;
     while(guard++<8){
-      if(y+d.bh<=bottom+0.01){
+      if(y+d.bh+((_cx>0 && y>topOf(off+pages.length-1,cfg)+0.01)?_cx:0)<=bottom+0.01){
         pg.items.push({q,num:0,x:mLeft+ci*(colW+GAP),y,w:d.w,h:d.h,colW,sol:d.sol});
         y+=d.bh; pg.count++; break;
       }
@@ -5670,6 +5781,7 @@ function planLayout(list,cfg,colW,plan,defN){
     let n=want, f=null;
     while(n>=1){ f=fitGroup(list.slice(i,i+n),pi,cfg,colW); if(f.k>=FIT_KMIN-1e-6) break; n--; }
     if(n<1){ n=1; f=fitGroup(list.slice(i,i+1),pi,cfg,colW); }
+    if(i+n<list.length && _ctxStick(list,i+n-1)){ n=n>1?n-1:n+1; f=fitGroup(list.slice(i,i+n),pi,cfg,colW); }
     if(n<want) short.push({page:pi+1,want,got:n});
     const k=Math.max(0.2,Math.min(1,f.k)); worst=Math.min(worst,k);
     const pg={items:[],count:0};
@@ -5692,7 +5804,7 @@ function layout(list,cfg){
   const W=PAGE.w, H=PAGE.h;
   let n=1;
   pages.forEach(pg=>pg.items.forEach(it=>{
-    it.num = (it.q.type==='note') ? 0 : n++;   // bilgi kutuları numara almaz
+    it.num = _noQ(it.q) ? 0 : n++;   // bilgi kutuları ve numarasız bağlamlar numara almaz
     const ox=+it.q.offX||0, oy=+it.q.offY||0;
     if(!ox&&!oy) return;
     const bh=TITLE_H+it.h+(it.sol||0)+qNoteH(it.q,it.colW);
@@ -6234,7 +6346,7 @@ function ocRange(nums){
   return out.join(', ');
 }
 function ocRows(list){
-  const Q=(list||qs).filter(q=>q && q.type!=='note');
+  const Q=(list||qs).filter(q=>q && !_noQ(q));
   const L=ocList(), rows=L.map(t=>({t,nums:[],pt:0})), none={t:'',nums:[],pt:0};
   Q.forEach((q,i)=>{ const r=rows.find(x=>x.t===q.oc)||none; r.nums.push(i+1); r.pt+=(+q.pt||0); });
   return {rows:rows.filter(r=>r.nums.length), none, total:Q.length, ptTot:Q.reduce((a,q)=>a+(+q.pt||0),0)};
@@ -6300,7 +6412,7 @@ function drawOcTable(doc,list,opt){
 function ocTablePdf(){
   try{
     if(!pdfReady||!window.jspdf) throw new Error('PDF motoru yüklenemedi');
-    if(!qs.some(q=>q && q.type!=='note')) return toast('Önce soru ekle',true);
+    if(!qs.some(q=>q && !_noQ(q))) return toast('Önce soru ekle',true);
     const doc=newPdfDoc({unit:'mm',format:'a4',orientation:'portrait',compress:true});
     drawOcTable(doc,(BOOKS[0]&&BOOKS[0].list)||qs,{noAdd:true});
     pdfDeliver(doc,'ogrenme-ciktilari-tablosu.pdf','Öğrenme çıktıları tablosu');
@@ -6347,7 +6459,7 @@ function openOC(focusId){
       :'<div class="oc-empty">Henüz öğrenme çıktısı yok. "+ Yeni öğrenme çıktısı" ile ekle.</div>';
     const lib=ocLib().filter(t=>!L.includes(t)).slice(0,12);
     ov.querySelector('#oc-lib').innerHTML=lib.length?'<span>Daha önce kullandıkların:</span>'+lib.map(t=>'<button type="button" class="oc-chip" data-t="'+esc(t)+'">+ '+esc(short(t))+'</button>').join(''):'';
-    const Q=qs.filter(q=>q && q.type!=='note');
+    const Q=qs.filter(q=>q && !_noQ(q));
     ov.querySelector('#oc-qs').innerHTML=Q.map((q,i)=>{ const k=L.indexOf(q.oc);
       return '<div class="oc-q'+(q.id===focusId?' focus':'')+'" data-id="'+esc(q.id)+'"><span class="oc-n" style="'+(k>=0?'background:'+OC_COLORS[k%OC_COLORS.length]+';color:#fff':'')+'">'+(i+1)+'</span><img src="'+q.img+'" alt=""/>'+
         '<select data-id="'+esc(q.id)+'"><option value="">— seçilmedi —</option>'+L.map((t,j)=>'<option value="'+j+'"'+(j===k?' selected':'')+'>'+(j+1)+'. '+esc(short(t))+'</option>').join('')+'</select></div>'; }).join('');
@@ -6410,7 +6522,7 @@ function drawStuKey(doc,books){
   doc.setFont('helvetica','normal'); doc.setFontSize(8.6); doc.setTextColor(110);
   doc.text([CFG.lesson,CFG.kind,CFG.cls].filter(Boolean).join('  ·  ')+(CFG.stuShuffle?'  ·  soru sıraları öğrenciye göre farklı':''), M, y+9);
   y+=15;
-  const keyOf=b=>b.list.filter(q=>q.type!=='note').map(q=>(String(q.ans||'').trim()||'-').slice(0,1));
+  const keyOf=b=>b.list.filter(q=>!_noQ(q)).map(q=>(String(q.ans||'').trim()||'-').slice(0,1));
   const group=a=>a.reduce((s,c,i)=>s+c+((i+1)%5===0?'  ':''),'').trim();
   if(!CFG.stuShuffle){
     doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(40);
@@ -6436,7 +6548,7 @@ const OMR={FIDS:[[13.5,13.5],[196.5,13.5],[196.5,283.5],[13.5,283.5]], FID:7,
   ID_N:14, ID_X0:125.5, ID_STEP:4.7, ID_Y:57.4, ID_S:3.6, PAPER:[[121,52.6],[150,52.6],[186,52.6]],
   LETS:['A','B','C','D','E']};
 function omrHash(list){
-  const ids=(list||qs).filter(q=>q && q.type!=='note').map(q=>q.id).join('|');
+  const ids=(list||qs).filter(q=>q && !_noQ(q)).map(q=>q.id).join('|');
   let h=2166136261>>>0; for(let i=0;i<ids.length;i++){ h^=ids.charCodeAt(i); h=Math.imul(h,16777619)>>>0; }
   return h>>>0;
 }
@@ -6476,7 +6588,7 @@ function omrBookFor(code){
 
 /* ── form (PDF) ── */
 function drawOptic(doc, book){
-  const list=(book.list||qs).filter(q=>q.type!=='note');
+  const list=(book.list||qs).filter(q=>!_noQ(q));
   if(!list.length) return;
   doc.addPage('a4','portrait');
   const W0=210, M=18, W=W0-2*M;
@@ -6655,7 +6767,7 @@ function omrProcess(src){
   if(!best.ok) return {err:'Form kodu doğrulanamadı — bu form başka bir teste ait olabilir. Testi açıp tekrar dene.'};
   const B=omrBookFor(best.code);
   if(!B) return {err:'Bu formun kitapçığı/öğrencisi şu anki ayarlarda yok (kitapçık sayısı ya da sınıf listesi değişmiş olabilir).'};
-  const Q=B.list.filter(q=>q && q.type!=='note'), L=omrLayout(Q.length), Hm=best.Hm;
+  const Q=B.list.filter(q=>q && !_noQ(q)), L=omrLayout(Q.length), Hm=best.Hm;
   const answers=[], marks=[];
   L.Q.forEach(q=>{
     const g=q.b.map(p=>_omrDisk(Hm,smp,p[0],p[1],L.r*0.58));
@@ -6696,7 +6808,7 @@ function omrStore(r){
 /* ── arayüz ── */
 let OMR_CUR=null, OMR_TAB='list';
 function omrOpen(){
-  if(!qs.some(q=>q && q.type!=='note')) return toast('Önce soruları ekle ve testi oluştur',true);
+  if(!qs.some(q=>q && !_noQ(q))) return toast('Önce soruları ekle ve testi oluştur',true);
   let ov=$('omr');
   if(!ov){
     ov=document.createElement('div'); ov.id='omr'; ov.className='omr-ov';
@@ -6750,7 +6862,7 @@ function omrRender(){
   try{ _omrRender(); } finally { _omrRendering=false; }
 }
 function _omrRender(){
-  const cfg=CFG||cfgNow(), Q=qs.filter(q=>q && q.type!=='note'), noKey=Q.filter(q=>!q.ans).length;
+  const cfg=CFG||cfgNow(), Q=qs.filter(q=>q && !_noQ(q)), noKey=Q.filter(q=>!q.ans).length;
   const nb=stuActive(cfg)?cfg.stuList.length+' öğrenci':(Math.max(1,cfg.book||1)>1?Math.max(1,cfg.book||1)+' kitapçık':'tek kitapçık');
   $('omr-info').innerHTML='<b>'+esc([cfg.lesson,cfg.kind].filter(Boolean).join(' · ')||'Test')+'</b><span>'+Q.length+' soru · '+nb+'</span>'+
     (noKey?'<em>⚠️ '+noKey+' sorunun cevabı girilmemiş — Düzen ekranındaki soru listesinden işaretle.</em>':'<span class="ok">✓ Cevap anahtarı tamam</span>');
@@ -6785,7 +6897,7 @@ function _omrRender(){
       '<div class="omr-tbl"><div class="omr-row hd"><span>Öğrenci / form</span><span>D</span><span>Y</span><span>B</span><span>Net</span><span>Puan</span></div>'+
       S.map(x=>'<div class="omr-row'+(OMR_CUR&&OMR_CUR.id===x.r.id?' on':'')+'" data-id="'+esc(x.r.id)+'"><span>'+esc(x.r.label)+'</span><span>'+x.s.d+'</span><span>'+x.s.y+'</span><span>'+x.s.b+'</span><span>'+String(x.s.net).replace('.',',')+'</span><span>'+String(x.s.puan).replace('.',',')+'</span></div>').join('')+'</div>';
   } else {
-    const base=qs.filter(q=>q && q.type!=='note'), st={};
+    const base=qs.filter(q=>q && !_noQ(q)), st={};
     base.forEach(q=>{ st[q.id]={n:0,d:0,c:{A:0,B:0,C:0,D:0,E:0,'':0}}; });
     L.forEach(r=>r.qids.forEach((id,i)=>{ const o=st[id]; if(!o) return; const a=r.answers[i]==='*'?'':r.answers[i]; o.n++; o.c[a]=(o.c[a]||0)+1; if(a && a===r.key[i]) o.d++; }));
     box.innerHTML='<div class="omr-items">'+base.map((q,i)=>{ const o=st[q.id], pc=o.n?Math.round(o.d/o.n*100):0, k=String(q.ans||'').trim().slice(0,1).toUpperCase();
@@ -6818,7 +6930,7 @@ async function omrCsv(){
 function openQActions(q){
   if(!q) return;
   closeTmDlg();
-  const i=qs.filter(x=>x&&x.type!=='note').indexOf(q);
+  const i=qs.filter(x=>x&&!_noQ(x)).indexOf(q);
   const oc=q.oc?(q.oc.length>30?q.oc.slice(0,29)+'…':q.oc):'';
   const ov=document.createElement('div'); ov.className='tm-ov'; ov.id='tm-dlg';
   ov.innerHTML='<div class="tm-dlg" role="dialog" aria-label="Soru işlemleri"><h3>'+(i>=0?(i+1)+'. soru':'Soru')+'</h3><div class="qact">'+
@@ -6841,7 +6953,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.11.29.1';
+const APP_VERSION='2026.11.30.1';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -6902,6 +7014,8 @@ const GUIDE=[
       'Çerçeve düğmesi o soruya özel çerçeve seçer; not düğmesi sorunun üstüne uyarı ya da bilgi kutusu ekler.',
       {t:'⋯ düğmesi: üzerine işaretle, çözüm QR\'ı, öğrenme çıktısı ve filigran temizleme.', s:'Üç nokta düğmesi: üzerine işaretleme, çözüm kare kodu, öğrenme çıktısı ve filigran temizleme.'},
       {t:'＋ Soru ekle → Bilgi kutusu ile sorular arasına uyarı, hatırlatma ya da formül kutusu koyabilirsin.', s:'Soru ekle düğmesindeki Bilgi kutusu ile sorular arasına uyarı, hatırlatma ya da formül kutusu koyabilirsin.'},
+      {t:'📎 Bağlam temelli soru: bir sorunun ⋯ düğmesinden Bağlam yap ile metni, tabloyu ya da deneyi anlatan kırpımı bağlam yaparsın ve ona bağlı soruları seçersin. Bağlam numara almaz (metinle ilk soruyu birlikte kırptıysan Bağlam da soru seç); üstüne “1–3. soruları aşağıdaki bilgilere göre cevaplayınız.” yönergesi kendiliğinden yazılır, numaralar hep güncel kalır. Yönergenin sonunu (metne, grafiğe, tabloya göre…) seçebilir, istersen çerçeve içine alabilirsin.', s:'Bağlam temelli soru: bir sorunun üç nokta düğmesinden Bağlam yap ile metni, tabloyu ya da deneyi anlatan kırpımı bağlam yaparsın ve ona bağlı soruları seçersin. Bağlam numara almaz; metinle ilk soruyu birlikte kırptıysan Bağlam da soru seçeneğini seç. Üstüne bir ile üç arasındaki soruları aşağıdaki bilgilere göre cevaplayınız yönergesi kendiliğinden yazılır, numaralar hep güncel kalır.'},
+      {t:'Bağlam ve soruları sayfada birlikte başlar; kitapçıklar karıştırılırken de grup bir arada kalır. Listede bağlam B harfiyle, bağlı sorular içeriden görünür; oklar grubu tek parça taşır. ＋ Soru ekle → Bağlam temelli soru da aynı pencereyi açar.', s:'Bağlam ve soruları sayfada birlikte başlar; kitapçıklar karıştırılırken de grup bir arada kalır. Listede bağlam B harfiyle, bağlı sorular içeriden görünür; oklar grubu tek parça taşır.'},
       'Listenin altındaki Soruları bankaya kaydet, soruları sonraki testlerde kullanmak üzere saklar.']},
  {id:'temizle', ic:'🧽', t:'Görseli temizleme', s:'Görseli temizleme',
   p:'Soruda kalan filigran, logo artığı ya da leke için. Sorunun ⋯ menüsünden Filigran / leke temizle\'yi ya da önizlemede Temizle\'yi seç.',
@@ -6974,6 +7088,7 @@ const GUIDE=[
       'Uzun bir soru ekrana sığmazsa sayfa kendiliğinden küçülür; büyüteç düğmesi sayfanın tamamını gösterir ya da normal boyuta döner.',
       'Seçili soruyu sürükleyerek taşırsın; başka bir sorunun üstüne bırakırsan sıraları yer değiştirir.',
       'Köşedeki kare tutamakla boyutlandırır, alttaki tutamakla çözüm boşluğunu değiştirirsin.',
+      {t:'Seçili sorunun ⋯ menüsündeki ‹ Önceki sayfa ve Sonraki sayfa › soruyu tek dokunuşla başka sayfaya taşır. Seçili sorunun üstünde genişliği ve yüksekliği milimetre olarak yazar.', s:'Seçili sorunun üç nokta menüsündeki Önceki sayfa ve Sonraki sayfa düğmeleri soruyu tek dokunuşla başka sayfaya taşır. Seçili sorunun üstünde genişliği ve yüksekliği milimetre olarak yazar.'},
       {t:'⋯ düğmesi: boşluk, çerçeve, işaretleme, çözüm QR\'ı, öğrenme çıktısı, öne ya da sona alma, temizleme, sıfırlama ve silme. Bitti seçimi kapatır.', s:'Üç nokta düğmesinde boşluk, çerçeve, işaretleme, çözüm kare kodu, öğrenme çıktısı, öne ya da sona alma, temizleme, sıfırlama ve silme var. Bitti, seçimi kapatır.'},
       'Üstteki Sayfa Başı her sayfadaki soru sayısını, Aralık sorular arası boşluğu değiştirir; Otomatik dağıt sayfaları yeniden dengeler.',
       'Sunum, soruları tahtada ya da projeksiyonda tek tek büyük gösterir; cevabı da açabilirsin.',
@@ -6990,6 +7105,7 @@ const GUIDE=[
       'Önizlemedeki Optik düğmesine ya da Düzen ekranında Kitapçık, optik, kapak sayfasındaki düğmeye dokun.',
       'Fotoğraf çek ile formu çek; dört köşe kadrajda olsun, gölge düşmesin. Galeriden seç ile birden çok fotoğrafı birlikte okutabilirsin.',
       'Sonuç hemen çıkar: doğru, yanlış, boş, net ve puan. Yanlış okunan bir cevabı kutusuna dokunarak düzeltebilirsin.',
+      {t:'🎓 Karne: sonuç kartındaki Karne düğmesi öğrencinin puan halkasını, doğru, yanlış, boş ve net sayısını, soru soru sonuçlarını, öğrenme çıktılarındaki başarısını ve sınıf ortalamasına göre yerini gösterir. Paylaş ile resim olarak gönderirsin; kaydırarak diğer öğrencilere geçersin. Bütün karneler (PDF) her A4 sayfaya iki karne koyar.', s:'Karne: sonuç kartındaki Karne düğmesi öğrencinin puan halkasını, doğru, yanlış, boş ve net sayısını, soru soru sonuçlarını, öğrenme çıktılarındaki başarısını ve sınıf ortalamasına göre yerini gösterir. Paylaş ile resim olarak gönderirsin. Bütün karneler düğmesi her A4 sayfaya iki karne koyan bir PDF hazırlar.'},
       'Sınıf listesi girdiysen öğrencinin adı kendiliğinden gelir; girmediysen adı sen yazarsın.',
       'Sonuçlar sekmesinde bütün öğrenciler; Madde analizi sekmesinde her sorunun yüzde kaç doğru yapıldığı ve şıkların dağılımı görünür.',
       'Sonuçları paylaş, listeyi Excel\'de açılan bir dosya olarak gönderir.',
@@ -7032,6 +7148,7 @@ const GUIDE=[
       {t:'Birden çok soru için ＋ Blok → Kitaptan soru: türü seç, soruları tek tek kutu içine alıp ✓ ile onayla; her biri ayrı blok olur. Bitince ✓ Föye dön. Tek sütunlu föyde bu sorular ikişer ikişer yan yana dizilir.', s:'Birden çok soru için artı Blok, sonra Kitaptan soru: türü seç, soruları tek tek kutu içine alıp onayla; her biri ayrı blok olur. Bitince Föye dön düğmesine dokun. Tek sütunlu föyde bu sorular ikişer ikişer yan yana dizilir.'},
       {t:'＋ Blok → Kitaptan konu anlatımı ile kitaptaki konu bölümlerini kırparak föye eklersin. Boyut “Kitap” seçiliyse kitaptaki yazı boyunda basılır; geniş bir parça iki sütunlu föyde küçülecekse düzenleyicide uyarı çıkar.', s:'Artı Blok, sonra Kitaptan konu anlatımı ile kitaptaki konu bölümlerini kırparak föye eklersin. Boyut Kitap seçiliyse kitaptaki yazı boyunda basılır; geniş bir parça iki sütunlu föyde küçülecekse düzenleyicide uyarı çıkar.'},
       'Föy başlığının altındaki Föy ayarları satırından antet şablonu, föy rengi, tek ya da iki sütun, alt bilgi, sayfa çerçevesi ve logo filigranı seçilir.',
+      {t:'✨ Föy tasarımları: Föy ayarlarının altındaki satır, kendi föyünü 18 hazır tasarımda gösterir; antet, renk, sayfa çerçevesi, başlık ve kutu stili birlikte değişir. Kaydırarak bak, Bu tasarımı uygula ile seç; ↩ Geri al önceki görünümü getirir.', s:'Föy tasarımları: Föy ayarlarının altındaki satır, kendi föyünü on sekiz hazır tasarımda gösterir; antet, renk, sayfa çerçevesi, başlık ve kutu stili birlikte değişir. Kaydırarak bak, beğendiğini uygula; Geri al önceki görünümü getirir.'},
       'Logo filigranı açıkken logon her sayfanın ortasına soluk basılır; kareli alanlar ve kutular onu örtmez. Düzen → Logo ve filigran\'da ayrı bir filigran görseli seçtiysen o kullanılır.',
       'Önizle ile sayfaları görür, Oluştur ile PDF alırsın.']},
  {id:'kitaplik', ic:'🗂️', t:'Kitaplık, panel ve yedek', s:'Kitaplık ve yedek',
@@ -10758,7 +10875,8 @@ function drawPages(){
       qBox.className = 'q-live-box';
       
       // soru-üstü not (önizleme)
-      let noff2=0;
+      let noff2=qNoteH(it.q, it.colW||it.w);
+      if(it.q.ctx){ try{ _ctxPrev(el,it,pct); }catch(_){} }
       if(it.q.noteOn){
         const nk=NOTE_KINDS[it.q.noteKind||'uyari']||NOTE_KINDS.uyari;
         noff2=qNoteH(it.q, it.colW||it.w);
@@ -10793,10 +10911,10 @@ function drawPages(){
 
       // Soru Numarası
       const labelText = formatQuestionNumber(it.num - 1, qNumFormat);
-      if(labelText){
+      if(labelText && it.num>0){
         qBox.appendChild(qnumPreviewEl(labelText, CFG));
       }
-      if(CFG.pts){
+      if(CFG.pts && it.num>0){
         const pp=document.createElement('div'); pp.className='ptl';
         pp.textContent='('+(it.q.pt||0)+' puan)';
         pp.style.cssText='right:'+((boxW-(it.colW||boxW))/boxW*100)+'%';
@@ -10811,7 +10929,7 @@ function drawPages(){
       }
 
       // Yazılı modu puan kutusu (sağ üst)
-      if(CFG.yazili && !CFG.pts){
+      if(CFG.yazili && !CFG.pts && it.num>0){
         const pb=document.createElement('div'); pb.className='pbox';
         pb.innerHTML='<span>puan</span><b>'+(it.q.pt||'')+'</b>';
         qBox.appendChild(pb);
@@ -11448,11 +11566,11 @@ function _twMm(text,sizeMm,weight){
   return c.measureText(text||'').width/10;
 }
 function pageAnswers(items){
-  return (items||[]).filter(it=>it.q && it.q.type!=='note' && it.q.ans && it.num>0).map(it=>({n:it.num,a:String(it.q.ans).trim()}));
+  return (items||[]).filter(it=>it.q && !_noQ(it.q) && it.q.ans && it.num>0).map(it=>({n:it.num,a:String(it.q.ans).trim()}));
 }
 /* Cevap anahtarı QR metni (QR motoru ~210 bayt taşır; uzunsa sıkıştırılır) */
 function answerQRText(cfg,book){
-  const list=((book&&book.list)||qs).filter(q=>q && q.type!=='note');
+  const list=((book&&book.list)||qs).filter(q=>q && !_noQ(q));
   if(!list.some(q=>q.ans)) return '';
   const L=list.map(q=>{ const a=String(q.ans||'').trim(); return a ? a.charAt(0).toLocaleUpperCase('tr-TR') : '-'; });
   const rows=[]; for(let i=0;i<L.length;i+=5) rows.push((i+1)+'-'+Math.min(i+5,L.length)+': '+L.slice(i,i+5).join(''));
@@ -11638,7 +11756,7 @@ function drawQAnsPdf(doc,q,rightX,y){
 /* ════════ Kapak sayfası (tuval → görsel; önizleme ve PDF aynı görseli kullanır) ════════ */
 const _covCache={k:null,v:null};
 function coverImage(cfg,book){
-  const list=((book&&book.list)||qs).filter(q=>q && q.type!=='note');
+  const list=((book&&book.list)||qs).filter(q=>q && !_noQ(q));
   const n=list.length, letter=(book&&book.letter)||'';
   const key=JSON.stringify([cfg.hdrtheme,cfg.hdrcustom,cfg.hfont,cfg.lesson,cfg.kind,cfg.topic,cfg.school,cfg.teacher,cfg.cls,cfg.date,
     cfg.coverTime,cfg.coverNote,cfg.optic,cfg.yazili,cfg.pts,PAGE.w,n,letter,!!(cfg.logo&&window._logoImg),cfg.logo&&cfg.logo.w,(book&&book.student)?stuLabel(book.student):'']);
@@ -11763,7 +11881,7 @@ function qgapStep(d){
 let SHOW={i:0,list:[],rev:false};
 function showStart(){
   const src=(BOOKS[currentBookIdx]&&BOOKS[currentBookIdx].list)||qs;
-  const list=src.filter(q=>q && q.type!=='note' && q.img);
+  const list=src.filter(q=>q && !_noQ(q) && q.img);
   if(!list.length) return toast('Sunulacak soru yok',true);
   SHOW={i:0,list,rev:false};
   let ov=document.getElementById('show');
@@ -11825,11 +11943,11 @@ function drawMarks(){
   let n=0;
   qs.forEach(q=>{
     if(!q || q.type==='note') return;
-    n++;
+    const _cb=_noQ(q); if(!_cb) n++;
     const r=q.crop; if(!r || r.d!==active.id || r.p!==pageNo || (r.r||0)!==(active.rot||0) || (r.f||0)!==(active.fine||0)) return;
     const m=document.createElement('div'); m.className='mk';
     m.style.cssText='left:'+(r.x*100)+'%;top:'+(r.y*100)+'%;width:'+(r.w*100)+'%;height:'+(r.h*100)+'%';
-    m.innerHTML='<span>'+n+'. soru'+(q.ans?' · '+esc(String(q.ans)):'')+'</span>';
+    m.innerHTML='<span>'+(_cb?'Bağlam':n+'. soru')+(q.ans?' · '+esc(String(q.ans)):'')+'</span>';
     host.appendChild(m);
   });
 }
@@ -11888,11 +12006,11 @@ function drawBook(doc, book, first){
         return;
       }
       // ── SORUYA BAĞLI NOT (sorunun üstünde) ──
-      let noff=0;
+      let noff=qNoteH(it.q, it.colW);
       if(it.q.noteOn){
-        noff = qNoteH(it.q, it.colW);
         drawNoteBox(doc, {kind:it.q.noteKind||'uyari', text:it.q.note||''}, it.x, it.y, it.colW);
       }
+      if(it.q.ctx){ try{ _ctxPdf(doc,it); }catch(_){} }
       // ── SORU ÇERÇEVESİ ──
       const frame = (it.q.frame && it.q.frame!=='none') ? it.q.frame : CFG.frame;
       if(frame && frame!=='none'){
@@ -11907,9 +12025,10 @@ function drawBook(doc, book, first){
         drawQFrame(doc, frame, fx, fy, fw, fh, CFG);
       }
       const labelText = formatQuestionNumber(it.num - 1, qNumFormat);
-      if(labelText) drawQNumPdf(doc, labelText, it.x, it.y+noff);
-      drawQAnsPdf(doc, it.q, it.x+it.colW-((CFG.pts||CFG.yazili)?17:0), it.y-0.3+noff);
-      if(CFG.pts){
+      if(labelText && it.num>0) drawQNumPdf(doc, labelText, it.x, it.y+noff);
+      if(it.num>0) drawQAnsPdf(doc, it.q, it.x+it.colW-((CFG.pts||CFG.yazili)?17:0), it.y-0.3+noff);
+      if(it.num===0){ /* numarasız bağlam: puan yok */ }
+      else if(CFG.pts){
         doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(110);
         doc.text('('+(it.q.pt||0)+' puan)', it.x+it.colW, it.y+3.8+noff, {align:'right'});
       } else if(CFG.yazili){
@@ -12100,7 +12219,7 @@ function drawKeyPage(doc, book){
   doc.setDrawColor(trgb[0],trgb[1],trgb[2]); doc.setLineWidth(0.7);
   doc.line(M,y+3,M+W,y+3); y+=12;
   // ızgara: 5'li sütunlar
-  const list=(book.list||qs).filter(q=>q.type!=='note');
+  const list=(book.list||qs).filter(q=>!_noQ(q));
   const perCol=Math.ceil(list.length/ Math.max(1, Math.floor(W/38)));
   const cols=Math.ceil(list.length/perCol);
   const cw=W/cols;
@@ -14277,7 +14396,7 @@ async function draftSave(force){
     if(!sig){ if(DRAFT.pend) return; await KV.del('draft'); DRAFT.sig=''; return; }   // açılışta bekleyen taslağa dokunma
     // açılışta bekleyen eski taslağın üstüne yazmadan önce onu kitaplığa koy (hiçbir şey kaybolmasın)
     if(DRAFT.pend){ const p=DRAFT.pend; DRAFT.pend=null; await draftArchive(p); homeCards(); }
-    const rec={v:1,t:Date.now(),n:qs.filter(q=>q.type!=='note').length,screen:(screen==='prev'?'prev':'set'),
+    const rec={v:1,t:Date.now(),n:qs.filter(q=>!_noQ(q)).length,screen:(screen==='prev'?'prev':'set'),
       editing:editingTest?{id:editingTest.id,name:editingTest.name||''}:null,name:_draftName(),
       qs:qs.map(qToRec),cfg:cfgNow(),saved:(DRAFT.savedSig!=null && DRAFT.savedSig===sig)};    await KV.set('draft',rec);
     DRAFT.sig=sig;
@@ -14480,7 +14599,7 @@ async function homeCards(){
       '<div class="hc-btns"><button type="button" class="hc-x" data-a="dx">Sil</button><button type="button" class="hc-go" data-a="dr">Devam et →</button></div></div>');
   }
   if(!DRAFT.pend && qs.length){
-    const nq=qs.filter(q=>q && q.type!=='note').length, saved=_testSaved();
+    const nq=qs.filter(q=>q && !_noQ(q)).length, saved=_testSaved();
     parts.push('<div class="hcard cur" id="hc-cur"><div class="hc-ic">📋</div><div class="hc-tx"><b>Hazırladığın test</b><small>'+
       esc([_testName(),nq+' soru',saved?'kayıtlı ✓':'kaydedilmedi'].join(' · '))+'</small></div>'+
       '<div class="hc-btns"><button type="button" class="hc-x" data-a="nt">＋ Yeni test</button><button type="button" class="hc-go" data-a="ct">Devam et →</button></div></div>');
@@ -14651,7 +14770,7 @@ function _uSame(a,b){
   for(const [q,p] of a.props){ const r=b.props.get(q); if(!r) return false; for(const k in p) if(p[k]!==r[k]) return false; }
   return true;
 }
-function _uCount(s){ return s.qs.filter(q=>q.type!=='note').length; }
+function _uCount(s){ return s.qs.filter(q=>!_noQ(q)).length; }
 function undoSoon(){ if(UNDO.lock) return; clearTimeout(UNDO.t); UNDO.t=setTimeout(undoCommit,350); }
 function undoCommit(){
   clearTimeout(UNDO.t); UNDO.t=0;
@@ -14751,7 +14870,7 @@ function snackHide(){
 const _pcSkip=new Set();
 function pdfChecks(){
   const cfg=CFG||cfgNow(), out=[];
-  const real=qs.filter(q=>q.type!=='note');
+  const real=qs.filter(q=>!_noQ(q));
   if(cfg.key || cfg.optic || cfg.qr){
     const miss=real.filter(q=>!String(q.ans||'').trim());
     if(miss.length) out.push({k:'ans:'+miss.map(q=>q.id).join(','),lv:'warn',ic:'🅰️',t:miss.length+' sorunun doğru cevabı işaretli değil',
@@ -14777,7 +14896,7 @@ function pdfChecks(){
   if(cfg.stuOn && !(cfg.stuList && cfg.stuList.length)) out.push({k:'stu',lv:'warn',ic:'👥',t:'Öğrenci listesi boş',
     d:'Öğrenciye özel kopya açık ama listede kimse yok; tek kopya basılır.',fix:'stu'});
   if(PAGES && PAGES.length>1){
-    const last=PAGES[PAGES.length-1], n=(last.items||[]).filter(it=>it.q && it.q.type!=='note').length;
+    const last=PAGES[PAGES.length-1], n=(last.items||[]).filter(it=>it.q && !_noQ(it.q)).length;
     if(n===1) out.push({k:'last',lv:'info',ic:'📄',t:'Son sayfada tek soru var',d:'Üstteki “Otomatik dağıt” ya da Sayfa Başı ile kâğıttan tasarruf edebilirsin.'});
   }
   return out;
@@ -14899,7 +15018,7 @@ function _dt(t){ try{ return new Date(t).toLocaleDateString('tr-TR',{day:'numeri
 
 /* ── bankaya kaydet ── */
 function saveBank(){
-  const real=qs.filter(q=>q && q.type!=='note' && q.img);
+  const real=qs.filter(q=>q && !_noQ(q) && q.img);
   if(!real.length) return toast('Kaydedilecek soru yok',true);
   DB.all('bank').then(all=>_bankSaveDlg(real,all)).catch(()=>_bankSaveDlg(real,[]));
 }
@@ -14945,7 +15064,7 @@ function _bankSaveDlg(real,all){
 
 /* ── kullanım ve öğrenci başarısı (yalnızca bankaya bağlı sorular: q.bid) ── */
 async function bankMarkUsed(){
-  const real=qs.filter(q=>q && q.type!=='note' && q.bid); if(!real.length) return;
+  const real=qs.filter(q=>q && !_noQ(q) && q.bid); if(!real.length) return;
   const key='u'+omrHash(qs).toString(36), now=Date.now();
   for(const q of real){
     const r=await _dbGet('bank',q.bid); if(!r) continue;
@@ -14974,7 +15093,7 @@ async function bankLearn(src,items){
 async function bankLearnOmr(){
   try{
     const L=omrResults(); if(!L.length) return 0;
-    const st={}; qs.filter(q=>q && q.type!=='note').forEach(q=>{ st[q.id]={q,n:0,d:0}; });
+    const st={}; qs.filter(q=>q && !_noQ(q)).forEach(q=>{ st[q.id]={q,n:0,d:0}; });
     L.forEach(r=>(r.qids||[]).forEach((id,i)=>{ const o=st[id]; if(!o) return; const a=r.answers[i]==='*'?'':r.answers[i]; o.n++; if(a && a===r.key[i]) o.d++; }));
     return await bankLearn('o'+omrHash(qs).toString(36),Object.values(st).map(o=>({q:o.q,n:o.n,p:o.n?o.d/o.n:0})));
   }catch(_){ return 0; }
@@ -15264,7 +15383,7 @@ const NG_BANDS=[{t:'Geçmez',r:'0–49',a:0,c:'#DC2626'},{t:'Geçer',r:'50–59'
 const _ngKey=()=>'testamed_not_'+omrHash(qs).toString(36);
 function ngLoad(){ try{ const v=JSON.parse(localStorage.getItem(_ngKey())||'null'); if(v && Array.isArray(v.st)) return v; }catch(_){} return {v:1,st:[]}; }
 function ngSave(d){ d.t=Date.now(); try{ localStorage.setItem(_ngKey(),JSON.stringify(d)); return true; }catch(_){ toast('Notlar kaydedilemedi (depolama dolu)',true); return false; } }
-function ngQs(){ return qs.filter(q=>q && q.type!=='note'); }
+function ngQs(){ return qs.filter(q=>q && !_noQ(q)); }
 function _n1(v){ return String(Math.round(v*10)/10).replace('.',','); }
 function ngTot(s,Q){ let t=0, k=0; Q.forEach(q=>{ const v=s.sc&&s.sc[q.id]; if(v!=null && v!==''){ t+=+v; k++; } }); return {t:Math.round(t*100)/100,k}; }
 function ngBand(score,maxTot){ const p=maxTot>0?score*100/maxTot:0; let b=NG_BANDS[0]; NG_BANDS.forEach(x=>{ if(p>=x.a) b=x; }); return b; }
@@ -15610,7 +15729,7 @@ async function openTestGrades(t){
 }
 function ngCountFor(t){
   try{ const v=JSON.parse(localStorage.getItem('testamed_not_'+omrHash(t.qs||[]).toString(36))||'null');
-    if(!v || !Array.isArray(v.st)) return 0; const Q=(t.qs||[]).filter(q=>q && q.type!=='note');
+    if(!v || !Array.isArray(v.st)) return 0; const Q=(t.qs||[]).filter(q=>q && !_noQ(q));
     return v.st.filter(s=>!s.abs && Q.some(q=>s.sc && s.sc[q.id]!=null)).length; }catch(_){ return 0; }
 }
 function drawTestBody(){
@@ -15648,7 +15767,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 
 /* ── 1. Yeni test: hazırlanan test kaydedilmeden kaybolmaz ── */
 function _testSaved(){ try{ return qs.length>0 && DRAFT.savedSig!=null && _draftSig()===DRAFT.savedSig; }catch(_){ return false; } }
-function _testCount(){ return qs.filter(q=>q && q.type!=='note').length; }
+function _testCount(){ return qs.filter(q=>q && !_noQ(q)).length; }
 function _testName(){ return (editingTest && editingTest.name) || _draftName() || ('Test · '+new Date().toLocaleDateString('tr-TR')); }
 async function _saveCurrentTest(name){
   const rec={id:(editingTest?editingTest.id:'t_'+Date.now()),name,lesson:(($('f-lesson')||{}).value||'').trim(),
@@ -15880,7 +15999,7 @@ function ftFromCamera(i){
   inp.click();
 }
 function ftFromTest(i){
-  const L=qs.filter(q=>q && q.type!=='note' && q.img).map(q=>({img:q.img,ans:/^[A-E]$/.test(q.ans||'')?q.ans:'',...(q.bid?{bid:q.bid}:{})}));
+  const L=qs.filter(q=>q && !_noQ(q) && q.img).map(q=>({img:q.img,ans:/^[A-E]$/.test(q.ans||'')?q.ans:'',...(q.bid?{bid:q.bid}:{})}));
   if(!L.length) return toast('Hazırladığın testte soru yok',true);
   _ftAdd(i,L); toast(L.length+' soru testten föye alındı');
 }
@@ -15952,7 +16071,7 @@ function foyTestEditor(b,i){
     '<div class="f2-src ft-src"><button type="button" onclick="ftCropStart('+i+')">✂ PDF\'ten kırp</button><button type="button" onclick="ftFromGallery('+i+')">🖼 Galeri</button>'+
     '<button type="button" onclick="ftFromCamera('+i+')">📷 Kamera</button><button type="button" onclick="ftFromBank('+i+')">🗂 Bankadan</button>'+
     '<button type="button" onclick="ftText('+i+',-1)">✎ Yazarak</button>'+
-    (qs.some(q=>q && q.type!=='note' && q.img)?'<button type="button" onclick="ftFromTest('+i+')">🧾 Hazırladığım testten</button>':'')+'</div>';
+    (qs.some(q=>q && !_noQ(q) && q.img)?'<button type="button" onclick="ftFromTest('+i+')">🧾 Hazırladığım testten</button>':'')+'</div>';
 }
 /* PDF çizimi: başlık bandı + iki sütunlu soru ızgarası (sayfada 4/6/8 soru ya da akış) + yatay cevap anahtarı */
 async function _ftCell(doc,q,num,x,y,w,h,measure){
@@ -16736,7 +16855,7 @@ function rdHomeFoy(){
 }
 function rdHomeSec(){ const t=$('rdh-cont-t'), c=$('rdh-cont'); if(t && c) t.classList.toggle('off', !c.querySelector('.hcard')); }
 function rdTestStart(){
-  const nq=(typeof qs!=='undefined')?qs.filter(q=>q && q.type!=='note').length:0;
+  const nq=(typeof qs!=='undefined')?qs.filter(q=>q && !_noQ(q)).length:0;
   let top='';
   if(nq){
     top='<div class="rd-cur">Şu an açık test: <b>'+esc(_testName())+' · '+nq+' soru</b>. Eklediğin sorular bu teste girer.'+
@@ -17188,8 +17307,8 @@ function _qnMeasure(t,sizePt,bold){
   return c.measureText(String(t||'')).width/100*sizePt*25.4/72;
 }
 function _qnRgb(c){ return 'rgb('+c[0]+','+c[1]+','+c[2]+')'; }
-function qnSvgEl(label,cfg,cls){
-  const G=qnGeom(label,cfg,_qnMeasure), parts=G.parts;
+function qnSvgEl(label,cfg,cls){ return _qnPartsSvg(qnGeom(label,cfg,_qnMeasure).parts,cls); }
+function _qnPartsSvg(parts,cls){
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   const ext=(a,b,c,d)=>{ x0=Math.min(x0,a); y0=Math.min(y0,b); x1=Math.max(x1,c); y1=Math.max(y1,d); };
   parts.forEach(p=>{
@@ -17376,6 +17495,633 @@ function _qnSums(){
   try{ const t=qnSummary(); const e=document.querySelector('[data-sum="qn"]'); if(e) e.textContent=t; const l=_qnEl('qn-link-sum'); if(l) l.textContent=t; }catch(_){}
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_qnStart); else _qnStart();
+
+/* ═════════ BAĞLAM TEMELLİ SORU (ortak kök) ═════════
+   Bir kırpım "bağlam" olur (q.ctx), seçilen sorular ona bağlanır (q.grp = ctx.id).
+   Bağlam numara almaz (istersen kendisi de soru olur); üstüne "1–3. soruları …" yönergesi kendiliğinden yazılır.
+   Grup sayfada, kitapçık karıştırmada ve listede birlikte durur. Yönerge yüksekliği qNoteH üzerinden düzene katılır. */
+const CTX_DIR_DEF='aşağıdaki bilgilere göre cevaplayınız.';
+const CTX_TAILS=[['bilgilere','aşağıdaki bilgilere göre cevaplayınız.'],['metne','aşağıdaki metne göre cevaplayınız.'],
+  ['grafiğe','aşağıdaki grafiğe göre cevaplayınız.'],['tabloya','aşağıdaki tabloya göre cevaplayınız.'],
+  ['şekle','aşağıdaki şekle göre cevaplayınız.'],['deneye','aşağıdaki deneye göre cevaplayınız.']];
+const CTX_L=4.0, CTX_FS=9;
+function _ctxIsRoot(q){ return !!(q && q.ctx && q.type!=='note'); }
+function _ctxUn(q){ return _ctxIsRoot(q) && !q.ctx.num; }
+function _noQ(q){ return !q || q.type==='note' || _ctxUn(q); }
+function _ctxRootOf(list,id){ return (list||qs).find(x=>_ctxIsRoot(x) && x.ctx.id===id)||null; }
+function _ctxMembers(list,root){ const id=root.ctx.id; return (list||qs).filter(x=>x!==root && x.grp===id); }
+function _ctxStick(list,i){ const q=list[i], n=list[i+1]; return !!(q && n && _ctxIsRoot(q) && n.grp===q.ctx.id); }
+function _ctxNextBh(list,i,cfg,colW){ try{ return _ctxStick(list,i)?qDims(list[i+1],cfg,colW,1).bh:0; }catch(_){ return 0; } }
+/* yönerge metni: "1–3. soruları …", "1 ve 2. soruları …", "4. soruyu …", "1, 3 ve 5. soruları …" */
+function ctxDirText(ns,c){
+  const tail=(c&&c.dir)||CTX_DIR_DEF;
+  if(!ns.length) return '';
+  if(ns.length===1) return ns[0]+'. soruyu '+tail;
+  const cont=ns.every((v,i)=>i===0||v===ns[i-1]+1);
+  const head=ns.length===2?(ns[0]+' ve '+ns[1]):(cont?(ns[0]+'–'+ns[ns.length-1]):(ns.slice(0,-1).join(', ')+' ve '+ns[ns.length-1]));
+  return head+'. soruları '+tail;
+}
+function _ctxCount(q){ return qs.filter(x=>x!==q && x.grp===q.ctx.id).length+(q.ctx.num?1:0); }
+function _ctxPlaceholder(q){ const c=_ctxCount(q); return ctxDirText(c>=3?[88,89,90]:(c===2?[88,89]:(c===1?[88]:[])),q.ctx); }
+/* satırlara böl (PDF'teki yazı tipiyle ölçülür) */
+function ctxWrap(text,wmm){
+  const words=String(text||'').split(/\s+/).filter(Boolean), out=[]; let ln='';
+  words.forEach(w=>{ const t=ln?ln+' '+w:w; if(ln && _qnMeasure(t,CTX_FS,true)>wmm){ out.push(ln); ln=w; } else ln=t; });
+  if(ln) out.push(ln);
+  return out;
+}
+function ctxBlockH(n,box){ return (box?7.2:6.0)+(Math.max(1,n)-1)*CTX_L; }
+function ctxExtra(q,colW){
+  if(!_ctxIsRoot(q)) return 0;
+  const t=_ctxPlaceholder(q); if(!t) return q.ctx.num?0:0;
+  const n=ctxWrap(t,q.ctx.box?colW-4.4:colW).length, H=ctxBlockH(n,!!q.ctx.box);
+  return q.ctx.num?H:Math.max(0,H-TITLE_H);
+}
+/* çizim parçaları (mm; yönerge bloğunun sol üstüne göre) — önizleme (SVG) ve PDF aynı parçaları çizer */
+function ctxParts(text,colW,box){
+  const W=box?colW-4.4:colW, lines=ctxWrap(text,W), n=Math.max(1,lines.length), P=[], ink=[17,17,17];
+  if(box){
+    const top=-0.2, h=4.0+(n-1)*CTX_L+1.6;
+    P.push({k:'rect',x:0.175,y:top+0.175,w:colW-0.35,h:h-0.35,r:1.6,fill:null,stroke:[45,45,45],lw:0.35});
+    lines.forEach((t,i)=>P.push({k:'text',t,x:2.2,y:top+4.0+i*CTX_L,size:CTX_FS,b:true,color:ink,align:'left'}));
+  } else lines.forEach((t,i)=>P.push({k:'text',t,x:0,y:3.8+i*CTX_L,size:CTX_FS,b:true,color:ink,align:'left'}));
+  return P;
+}
+/* düzen sonrası: her bağlamın yönergesi o kitapçıktaki numaralarla */
+function _ctxLabel(pages){
+  const its=[]; (pages||[]).forEach(pg=>(pg.items||[]).forEach(it=>its.push(it)));
+  if(!its.some(it=>it.q && (it.q.ctx||it.q.grp))) return;
+  const by={};
+  its.forEach(it=>{ const q=it.q; if(q && q.grp && it.num>0) (by[q.grp]=by[q.grp]||[]).push(it.num); });
+  its.forEach(it=>{ const q=it.q; if(!_ctxIsRoot(q)) return;
+    const ns=(by[q.ctx.id]||[]).slice(); if(q.ctx.num && it.num>0) ns.push(it.num); ns.sort((a,b)=>a-b);
+    it.ctxText=ctxDirText(ns,q.ctx); });
+}
+function _ctxPdf(doc,it){
+  const q=it.q; if(!_ctxIsRoot(q) || !it.ctxText) return;
+  _qnPdf(doc,ctxParts(it.ctxText,it.colW||it.w,!!q.ctx.box),it.x,it.y+_ctxNoteH0(q,it.colW||it.w));
+}
+function _ctxPrev(el,it,pct){
+  const q=it.q; if(!_ctxIsRoot(q) || !it.ctxText) return;
+  const w=document.createElement('div'); w.className='ctx-dir';
+  w.style.cssText='position:absolute;pointer-events:none;width:0;height:0;left:'+pct(it.x,PAGE.w)+';top:'+pct(it.y+_ctxNoteH0(q,it.colW||it.w),PAGE.h);
+  w.appendChild(_qnPartsSvg(ctxParts(it.ctxText,it.colW||it.w,!!q.ctx.box),'ctx-svg'));
+  el.appendChild(w);
+}
+/* tutarlılık: kökü olmayan bağları sil, bağlı sorusu kalmayan bağlamı normal soruya çevir */
+function ctxNormalize(){
+  if(!qs.some(q=>q && (q.ctx||q.grp))) return false;
+  let ch=false;
+  const roots={}; qs.forEach(q=>{ if(_ctxIsRoot(q)) roots[q.ctx.id]=q; });
+  qs.forEach(q=>{ if(q.grp && (!roots[q.grp] || roots[q.grp]===q || _ctxIsRoot(q))){ delete q.grp; ch=true; } });
+  Object.keys(roots).forEach(id=>{ const r=roots[id]; if(!qs.some(x=>x!==r && x.grp===id)){ delete r.ctx; ch=true; } });
+  qs.forEach(q=>{ if(q.ctx && q.type==='note'){ delete q.ctx; ch=true; } });
+  return ch;
+}
+function _ctxAfter(){ try{ drawTray(); }catch(_){} try{ spread(); }catch(_){ try{ drawRows(); preview(); }catch(_){} } try{ undoSoon(); }catch(_){} try{ draftSave&&draftSave(); }catch(_){} }
+/* sıralama okları: grup tek parça hareket eder; bağlı soru grup içinde yer değiştirir */
+function ctxMoveRow(i,dir){
+  const L=qs, q=L[i]; if(!q) return;
+  if(q.grp && !_ctxIsRoot(q)){
+    const ri=L.findIndex(x=>_ctxIsRoot(x)&&x.ctx.id===q.grp), j=i+dir;
+    if(ri<0 || j<=ri || j>=L.length || L[j].grp!==q.grp){ toast('Bağlı soru grubun içinde kalır · çıkarmak için ⋯ → Bağlamdan çıkar'); return; }
+    [L[i],L[j]]=[L[j],L[i]]; _ctxAfter(); return;
+  }
+  let s=i, e=i+1; if(_ctxIsRoot(q)) while(e<L.length && L[e].grp===q.ctx.id) e++;
+  if(dir<0){
+    if(s===0) return;
+    let ts=s-1; const a=L[ts];
+    if(a.grp && !_ctxIsRoot(a)){ const r=L.findIndex(x=>_ctxIsRoot(x)&&x.ctx.id===a.grp); if(r>=0 && r<ts) ts=r; }
+    const mv=L.splice(s,e-s); L.splice(ts,0,...mv);
+  } else {
+    if(e>=L.length) return;
+    let te=e+1; const b=L[e];
+    if(_ctxIsRoot(b)) while(te<L.length && L[te].grp===b.ctx.id) te++;
+    const mv=L.splice(s,e-s); L.splice(te-(e-s),0,...mv);
+  }
+  _ctxAfter();
+}
+/* Düzen listesi: bağlam satırı, bağlı sorular, gerçek soru numaraları */
+function _ctxRows(){
+  const w=$('qrows'); if(!w || !qs.some(q=>q && (q.ctx||q.grp))) return;
+  const rows=[...w.children].filter(r=>r.classList.contains('qrow'));
+  if(rows.length!==qs.length) return;
+  let n=0;
+  qs.forEach((q,i)=>{
+    const r=rows[i], qn=r.querySelector('.qn');
+    if(!_noQ(q)){ n++; if(qn) qn.textContent=n+'.'; }
+    else if(q.type==='note'){ if(qn) qn.textContent='•'; }
+    r.querySelectorAll('.mv button').forEach(b=>{ if(b.textContent==='↑') b.onclick=()=>ctxMoveRow(i,-1); else if(b.textContent==='↓') b.onclick=()=>ctxMoveRow(i,1); });
+    if(_ctxIsRoot(q)){
+      r.classList.add('ctx-root');
+      const k=_ctxMembers(qs,q).length;
+      const tag=document.createElement('button'); tag.type='button'; tag.className='ctx-tag';
+      tag.innerHTML='<b>Bağlam</b><span>'+(k?k+' soru bağlı':'bağlı soru yok')+(q.ctx.num?' · kendisi de soru':'')+'</span><i>Düzenle</i>';
+      tag.onclick=e=>{ e.stopPropagation(); ctxOpen(q); };
+      if(!q.ctx.num){ if(qn){ qn.textContent='B'; qn.classList.add('ctx-b'); } const a=r.querySelector('.ans'); if(a) a.replaceWith(tag); else r.insertBefore(tag,r.querySelector('.mv')); }
+      else { const a=r.querySelector('.ans'); r.insertBefore(tag,a||r.querySelector('.mv')); }
+    } else if(q.grp){
+      r.classList.add('ctx-link');
+      const nx=qs[i+1]; if(!(nx && nx.grp===q.grp)) r.classList.add('ctx-last');
+    }
+  });
+}
+/* ── Bağlam penceresi ── */
+let _ctxS=null;
+function ctxOpen(root){
+  if(!qs.some(q=>!_noQ(q) || _ctxIsRoot(q))){ toast('Önce soru ekle',true); return; }
+  document.querySelectorAll('.ctx-ov').forEach(x=>x.remove());
+  const ed=_ctxIsRoot(root);
+  _ctxS={root:root||null, sel:new Set(ed?_ctxMembers(qs,root):[]), num:ed?!!root.ctx.num:false, box:ed?!!root.ctx.box:false,
+    dir:ed?(root.ctx.dir||CTX_DIR_DEF):CTX_DIR_DEF, all:false, edit:ed, step:root?2:1};
+  const ov=document.createElement('div'); ov.className='ctx-ov';
+  ov.innerHTML='<div class="ctx-dlg" role="dialog" aria-label="Bağlam temelli soru"><div class="ctx-hd"><b id="ctx-t"></b><button type="button" class="ctx-x" aria-label="Kapat">✕</button></div>'+
+    '<div class="ctx-bd" id="ctx-bd"></div><div class="ctx-ft" id="ctx-ft"></div></div>';
+  document.body.appendChild(ov);
+  ov.addEventListener('click',e=>{ if(e.target===ov || e.target.closest('.ctx-x')) ctxClose(); });
+  requestAnimationFrame(()=>ov.classList.add('on'));
+  ctxDraw();
+}
+function ctxClose(){ document.querySelectorAll('.ctx-ov').forEach(x=>{ x.classList.remove('on'); setTimeout(()=>x.remove(),180); }); _ctxS=null; }
+function _ctxNumSim(q){ const S=_ctxS; let n=0; for(const x of qs){ const un=(S&&x===S.root)?!S.num:_noQ(x); if(!un) n++; if(x===q) return un?0:n; } return 0; }
+function _ctxNumOf(q){ let n=0; for(const x of qs){ if(!_noQ(x)) n++; if(x===q) return _noQ(x)?0:n; } return 0; }
+function _ctxSim(){
+  // seçime göre sıra: kök + seçilenler (mevcut sıralarıyla) kökün hemen ardında
+  const S=_ctxS, r=S.root, sel=qs.filter(x=>S.sel.has(x));
+  const rest=qs.filter(x=>!S.sel.has(x)); const ri=rest.indexOf(r); const L=rest.slice(); L.splice(ri+1,0,...sel);
+  let n=0; const ns=[]; L.forEach(x=>{ const un=(x===r)?!S.num:_noQ(x); if(!un){ n++; if(x===r || S.sel.has(x)) ns.push(n); } });
+  return ctxDirText(ns,{dir:S.dir});
+}
+function _ctxCand(q){ const S=_ctxS; return q!==S.root && q.type!=='note' && !_ctxIsRoot(q) && (!q.grp || (S.root && S.root.ctx && q.grp===S.root.ctx.id)); }
+function ctxDraw(){
+  const S=_ctxS; if(!S) return;
+  const bd=$('ctx-bd'), ft=$('ctx-ft'), tt=$('ctx-t'); if(!bd) return;
+  if(S.step===1){
+    tt.textContent='Bağlam temelli soru';
+    const L=qs.filter(q=>q.type!=='note' && !q.grp);
+    bd.innerHTML='<p class="ctx-p">Hangi kırpım <b>bağlam</b> olsun? Metni, tabloyu ya da deneyi anlatan kırpımı seç; sonra ona bağlı soruları seçeceksin.</p>'+
+      '<div class="ctx-grid">'+L.map(q=>'<button type="button" class="ctx-card" data-i="'+qs.indexOf(q)+'"><span class="ctx-cn">'+(_ctxIsRoot(q)?'Bağlam':(_ctxNumOf(q)+'. soru'))+'</span><img src="'+q.img+'" alt=""/></button>').join('')+'</div>';
+    bd.querySelectorAll('.ctx-card').forEach(b=>b.onclick=()=>{ const q=qs[+b.dataset.i]; if(_ctxIsRoot(q)){ ctxClose(); ctxOpen(q); return; } S.root=q; S.step=2; ctxDraw(); });
+    ft.innerHTML='<button type="button" class="ctx-cancel">Vazgeç</button>';
+    ft.querySelector('.ctx-cancel').onclick=ctxClose;
+    return;
+  }
+  tt.textContent=S.edit?'Bağlamı düzenle':'Bağlam oluştur';
+  const r=S.root, ri=qs.indexOf(r);
+  const cand=qs.filter((q,i)=>_ctxCand(q) && (S.all || i>ri || S.sel.has(q)));
+  const hidden=qs.filter((q,i)=>_ctxCand(q) && !(S.all || i>ri || S.sel.has(q))).length;
+  const dirTxt=_ctxSim();
+  bd.innerHTML=
+    '<div class="ctx-root"><img src="'+r.img+'" alt=""/><div><b>Bağlam</b><small>'+(S.num?'Kendisi de soru, numara alır':'Numara almaz')+'</small>'+
+      (S.edit?'':'<button type="button" class="ctx-chg">Değiştir</button>')+'</div></div>'+
+    '<div class="ctx-seg" id="ctx-mode"><button type="button" data-v="0" class="'+(S.num?'':'on')+'">Numarasız bağlam</button><button type="button" data-v="1" class="'+(S.num?'on':'')+'">Bağlam da soru</button></div>'+
+    '<p class="ctx-hint">'+(S.num?'Metinle birlikte ilk soruyu da kırptıysan bunu seç; bağlam da numara alır.':'Metin numara almaz; bağlı sorular numaralanır.')+'</p>'+
+    '<div class="ctx-lbl">Bağlı sorular</div>'+
+    (cand.length?'<div class="ctx-grid">'+cand.map(q=>'<button type="button" class="ctx-card'+(S.sel.has(q)?' on':'')+'" data-i="'+qs.indexOf(q)+'"><span class="ctx-cn"><i class="ctx-ck"></i>'+_ctxNumSim(q)+'. soru</span><img src="'+q.img+'" alt=""/></button>').join('')+'</div>'
+      :'<p class="ctx-p">Bağlamdan sonra soru yok. Önce soruları ekle ya da önceki soruları göster.</p>')+
+    (hidden&&!S.all?'<button type="button" class="ctx-all">Önceki soruları da göster ('+hidden+')</button>':'')+
+    '<div class="ctx-lbl">Yönerge</div>'+
+    '<div class="ctx-dirpv'+(S.box?' box':'')+'" id="ctx-dirpv">'+(dirTxt?esc(dirTxt):'<i>Soru seçince yönerge burada görünür</i>')+'</div>'+
+    '<div class="ctx-chips">'+CTX_TAILS.map(t=>'<button type="button" data-d="'+esc(t[1])+'" class="'+(S.dir===t[1]?'on':'')+'">'+esc(t[0])+'</button>').join('')+'</div>'+
+    '<input type="text" class="ctx-in" id="ctx-dir" maxlength="80" value="'+esc(S.dir)+'" aria-label="Yönerge sonu"/>'+
+    '<label class="ctx-tog"><input type="checkbox" id="ctx-box"'+(S.box?' checked':'')+'/><span>Yönergeyi çerçeve içine al</span></label>'+
+    (S.edit?'<button type="button" class="ctx-del">Bağlamı kaldır</button>':'');
+  const k=S.sel.size;
+  ft.innerHTML='<span>'+(k?k+' soru seçildi':'Bağlı soruları seç')+'</span><button type="button" class="ctx-cancel">Vazgeç</button><button type="button" class="ctx-ok"'+(k?'':' disabled')+'>'+(S.edit?'Kaydet':'Oluştur')+'</button>';
+  bd.querySelectorAll('.ctx-card').forEach(b=>b.onclick=()=>{ const q=qs[+b.dataset.i]; if(S.sel.has(q)) S.sel.delete(q); else S.sel.add(q); const st=bd.scrollTop; ctxDraw(); $('ctx-bd').scrollTop=st; });
+  bd.querySelectorAll('#ctx-mode button').forEach(b=>b.onclick=()=>{ S.num=b.dataset.v==='1'; const st=bd.scrollTop; ctxDraw(); $('ctx-bd').scrollTop=st; });
+  const ch=bd.querySelector('.ctx-chg'); if(ch) ch.onclick=()=>{ S.step=1; S.sel.clear(); ctxDraw(); };
+  const al=bd.querySelector('.ctx-all'); if(al) al.onclick=()=>{ S.all=true; const st=bd.scrollTop; ctxDraw(); $('ctx-bd').scrollTop=st; };
+  bd.querySelectorAll('.ctx-chips button').forEach(b=>b.onclick=()=>{ S.dir=b.dataset.d; const st=bd.scrollTop; ctxDraw(); $('ctx-bd').scrollTop=st; });
+  const di=bd.querySelector('#ctx-dir'); di.oninput=()=>{ S.dir=di.value.trim()||CTX_DIR_DEF; const p=$('ctx-dirpv'); if(p){ const t=_ctxSim(); p.innerHTML=t?esc(t):'<i>Soru seçince yönerge burada görünür</i>'; } bd.querySelectorAll('.ctx-chips button').forEach(b=>b.classList.toggle('on',b.dataset.d===S.dir)); };
+  bd.querySelector('#ctx-box').onchange=e=>{ S.box=e.target.checked; const p=$('ctx-dirpv'); if(p) p.classList.toggle('box',S.box); };
+  const dl=bd.querySelector('.ctx-del'); if(dl) dl.onclick=()=>{ ctxRemove(r); ctxClose(); toast('Bağlam kaldırıldı · sorular normal soru oldu'); };
+  ft.querySelector('.ctx-cancel').onclick=ctxClose;
+  ft.querySelector('.ctx-ok').onclick=()=>{ if(!S.sel.size) return; ctxApply(r,[...S.sel],{num:S.num,box:S.box,dir:S.dir}); const ed2=S.edit; ctxClose();
+    toast(ed2?'Bağlam güncellendi':'Bağlam oluşturuldu · yönerge numaraları kendiliğinden yazılır'); };
+}
+function ctxApply(root,sel,o){
+  const id=(root.ctx&&root.ctx.id)||('k'+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
+  qs.forEach(x=>{ if(x.grp===id && !sel.includes(x)) delete x.grp; });
+  delete root.grp;
+  root.ctx={id,num:!!o.num,box:!!o.box,dir:o.dir||CTX_DIR_DEF};
+  if(!o.num){ root.ans=''; if(root.sol==null) root.sol=0; }
+  const ordered=qs.filter(x=>sel.includes(x));
+  const rest=qs.filter(x=>!sel.includes(x)); const ri=rest.indexOf(root); rest.splice(ri+1,0,...ordered);
+  qs.length=0; rest.forEach(x=>qs.push(x));
+  ordered.forEach(x=>{ x.grp=id; });
+  _ctxAfter();
+}
+function ctxRemove(root){
+  if(!_ctxIsRoot(root)) return; const id=root.ctx.id;
+  qs.forEach(x=>{ if(x.grp===id) delete x.grp; }); delete root.ctx;
+  _ctxAfter();
+}
+function ctxUnlink(q){
+  if(!q || !q.grp) return; const id=q.grp; delete q.grp;
+  // grubun içinde kalmasın: grubun sonuna taşı
+  const i=qs.indexOf(q); qs.splice(i,1);
+  let e=qs.findIndex(x=>_ctxIsRoot(x)&&x.ctx.id===id); if(e<0){ qs.splice(i,0,q); _ctxAfter(); return; }
+  e++; while(e<qs.length && qs[e].grp===id) e++;
+  qs.splice(e,0,q);
+  _ctxAfter(); toast('Soru bağlamdan çıkarıldı');
+}
+function _ctxShowCtx(){
+  // sunum: bağlı sorunun üstünde bağlam görseli
+  try{
+    const q=SHOW.list[SHOW.i], card=document.querySelector('#show .sh-card'); if(!card) return;
+    let im=card.querySelector('.sh-ctx');
+    const src=(BOOKS[currentBookIdx]&&BOOKS[currentBookIdx].list)||qs, root=q&&q.grp?_ctxRootOf(src,q.grp)||_ctxRootOf(qs,q.grp):null;
+    if(!root || !root.img){ if(im) im.remove(); return; }
+    if(!im){ im=document.createElement('img'); im.className='sh-ctx'; im.alt='Bağlam'; const si=card.querySelector('#sh-img'); card.insertBefore(im,si); }
+    im.src=root.img;
+  }catch(_){}
+}
+
+let _ctxNoteH0=null;
+function _ctxStart(){
+  _ctxNoteH0=qNoteH;
+  qNoteH=function(q,wmm){ const h=_ctxNoteH0(q,wmm); return _ctxIsRoot(q)?h+ctxExtra(q,wmm):h; };
+  const qd0=qDims;
+  qDims=function(q,cfg,colW,k,solMul){ if(_ctxUn(q) && q.sol==null){ const q2=Object.create(q); q2.sol=0; return qd0(q2,cfg,colW,k,solMul); } return qd0(q,cfg,colW,k,solMul); };
+  const l0=layout;
+  layout=function(list,cfg){ const p=l0(list,cfg); try{ _ctxLabel(p); }catch(_){} return p; };
+  split=function(list,p){
+    const out=[]; let i=0;
+    for(let j=0;j<p;j++){ let size=Math.ceil((list.length-i)/(p-j));
+      if(j<p-1 && size>0 && _ctxStick(list,i+size-1)) size=size>1?size-1:size+1;
+      out.push(list.slice(i,i+size)); i+=size; }
+    return out;
+  };
+  splitCols=function(group,n){
+    const per=Math.ceil(group.length/n), out=[]; let s=0;
+    for(let c=0;c<n;c++){ let e=Math.min(group.length,(c+1)*per); if(e<s) e=s;
+      if(c<n-1 && e>s && _ctxStick(group,e-1)) e=(e-1>s)?e-1:Math.min(group.length,e+1);
+      out.push(group.slice(s,e)); s=e; }
+    return out;
+  };
+  const sh0=shuffleSeeded;
+  shuffleSeeded=function(arr,seed){
+    if(!arr || !arr.some(q=>q && (q.ctx||q.grp))) return sh0(arr,seed);
+    const units=[], used=new Set();
+    arr.forEach(q=>{ if(used.has(q)) return;
+      if(_ctxIsRoot(q)){ const u=[q].concat(arr.filter(x=>x!==q && x.grp===q.ctx.id)); u.forEach(x=>used.add(x)); units.push(u); }
+      else if(q.grp && arr.some(x=>_ctxIsRoot(x) && x.ctx.id===q.grp)){ /* kökle birlikte gelir */ }
+      else { used.add(q); units.push([q]); } });
+    return sh0(units,seed).flat();
+  };
+  const dr0=drawRows;
+  drawRows=function(){ try{ ctxNormalize(); }catch(_){} const r=dr0.apply(this,arguments); try{ _ctxRows(); }catch(_){} return r; };
+  const oa0=openQActions;
+  openQActions=function(q){
+    const r=oa0.apply(this,arguments);
+    try{
+      const box=document.querySelector('#tm-dlg .qact'); if(!box || !q || q.type==='note') return r;
+      const h=document.querySelector('#tm-dlg h3'); if(h && _ctxUn(q)) h.textContent='Bağlam';
+      const b=document.createElement('button'); b.type='button'; b.className='ctx-act';
+      if(_ctxIsRoot(q)){ b.innerHTML='📎 Bağlamı düzenle<small>'+_ctxMembers(qs,q).length+' soru bağlı</small>'; b.onclick=()=>{ closeTmDlg(); setTimeout(()=>ctxOpen(q),0); }; }
+      else if(q.grp){ b.innerHTML='📎 Bağlamdan çıkar<small>bağlama bağlı</small>'; b.onclick=()=>{ closeTmDlg(); ctxUnlink(q); }; }
+      else { b.innerHTML='📎 Bağlam yap (ortak kök)<small>metin numara almaz, sorular bağlanır</small>'; b.onclick=()=>{ closeTmDlg(); setTimeout(()=>ctxOpen(q),0); }; }
+      box.insertBefore(b,box.firstChild);
+    }catch(_){}
+    return r;
+  };
+  if(typeof rdAddQ==='function'){ const ra0=rdAddQ;
+    rdAddQ=function(){ const r=ra0.apply(this,arguments);
+      try{ const ov=document.querySelector('.rd-act-ov'); const act=ov&&ov.querySelector('.rd-act'); if(act && !act.querySelector('.ctx-addrow')){
+        const t=document.createElement('div'); t.innerHTML=rdRowHTML('note','Bağlam temelli soru','Bir metne birkaç soru bağla: 1–3. soruları…','class="ctx-addrow"');
+        const row=t.firstChild; row.onclick=()=>{ ov.remove(); ctxOpen(null); }; const cx=act.querySelector('.rd-cancel'); act.insertBefore(row,cx); } }catch(_){}
+      return r; };
+    document.querySelectorAll('.rd-qadd').forEach(b=>{ b.onclick=rdAddQ; }); }
+  const sd0=showDraw;
+  showDraw=function(){ const r=sd0.apply(this,arguments); _ctxShowCtx(); return r; };
+  U_KEYS.push('ctx','grp');
+  Q_FIELDS.push('ctx','grp');
+  const ds0=_draftSig;
+  _draftSig=function(){ const s=ds0.apply(this,arguments); if(!s || !qs.some(q=>q && (q.ctx||q.grp))) return s; return s+'|ctx:'+qs.map(q=>(q.ctx?q.ctx.id+(q.ctx.num?'n':'')+(q.ctx.box?'b':'')+q.ctx.dir:'')+'/'+(q.grp||'')).join(','); };
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_ctxStart); else _ctxStart();
+
+/* ═════════ ÖNİZLEME: seçili soruyu önceki / sonraki sayfaya taşı · ölçü (mm) ═════════ */
+function _qtPageIdx(id){ for(let i=0;i<(PAGES||[]).length;i++) if((PAGES[i].items||[]).some(it=>it.q && it.q.id===id)) return i; return -1; }
+function qtPage(d){
+  const id=SEL; if(!id) return;
+  const pi=_qtPageIdx(id); if(pi<0) return;
+  if(d<0 && pi===0){ toast('Soru zaten ilk sayfada'); return; }
+  const list=_curList(), q=list.find(x=>x.id===id); if(!q) return;
+  const counts=PAGES.map(p=>(p.items||[]).length);
+  let s=0; for(let i=0;i<pi;i++) s+=counts[i];
+  const iq=list.indexOf(q); if(iq<0) return;
+  list.splice(iq,1);
+  if(d>0){ list.splice(s+counts[pi]-1,0,q); counts[pi]--; if(pi+1<counts.length) counts[pi+1]++; else counts.push(1); }
+  else { list.splice(s,0,q); counts[pi-1]++; counts[pi]--; }
+  const plan=counts.filter(c=>c>0);
+  customPageDistribution=plan; if(CFG) CFG.customPagePlan=plan;
+  _sync(q,'offX',0); _sync(q,'offY',0);
+  if(currentBookIdx===0){ qs=list.slice(); try{ drawRows(); }catch(_){} try{ drawTray(); }catch(_){} }
+  recalcAndRedrawPages();
+  const np=_qtPageIdx(id);
+  try{ updateQTool(); }catch(_){}
+  try{ _revealQ(id); }catch(_){}
+  try{ undoSoon(); }catch(_){}
+  toast(np===pi+d?('Soru '+(np+1)+'. sayfaya taşındı'):(np<0?'Soru taşındı':'Soru o sayfaya sığmadı; sayfa yeniden dengelendi'));
+}
+function _pvMM(v){ return (Math.round(v*10)/10).toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1}); }
+function _qtMM(){
+  document.querySelectorAll('#pages .q-mm').forEach(e=>e.remove());
+  const it=SEL?_selIt():null, box=_selBox(); if(!it||!box) return;
+  const a=document.createElement('span'); a.className='q-mm'; a.textContent=_pvMM(it.w)+' × '+_pvMM(it.h)+' mm';
+  box.appendChild(a);
+  const sub=$('qt-sub'); if(sub && sub.textContent.indexOf(' mm · ')<0){ const pi=_qtPageIdx(SEL); sub.textContent=(pi>=0?(pi+1)+'. sayfa · ':'')+_pvMM(it.w)+' × '+_pvMM(it.h)+' mm · '+sub.textContent; }
+  const pb=document.querySelectorAll('#qtool .qt-pg button'); if(pb.length===2){ const pi=_qtPageIdx(SEL); pb[0].disabled=pi<=0; }
+}
+function _pvStart(){
+  const u0=updateQTool; updateQTool=function(){ const r=u0.apply(this,arguments); try{ _qtMM(); }catch(_){} return r; };
+  const d0=drawPages; drawPages=function(){ const r=d0.apply(this,arguments); try{ if(SEL) _qtMM(); }catch(_){} return r; };
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_pvStart); else _pvStart();
+
+/* ═════════ ÖĞRENCİ KARNESİ — optik okumadan sonra puan halkası, doğru/yanlış/boş, soru soru ve öğrenme çıktıları ═════════ */
+const KR_F='TMSansW, "DejaVu Sans", Arial, sans-serif';
+function _krStats(r){
+  const s=omrScore(r), n=r.answers.length;
+  const st=r.answers.map((a,i)=>{ const k=r.key[i]; if(!a||a==='*') return 'b'; if(!k) return 'b'; return a===k?'d':'y'; });
+  const ptTot=r.pts.reduce((a,v)=>a+(+v||0),0)||100;
+  const L=omrResults(), S=L.map(x=>omrScore(x).puan);
+  const avg=S.length?Math.round(S.reduce((a,v)=>a+v,0)/S.length*10)/10:null;
+  const rank=S.length>1?(S.filter(v=>v>s.puan).length+1):null;
+  // öğrenme çıktıları (soruların ölçtüğü)
+  const oc={}; r.qids.forEach((id,i)=>{ const q=qs.find(x=>x.id===id); const o=q&&q.oc; if(!o) return; const t=oc[o]||(oc[o]={n:0,d:0}); t.n++; if(st[i]==='d') t.d++; });
+  return {s,n,st,ptTot,avg,rank,cnt:L.length,oc:Object.keys(oc).map(k=>({t:k,n:oc[k].n,d:oc[k].d}))};
+}
+function _krRR(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+function _krFit(g,t,max,w,weight){ let f=max; do{ g.font=weight+' '+f+'px '+KR_F; if(g.measureText(t).width<=w) break; f-=2; }while(f>14); return f; }
+function _krWrap(g,t,w){ const out=[]; let ln=''; String(t||'').split(/\s+/).forEach(x=>{ const tt=ln?ln+' '+x:x; if(ln && g.measureText(tt).width>w){ out.push(ln); ln=x; } else ln=tt; }); if(ln) out.push(ln); return out; }
+function karneCanvas(r){
+  const cfg=CFG||cfgNow(), th=_thm(cfg), K=_krStats(r);
+  const rgb=c=>'rgb('+c[0]+','+c[1]+','+c[2]+')', rgba=(c,a)=>'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';
+  const W=1080, cols=Math.min(12,Math.max(6,K.n)), cell=Math.min(70,Math.floor((W-200-(cols-1)*12)/cols)), rows=Math.ceil(K.n/cols);
+  const ocs=K.oc.slice(0,5);
+  const H=Math.max(1350, 1000+rows*(cell+14)+(ocs.length?110+ocs.length*78:0)+140);
+  const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+  g.fillStyle='#F3F5F2'; g.fillRect(0,0,W,H);
+  // üst bant
+  const gr=g.createLinearGradient(0,0,W,360); gr.addColorStop(0,rgb(th.d)); gr.addColorStop(1,rgb(th.m)); g.fillStyle=gr; g.fillRect(0,0,W,380);
+  g.save(); g.globalAlpha=0.12; g.strokeStyle='#fff'; g.lineWidth=40; g.beginPath(); g.arc(W-90,40,190,0,Math.PI*2); g.stroke(); g.lineWidth=18; g.beginPath(); g.arc(W-250,300,110,0,Math.PI*2); g.stroke(); g.restore();
+  g.fillStyle='rgba(255,255,255,.82)'; g.font='800 26px '+KR_F; g.letterSpacing='6px';
+  try{ g.letterSpacing='6px'; }catch(_){}
+  g.fillText('ÖĞRENCİ KARNESİ',72,92); try{ g.letterSpacing='0px'; }catch(_){}
+  const les=[cfg.lesson,cfg.cls].filter(Boolean).join(' · ').toLocaleUpperCase('tr-TR');
+  g.fillStyle='#fff'; g.font='700 30px '+KR_F; if(les) g.fillText(les,72,146);
+  const tn=(cfg.kind||'Test').trim(); const fs=_krFit(g,tn,62,W-150,'800'); g.font='800 '+fs+'px '+KR_F; g.fillText(tn,72,146+fs+18);
+  g.font='600 26px '+KR_F; g.fillStyle='rgba(255,255,255,.86)';
+  const sub=[cfg.school,new Date(r.t||Date.now()).toLocaleDateString('tr-TR')].filter(Boolean).join(' · '); g.fillText(sub,72,146+fs+66);
+  // kart
+  const cx=48, cy=330, cw=W-96, ch=H-cy-70;
+  g.save(); g.shadowColor='rgba(14,26,23,.16)'; g.shadowBlur=40; g.shadowOffsetY=14; g.fillStyle='#fff'; _krRR(g,cx,cy,cw,ch,38); g.fill(); g.restore();
+  // ad
+  g.fillStyle='#0E1A17'; const nm=String(r.label||'Öğrenci'); const nf=_krFit(g,nm,52,cw-100,'800'); g.font='800 '+nf+'px '+KR_F; g.fillText(nm,cx+52,cy+96);
+  g.fillStyle='#6E7C77'; g.font='600 26px '+KR_F; g.fillText(K.n+' soru · '+(K.ptTot===100?'100 üzerinden':(K.ptTot+' puan üzerinden')),cx+52,cy+140);
+  // puan halkası
+  const rx=cx+230, ry=cy+380, R=158, T=34, fr=Math.max(0,Math.min(1,K.s.puan/K.ptTot));
+  g.lineCap='round'; g.lineWidth=T; g.strokeStyle='#E9EEEA'; g.beginPath(); g.arc(rx,ry,R,0,Math.PI*2); g.stroke();
+  const ag=g.createLinearGradient(rx-R,ry-R,rx+R,ry+R); ag.addColorStop(0,rgb(th.a)); ag.addColorStop(1,rgb(th.m)); g.strokeStyle=ag;
+  if(fr>0){ g.beginPath(); g.arc(rx,ry,R,-Math.PI/2,-Math.PI/2+Math.PI*2*fr); g.stroke(); }
+  g.textAlign='center'; g.fillStyle='#0E1A17'; const ps=String(K.s.puan).replace('.',','); g.font='800 '+(ps.length>3?96:112)+'px '+KR_F; g.fillText(ps,rx,ry+30);
+  g.fillStyle='#6E7C77'; g.font='700 30px '+KR_F; g.fillText('puan',rx,ry+78); g.textAlign='left';
+  // kutucuklar
+  const tiles=[['Doğru',K.s.d,[22,163,74],[220,252,231]],['Yanlış',K.s.y,[220,38,38],[254,226,226]],['Boş',K.s.b,[100,116,139],[241,245,249]],['Net',String(K.s.net).replace('.',','),th.m,_qnMixW(th.m,0.86)]];
+  const tx=cx+450, tw=(cw-450-52-18)/2, thh=128;
+  tiles.forEach((t,i)=>{ const x=tx+(i%2)*(tw+18), y=cy+215+Math.floor(i/2)*(thh+18);
+    g.fillStyle=rgb(t[3]); _krRR(g,x,y,tw,thh,26); g.fill();
+    g.fillStyle=rgb(t[2]); g.font='800 58px '+KR_F; g.fillText(String(t[1]),x+26,y+72); g.font='700 25px '+KR_F; g.fillText(t[0],x+28,y+108); });
+  let y=cy+620;
+  // sınıf
+  if(K.cnt>1 && K.avg!=null){
+    g.fillStyle='#F6F8F6'; _krRR(g,cx+40,y,cw-80,104,24); g.fill();
+    g.fillStyle='#2C3A36'; g.font='700 27px '+KR_F; g.fillText('Sınıf ortalaması '+String(K.avg).replace('.',',')+' · Sıralama '+K.rank+'/'+K.cnt,cx+70,y+42);
+    const bx=cx+70, bw=cw-140, by=y+66; g.fillStyle='#E3E8E4'; _krRR(g,bx,by,bw,12,6); g.fill();
+    const pa=Math.min(1,K.avg/K.ptTot), pu=Math.min(1,K.s.puan/K.ptTot);
+    g.fillStyle='#94A3B8'; g.beginPath(); g.arc(bx+bw*pa,by+6,11,0,Math.PI*2); g.fill();
+    g.fillStyle=rgb(th.m); g.beginPath(); g.arc(bx+bw*pu,by+6,15,0,Math.PI*2); g.fill(); g.strokeStyle='#fff'; g.lineWidth=4; g.stroke();
+    y+=138;
+  } else y+=20;
+  // soru soru
+  g.fillStyle='#0E1A17'; g.font='800 30px '+KR_F; g.fillText('Soru soru',cx+52,y+10);
+  const lg=[['Doğru',[22,163,74]],['Yanlış',[220,38,38]],['Boş',[203,213,225]]]; let lx=cx+cw-52;
+  g.font='700 22px '+KR_F; for(let i=lg.length-1;i>=0;i--){ const t=lg[i][0], w=g.measureText(t).width; lx-=w; g.fillStyle='#6E7C77'; g.fillText(t,lx,y+8); lx-=26; g.fillStyle=rgb(lg[i][1]); _krRR(g,lx,y-10,18,18,5); g.fill(); lx-=24; }
+  y+=36;
+  const gx=cx+52;
+  K.st.forEach((s0,i)=>{ const x=gx+(i%cols)*(cell+12), yy=y+Math.floor(i/cols)*(cell+14);
+    const col=s0==='d'?[22,163,74]:(s0==='y'?[220,38,38]:[226,232,240]);
+    g.fillStyle=rgb(col); _krRR(g,x,yy,cell,cell,Math.round(cell*0.24)); g.fill();
+    g.fillStyle=s0==='b'?'#64748B':'#fff'; g.textAlign='center';
+    g.font='800 '+Math.round(cell*0.36)+'px '+KR_F; g.fillText(String(i+1),x+cell/2,yy+cell*0.5);
+    const a=r.answers[i]==='*'?'?':(r.answers[i]||'–'); g.font='700 '+Math.round(cell*0.26)+'px '+KR_F; g.globalAlpha=0.9; g.fillText(a,x+cell/2,yy+cell*0.84); g.globalAlpha=1; g.textAlign='left'; });
+  y+=rows*(cell+14)+30;
+  // öğrenme çıktıları
+  if(ocs.length){
+    g.fillStyle='#0E1A17'; g.font='800 30px '+KR_F; g.fillText('Öğrenme çıktıları',cx+52,y+10); y+=40;
+    ocs.forEach(o=>{ const pc=o.n?Math.round(o.d/o.n*100):0;
+      g.font='600 24px '+KR_F; g.fillStyle='#2C3A36'; let t=o.t; while(g.measureText(t).width>cw-260 && t.length>8) t=t.slice(0,-2); if(t!==o.t) t=t.replace(/\s*\S?$/,'')+'…';
+      g.fillText(t,cx+52,y+20); g.font='800 24px '+KR_F; g.textAlign='right'; g.fillStyle=pc>=70?'#15803D':(pc>=40?'#B45309':'#B91C1C'); g.fillText('%'+pc+' · '+o.d+'/'+o.n,cx+cw-52,y+20); g.textAlign='left';
+      g.fillStyle='#EEF2EE'; _krRR(g,cx+52,y+34,cw-104,14,7); g.fill(); g.fillStyle=pc>=70?'#22C55E':(pc>=40?'#F59E0B':'#EF4444'); if(pc>0){ _krRR(g,cx+52,y+34,Math.max(14,(cw-104)*pc/100),14,7); g.fill(); }
+      y+=78; });
+  }
+  // alt
+  g.fillStyle='#9AA7A2'; g.font='700 22px '+KR_F; g.textAlign='center'; g.fillText('testamed ile hazırlandı',W/2,H-30); g.textAlign='left';
+  return c;
+}
+let _krList=null, _krI=0;
+async function karneOpen(id){
+  try{ await vkFontReady(); }catch(_){}
+  const L=omrResults(); if(!L.length) return toast('Önce form okut',true);
+  _krList=L; _krI=Math.max(0,L.findIndex(x=>x.id===id));
+  let ov=$('kr-ov');
+  if(!ov){ ov=document.createElement('div'); ov.id='kr-ov'; ov.className='kr-ov';
+    ov.innerHTML='<div class="kr-top"><button type="button" class="kr-x" aria-label="Kapat">✕</button><b>Öğrenci karnesi</b><span id="kr-n"></span></div>'+
+      '<div class="kr-body"><img id="kr-img" alt="Karne"/></div>'+
+      '<div class="kr-bot"><button type="button" id="kr-prev" aria-label="Önceki öğrenci">‹</button><button type="button" class="pri" id="kr-share">📤 Paylaş / indir</button><button type="button" id="kr-next" aria-label="Sonraki öğrenci">›</button></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('.kr-x').onclick=()=>{ ov.classList.remove('on'); };
+    ov.querySelector('#kr-prev').onclick=()=>{ if(_krI>0){ _krI--; _krDraw(); } };
+    ov.querySelector('#kr-next').onclick=()=>{ if(_krI<_krList.length-1){ _krI++; _krDraw(); } };
+    ov.querySelector('#kr-share').onclick=()=>_krShare();
+    let sx=null; const bd=ov.querySelector('.kr-body');
+    bd.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; },{passive:true});
+    bd.addEventListener('touchend',e=>{ if(sx==null) return; const dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>60){ if(dx<0 && _krI<_krList.length-1){ _krI++; _krDraw(); } else if(dx>0 && _krI>0){ _krI--; _krDraw(); } } },{passive:true});
+  }
+  ov.classList.add('on'); _krDraw();
+}
+function _krDraw(){ const r=_krList&&_krList[_krI]; if(!r) return; const c=karneCanvas(r); $('kr-img').src=c.toDataURL('image/png'); $('kr-n').textContent=(_krI+1)+' / '+_krList.length;
+  $('kr-prev').disabled=_krI<=0; $('kr-next').disabled=_krI>=_krList.length-1; }
+async function _krShare(){
+  const r=_krList&&_krList[_krI]; if(!r) return;
+  const c=karneCanvas(r), name='karne-'+String(r.label||'ogrenci').replace(/[^\wçğıöşüÇĞİÖŞÜ-]+/g,'-')+'.png';
+  const blob=await new Promise(res=>c.toBlob(res,'image/png'));
+  try{ const f=new File([blob],name,{type:'image/png'}); if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:'Öğrenci karnesi'}); return; } }catch(e){ if(e && e.name==='AbortError') return; }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },2000);
+}
+async function karneAllPdf(){
+  const L=omrResults(); if(!L.length) return toast('Önce form okut',true);
+  if(!pdfReady||!window.jspdf) return toast('PDF motoru hazır değil',true);
+  try{ await vkFontReady(); }catch(_){}
+  toast('Karneler hazırlanıyor…'); await new Promise(r=>setTimeout(r,40));
+  const doc=newPdfDoc({unit:'mm',format:'a4',orientation:'landscape',compress:true});
+  L.forEach((r,i)=>{ if(i && i%2===0) doc.addPage();
+    const c=karneCanvas(r), w=134, h=w*c.height/c.width, hh=Math.min(h,196), ww=hh*c.width/c.height, x=(i%2===0)?(74.25-ww/2):(222.75-ww/2);
+    doc.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',x,(210-hh)/2,ww,hh);
+    if(i%2===1 || i===L.length-1){ doc.setDrawColor(200); doc.setLineWidth(0.2); if(doc.setLineDashPattern) doc.setLineDashPattern([2,2],0); doc.line(148.5,8,148.5,202); if(doc.setLineDashPattern) doc.setLineDashPattern([],0); } });
+  const blob=doc.output('blob'), name='karneler.pdf';
+  try{ const f=new File([blob],name,{type:'application/pdf'}); if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:'Karneler'}); return; } }catch(e){ if(e && e.name==='AbortError') return; }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },2000);
+}
+function _krStart(){
+  const r0=_omrRender;
+  _omrRender=function(){ const out=r0.apply(this,arguments);
+    try{
+      const card=document.querySelector('#omr-res .omr-card'), del=card&&card.querySelector('.omr-del1');
+      if(card && OMR_CUR && !card.querySelector('.kr-btn')){ const b=document.createElement('button'); b.type='button'; b.className='kr-btn'; b.textContent='🎓 Karne'; b.onclick=()=>karneOpen(OMR_CUR.id); card.insertBefore(b,del||null); }
+      const acts=document.querySelector('#omr .omr-acts'); if(acts && !acts.querySelector('.kr-all')){ const b=document.createElement('button'); b.type='button'; b.className='kr-all'; b.textContent='🎓 Bütün karneler (PDF)'; b.onclick=karneAllPdf; acts.insertBefore(b,acts.firstChild); }
+      const ka=document.querySelector('#omr .kr-all'); if(ka) ka.disabled=!omrResults().length;
+    }catch(_){}
+    return out; };
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_krStart); else _krStart();
+
+/* ═════════ FÖY TASARIMLARI — aynı föy, farklı tasarımlar (antet + renk + sayfa çerçevesi + başlık + kutular tek dokunuşla) ═════════ */
+const FOY_DESIGNS=[
+  {n:'Kâğıt Kesik',  tpl:'sk-katman',   hc:'navy',    frame:'none',         hs:'etiket', vk:'golge'},
+  {n:'Aurora',       tpl:'sk-aurora',   hc:'teal',    frame:'none',         hs:'cizgi',  vk:'sade'},
+  {n:'Bauhaus',      tpl:'sk-bauhaus',  hc:'crimson', frame:'none',         hs:'numara', vk:'koseli'},
+  {n:'İsviçre',      tpl:'sk-isvicre',  hc:'dark',    frame:'none',         hs:'cizgi',  vk:'cift'},
+  {n:'Memphis',      tpl:'sk-memphis',  hc:'purple',  frame:'none',         hs:'etiket', vk:'yapiskan'},
+  {n:'Buzlu Cam',    tpl:'sk-cam',      hc:'indigo',  frame:'kart',         hs:'bant',   vk:'baslik'},
+  {n:'Art Deco',     tpl:'sk-deco',     hc:'gold',    frame:'cerceve',      hs:'cizgi',  vk:'suslu'},
+  {n:'Periyodik',    tpl:'sk-periyodik',hc:'emerald', frame:'none',         hs:'numara', vk:'yan'},
+  {n:'Sulu Boya',    tpl:'sk-suluboya', hc:'rose',    frame:'none',         hs:'etiket', vk:'bulut'},
+  {n:'Hologram',     tpl:'sk-hologram', hc:'purple',  frame:'none',         hs:'numara', vk:'kesik'},
+  {n:'Turuncu Şerit',tpl:'serit',       hc:'amber',   frame:'none',         hs:'bant',   vk:'serit'},
+  {n:'Dosya',        tpl:'blokcapraz',  hc:'emerald', frame:'folder-light', hs:'bant',   vk:'serit'},
+  {n:'Spiral Defter',tpl:'kapsul',      hc:'rose',    frame:'spiral',       hs:'etiket', vk:'yapiskan'},
+  {n:'Çizgili Defter',tpl:'minimal',    hc:'navy',    frame:'defter',       hs:'cizgi',  vk:'defter'},
+  {n:'Gün Batımı',   tpl:'gradyan',     hc:'crimson', frame:'none',         hs:'bant',   vk:'golge'},
+  {n:'Mermer',       tpl:'sk-mermer',   hc:'slate',   frame:'none',         hs:'cizgi',  vk:'gazete'},
+  {n:'Molekül',      tpl:'sk-molekul',  hc:'sky',     frame:'none',         hs:'etiket', vk:'baslik'},
+  {n:'Sade',         tpl:'minimal',     hc:'dark',    frame:'none',         hs:'cizgi',  vk:'sade'}
+].filter(d=>!d.hc || (typeof FOY_HC==='undefined') || FOY_HC.some(o=>o[0]===d.hc));
+let _fdI=0, _fdCache={}, _fdQ=Promise.resolve(), _fdBusy=false, _fdPrev=null, _fdSigC='';
+function _fdSnap(){ return {tpl:($('foy-tpl')||{}).value, hc:($('foy-hcolor')||{}).value, frame:($('foy-frame')||{}).value, theme:foyTheme,
+  blocks:foyBlocks.map(b=>b?{hstyle:b.hstyle,frame:b.frame}:null)}; }
+function _fdSet(id,v){ const e=$(id); if(!e||v==null) return; if(e.tagName==='SELECT' && ![...e.options].some(o=>o.value===v)) return; e.value=v; }
+function _fdApplyRaw(d){
+  _fdSet('foy-tpl',d.tpl); _fdSet('foy-hcolor',d.hc); _fdSet('foy-frame',d.frame);
+  try{ foyTheme=foyHcHex(d.hc).m; }catch(_){}
+  foyBlocks.forEach(b=>{ if(!b) return; if(b.type==='head' && d.hs) b.hstyle=d.hs; if(b.type==='note' && d.vk && typeof VK_PAD!=='undefined' && VK_PAD[d.vk]) b.frame=d.vk; });
+}
+function _fdRestore(s){
+  _fdSet('foy-tpl',s.tpl); _fdSet('foy-hcolor',s.hc); _fdSet('foy-frame',s.frame); foyTheme=s.theme;
+  foyBlocks.forEach((b,i)=>{ const o=s.blocks[i]; if(!b||!o) return; if(o.hstyle===undefined) delete b.hstyle; else b.hstyle=o.hstyle; if(o.frame===undefined) delete b.frame; else b.frame=o.frame; });
+}
+function _fdSig(){ try{ return _h(JSON.stringify({t:(($('foy-title')||{}).value)||'',b:foyBlocks,s:foySet()})); }catch(_){ return String(Date.now()); } }
+function _fdRender(i){
+  const job=_fdQ.then(async()=>{
+    const sig=_fdSig(); if(sig!==_fdSigC){ _fdCache={}; _fdSigC=sig; }
+    if(_fdCache[i]) return _fdCache[i];
+    const d=FOY_DESIGNS[i]; if(!d) return null;
+    const snap=_fdSnap(); _fdBusy=true; const t0=toast; let blob=null;
+    try{ toast=function(){}; _fdApplyRaw(d); const r=await foyBuild('preview'); blob=r&&r.blob; }
+    catch(_){ blob=null; }
+    finally{ toast=t0; _fdRestore(snap); _fdBusy=false; }
+    if(!blob || !window.pdfjsLib) return null;
+    try{
+      const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;
+      const page=await pdf.getPage(1), vp0=page.getViewport({scale:1}), wpx=Math.min(760,Math.max(360,(window.innerWidth||400)*Math.min(2,window.devicePixelRatio||1)));
+      const vp=page.getViewport({scale:wpx/vp0.width}); const cv=document.createElement('canvas'); cv.width=Math.round(vp.width); cv.height=Math.round(vp.height);
+      await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+      const url=cv.toDataURL('image/jpeg',0.86); _fdCache[i]=url; try{ pdf.destroy(); }catch(_){}
+      return url;
+    }catch(_){ return null; }
+  });
+  _fdQ=job.catch(()=>null);
+  return job;
+}
+function _fdCur(){ const s=_fdSnap(); const k=FOY_DESIGNS.findIndex(d=>d.tpl===s.tpl && d.hc===s.hc && (d.frame||'none')===(s.frame||'none')); return k<0?0:k; }
+function foyDesignOpen(){
+  if(!foyBlocks.length){ toast('Önce föye birkaç blok ekle; tasarımları kendi föyünde görürsün',true); return; }
+  if(!window.pdfjsLib){ toast('PDF motoru yüklenmedi; biraz sonra yeniden dene',true); return; }
+  let ov=$('fd-ov');
+  if(!ov){ ov=document.createElement('div'); ov.id='fd-ov'; ov.className='fd-ov';
+    ov.innerHTML='<div class="fd-top"><button type="button" class="fd-x" aria-label="Kapat">✕</button><b>Föy tasarımları</b><span id="fd-n"></span></div>'+
+      '<p class="fd-sub">Aynı föy, farklı tasarımlar. Kaydır, beğendiğini uygula.</p>'+
+      '<div class="fd-stage" id="fd-stage"><button type="button" class="fd-ar l" id="fd-l" aria-label="Önceki tasarım">‹</button><div class="fd-pg" id="fd-pg"><div class="fd-wait">Hazırlanıyor…</div></div><button type="button" class="fd-ar r" id="fd-r" aria-label="Sonraki tasarım">›</button></div>'+
+      '<div class="fd-name" id="fd-name"></div>'+
+      '<div class="fd-chips" id="fd-chips"></div>'+
+      '<div class="fd-bot"><button type="button" class="fd-cancel">Vazgeç</button><button type="button" class="fd-ok" id="fd-ok">Bu tasarımı uygula</button></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('.fd-x').onclick=foyDesignClose; ov.querySelector('.fd-cancel').onclick=foyDesignClose;
+    ov.querySelector('#fd-l').onclick=()=>_fdGo(-1); ov.querySelector('#fd-r').onclick=()=>_fdGo(1);
+    ov.querySelector('#fd-ok').onclick=()=>foyDesignApply(_fdI);
+    ov.querySelector('#fd-chips').addEventListener('click',e=>{ const b=e.target.closest('[data-i]'); if(b){ _fdI=+b.dataset.i; _fdShow(); } });
+    let sx=null; const st=ov.querySelector('#fd-stage');
+    st.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; },{passive:true});
+    st.addEventListener('touchend',e=>{ if(sx==null) return; const dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>50) _fdGo(dx<0?1:-1); },{passive:true});
+  }
+  $('fd-chips').innerHTML=FOY_DESIGNS.map((d,i)=>{ let t=[30,40,60],a=[90,120,160]; try{ const p=P_THEME(d.hc); t=p.d; a=p.a; }catch(_){}
+    return '<button type="button" data-i="'+i+'"><i style="background:linear-gradient(135deg,rgb('+t.join(',')+') 0 50%,rgb('+a.join(',')+') 50% 100%)"></i>'+esc(d.n)+'</button>'; }).join('');
+  _fdI=_fdCur(); ov.classList.add('on'); document.body.classList.add('showing'); _fdShow();
+}
+function foyDesignClose(){ const ov=$('fd-ov'); if(ov) ov.classList.remove('on'); document.body.classList.remove('showing'); }
+function _fdGo(d){ const n=FOY_DESIGNS.length; _fdI=(_fdI+d+n)%n; _fdShow(); }
+function _fdShow(){
+  const i=_fdI, d=FOY_DESIGNS[i]; if(!d) return;
+  $('fd-n').textContent=(i+1)+' / '+FOY_DESIGNS.length; $('fd-name').textContent=d.n;
+  document.querySelectorAll('#fd-chips button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  const on=document.querySelector('#fd-chips button.on'); if(on && on.scrollIntoView) on.scrollIntoView({block:'nearest',inline:'center'});
+  const pg=$('fd-pg');
+  if(_fdCache[i]) pg.innerHTML='<img src="'+_fdCache[i]+'" alt="'+esc(d.n)+'"/>';
+  else { pg.innerHTML='<div class="fd-wait">“'+esc(d.n)+'” hazırlanıyor…</div>';
+    _fdRender(i).then(u=>{ if(_fdI!==i) return; pg.innerHTML=u?'<img src="'+u+'" alt="'+esc(d.n)+'"/>':'<div class="fd-wait">Önizleme hazırlanamadı</div>';
+      [1,-1].forEach(k=>{ const j=(i+k+FOY_DESIGNS.length)%FOY_DESIGNS.length; if(!_fdCache[j]) _fdRender(j); }); }); }
+}
+function foyDesignApply(i){
+  const d=FOY_DESIGNS[i]; if(!d) return;
+  _fdPrev=_fdSnap();
+  _fdApplyRaw(d);
+  if($('foy-hdr-on')) $('foy-hdr-on').checked=true;
+  try{ foyApplyHc(d.hc,true); }catch(_){}
+  try{ foyRenderThemeDots(); }catch(_){} try{ foyRender(); }catch(_){} try{ foySetSave(); }catch(_){} try{ foyAutoSave(); }catch(_){}
+  try{ if(typeof rdFoySum==='function') rdFoySum(); }catch(_){}
+  foyDesignClose();
+  _fdSnack('Tasarım: '+d.n);
+}
+function foyDesignUndo(){
+  const s=_fdPrev; if(!s) return; _fdPrev=null;
+  _fdRestore(s); try{ foyApplyHc(s.hc,true); }catch(_){}
+  try{ foyRenderThemeDots(); }catch(_){} try{ foyRender(); }catch(_){} try{ foySetSave(); }catch(_){} try{ foyAutoSave(); }catch(_){}
+  toast('Önceki tasarım geri geldi');
+}
+function _fdSnack(t){
+  document.querySelectorAll('.fd-snack').forEach(x=>x.remove());
+  const s=document.createElement('div'); s.className='fd-snack'; s.innerHTML='<span>'+esc(t)+'</span><button type="button">↩ Geri al</button>';
+  s.querySelector('button').onclick=()=>{ s.remove(); foyDesignUndo(); };
+  document.body.appendChild(s); requestAnimationFrame(()=>s.classList.add('on'));
+  setTimeout(()=>{ s.classList.remove('on'); setTimeout(()=>s.remove(),250); },7000);
+}
+function _fdStart(){
+  const fa0=foyAutoSave; foyAutoSave=function(){ if(_fdBusy) return; return fa0.apply(this,arguments); };
+  // Föy ekranı: "Föy ayarları" satırının altına tasarım satırı
+  try{
+    const fs=$('rd-foyset');
+    if(fs && !$('rd-foydes')){ const t=document.createElement('div'); t.innerHTML=rdRowHTML('look','Föy tasarımları','Aynı föy, farklı tasarımlar · tek dokunuş','id="rd-foydes"');
+      const row=t.firstChild; row.classList.add('rd-foyset','fd-row'); row.onclick=foyDesignOpen; fs.parentNode.insertBefore(row,fs.nextSibling); }
+  }catch(_){}
+  // Föy ayarlarındaki "Hazır temalar"ın yanında
+  try{ const pr=$('foy-presets'); if(pr && !$('fd-open2')){ const b=document.createElement('button'); b.type='button'; b.id='fd-open2'; b.className='tg-open fd-open2'; b.textContent='✨ Föy tasarımlarını kaydırarak gör'; b.onclick=foyDesignOpen; pr.parentNode.insertBefore(b,pr); } }catch(_){}
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_fdStart); else _fdStart();
+
+
 
 
 </script>
