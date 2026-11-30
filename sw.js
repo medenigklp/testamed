@@ -1,8 +1,10 @@
 /* testamed — internetsiz çalışma (service worker)
-   · Uygulama sayfası: önce internetten (en güncel sürüm); internet yoksa ya da 4 sn'de gelmezse cihazdaki kopyadan.
+   · Uygulama sayfası: cihazdaki kopyadan hemen açılır; aynı anda internetteki sürüm arka planda kopyaya yazılır.
+     Yeni sürümü sayfa kendisi fark eder (version.json) ve açılış ekranı kalkmadan yeniler.
+     "Güncelle" gibi zorla yenilemelerde (cache:'reload') önce internetten alınır.
    · PDF kütüphaneleri ve yazı tipleri: ilk açılışta cihaza kaydedilir, sonra hep cihazdan.
    · version.json ve sw.js her zaman internetten (güncelleme denetimi bozulmasın). */
-const CACHE='testamed-v1';
+const CACHE='testamed-v1';   // kütüphaneler ve sayfa kopyası (adı değişmez: kayıtlı kütüphaneler silinmesin)
 const SHELL=new URL('./',self.registration.scope).href;
 const SCOPE_PATH=new URL(SHELL).pathname;
 const LIBS=[
@@ -57,30 +59,32 @@ self.addEventListener('fetch',e=>{
     if(url.pathname.indexOf(SCOPE_PATH)!==0) return;
     const isPage=req.mode==='navigate' || url.pathname===SCOPE_PATH || url.pathname===SCOPE_PATH+'index.html';
     if(!isPage) return;
-    // tarayıcı önbelleğini her açılışta doğrula (değişmediyse 304, çok hızlı) → internet varken hep en güncel sürüm
-    let upd=Promise.resolve(), fresh;
-    try{ fresh=new Request(req.url,{cache:(req.cache==='reload'?'reload':'no-cache'),credentials:'same-origin',redirect:'follow'}); }catch(_){ fresh=req; }
+    const force=req.cache==='reload' || req.cache==='no-store';
+    let fresh; try{ fresh=new Request(req.url,{cache:(force?'reload':'no-cache'),credentials:'same-origin',redirect:'follow'}); }catch(_){ fresh=req; }
+    // internetten al ve kopyayı yenile (değişmediyse tarayıcı 304 ile hızlı döner)
     const net=fetch(fresh).then(r=>{
-      if(okShell(r)){ const cp=r.clone(); upd=caches.open(CACHE).then(c=>c.put(SHELL,cp)).catch(()=>{}); }
+      if(okShell(r)){ const cp=r.clone(); return caches.open(CACHE).then(c=>c.put(SHELL,cp)).then(()=>r,()=>r); }
       return r;
     });
-    e.respondWith(page(net));
-    e.waitUntil(net.then(()=>upd,()=>{}));
+    e.respondWith(force ? netFirst(net) : cacheFirst2(net));
+    e.waitUntil(net.then(()=>{},()=>{}));
     return;
   }
   if(url.hostname==='cdnjs.cloudflare.com' || url.hostname==='fonts.gstatic.com'){ e.respondWith(cacheFirst(req)); return; }
   if(url.hostname==='fonts.googleapis.com'){ e.respondWith(staleWhileRevalidate(req,e)); return; }
 });
 
-async function page(net){
-  let cached=null;
-  try{ const c=await caches.open(CACHE); cached=await c.match(SHELL); }catch(_){}
-  if(!cached) return net.catch(()=>offline());
-  return new Promise(res=>{
-    let done=false; const fin=r=>{ if(!done){ done=true; res(r); } };
-    const tm=setTimeout(()=>fin(cached),4000);
-    net.then(r=>{ clearTimeout(tm); fin(r && r.ok ? r : cached); },()=>{ clearTimeout(tm); fin(cached); });
-  });
+async function shellCopy(){ try{ const c=await caches.open(CACHE); return await c.match(SHELL); }catch(_){ return null; } }
+// normal açılış: kopya varsa hemen o; yoksa internet
+async function cacheFirst2(net){
+  const cached=await shellCopy();
+  if(cached) return cached;
+  return net.then(r=>r, ()=>offline());
+}
+// zorla yenileme: önce internet; olmazsa kopya
+async function netFirst(net){
+  try{ const r=await net; if(r && r.ok) return r; }catch(_){}
+  return (await shellCopy()) || offline();
 }
 async function cacheFirst(req){
   let c=null;
