@@ -2569,6 +2569,43 @@ body.dop-on>*:not(.dop-st):not(#toast){display:none!important}
 @media (max-width:420px){.rp-row{grid-template-columns:24px 20px 1fr 44px 64px 52px;font-size:12px}.rp-row span:nth-child(4){display:none}}
 /* .f içindeki onay kutuları metin kutusu gibi çiziliyordu (işaret görünmüyordu): yerel görünüm geri gelir */
 .f .chk input[type=checkbox]{-webkit-appearance:auto;appearance:auto;width:21px;height:21px;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;flex:0 0 auto;margin:0;accent-color:var(--or)}
+/* ═══ kilitler ═══ */
+[data-lk].lk-rel{position:relative}
+[data-lk]::after{content:'🔒';position:absolute;top:-7px;right:-6px;min-width:21px;height:21px;padding:0 2px;box-sizing:border-box;border-radius:11px;background:#FEF3C7;border:1.5px solid #F59E0B;font:11px/18px sans-serif;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,.18);pointer-events:none;z-index:3}
+.rd-row[data-lk]::after{top:50%;right:30px;margin-top:-10px}
+.rdh-tools .rd-row[data-lk]::after{top:6px;right:6px;margin-top:0}
+.chk[data-lk]::after,.foy-chk[data-lk]::after,label[data-lk]::after{top:50%;right:10px;margin-top:-10px}
+.chk[data-lk] input,.foy-chk[data-lk] input,label[data-lk] input{opacity:.4}
+.qact button[data-lk]::after{top:50%;right:10px;margin-top:-10px}
+.tg-tile[data-lk]::after{top:8px;right:8px}
+.tg-tile[data-lk] .tg-img{opacity:.78}
+#fd-chips button.lk-v::after{content:' 🔒';font-size:11px}
+.lk-ov{position:fixed;inset:0;z-index:100000;background:rgba(8,20,14,.52);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .16s}
+.lk-ov.on{opacity:1}
+.lk-box{width:100%;max-width:360px;max-height:92vh;overflow:auto;background:var(--w,#fff);border-radius:22px;padding:22px 20px 16px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;color:var(--ink,#0E1A17);box-sizing:border-box}
+.lk-ic{font-size:38px;line-height:1;margin-bottom:8px}
+.lk-t{display:block;font:800 18px/1.25 var(--disp,inherit);letter-spacing:-.01em;margin-bottom:4px}
+.lk-s{font:600 12.5px/1.45 var(--body,inherit);color:var(--soft,#5B6B66);margin:0 0 10px}
+.lk-p{font:600 14px/1.4 var(--body,inherit);margin:0 0 12px}
+.lk-in{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:13px;border:1.5px solid var(--line,#DDE3DC);font:700 18px var(--body,inherit);text-align:center;letter-spacing:.05em;background:#fff;color:inherit;-webkit-appearance:none;appearance:none}
+.lk-in:focus{outline:none;border-color:var(--or,#1E7A3C);box-shadow:0 0 0 3px rgba(30,122,60,.15)}
+.lk-err{min-height:18px;font:700 12.5px/1.35 var(--body,inherit);color:#DC2626;margin:6px 0 4px}
+.lk-bt{display:flex;gap:10px;margin-top:4px}
+.lk-bt button{flex:1;padding:13px 10px;border-radius:13px;border:none;font:800 15px var(--body,inherit);cursor:pointer}
+.lk-no{background:var(--bg,#F1F4F0);color:var(--ink,#0E1A17)}
+.lk-ok{background:var(--or,#1E7A3C);color:#fff}
+.lk-hint{display:block;margin-top:12px;font:600 11.5px/1.4 var(--body,inherit);color:var(--soft,#5B6B66)}
+.lk-shake{animation:lkShake .35s}
+@keyframes lkShake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.lk-list{display:flex;flex-direction:column;gap:6px;margin:2px 0 12px;text-align:left}
+.lk-li{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;background:var(--bg,#F1F4F0)}
+.lk-li span{width:22px;text-align:center}
+.lk-li b{flex:1;font:700 13px/1.3 var(--body,inherit)}
+.lk-li i{font:800 11.5px var(--body,inherit);font-style:normal;color:#B45309;white-space:nowrap}
+.lk-li.on i{color:#15803D}
+.lk-reset{margin-top:12px;background:none;border:none;color:#B91C1C;font:700 12.5px var(--body,inherit);text-decoration:underline;cursor:pointer}
+#lk-home{margin-top:2px;color:#B45309;font-weight:700}
+html.lk-sahip #lk-home{color:#15803D}
 </style>
 <base target="_blank">
 </head>
@@ -7533,7 +7570,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.11.30.4';
+const APP_VERSION='2026.11.30.5';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -21177,6 +21214,313 @@ function _g8Start(){
     s:'Analiz ve raporlar: bütün sınavların sonuçlarını sınıfa göre birleştirir; öneriler, öğrenme çıktısı analizi, öğrenci sıralaması ve öğrenci raporları verir.'}]);
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_g8Start); else _g8Start();
+/* ═════════ KİLİTLER — seçkin özellikler kodla açılır ═════════
+   Kodsuz herkeste: soru kırpma, dizgi, 4 antet, föy (4 tasarım), cevap anahtarı, kitapçık, basılı optik form, PDF.
+   Her özellik grubunun kendi kodu var; sahip şifresi hepsini açar. Uygulamada kodların yalnızca SHA-256 özeti durur;
+   açılan kodun özeti cihazda saklanır ve yedeğe girmez. Uygulama sunucusuz olduğundan kilit sıradan kullanıcı içindir. */
+const LK_KEY='testamed_kod';
+const LK_G={
+  tasarim:{t:'Bütün antetler ve tasarımlar', s:'85 antet daha, kapak ve arka kapak, 20 test tasarımı, bütün föy tasarımları, soru numarası stilleri', ic:'🎨'},
+  logo:{t:'Logo, filigran ve temizleme', s:'Logo, filigran, kitaptaki filigranı ve lekeyi silme', ic:'🖼️'},
+  optik:{t:'Optik okuma ve karne', s:'Telefonla optik okuma, karne, hata analiz defteri, veliye gönder, dijital optik', ic:'📷'},
+  editor:{t:'Soru editörü ve grafik', s:'Formüllü soru yazma, grafik ve şekil, bağlam temelli soru, soru üzerine işaretleme', ic:'∑'},
+  yz:{t:'Yapay zekâ ve soru bankası', s:'Yapay zekâya soru yazdırma, çözüm, çözümlü cevap anahtarı, soru bankası', ic:'🤖'},
+  sunum:{t:'Sunum ve oyunlar', s:'Akıllı tahta sunumu, kalem, süre, takım yarışması, kutu aç, şans çarkı, Z-kitap, video ders sahneleri', ic:'▶️'},
+  sinif:{t:'Sınıf ve sınav araçları', s:'Sınıflarım, raporlar, not girişi, senaryolu yazılı, deneme birleştir, öğrenciye özel kâğıt, karekod, öğrenme çıktıları, gerekli bilgiler', ic:'👥'},
+  ozel:{t:'Özel ders planlayıcı', s:'Ders takvimi, ödemeler, borç takibi', ic:'📅'}
+};
+const LK_H={"632affef408d81fcc18bdb2f8c7560a6866f90aed2e9c0fc51cae3564d8642a5":"*","80bf873834637d0678af33cdf45dbebfc8f09c7a4903e4c720239ec5ebee3670":"tasarim","aa7cce966e7351a709b7880ea23bc80e0e1e337b8de5ccb60b794df28963fd28":"logo","ae4b2c8ef7cd27e4855a19879f39a344ca1de0d6e4da3a4386b400a51bab8d47":"optik","323ba4e5d9a695d76543b7f95e5394ec96cf2e82ab56abba9314feca7dfa5fc6":"editor","80540116150808f27f6dff63607ff1ab19de8d181f9b37025ba88813dcef734e":"yz","4400e5a7667b9a8b6b066db36ab8ed8ef8bc0fa93d0391178407b602c8d64d2f":"sunum","5c351936b4680282f0f86fe3a566ec4742272abe47b7be9ea82e275d76624880":"sinif","3fc9837845162bf2b6db706b461ddfe81cb8edc852175b975f04d0b61e88a2d1":"ozel"};
+const LK_FREE_TPL=['periodic','maarif','resmi','minimal'];          // test antetleri
+const LK_FREE_FTPL=['serit','gradyan','periodic','minimal'];        // föy antetleri (4 hazır tema da bunlar)
+const LK_FREE_FD=['Turuncu Şerit','Gün Batımı','Çizgili Defter','Sade']; // föy tasarımları
+const LK_FREE_FRAME=['none','defter'];
+let LK_ON=new Set();
+
+/* eşzamanlı SHA-256 (UTF-8) */
+function lkSha(str){
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const b=new TextEncoder().encode(String(str)), l=b.length, n=((l+9+63)>>6)<<6, m=new Uint8Array(n); m.set(b); m[l]=0x80;
+  const dv=new DataView(m.buffer), bits=l*8; dv.setUint32(n-4,bits>>>0); dv.setUint32(n-8,Math.floor(bits/4294967296));
+  const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19], w=new Uint32Array(64), r=(x,k)=>(x>>>k)|(x<<(32-k));
+  for(let o=0;o<n;o+=64){
+    for(let i=0;i<16;i++) w[i]=dv.getUint32(o+i*4);
+    for(let i=16;i<64;i++){ const a=w[i-15], c=w[i-2]; w[i]=(w[i-16]+(r(a,7)^r(a,18)^(a>>>3))+w[i-7]+(r(c,17)^r(c,19)^(c>>>10)))>>>0; }
+    let [a,bb,c,d,e,f,g,h]=H;
+    for(let i=0;i<64;i++){ const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])>>>0, t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)))>>>0;
+      h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=bb; bb=a; a=(t1+t2)>>>0; }
+    H[0]=(H[0]+a)>>>0; H[1]=(H[1]+bb)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0; H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+  }
+  return H.map(x=>x.toString(16).padStart(8,'0')).join('');
+}
+/* büyük/küçük harf, boşluk, sondaki nokta ve ı/İ farkı önemsiz */
+function lkNorm(s){ return String(s||'').replace(/[İIı]/g,'i').toLowerCase().replace(/\s+/g,'').replace(/[.。]+$/,''); }
+function lkTok(code){ return lkSha('tmd:'+lkNorm(code)); }
+function lkStored(){ try{ const a=JSON.parse(localStorage.getItem(LK_KEY)||'[]'); return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]; }catch(_){ return []; } }
+function lkLoad(){ LK_ON=new Set(); lkStored().forEach(t=>{ const g=LK_H[lkSha(t)]; if(g) LK_ON.add(g); });
+  try{ document.documentElement.classList.toggle('lk-sahip',LK_ON.has('*')); }catch(_){} }
+function lkCan(g){ return LK_ON.has('*') || LK_ON.has(g); }
+function lkAll(){ return LK_ON.has('*') || Object.keys(LK_G).every(g=>LK_ON.has(g)); }
+function lkCount(){ return Object.keys(LK_G).filter(lkCan).length; }
+function lkTry(code){
+  const n=lkNorm(code); if(!n) return null;
+  const tok=lkTok(n), g=LK_H[lkSha(tok)]; if(!g) return null;
+  const a=lkStored(); if(!a.includes(tok)){ a.push(tok); try{ localStorage.setItem(LK_KEY,JSON.stringify(a)); }catch(_){} }
+  lkLoad();
+  let back=false; try{ back=lkRestore(g); }catch(_){}
+  if(back){ try{ sessionStorage.setItem('testamed_lkmsg', g==='*'?'🔓 Bütün özellikler açıldı · önceki ayarların geri geldi':'🔓 '+LK_G[g].t+' açıldı · önceki ayarların geri geldi'); }catch(_){}
+    setTimeout(()=>location.reload(),350); return g; }
+  try{ lkAfter(); }catch(e){ console.warn(e); }
+  return g;
+}
+function lkLockAll(){ try{ localStorage.removeItem(LK_KEY); }catch(_){} location.reload(); }
+lkLoad();
+/* kilitlerden önceki ayarların kopyası: sahip ya da kod sahibi kodu girince kilitli ayarları (antet, kapak, numara stili…) geri gelir */
+const LK_SNAP='testamed_lksnap';
+const LK_SNAPF={tasarim:['f-template','f-cover','f-cover-time','f-cover-note','f-cov','f-back','f-numcolor','f-qnumformat','f-numcol','f-numsize','f-numweight','f-numprefix','f-numzero'],
+  logo:['f-watermark','f-logo-wm'], sinif:['f-stu-on','f-qr','f-lqr','f-chem-on','f-ptab','f-octable']};
+try{ if(!LK_ON.has('*') && !localStorage.getItem(LK_SNAP)) localStorage.setItem(LK_SNAP,JSON.stringify({tmpl:localStorage.getItem(TMPL_KEY)||'',at:Date.now()})); }catch(_){}
+try{ if(typeof BK_SKIP!=='undefined'){ [LK_KEY,LK_SNAP].forEach(k=>{ if(BK_SKIP.indexOf(k)<0) BK_SKIP.push(k); }); } }catch(_){}
+function lkRestore(g){
+  let sn=null; try{ sn=JSON.parse(localStorage.getItem(LK_SNAP)||'null'); }catch(_){}
+  if(!sn) return false;
+  const groups=g==='*'?Object.keys(LK_SNAPF):(LK_SNAPF[g]?[g]:[]);
+  let snapT={}, cur={}; try{ snapT=JSON.parse(sn.tmpl||'{}')||{}; }catch(_){} try{ cur=JSON.parse(localStorage.getItem(TMPL_KEY)||'{}')||{}; }catch(_){}
+  let ch=false;
+  groups.forEach(k=>LK_SNAPF[k].forEach(f=>{ if(!(f in snapT)) return;
+    const e=document.getElementById(f), dv=e?(e.type==='checkbox'?e.checked:e.value):undefined;
+    if(JSON.stringify(snapT[f])!==JSON.stringify(cur[f]) || (e && JSON.stringify(snapT[f])!==JSON.stringify(dv))){ cur[f]=snapT[f]; ch=true; } }));
+  if(ch){ try{ localStorage.setItem(TMPL_KEY,JSON.stringify(cur)); }catch(_){} }
+  if(lkAll()){ try{ localStorage.removeItem(LK_SNAP); }catch(_){} }
+  return ch;
+}
+/* yüklenen logo/filigran görseli kilitliyken kullanılmaz */
+try{ if(!lkCan('logo')){ window._logoData=null; window._wmImgData=null; } }catch(_){}
+
+/* ── kod penceresi ── */
+function _lkEsc(s){ return (typeof esc==='function')?esc(s):String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+const LK_IN='<input class="lk-in" type="text" inputmode="text" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Kod" aria-label="Kod"/>';
+function lkAsk(g,then){
+  document.querySelectorAll('.lk-ov').forEach(x=>x.remove());
+  const G=LK_G[g]||{t:'Bu özellik',s:'',ic:'🔒'};
+  const ov=document.createElement('div'); ov.className='lk-ov';
+  ov.innerHTML='<div class="lk-box" role="dialog" aria-label="Kilitli özellik"><div class="lk-ic">🔒</div><b class="lk-t">'+_lkEsc(G.t)+'</b>'+
+    '<p class="lk-s">'+_lkEsc(G.s)+'</p><p class="lk-p">Bu özellik kilitli. Kodun varsa yaz.</p>'+LK_IN+
+    '<div class="lk-err" aria-live="polite"></div>'+
+    '<div class="lk-bt"><button type="button" class="lk-no">Vazgeç</button><button type="button" class="lk-ok">Kilidi aç</button></div>'+
+    '<small class="lk-hint">Kodu sana uygulamayı gönderen öğretmenden isteyebilirsin.</small></div>';
+  document.body.appendChild(ov); requestAnimationFrame(()=>ov.classList.add('on'));
+  const inp=ov.querySelector('.lk-in'), err=ov.querySelector('.lk-err'), box=ov.querySelector('.lk-box');
+  setTimeout(()=>{ try{ inp.focus(); }catch(_){} },120);
+  const close=()=>{ ov.classList.remove('on'); setTimeout(()=>ov.remove(),160); };
+  const ok=()=>{
+    const r=lkTry(inp.value);
+    if(!r){ err.textContent=inp.value.trim()?'Kod doğru değil. Harfleri kontrol edip yeniden dene.':'Kodu yaz.'; box.classList.remove('lk-shake'); void box.offsetWidth; box.classList.add('lk-shake'); try{ inp.select(); }catch(_){} return; }
+    close();
+    if(r==='*') toast('🔓 Bütün özellikler bu cihazda açıldı');
+    else toast('🔓 '+LK_G[r].t+' açıldı'+(lkCan(g)?'':' · bu özellik için başka bir kod gerekir'), !lkCan(g));
+    if(lkCan(g) && typeof then==='function') setTimeout(()=>{ try{ then(); }catch(e){ console.warn(e); } },80);
+  };
+  ov.addEventListener('click',e=>{ if(e.target===ov || e.target.closest('.lk-no')) close(); else if(e.target.closest('.lk-ok')) ok(); });
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); ok(); } });
+  return ov;
+}
+/* bütün kilitler: durum + kod girişi (ana ekrandaki 🔑 satırı) */
+function lkPanel(){
+  document.querySelectorAll('.lk-ov').forEach(x=>x.remove());
+  const ov=document.createElement('div'); ov.className='lk-ov';
+  const draw=(msg)=>{ const own=LK_ON.has('*'), all=lkAll();
+    ov.innerHTML='<div class="lk-box lk-panel" role="dialog" aria-label="Kilitli özellikler"><div class="lk-ic">'+(all?'🔓':'🔑')+'</div>'+
+      '<b class="lk-t">'+(own?'Bütün özellikler açık':(all?'Bütün kilitler açık':'Kilitli özellikler'))+'</b>'+
+      '<p class="lk-p">'+(own?'Bu cihazda sahip şifresi girildi.':(all?'Bu cihazda bütün kodlar girildi.':'Kodunu yaz; hangi kilidi açtığı kendiliğinden anlaşılır.'))+'</p>'+
+      '<div class="lk-list">'+Object.keys(LK_G).map(g=>'<div class="lk-li'+(lkCan(g)?' on':'')+'"><span>'+LK_G[g].ic+'</span><b>'+_lkEsc(LK_G[g].t)+'</b><i>'+(lkCan(g)?'🔓 Açık':'🔒 Kilitli')+'</i></div>').join('')+'</div>'+
+      (all?'':LK_IN+'<div class="lk-err" aria-live="polite">'+(msg||'')+'</div>')+
+      '<div class="lk-bt"><button type="button" class="lk-no">Kapat</button>'+(all?'':'<button type="button" class="lk-ok">Kilidi aç</button>')+'</div>'+
+      (LK_ON.size?'<button type="button" class="lk-reset">Bu cihazdaki kodları sil</button>':'')+
+      (all?'':'<small class="lk-hint">Kodu sana uygulamayı gönderen öğretmenden isteyebilirsin.</small>')+'</div>';
+    const inp=ov.querySelector('.lk-in'); if(inp) inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); go1(); } });
+  };
+  const go1=()=>{ const inp=ov.querySelector('.lk-in'); const r=lkTry(inp&&inp.value);
+    if(!r){ const er=ov.querySelector('.lk-err'), bx=ov.querySelector('.lk-box'); if(er) er.textContent=(inp&&inp.value.trim())?'Kod doğru değil.':'Kodu yaz.'; if(bx){ bx.classList.remove('lk-shake'); void bx.offsetWidth; bx.classList.add('lk-shake'); } return; }
+    toast(r==='*'?'🔓 Bütün özellikler açıldı':'🔓 '+LK_G[r].t+' açıldı'); draw(); ov.classList.add('on'); };
+  draw(); document.body.appendChild(ov); requestAnimationFrame(()=>ov.classList.add('on'));
+  ov.addEventListener('click',e=>{
+    if(e.target===ov || e.target.closest('.lk-no')){ ov.classList.remove('on'); setTimeout(()=>ov.remove(),160); return; }
+    if(e.target.closest('.lk-reset')){ if(confirm('Bu cihazdaki bütün kodlar silinsin mi? Kodla açılan özellikler yeniden kilitlenir.')) lkLockAll(); return; }
+    if(e.target.closest('.lk-ok')) go1();
+  });
+  return ov;
+}
+
+/* ── kilitli giriş noktaları: 🔒 rozeti + dokununca kod penceresi ── */
+const LK_RULES=[
+  ['#rd-home [data-a="od"]','ozel'],['#rd-home [data-a="fig"]','editor'],['#rd-home [data-a="cl"]','sinif'],['#rd-home [data-a="rp"]','sinif'],['#rd-home [data-a="fas"]','sinif'],
+  ['#rd-setrows [data-p="qn"]','tasarim'],['#rd-setrows [data-p="p4"]','logo'],['#rd-setrows [data-p="oc"]','sinif'],['#rd-testdes','tasarim'],
+  ['.qn-link','tasarim'],['#tpl-more','tasarim'],['#cov-open','tasarim'],
+  ['button[onclick="saveBank()"]','yz'],['#lt-b','yz'],
+  ['#b-show','sunum'],['#b-omr','optik'],['button[onclick="omrOpen()"]','optik'],['#b-ng','sinif'],['.tb-ng','sinif'],
+  ['#qtool button[onclick="qtAnnot()"]','editor'],['#qtool button[onclick="qtLink()"]','sinif'],['#qtool button[onclick="qtOC()"]','sinif'],['#qtool button[onclick="qtClean()"]','logo'],
+  ['.qact [data-a="ann"]','editor'],['.qact [data-a="link"]','sinif'],['.qact [data-a="oc"]','sinif'],['.qact [data-a="clean"]','logo'],['.qact .ctx-act','editor'],['.qact .sol-act','yz'],
+  ['#clean','logo']
+];
+const LK_CHK=[['f-cover','tasarim',1],['f-stu-on','sinif',1],['f-qr','sinif',1],['f-lqr','sinif',1],['f-chem-on','sinif',1],['f-ptab','sinif',1],['f-octable','sinif',1],['foy-wm-on','logo',0],['f-logo-wm','logo',0]];
+function _lkMark(el,g){
+  if(!el || lkCan(g) || el.dataset.lk===g) return;
+  el.dataset.lk=g; try{ if(getComputedStyle(el).position==='static') el.classList.add('lk-rel'); }catch(_){}
+}
+function lkTag(){
+  if(LK_ON.has('*')) return;
+  LK_RULES.forEach(([s,g])=>{ if(!lkCan(g)) document.querySelectorAll(s).forEach(el=>_lkMark(el,g)); });
+  LK_CHK.forEach(([id,g,off])=>{ if(lkCan(g)) return; const c=document.getElementById(id); if(!c) return;
+    if(off && c.checked){ c.checked=false; try{ c.dispatchEvent(new Event('change',{bubbles:true})); }catch(_){} }
+    _lkMark(c.closest('.chk,.foy-chk,label')||c,g); });
+  if(!lkCan('sinif')) document.querySelectorAll('.set-act').forEach(b=>{ if(/Senaryo plan/.test(b.textContent||'')) _lkMark(b,'sinif'); });
+  document.querySelectorAll('.rd-act .rd-row').forEach(b=>{ const t=((b.querySelector('.rd-tx b')||b.querySelector('b')||{}).textContent||'').trim(); const hit=t && LK_ROWS.find(x=>x[0].test(t)); if(hit) _lkMark(b,hit[1]); });
+  if(!lkCan('tasarim')){
+    document.querySelectorAll('#foy-presets button[onclick^="foyPreset("]').forEach(b=>{ const m=(b.getAttribute('onclick')||'').match(/\d+/), p=m&&FOY_PRESETS[+m[0]]; if(p && LK_FREE_FTPL.indexOf(p.tpl)<0) _lkMark(b,'tasarim'); });
+    const free=(typeof _tgTarget!=='undefined' && _tgTarget==='foy')?LK_FREE_FTPL:LK_FREE_TPL;
+    document.querySelectorAll('#tplgal .tg-tile[data-v]').forEach(b=>{ if(free.indexOf(b.dataset.v)<0) _lkMark(b,'tasarim'); else if(b.dataset.lk){ b.removeAttribute('data-lk'); b.classList.remove('lk-rel'); } });
+    document.querySelectorAll('#fd-chips button[data-i]').forEach(b=>{ const d=FOY_DESIGNS[+b.dataset.i]; b.classList.toggle('lk-v',!!(d && LK_FREE_FD.indexOf(d.n)<0)); });
+    const ok=document.getElementById('fd-ok'); if(ok && typeof _fdI!=='undefined'){ const d=FOY_DESIGNS[_fdI], lk=!!(d && LK_FREE_FD.indexOf(d.n)<0); const t=lk?'🔒 Bu tasarım kodla açılır':'Bu tasarımı uygula'; if(ok.textContent!==t) ok.textContent=t; }
+  }
+}
+/* açılır listelerde kilitli seçenekler 🔒 ile görünür; seçilince kod sorulur */
+function _lkOpts(sel,free,g){
+  if(!sel) return;
+  [...sel.options].forEach(o=>{ const lockd=!lkCan(g) && free.indexOf(o.value)<0;
+    if(lockd){ if(!o.dataset.lk){ o.dataset.lk=g; o.dataset.lkT=o.textContent; o.textContent='🔒 '+o.textContent; } }
+    else if(o.dataset.lk){ o.textContent=o.dataset.lkT||o.textContent.replace(/^🔒 /,''); delete o.dataset.lk; delete o.dataset.lkT; } });
+}
+function _lkReorder(sel,free,label){
+  if(!sel || lkCan('tasarim') || sel.dataset.lkOrd==='1') return;
+  const cur=sel.value, opts=[...sel.options];
+  const fr=free.map(v=>opts.find(o=>o.value===v)).filter(Boolean), rest=opts.filter(o=>free.indexOf(o.value)<0);
+  if(!fr.length) return;
+  const g1=document.createElement('optgroup'); g1.label='Açık'; fr.forEach(o=>g1.appendChild(o));
+  const g2=document.createElement('optgroup'); g2.label='🔒 Kodla açılır · '+rest.length+' '+label; rest.forEach(o=>g2.appendChild(o));
+  sel.innerHTML=''; sel.appendChild(g1); if(rest.length) sel.appendChild(g2);
+  sel.value=cur; sel.dataset.lkOrd='1';
+}
+function lkSelects(){
+  const t=document.getElementById('f-template'), ft=document.getElementById('foy-tpl'), fr=document.getElementById('foy-frame');
+  if(!lkCan('tasarim')){ if(t) delete t.dataset.lkOrd; _lkReorder(t,LK_FREE_TPL,'antet'); _lkReorder(ft,LK_FREE_FTPL,'antet'); }
+  _lkOpts(t,LK_FREE_TPL,'tasarim'); _lkOpts(ft,LK_FREE_FTPL,'tasarim'); _lkOpts(fr,LK_FREE_FRAME,'tasarim');
+  const more=document.getElementById('tpl-more'); if(more) more.style.display=lkCan('tasarim')?'':'none';
+}
+/* kilitli ayarlar kapalı kalır (kayıtlı ayar, test dosyası ya da yedekten gelse bile) */
+function lkEnforce(){
+  if(LK_ON.has('*')) return;
+  const $$=id=>document.getElementById(id);
+  if(!lkCan('logo')){ window._logoData=null; window._logoImg=null; window._wmImgData=null; window._wmImg=null; }
+  if(!lkCan('tasarim')){
+    const t=$$('f-template'); if(t && LK_FREE_TPL.indexOf(t.value)<0){ try{ fillTemplateSelect(LK_FREE_TPL[0]); }catch(_){} t.value=LK_FREE_TPL[0]; }
+    const cv=$$('f-cover'); if(cv) cv.checked=false;
+    [['f-numcolor','siyah'],['f-qnumformat','std'],['f-numcol','oto'],['f-numsize','n'],['f-numweight','kalin'],['f-numprefix','']].forEach(([id,v])=>{ const e=$$(id); if(e && e.value!==v) e.value=v; });
+    const z=$$('f-numzero'); if(z) z.checked=false;
+    try{ const b=backGet(); if(b && b.st && b.st!=='yok') backSet(Object.assign({},b,{st:'yok'})); }catch(_){}
+  }
+  if(!lkCan('sinif')) ['f-stu-on','f-qr','f-lqr','f-chem-on','f-ptab','f-octable'].forEach(id=>{ const e=$$(id); if(e) e.checked=false; });
+}
+function lkCfg(c){
+  if(!c || LK_ON.has('*')) return c;
+  if(!lkCan('tasarim')){ if(LK_FREE_TPL.indexOf(c.template)<0) c.template=LK_FREE_TPL[0]; c.cover=false; c.back=Object.assign({},c.back||{},{st:'yok'}); c.numcolor='siyah'; c.qnumformat='std'; }
+  if(!lkCan('logo')){ c.logo=null; c.watermark=''; c.wmImg=null; c.logoAsWm=false; }
+  if(!lkCan('sinif')){ c.stuOn=false; c.qr=false; c.lqr=false; c.ocTable=false; c.ptab=false; c.chemOn=false; }
+  return c;
+}
+function lkHomeRow(){
+  const av=document.getElementById('appver'); if(!av) return;
+  let b=document.getElementById('lk-home');
+  if(!b){ b=document.createElement('button'); b.type='button'; b.id='lk-home'; b.className='appver lk-home'; b.onclick=lkPanel; av.parentNode.insertBefore(b,av.nextSibling); }
+  const n=lkCount(), N=Object.keys(LK_G).length;
+  b.textContent=lkAll()?'🔓 Bütün özellikler açık':('🔑 Kilitli özellikler · kod gir ('+n+'/'+N+' açık)');
+}
+function lkAfter(){
+  document.querySelectorAll('[data-lk]').forEach(el=>{ if(lkCan(el.dataset.lk)){ el.removeAttribute('data-lk'); el.classList.remove('lk-rel'); } });
+  document.querySelectorAll('.lk-v').forEach(el=>{ if(lkCan('tasarim')) el.classList.remove('lk-v'); });
+  try{ if(lkCan('tasarim')){ const t=document.getElementById('f-template'); if(t) delete t.dataset.lkOrd; fillTemplateSelect(t&&t.value); const ft=document.getElementById('foy-tpl'); if(ft){ const v=ft.value; delete ft.dataset.lkOrd; ft.innerHTML=TPL_LIST.filter(o=>o.v!=='letterhead').map(o=>'<option value="'+o.v+'">'+_lkEsc(o.t)+'</option>').join(''); ft.value=v; } } }catch(_){}
+  try{ lkSelects(); }catch(_){}
+  try{ if(lkCan('logo')) _restoreImgs(); }catch(_){}
+  try{ lkHomeRow(); }catch(_){}
+  try{ lkTag(); }catch(_){}
+  try{ rdSetSums(); }catch(_){}
+  try{ if(typeof screen!=='undefined' && screen==='prev') preview(); }catch(_){}
+}
+function lkGate(g,fn){ const w=function(){ if(lkCan(g)) return fn.apply(this,arguments); const self=this, args=arguments; lkAsk(g,()=>fn.apply(self,args)); }; w._lk=g; return w; }
+const LK_FN={
+  tasarim:['covOpen','testDesignOpen'],
+  logo:['loadLogo','loadWatermarkImage','toggleLogoAsWatermark','openQClean','qtClean','qcApplyAll','toggleClean'],
+  optik:['omrOpen','dopOpen','veliPanel','omxManual','omxDefter'],
+  editor:['mxEdit','ctxOpen','openAnnot','qtAnnot','figOpen','grfOpen'],
+  yz:['solOpen','solKeyPdf','saveBank','useBank'],
+  sunum:['classMenu','showStart','gamesOpen','gmBoxes','gmWheel','zkExport','vdsOpen'],
+  sinif:['clOpen','rpOpen','fasOpen','ngOpen','openOC','openLinkDialog','qtLink','qtOC','senOpen','ocTablePdf'],
+  ozel:['odOpen']
+};
+const LK_ROWS=[[/formül editörü/i,'editor'],[/^Soru bankasından/,'yz'],[/^Yapay zek[aâ]ya yazdır/,'yz'],[/^Bağlam temelli/,'editor'],
+  [/^▶ Sunum|Takım yarışması|^🎁 Kutu aç|Şans çarkı|Z-kitap|Video ders/,'sunum'],[/Çözümlü cevap anahtarı/,'yz']];
+function _lkStart(){
+  if(_lkStart.done) return; _lkStart.done=1;
+  // giriş fonksiyonları kodsuz çalışmaz
+  Object.keys(LK_FN).forEach(g=>LK_FN[g].forEach(n=>{ try{ const f=window[n]; if(typeof f==='function' && !f._lk) window[n]=lkGate(g,f); }catch(_){} }));
+  // ayarlar: kilitli olanlar PDF'e ve önizlemeye girmez
+  const c0=cfgNow; cfgNow=function(){ const c=c0.apply(this,arguments); try{ lkCfg(c); }catch(_){} return c; };
+  const ap=applyTestRecord; applyTestRecord=function(){ const r=ap.apply(this,arguments); try{ lkEnforce(); lkSelects(); }catch(_){} return r; };
+  if(typeof presetApply==='function'){ const pa=presetApply; presetApply=function(){ const r=pa.apply(this,arguments); try{ lkEnforce(); lkSelects(); }catch(_){} return r; }; }
+  const lt=loadTmpl; loadTmpl=function(){ const r=lt.apply(this,arguments); try{ lkEnforce(); }catch(_){} return r; };
+  const ft=fillTemplateSelect; fillTemplateSelect=function(keep){ if(!lkCan('tasarim')){ _tplAll=true; if(keep && LK_FREE_TPL.indexOf(keep)<0) keep=LK_FREE_TPL[0]; }
+    const r=ft.call(this,keep); try{ const t=document.getElementById('f-template'); if(t){ delete t.dataset.lkOrd; if(!lkCan('tasarim') && LK_FREE_TPL.indexOf(t.value)<0) t.value=LK_FREE_TPL[0]; } lkSelects(); }catch(_){} return r; };
+  const go0=go; go=function(s){ if(s==='ai' && !lkCan('yz')) return lkAsk('yz',()=>go0('ai')); return go0.apply(this,arguments); };
+  const am=addMore; addMore=function(kind){ if(kind==='bank' && !lkCan('yz')) return lkAsk('yz',()=>am('bank')); return am.apply(this,arguments); };
+  const lb=libTab; libTab=function(m){ if(m==='bank' && !lkCan('yz')) m='test'; return lb.call(this,m); };
+  const el=enterLib; enterLib=async function(){ const r=await el.apply(this,arguments); try{ if(!lkCan('yz') && libMode==='bank') libTab('test'); }catch(_){} return r; };
+  const rp=rdOpenPane; rdOpenPane=function(id){ const g={qn:'tasarim',p4:'logo',oc:'sinif'}[id]; if(g && !lkCan(g)) return lkAsk(g,()=>rp(id)); return rp.apply(this,arguments); };
+  const ra=rdAction; rdAction=function(title,desc,rows,top){
+    if(Array.isArray(rows)) rows=rows.map(r=>{ if(!r || typeof r.t!=='string') return r; const hit=LK_ROWS.find(x=>x[0].test(r.t)); if(!hit || lkCan(hit[1])) return r;
+      const g=hit[1], f=r.fn; return Object.assign({},r,{fn:()=>lkCan(g)?f():lkAsk(g,f)}); });
+    const ov=ra.call(this,title,desc,rows,top); try{ lkTag(); }catch(_){} return ov; };
+  if(typeof qcSettings==='function'){ const qs0=qcSettings; qcSettings=function(){ const s=qs0.apply(this,arguments); if(!lkCan('logo') && s) s.auto=false; return s; }; }
+  // föy: 4 tasarım, 4 antet; kilitli tasarımların önizlemesi galeride görünür ama uygulanmaz
+  if(typeof foyHdrCfg==='function'){ const fh=foyHdrCfg; foyHdrCfg=function(st){ try{ if(st && !lkCan('tasarim') && LK_FREE_FTPL.indexOf(st.tpl)<0 && !(typeof _fdBusy!=='undefined' && _fdBusy) && !document.querySelector('#tplgal.on')){
+      arguments[0]=Object.assign({},st,{tpl:LK_FREE_FTPL[0]}); } }catch(_){} return fh.apply(this,arguments); }; }
+  if(typeof foyPreset==='function'){ const fp=foyPreset; foyPreset=function(i){ const p=FOY_PRESETS[i]; if(p && !lkCan('tasarim') && LK_FREE_FTPL.indexOf(p.tpl)<0) return lkAsk('tasarim',()=>fp(i)); return fp.apply(this,arguments); }; }
+  if(typeof foyDesignApply==='function'){ const fd=foyDesignApply; foyDesignApply=function(i){ const d=FOY_DESIGNS[i]; if(d && !lkCan('tasarim') && LK_FREE_FD.indexOf(d.n)<0) return lkAsk('tasarim',()=>fd(i)); return fd.apply(this,arguments); }; }
+  if(typeof pickTplFromGallery==='function'){ const pt=pickTplFromGallery; pickTplFromGallery=function(v){ const free=(typeof _tgTarget!=='undefined' && _tgTarget==='foy')?LK_FREE_FTPL:LK_FREE_TPL;
+    if(!lkCan('tasarim') && free.indexOf(v)<0) return lkAsk('tasarim',()=>pt(v)); return pt.apply(this,arguments); }; }
+  if(typeof foySetLoad==='function'){ const fl=foySetLoad; foySetLoad=function(){ const r=fl.apply(this,arguments); try{ lkSelects(); lkTag(); }catch(_){} return r; }; }
+  // kilitli açılır liste seçeneği seçilince
+  document.addEventListener('focusin',e=>{ const s=e.target; if(s && s.tagName==='SELECT') s.dataset.lkPrev=s.value; },true);
+  document.addEventListener('change',e=>{
+    const s=e.target; if(!s || s.tagName!=='SELECT') return;
+    const o=s.options[s.selectedIndex];
+    if(!o || !o.dataset.lk || lkCan(o.dataset.lk)){ s.dataset.lkPrev=s.value; return; }
+    e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation();
+    const want=s.value, prev=s.dataset.lkPrev, g=o.dataset.lk;
+    const fb=[...s.options].find(x=>!x.dataset.lk); s.value=(prev && [...s.options].some(x=>x.value===prev && !x.dataset.lk))?prev:(fb?fb.value:'');
+    lkAsk(g,()=>{ s.value=want; s.dataset.lkPrev=want; s.dispatchEvent(new Event('change',{bubbles:true})); });
+  },true);
+  // kilitli düğmeye dokununca
+  document.addEventListener('click',e=>{
+    const t=e.target; if(!t || !t.closest) return;
+    const el=t.closest('[data-lk]'); if(!el) return;
+    const g=el.dataset.lk; if(lkCan(g)) return;
+    e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation();
+    lkAsk(g,()=>{ try{ (document.body.contains(t)?t:el).click(); }catch(_){} });
+  },true);
+  // kılavuz
+  try{ const gs=GUIDE.find(s=>s.id==='genel'); if(gs && Array.isArray(gs.li)) gs.li.push({t:'🔒 işaretli özellikler kodla açılır. Kodu sana uygulamayı gönderen öğretmenden isteyebilirsin; ana ekranın altındaki 🔑 Kilitli özellikler satırından da yazabilirsin. Her kod kendi özellik grubunu açar.',
+    s:'Kilit işaretli özellikler kodla açılır. Kodu sana uygulamayı gönderen öğretmenden isteyebilirsin. Ana ekranın altındaki kilitli özellikler satırından da yazabilirsin.'}); }catch(_){}
+  lkEnforce(); lkSelects(); lkTag(); lkHomeRow();
+  try{ const m=sessionStorage.getItem('testamed_lkmsg'); if(m){ sessionStorage.removeItem('testamed_lkmsg'); setTimeout(()=>toast(m),600); } }catch(_){}
+  if(!LK_ON.has('*')){
+    let tmr=0; const mo=new MutationObserver(()=>{ if(tmr) return; tmr=setTimeout(()=>{ tmr=0; try{ lkTag(); }catch(_){} },120); });
+    mo.observe(document.body,{childList:true,subtree:true});
+    setTimeout(()=>{ try{ lkEnforce(); lkSelects(); lkTag(); }catch(_){} },900);
+  }
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_lkStart); else _lkStart();
 
 /* ═══════════ Grafik çizici: fonksiyon · noktalar (x-t, v-t, sıcaklık-zaman) · sütun ═══════════
    Matematik (fonksiyon grafikleri), fizik (konum/hız/ivme-zaman), kimya (hâl değişimi, çözünürlük, derişim-zaman) */
