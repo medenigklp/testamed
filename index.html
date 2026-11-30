@@ -2481,6 +2481,92 @@ body.dop-on>*:not(.dop-st):not(#toast){display:none!important}
 .od-la2{display:flex;gap:8px;margin-top:10px}
 .od-la2 button{flex:1;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:700 14px var(--body)}
 .od-pp{font:600 13px var(--body);color:var(--soft);margin:10px 2px 0}
+/* ═══ Sınıflarım + raporlar ═══ */
+.cl-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.cl-h{display:flex;align-items:baseline;gap:10px}
+.cl-h b{flex:1;font:800 17px var(--disp);color:var(--ink)}
+.cl-h span{font:700 12.5px var(--body);color:var(--soft)}
+.cl-names{font:600 12.5px/1.45 var(--body);color:var(--ink2);margin:6px 0 10px}
+.cl-acts{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px}
+.cl-acts button{padding:10px 4px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font:700 12.5px var(--body);color:var(--ink)}
+.cl-cnt{display:block;font:700 12px var(--body);color:var(--soft);margin:-4px 2px 6px}
+.rp-flt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.rp-flt label{display:flex;flex-direction:column;gap:4px}
+.rp-flt span{font:700 12px var(--body);color:var(--soft)}
+.rp-flt select{padding:10px;border:1.5px solid var(--line);border-radius:11px;font:600 14px var(--body);background:#fff;min-width:0}
+.rp-t{grid-template-columns:repeat(2,1fr)!important}
+.rp-t .g{color:#15803D}.rp-t .r{color:#B91C1C}
+.rp-tip{border-left:4px solid #16A34A;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:8px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rp-tip.red{border-left-color:#DC2626}.rp-tip.amber{border-left-color:#F59E0B}
+.rp-tip b{font:800 14px var(--body);color:var(--ink)}
+.rp-tip p{font:600 12.5px/1.45 var(--body);color:var(--ink2);margin:3px 0 0}
+.od-sec small{font-weight:600;color:var(--soft);margin-left:4px}
+.rp-acts{display:flex;gap:6px;margin-bottom:8px}
+.rp-acts button{flex:1;padding:9px 6px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font:700 12.5px var(--body);color:var(--ink)}
+.rp-tbl{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rp-row{display:grid;grid-template-columns:28px 24px 1fr 38px 46px 74px 58px;align-items:center;gap:4px;padding:8px 8px;border-top:1px solid var(--line);font:700 13px var(--body);color:var(--ink2)}
+.rp-row.hd{border-top:none;background:var(--bg);font:800 11px var(--body);color:var(--soft)}
+.rp-row b{display:block;font:800 13.5px var(--body);color:var(--ink)}
+.rp-row small{font:600 11px var(--body);color:var(--soft)}
+.rp-row.low{background:#FFF7F7}
+.rp-row span:nth-child(6){display:flex;flex-direction:column;gap:3px;font-size:12px}
+.rp-row span:nth-child(6) i{display:block;height:6px;border-radius:4px;background:linear-gradient(90deg,#16A34A var(--p),#E5E7EB var(--p))}
+.rp-row button{padding:6px 8px;border-radius:9px;border:1px solid var(--line);background:#fff;font:700 11.5px var(--body);color:var(--or)}
+.omr-acts .rp-link{border-color:#C7D2FE;background:#EEF2FF;color:#3730A3}
+/* ═══ Çözüm araçları ═══ */
+.sol-act{border-color:#BBF7D0!important;background:#F0FDF4!important;color:#15803D!important}
+.sol-q{display:flex;justify-content:center;background:var(--bg);border-radius:12px;padding:8px;margin:4px 0 8px}
+.sol-q img{max-width:100%;max-height:240px;background:#fff}
+.sol-img{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:6px 0}
+.sol-img img{max-width:100%;border:1px solid var(--line);border-radius:10px}
+.sol-img button{padding:7px 10px;border-radius:9px;border:none;background:#FEF2F2;color:#B91C1C;font:700 12.5px var(--body)}
+#sol-t{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:500 14px/1.5 var(--body)}
+.sd-ov{position:fixed;inset:0;z-index:10008;background:#F5F7F2;display:flex;flex-direction:column}
+.sd-top{display:flex;align-items:center;gap:6px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;background:#fff;border-bottom:1px solid var(--line)}
+.sd-top b{flex:1;font:800 16px var(--disp)}
+.sd-top button{padding:9px 12px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font:700 13px var(--body)}
+.sd-top .pri{background:var(--or);border-color:var(--or);color:#fff}
+.sd-tools{display:flex;align-items:center;gap:6px;padding:8px 12px;overflow-x:auto}
+.sd-tools button{flex:0 0 auto;height:34px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:700 12.5px var(--body)}
+.sd-tools button[data-col]{width:30px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.sd-tools button.on{box-shadow:0 0 0 2.5px var(--ink)}
+.sd-tools button[data-w].on,.sd-tools button[data-er].on{background:var(--ink);color:#fff;box-shadow:none}
+.sd-wrap{flex:1;min-height:0;overflow:auto;padding:8px 12px calc(16px + var(--safe))}
+.sd-q{background:#fff;border-radius:10px;padding:6px;margin-bottom:8px;text-align:center}
+.sd-q img{max-width:100%;max-height:28vh}
+#sd-c{width:100%;aspect-ratio:1.4;background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.08);touch-action:none}
+/* ═══ Senaryolu yazılı + birleştir + video sahneleri ═══ */
+.pg .ptab svg{display:block}
+.sen-r{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid #F59E0B;border-radius:12px;padding:9px 10px;margin-bottom:7px}
+.sen-r.ok{border-left-color:#16A34A}
+.sen-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sen-t b{font:800 13px var(--body);color:var(--ink)}
+.sen-t span{font:600 12px/1.35 var(--body);color:var(--ink2)}
+.sen-c{grid-column:1;display:flex;flex-direction:column;gap:4px}
+.sen-c em{font:700 11.5px var(--body);font-style:normal;color:var(--soft)}
+.sen-c i{display:block;height:6px;border-radius:4px;background:linear-gradient(90deg,#16A34A var(--p),#E5E7EB var(--p))}
+.sen-r button{grid-column:2;grid-row:1/3;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:700 12px var(--body);color:var(--or)}
+.sen-sum{font:800 12.5px var(--body);color:var(--ink2);margin:6px 2px 10px}
+.sen-pick{position:fixed;inset:0;z-index:10007;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sen-pw{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;padding:14px 16px calc(16px + var(--safe))}
+.sen-pw>b{font:800 15px var(--body)}
+.sen-pw>p{font:600 12.5px var(--body);color:var(--soft);margin:4px 0 8px}
+.sen-qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sen-qs label{position:relative;display:flex;flex-direction:column;gap:4px;padding:6px;border:2px solid var(--line);border-radius:12px;font:700 12px var(--body)}
+.sen-qs label.on{border-color:var(--or);background:#F0F8F3}
+.sen-qs input{position:absolute;right:8px;top:8px}
+.sen-qs img{width:100%;height:80px;object-fit:contain;background:#fff}
+.fas-sel,.fas-all{display:flex;flex-direction:column;gap:6px}
+.fas-all{max-height:34vh;overflow:auto}
+.fas-r{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.fas-r.on{border-color:var(--or);background:#F0F8F3}
+.fas-r>b{width:26px;height:26px;border-radius:50%;background:var(--or);color:#fff;font:800 13px/26px var(--body);text-align:center;flex:0 0 auto}
+.fas-r span{flex:1;min-width:0;font:800 13.5px var(--body);color:var(--ink)}
+.fas-r small{display:block;font:600 11.5px var(--body);color:var(--soft)}
+.fas-r button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff;font:800 13px var(--body)}
+.fas-r i{font:800 18px var(--body);font-style:normal;color:var(--or)}
+.om-save:disabled{opacity:.5}
+@media (max-width:420px){.rp-row{grid-template-columns:24px 20px 1fr 44px 64px 52px;font-size:12px}.rp-row span:nth-child(4){display:none}}
 </style>
 <base target="_blank">
 </head>
@@ -7445,7 +7531,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.11.30.2';
+const APP_VERSION='2026.11.30.3';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -20467,6 +20553,578 @@ function _odStart(){
     const t2=document.createElement('div'); t2.innerHTML=rdRowHTML('test','Grafik · şekil','Akış şeması, tablo, periyodik tablo','data-a="fig"',''); const r2=t2.firstChild; r2.onclick=e=>{ e.stopPropagation(); figOpen(); }; tools.appendChild(r2); } }catch(e){ console.warn(e); }
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_odStart); else _odStart();
+/* ═════════ SINIFLARIM + ANALİZ VE RAPORLAR ═════════
+   Sınıflar: localStorage 'testamed_classes' (yedeğe girer). Raporlar: bütün testlerin optik sonuçları (testamed_omr_*) + kayıtlı testler. */
+const CL_K='testamed_classes';
+function clList(){ try{ const v=JSON.parse(localStorage.getItem(CL_K)||'[]'); return Array.isArray(v)?v:[]; }catch(_){ return []; } }
+function clSave(L){ try{ localStorage.setItem(CL_K,JSON.stringify(L)); }catch(_){ toast('Kaydedilemedi',true); } }
+function clParse(txt){ return String(txt||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{ const parts=l.split(/\s*[|\t;]\s*/); let main=parts[0], tel=(parts[1]||'').replace(/[^\d+]/g,'');
+  const m=main.match(/^(\d+)[\s.\-)]+(.+)$/)||main.match(/^(.+?)\s+(\d+)$/); let no='',name=main;
+  if(m){ if(/^\d+$/.test(m[1])){ no=m[1]; name=m[2]; } else { name=m[1]; no=m[2]; } }
+  return {no,name:name.trim(),tel}; }).filter(s=>s.name); }
+const _rpN=s=>String(s||'').replace(/\([^)]*\)/g,' ').replace(/^\s*\d+\s*[·.\-)]?\s*/,'').replace(/\s*·\s*\d+\s*$/,'').trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' ');
+/* ── sınıflarım penceresi ── */
+function clOpen(){
+  document.querySelectorAll('.od-ov').forEach(x=>x.remove());
+  const ov=document.createElement('div'); ov.className='od-ov'; ov.id='cl-ov';
+  ov.innerHTML='<div class="od-top"><button type="button" class="od-x" data-c="x" aria-label="Kapat">✕</button><b>👥 Sınıflarım</b><button type="button" class="od-add" data-c="new">＋ Sınıf</button></div><div class="od-body" id="cl-body"></div>';
+  document.body.appendChild(ov); document.body.classList.add('showing'); requestAnimationFrame(()=>ov.classList.add('on'));
+  ov.addEventListener('click',e=>{ const b=e.target.closest('[data-c]'); if(b){ const k=b.dataset.c; if(k==='x'){ ov.remove(); document.body.classList.remove('showing'); return; } if(k==='new') return clEdit(); if(k==='edit') return clEdit(b.dataset.id); if(k==='rap') return rpOpen({cls:b.dataset.id}); if(k==='use') return clUse(b.dataset.id); } });
+  clDraw();
+}
+function clDraw(){ const B=$('cl-body'); if(!B) return; const L=clList();
+  B.innerHTML=(L.length?L.map(c=>'<div class="cl-card"><div class="cl-h"><b>'+esc(c.name)+'</b><span>'+c.students.length+' öğrenci</span></div><p class="cl-names">'+esc(c.students.slice(0,8).map(s=>s.name).join(', '))+(c.students.length>8?'…':'')+'</p>'+
+    '<div class="cl-acts"><button type="button" data-c="use" data-id="'+c.id+'">📄 Öğrenciye özel kopya</button><button type="button" data-c="rap" data-id="'+c.id+'">📊 Rapor</button><button type="button" data-c="edit" data-id="'+c.id+'">✎ Düzenle</button></div></div>').join(''):
+    '<div class="od-empty"><b>Henüz sınıf yok</b><p>Sınıf listeni bir kez yaz (ya da e-okul/Excel listesinden yapıştır). Öğrenciye özel kopyalarda, optik sonuçlarında, veliye gönderirken ve raporlarda kullanılır.</p><button type="button" class="od-pri" data-c="new">＋ Sınıf ekle</button></div>'); }
+function clEdit(id){
+  const L=clList(), c=id?L.find(x=>x.id===id):{id:'c'+Date.now().toString(36),name:'',students:[]};
+  const w=document.createElement('div'); w.className='od-fw';
+  w.innerHTML='<div class="od-f"><h3>'+(id?'Sınıfı düzenle':'Yeni sınıf')+'</h3><label class="od-in"><span>Sınıf adı</span><input class="cl-n" value="'+esc(c.name)+'" placeholder="Örn. 10-A"/></label>'+
+    '<label class="od-in"><span>Öğrenciler (her satıra: numara ad soyad | veli telefonu)</span><textarea class="cl-t" rows="9" placeholder="101 Ayşe Yılmaz | 0532 111 22 33&#10;102 Mehmet Demir&#10;103 Zeynep Kaya">'+esc(c.students.map(s=>[s.no,s.name].filter(Boolean).join(' ')+(s.tel?' | '+s.tel:'')).join('\n'))+'</textarea></label>'+
+    '<small class="cl-cnt"></small><div class="od-fb">'+(id?'<button type="button" class="od-del cl-del">Sil</button>':'')+'<button type="button" class="od-fc">Vazgeç</button><button type="button" class="od-fo">Kaydet</button></div></div>';
+  $('cl-ov').appendChild(w);
+  const cnt=()=>{ w.querySelector('.cl-cnt').textContent=clParse(w.querySelector('.cl-t').value).length+' öğrenci'; }; cnt();
+  w.addEventListener('input',cnt);
+  w.addEventListener('click',e=>{ if(e.target===w || e.target.closest('.od-fc')){ w.remove(); return; }
+    const d=e.target.closest('.cl-del'); if(d){ if(d.dataset.ok){ clSave(L.filter(x=>x.id!==id)); w.remove(); clDraw(); toast('Sınıf silindi'); } else { d.dataset.ok='1'; d.textContent='Emin misin? Sil'; } return; }
+    if(e.target.closest('.od-fo')){ const name=w.querySelector('.cl-n').value.trim(); if(!name) return toast('Sınıf adını yaz',true);
+      c.name=name; c.students=clParse(w.querySelector('.cl-t').value);
+      c.students.forEach(s=>{ if(s.tel && typeof veliTel==='function') veliTel(s.name,s.tel); });
+      if(!id) L.push(c); clSave(L); w.remove(); clDraw(); toast('Sınıf kaydedildi'); } });
+}
+function clUse(id){ const c=clList().find(x=>x.id===id); if(!c) return;
+  const on=$('f-stu-on'), ta=$('f-stu-list'); if(!on||!ta) return toast('Bu özellik Düzen ekranında',true);
+  on.checked=true; ta.value=c.students.map(s=>[s.no,s.name].filter(Boolean).join(' ')).join('\n'); try{ stuSync(); }catch(_){}
+  try{ const ci=$('f-class'); if(ci && !ci.value) ci.value=c.name; }catch(_){}
+  try{ saveTmpl(); }catch(_){}
+  const ov=$('cl-ov'); if(ov) ov.remove(); document.body.classList.remove('showing');
+  toast(c.name+' · '+c.students.length+' öğrenciye özel kopya açıldı'); try{ go('set'); }catch(_){}
+}
+/* ── analiz ve raporlar ── */
+async function rpData(){
+  let tests=[]; try{ tests=await DB.all('tests'); }catch(_){}
+  const byKey={}; tests.forEach(t=>{ try{ const k='testamed_omr_'+omrHash(t.qs||[]).toString(36); if(!byKey[k]) byKey[k]=t; }catch(_){} });
+  const cur='testamed_omr_'+omrHash(qs).toString(36);
+  const out=[];
+  for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!k || k.indexOf('testamed_omr_')!==0) continue;
+    let L=[]; try{ L=JSON.parse(localStorage.getItem(k)||'[]'); }catch(_){} if(!Array.isArray(L)||!L.length) continue;
+    const t=byKey[k]; const name=t?t.name:(k===cur?((CFG||cfgNow()).kind||'Açık test'):'Kaydedilmemiş test'); const qsrc=t?(t.qs||[]):(k===cur?qs:[]);
+    const ocOf={}; qsrc.forEach(q=>{ if(q && q.id && q.oc) ocOf[q.id]=q.oc; });
+    out.push({key:k,name,ts:t?t.ts:0,res:L,ocOf}); }
+  out.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  return out;
+}
+let RP={cls:'',test:'',sel:new Set()};
+async function rpOpen(o){
+  RP=Object.assign({cls:'',test:'',sel:new Set()},o||{});
+  document.querySelectorAll('.rp-ov').forEach(x=>x.remove());
+  const ov=document.createElement('div'); ov.className='od-ov rp-ov'; ov.id='rp-ov';
+  ov.innerHTML='<div class="od-top"><button type="button" class="od-x" data-r="x" aria-label="Kapat">✕</button><b>📊 Analiz ve raporlar</b></div><div class="od-body" id="rp-body"><p class="od-none">Hazırlanıyor…</p></div>';
+  document.body.appendChild(ov); document.body.classList.add('showing'); requestAnimationFrame(()=>ov.classList.add('on'));
+  ov.addEventListener('click',_rpClick); ov.addEventListener('change',e=>{ const t=e.target; if(t.id==='rp-cls'){ RP.cls=t.value; rpDraw(); } else if(t.id==='rp-test'){ RP.test=t.value; rpDraw(); } else if(t.classList.contains('rp-ck')){ if(t.checked) RP.sel.add(t.value); else RP.sel.delete(t.value); const b=$('rp-selb'); if(b) b.textContent='Seçilenlerden rapor ('+RP.sel.size+')'; } });
+  RP.data=await rpData(); rpDraw();
+}
+function _rpFilter(){
+  const C=clList(), cls=C.find(c=>c.id===RP.cls), names=cls?new Set(cls.students.map(s=>_rpN(s.name))):null;
+  const T=RP.test?RP.data.filter(t=>t.key===RP.test):RP.data;
+  const rows=[]; T.forEach(t=>t.res.forEach(r=>{ const n=_rpN(r.label); if(names && !names.has(n)) return; rows.push({t,r,n,s:omrScore(r)}); }));
+  return {rows,T,cls};
+}
+function rpStats(rows){
+  const N=rows.length; if(!N) return null;
+  const sum=k=>rows.reduce((a,x)=>a+x.s[k],0);
+  const qn=rows.reduce((a,x)=>a+x.r.key.length,0)||1;
+  const succ=Math.round(sum('d')/qn*1000)/10, blank=Math.round(sum('b')/qn*1000)/10;
+  // öğrenme çıktıları
+  const oc={}; rows.forEach(x=>x.r.qids.forEach((id,i)=>{ const o=x.t.ocOf[id]; if(!o) return; const a=x.r.answers[i], k=x.r.key[i]; const e=oc[o]||(oc[o]={n:0,d:0,y:0,b:0}); e.n++; if(!a||a==='*') e.b++; else if(a===k) e.d++; else e.y++; }));
+  const ocs=Object.keys(oc).map(k=>Object.assign({t:k},oc[k],{p:Math.round(oc[k].d/oc[k].n*1000)/10})).sort((a,b)=>a.p-b.p);
+  // öğrenciler
+  const st={}; rows.forEach(x=>{ const e=st[x.n]||(st[x.n]={n:x.n,label:x.r.label.replace(/\s*\([^)]*\)\s*$/,''),k:0,net:0,d:0,y:0,b:0,q:0,list:[]}); e.k++; e.net+=x.s.net; e.d+=x.s.d; e.y+=x.s.y; e.b+=x.s.b; e.q+=x.r.key.length; e.list.push(x); });
+  const stu=Object.values(st).map(e=>Object.assign(e,{avgNet:Math.round(e.net/e.k*100)/100,p:Math.round(e.d/Math.max(1,e.q)*1000)/10})).sort((a,b)=>b.p-a.p||b.avgNet-a.avgNet);
+  const tips=[];
+  if(succ<50) tips.push(['Genel tekrar planlayın','Ortalama başarı %'+String(succ).replace('.',',')+'; en zayıf öğrenme çıktılarından başlayarak kısa bir telafi çalışması önerilir.','red']);
+  if(blank>20) tips.push(['Boş bırakmaları inceleyin','Soruların %'+String(blank).replace('.',',')+'\'i boş. Süre, soru uzunluğu ve yönergeleri birlikte gözden geçirin.','amber']);
+  const weak=ocs.filter(o=>o.p<50).slice(0,3); if(weak.length) tips.push(['Öncelikli öğrenme çıktıları',weak.map(o=>o.t+' (%'+String(o.p).replace('.',',')+')').join(' · '),'amber']);
+  const low=stu.filter(s=>s.p<40); if(low.length) tips.push(['Bireysel destek',low.length+' öğrencinin başarısı %40\'ın altında; öğrenci raporlarından zayıf öğrenme çıktılarını kontrol edin.','red']);
+  if(!tips.length) tips.push(['Güzel gidiyor','Sınıfın genel başarısı iyi. Zorlanan birkaç soruyu sınıfta birlikte çözmek yeterli olabilir.','green']);
+  return {N,succ,blank,avgNet:Math.round(sum('net')/N*100)/100,avgD:Math.round(sum('d')/N*10)/10,avgY:Math.round(sum('y')/N*10)/10,avgB:Math.round(sum('b')/N*10)/10,ocs,stu,tips};
+}
+function rpDraw(){
+  const B=$('rp-body'); if(!B) return; const C=clList(); const {rows,T}=_rpFilter(); const S=rpStats(rows); const f=v=>String(v).replace('.',',');
+  let h='<div class="rp-flt"><label><span>Sınıf</span><select id="rp-cls"><option value="">Bütün öğrenciler</option>'+C.map(c=>'<option value="'+c.id+'"'+(c.id===RP.cls?' selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select></label>'+
+    '<label><span>Sınav</span><select id="rp-test"><option value="">Bütün sınavlar ('+RP.data.length+')</option>'+RP.data.map(t=>'<option value="'+t.key+'"'+(t.key===RP.test?' selected':'')+'>'+esc(t.name)+' · '+t.res.length+'</option>').join('')+'</select></label></div>';
+  if(!S){ B.innerHTML=h+'<div class="od-empty"><b>Henüz sonuç yok</b><p>Optik okuma, elle giriş ya da dijital optikle sonuç ekledikçe raporlar burada oluşur.</p></div>'; return; }
+  h+='<div class="od-tiles rp-t"><div><b>'+S.N+'</b>Değerlendirilen sonuç</div><div><b>%'+f(S.succ)+'</b>Ortalama başarı</div><div><b>'+f(S.avgNet)+'</b>Ortalama net</div><div><b><span class="g">'+f(S.avgD)+'</span> / <span class="r">'+f(S.avgY)+'</span> / '+f(S.avgB)+'</b>Ort. D / Y / B</div></div>'+
+    '<div class="od-sec">Öğretmen için öneriler</div>'+S.tips.map(t=>'<div class="rp-tip '+t[2]+'"><b>'+esc(t[0])+'</b><p>'+esc(t[1])+'</p></div>').join('')+
+    (S.ocs.length?'<div class="od-sec">Öğrenme çıktısı analizi</div>'+S.ocs.map(o=>'<div class="od-bar"><span>'+esc(o.t)+' · '+o.n+' cevap</span><i style="width:'+Math.max(3,o.p)+'%;background:'+(o.p<40?'#DC2626':o.p<70?'#F59E0B':'#16A34A')+'"></i><b>%'+f(o.p)+'</b></div>').join(''):'')+
+    '<div class="od-sec">Genel öğrenci sıralaması <small>aynı öğrencinin bütün sınavları birleşir</small></div>'+
+    '<div class="rp-acts"><button type="button" id="rp-selb" data-r="sel">Seçilenlerden rapor ('+RP.sel.size+')</button><button type="button" data-r="all">Bütün sınıf (PDF)</button><button type="button" data-r="csv">CSV</button></div>'+
+    '<div class="rp-tbl"><div class="rp-row hd"><span></span><span>#</span><span>Öğrenci</span><span>Sınav</span><span>Net</span><span>Başarı</span><span></span></div>'+
+    S.stu.map((s,i)=>'<div class="rp-row'+(s.p<40?' low':'')+'"><span><input type="checkbox" class="rp-ck" value="'+esc(s.n)+'"'+(RP.sel.has(s.n)?' checked':'')+'/></span><span>'+(i+1)+'</span><span><b>'+esc(s.label)+'</b><small>'+s.d+' D · '+s.y+' Y · '+s.b+' B</small></span><span>'+s.k+'</span><span>'+f(s.avgNet)+'</span><span><i style="--p:'+s.p+'%"></i>%'+f(s.p)+'</span><span><button type="button" data-r="stu" data-n="'+esc(s.n)+'">Rapor</button></span></div>').join('')+'</div>';
+  B.innerHTML=h;
+}
+function rpStuCanvas(s){
+  const cfg=CFG||cfgNow(), th=_thm(cfg), W=1080, L=s.list.slice().sort((a,b)=>(a.t.ts||0)-(b.t.ts||0)), rgb=c=>'rgb('+c.join(',')+')';
+  const oc={}; L.forEach(x=>x.r.qids.forEach((id,i)=>{ const o=x.t.ocOf[id]; if(!o) return; const e=oc[o]||(oc[o]={n:0,d:0}); e.n++; if(x.r.answers[i]&&x.r.answers[i]===x.r.key[i]) e.d++; }));
+  const ocs=Object.keys(oc).map(k=>({t:k,p:Math.round(oc[k].d/oc[k].n*100)})).sort((a,b)=>a.p-b.p).slice(0,6);
+  const H=520+L.length*70+(ocs.length?120+ocs.length*64:0)+80;
+  const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'), F='TMSansW,"DejaVu Sans",Arial,sans-serif';
+  g.fillStyle='#F3F5F2'; g.fillRect(0,0,W,H); const gr=g.createLinearGradient(0,0,W,300); gr.addColorStop(0,rgb(th.d)); gr.addColorStop(1,rgb(th.m)); g.fillStyle=gr; g.fillRect(0,0,W,300);
+  g.fillStyle='rgba(255,255,255,.8)'; g.font='800 26px '+F; g.fillText('ÖĞRENCİ GELİŞİM RAPORU',64,84); g.fillStyle='#fff'; g.font='800 56px '+F; g.fillText(s.label,64,156);
+  g.font='600 26px '+F; g.fillStyle='rgba(255,255,255,.85)'; g.fillText([cfg.lesson,cfg.school,new Date().toLocaleDateString('tr-TR')].filter(Boolean).join(' · '),64,204);
+  const tiles=[['Sınav',s.k],['Ort. net',String(s.avgNet).replace('.',',')],['Başarı','%'+String(s.p).replace('.',',')],['D / Y / B',s.d+' / '+s.y+' / '+s.b]];
+  tiles.forEach((t,i)=>{ const x=64+i*240, y=246; g.fillStyle='#fff'; g.beginPath(); g.roundRect?g.roundRect(x,y,220,120,22):g.rect(x,y,220,120); g.fill(); g.fillStyle=rgb(th.d); g.font='800 40px '+F; g.fillText(String(t[1]),x+22,y+62); g.fillStyle='#6B7280'; g.font='700 22px '+F; g.fillText(t[0],x+22,y+98); });
+  let y=430; g.fillStyle='#111827'; g.font='800 30px '+F; g.fillText('Sınavlar',64,y); y+=24;
+  const maxNet=Math.max(1,...L.map(x=>x.r.key.length));
+  L.forEach(x=>{ y+=46; g.fillStyle='#374151'; g.font='700 24px '+F; const nm=x.t.name.length>34?x.t.name.slice(0,33)+'…':x.t.name; g.fillText(nm,64,y); const bw=420, bx=W-64-bw-120;
+    g.fillStyle='#E5E7EB'; g.fillRect(bx,y-18,bw,16); const p=Math.max(0,x.s.d/Math.max(1,x.r.key.length)); g.fillStyle=p<0.4?'#DC2626':p<0.7?'#F59E0B':'#16A34A'; g.fillRect(bx,y-18,bw*p,16);
+    g.fillStyle='#111827'; g.font='800 24px '+F; g.textAlign='right'; g.fillText('net '+String(x.s.net).replace('.',','),W-64,y); g.textAlign='left'; y+=24; });
+  if(ocs.length){ y+=60; g.fillStyle='#111827'; g.font='800 30px '+F; g.fillText('Öğrenme çıktıları',64,y); y+=20;
+    ocs.forEach(o=>{ y+=44; g.fillStyle='#374151'; g.font='600 22px '+F; const t=o.t.length>52?o.t.slice(0,51)+'…':o.t; g.fillText(t,64,y); g.fillStyle='#E5E7EB'; g.fillRect(64,y+10,W-128-90,12); g.fillStyle=o.p<40?'#DC2626':o.p<70?'#F59E0B':'#16A34A'; g.fillRect(64,y+10,(W-128-90)*o.p/100,12); g.fillStyle='#111827'; g.font='800 22px '+F; g.textAlign='right'; g.fillText('%'+o.p,W-64,y+22); g.textAlign='left'; y+=20; }); }
+  g.fillStyle='#9CA3AF'; g.font='600 20px '+F; g.fillText('testamed',64,H-36);
+  return c;
+}
+async function rpPdf(list,name){
+  if(!pdfReady||!window.jspdf) return toast('PDF motoru hazır değil',true);
+  try{ await vkFontReady(); }catch(_){}
+  const doc=newPdfDoc({unit:'mm',format:'a4',orientation:'portrait',compress:true});
+  list.forEach((s,i)=>{ if(i) doc.addPage(); const c=rpStuCanvas(s), w=180, h=Math.min(277,w*c.height/c.width), ww=h*c.width/c.height; doc.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',(210-ww)/2,10,ww,h); });
+  await _omxShareBlob(doc.output('blob'),name||'rapor.pdf','Rapor');
+}
+function _rpClick(e){
+  const b=e.target.closest('[data-r]'); if(!b) return; const k=b.dataset.r;
+  if(k==='x'){ const ov=$('rp-ov'); if(ov) ov.remove(); if(!$('cl-ov')) document.body.classList.remove('showing'); return; }
+  const {rows}=_rpFilter(); const S=rpStats(rows); if(!S) return;
+  if(k==='stu'){ const s=S.stu.find(x=>x.n===b.dataset.n); if(!s) return; const c=rpStuCanvas(s); c.toBlob(bl=>_omxShareBlob(bl,'rapor-'+s.label.replace(/\s+/g,'_')+'.png','Öğrenci raporu'),'image/png'); return; }
+  if(k==='sel'){ const L=S.stu.filter(s=>RP.sel.has(s.n)); if(!L.length) return toast('Önce öğrenci seç',true); rpPdf(L,'secili-ogrenci-raporlari.pdf'); return; }
+  if(k==='all'){ rpPdf(S.stu,'sinif-raporu.pdf'); return; }
+  if(k==='csv'){ const rowsC=[['Sıra','Öğrenci','Sınav sayısı','Doğru','Yanlış','Boş','Ort. net','Başarı %']].concat(S.stu.map((s,i)=>[i+1,s.label,s.k,s.d,s.y,s.b,String(s.avgNet).replace('.',','),String(s.p).replace('.',',')]));
+    const csv='﻿'+rowsC.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n'); _omxShareBlob(new Blob([csv],{type:'text/csv'}),'ogrenci-siralamasi.csv','Sıralama'); }
+}
+function _rpStart(){
+  try{ const tools=document.querySelector('#rd-home .rdh-tools'); if(tools && !tools.querySelector('[data-a="cl"]')){
+    const t=document.createElement('div'); t.innerHTML=rdRowHTML('lib','Sınıflarım','Sınıf listeleri, veli telefonları','data-a="cl"',''); const r=t.firstChild; r.onclick=e=>{ e.stopPropagation(); clOpen(); }; tools.appendChild(r);
+    const t2=document.createElement('div'); t2.innerHTML=rdRowHTML('panel','Analiz ve raporlar','Bütün sınavlar, öğrenci sıralaması','data-a="rp"',''); const r2=t2.firstChild; r2.onclick=e=>{ e.stopPropagation(); rpOpen(); }; tools.appendChild(r2); } }catch(e){ console.warn(e); }
+  // öğrenciye özel kopyalar: sınıftan doldur
+  try{ const box=$('stu-box'); if(box && !$('cl-fill')){ const b=document.createElement('button'); b.type='button'; b.id='cl-fill'; b.className='set-act'; b.textContent='👥 Sınıflarımdan doldur';
+      b.onclick=()=>{ const C=clList(); if(!C.length){ clOpen(); return; } rdAction('Sınıf seç','',C.map(c=>({ic:'lib',t:c.name,s:c.students.length+' öğrenci',fn:()=>clUse(c.id)}))); };
+      box.insertBefore(b,box.firstChild); } }catch(_){}
+  // optik penceresi: rapor bağlantısı
+  const r0=_omrRender;
+  _omrRender=function(){ const out=r0.apply(this,arguments); try{ const acts=document.querySelector('#omr .omr-acts'); if(acts && !acts.querySelector('.rp-link')){ const b=document.createElement('button'); b.type='button'; b.className='rp-link'; b.textContent='📊 Analiz ve raporlar'; b.onclick=()=>rpOpen({test:'testamed_omr_'+omrHash(qs).toString(36)}); acts.insertBefore(b,acts.firstChild); } }catch(_){} return out; };
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_rpStart); else _rpStart();
+/* ═════════ ÇÖZÜM ARAÇLARI + SORU ALMA + TEST DOSYASI ═════════
+   · Yapay zekâyla çözüm (anahtar varsa doğrudan; yoksa soru görseli + istem yapay zekâ uygulamasına paylaşılır)
+   · Elle çözüm çizme (kareli tuval) · Çözümlü cevap anahtarı PDF
+   · Panodan / ekrandan soru alma · Test dosyası (.tmt) paylaşma ve açma */
+const SOL_PROMPT=q=>'Aşağıdaki '+(((CFG||cfgNow()).lesson)||'')+' sorusunu bir öğretmen gibi adım adım çöz. Türkçe yaz; her adımı kısa tut, kullandığın bağıntıyı yaz, sonunda doğru seçeneği "Cevap: X" biçiminde belirt.'+(q&&q.ans?' (Cevap anahtarındaki cevap: '+q.ans+')':'')+' Kimyasal formülleri H₂O, SO₄²⁻ gibi alt/üst simgeyle yaz.';
+async function askAIImg(prov,model,key,prompt,dataUrl){
+  const cfg=PROV[prov], kind=cfg.kind, b64=String(dataUrl).split(',')[1], mt=(String(dataUrl).match(/^data:([^;]+)/)||[])[1]||'image/jpeg';
+  let url=cfg.api, opt;
+  if(kind==='claude') opt={method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model,max_tokens:2500,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:mt,data:b64}},{type:'text',text:prompt}]}]})};
+  else if(kind==='openai') opt={method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model,max_tokens:2500,messages:[{role:'user',content:[{type:'text',text:prompt},{type:'image_url',image_url:{url:dataUrl}}]}]})};
+  else { url=cfg.api+model+':generateContent'; opt={method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:mt,data:b64}}]}]})}; }
+  const r=await fetch(url,opt); const j=await r.json().catch(()=>null);
+  if(!r.ok) throw new Error((j&&j.error&&(j.error.message||j.error.status))||('HTTP '+r.status));
+  if(kind==='claude') return (j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n');
+  if(kind==='openai') return j.choices[0].message.content;
+  return ((j.candidates&&j.candidates[0]&&j.candidates[0].content.parts)||[]).map(p=>p.text||'').join('\n');
+}
+function _aiKey(){ const K=getKeys(); for(const p of ['claude','openai','gemini']){ if(K[p] && K[p].key) return {p,key:K[p].key,model:K[p].model||PROV[p].model}; } return null; }
+function solOpen(q){
+  if(!q) return; const k=_aiKey();
+  const ov=document.createElement('div'); ov.className='om-ov'; ov.id='sol-ov';
+  ov.innerHTML='<div class="om-box"><div class="om-h"><b>🤖 Çözüm</b><button type="button" class="om-x" aria-label="Kapat">✕</button></div>'+
+    '<div class="sol-q"><img alt="Soru" src="'+q.img+'"/></div>'+
+    '<div class="dop-bt"><button type="button" id="sol-ai" class="pri">'+(k?'🤖 Yapay zekâyla çöz ('+PROV[k.p].name+')':'🤖 Yapay zekâ uygulamasına gönder')+'</button><button type="button" id="sol-draw">✍️ Elle çiz</button></div>'+
+    (k?'':'<p class="om-p">Anahtar girilmemiş: soru görseli ve hazır istem paylaşım menüsüyle ChatGPT, Gemini ya da Claude uygulamasına gider; gelen çözümü kopyalayıp aşağıya yapıştırabilirsin. (Anahtarı Yapay zekâya yazdır ekranından girersen çözüm burada kendiliğinden gelir.)</p>')+
+    '<label class="om-f"><span>Çözüm metni (düzenleyebilirsin)</span><textarea id="sol-t" rows="8" placeholder="Çözüm burada görünür">'+esc(q.solText||'')+'</textarea></label>'+
+    (q.solImg?'<div class="sol-img"><img alt="Elle çözüm" src="'+q.solImg+'"/><button type="button" id="sol-imgx">Çizimi sil</button></div>':'')+
+    '<div class="om-bt"><button type="button" class="om-cancel">Kapat</button><button type="button" class="om-save">Kaydet</button></div></div>';
+  document.body.appendChild(ov); requestAnimationFrame(()=>ov.classList.add('on'));
+  ov.addEventListener('click',async e=>{
+    if(e.target===ov || e.target.closest('.om-x') || e.target.closest('.om-cancel')){ ov.remove(); return; }
+    if(e.target.closest('#sol-ai')){ const b=e.target.closest('#sol-ai');
+      if(k){ b.disabled=true; b.textContent='Çözülüyor…'; try{ const t=await askAIImg(k.p,k.model,k.key,SOL_PROMPT(q),q.img); $('sol-t').value=String(t||'').trim(); toast('Çözüm geldi; kontrol edip kaydet'); }catch(er){ toast('Çözülemedi: '+er.message,true); } b.disabled=false; b.textContent='🤖 Yeniden çöz'; return; }
+      try{ const bl=await (await fetch(q.img)).blob(); const f=new File([bl],'soru.jpg',{type:bl.type||'image/jpeg'}); const txt=SOL_PROMPT(q);
+        if(navigator.canShare && navigator.canShare({files:[f],text:txt})){ await navigator.share({files:[f],text:txt}); return; }
+        try{ await navigator.clipboard.writeText(txt); }catch(_){} toast('İstem kopyalandı; soru görselini yapay zekâ uygulamasına ekle',true); }catch(er){ if(er && er.name!=='AbortError') toast('Paylaşılamadı',true); }
+      return; }
+    if(e.target.closest('#sol-draw')){ ov.remove(); solDraw(q); return; }
+    if(e.target.closest('#sol-imgx')){ delete q.solImg; e.target.closest('.sol-img').remove(); try{ draftSave&&draftSave(); }catch(_){} return; }
+    if(e.target.closest('.om-save')){ const t=$('sol-t').value.trim(); if(t) q.solText=t; else delete q.solText; try{ if(typeof draftSave==='function') draftSave(); }catch(_){} ov.remove(); toast(t?'Çözüm kaydedildi':'Çözüm silindi'); try{ drawRows(); }catch(_){} }
+  });
+}
+/* elle çözüm: kareli tuval, kalem/silgi/renk, geri al */
+function solDraw(q){
+  const ov=document.createElement('div'); ov.className='sd-ov';
+  ov.innerHTML='<div class="sd-top"><b>✍️ Elle çözüm</b><button type="button" data-s="u">↶</button><button type="button" data-s="c">🗑</button><button type="button" data-s="x">Vazgeç</button><button type="button" data-s="ok" class="pri">Kaydet</button></div>'+
+    '<div class="sd-tools">'+['#111827','#2563EB','#DC2626','#16A34A'].map((c,i)=>'<button type="button" data-col="'+c+'" class="'+(i===0?'on':'')+'" style="background:'+c+'"></button>').join('')+'<button type="button" data-er="1">⌫ Silgi</button><button type="button" data-w="2">İnce</button><button type="button" data-w="3.5" class="on">Orta</button><button type="button" data-w="6">Kalın</button></div>'+
+    '<div class="sd-wrap"><div class="sd-q"><img alt="" src="'+q.img+'"/></div><canvas id="sd-c"></canvas></div>';
+  document.body.appendChild(ov);
+  const c=$('sd-c'), g=c.getContext('2d'), W=1400, H=1000; c.width=W; c.height=H;
+  const S=[]; let cur=null, col='#111827', lw=3.5, er=false;
+  const grid=()=>{ g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.strokeStyle='#E3E8EE'; g.lineWidth=1; g.beginPath(); for(let x=0;x<=W;x+=40){ g.moveTo(x+0.5,0); g.lineTo(x+0.5,H); } for(let y=0;y<=H;y+=40){ g.moveTo(0,y+0.5); g.lineTo(W,y+0.5); } g.stroke(); };
+  let bg=null;
+  const draw=()=>{ grid(); if(bg) g.drawImage(bg,0,0,W,H); S.forEach(s=>{ g.strokeStyle=s.er?'#fff':s.c; g.lineWidth=s.w*(s.er?6:1)*2; g.lineCap='round'; g.lineJoin='round'; g.beginPath(); s.p.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); if(s.p.length===1) g.lineTo(s.p[0][0]+0.1,s.p[0][1]); g.stroke(); }); };
+  if(q.solImg){ const im=new Image(); im.onload=()=>{ bg=im; draw(); }; im.src=q.solImg; }
+  draw();
+  const pt=e=>{ const r=c.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]; };
+  c.addEventListener('pointerdown',e=>{ e.preventDefault(); c.setPointerCapture(e.pointerId); cur={c:col,w:lw,er,p:[pt(e)]}; S.push(cur); draw(); });
+  c.addEventListener('pointermove',e=>{ if(!cur) return; cur.p.push(pt(e)); draw(); });
+  const end=()=>{ cur=null; }; c.addEventListener('pointerup',end); c.addEventListener('pointercancel',end);
+  ov.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.col){ col=b.dataset.col; er=false; ov.querySelectorAll('[data-col],[data-er]').forEach(x=>x.classList.toggle('on',x===b)); }
+    else if(b.dataset.er){ er=true; ov.querySelectorAll('[data-col],[data-er]').forEach(x=>x.classList.toggle('on',x===b)); }
+    else if(b.dataset.w){ lw=+b.dataset.w; ov.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b)); }
+    else if(b.dataset.s==='u'){ S.pop(); draw(); } else if(b.dataset.s==='c'){ S.length=0; draw(); }
+    else if(b.dataset.s==='x'){ ov.remove(); }
+    else if(b.dataset.s==='ok'){ if(!S.length && !q.solImg){ ov.remove(); return; } q.solImg=c.toDataURL('image/jpeg',0.85); try{ if(typeof draftSave==='function') draftSave(); }catch(_){} ov.remove(); toast('Elle çözüm kaydedildi'); solOpen(q); } });
+}
+/* çözümlü cevap anahtarı (PDF) */
+async function solKeyPdf(){
+  const list=((BOOKS[currentBookIdx]&&BOOKS[currentBookIdx].list)||qs).filter(q=>q && !_noQ(q));
+  if(!list.length) return toast('Önce soru ekle',true);
+  if(!list.some(q=>q.solText||q.solImg)) return toast('Henüz çözüm eklenmemiş: sorunun ⋯ menüsünden Çözüm',true);
+  if(!pdfReady||!window.jspdf) return toast('PDF motoru hazır değil',true);
+  try{ await vkFontReady(); }catch(_){}
+  const cfg=CFG||cfgNow(), th=_thm(cfg), doc=newPdfDoc({unit:'mm',format:'a4',orientation:'portrait',compress:true}), M=14, W=210-2*M;
+  let y=M;
+  const head=()=>{ doc.setFillColor(th.d[0],th.d[1],th.d[2]); doc.rect(0,0,210,18,'F'); doc.setTextColor(255); doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.text('ÇÖZÜMLÜ CEVAP ANAHTARI',M,11.5); doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.text([cfg.lesson,cfg.kind].filter(Boolean).join(' · '),210-M,11.5,{align:'right'}); y=26; };
+  head();
+  list.forEach((q,i)=>{
+    const qh=Math.min(70,(W*0.55)*q.h/q.w), lines=q.solText?doc.splitTextToSize(String(q.solText).replace(/\*\*/g,''),W*0.42):[], th2=lines.length*4.3;
+    const sh=q.solImg?Math.min(70,W*0.42*1000/1400):0, bh=Math.max(qh,th2+sh+(sh&&th2?3:0))+12;
+    if(y+bh>285){ doc.addPage(); head(); }
+    doc.setFillColor(th.a[0],th.a[1],th.a[2]); doc.roundedRect(M,y,16,6.5,1.5,1.5,'F'); doc.setTextColor(255); doc.setFont('helvetica','bold'); doc.setFontSize(9.5); doc.text((i+1)+'.',M+8,y+4.6,{align:'center'});
+    doc.setTextColor(th.d[0],th.d[1],th.d[2]); doc.text('Cevap: '+(q.ans||'—'),M+20,y+4.6);
+    try{ doc.addImage(q.img,'JPEG',M,y+9,W*0.55,qh); }catch(_){}
+    let sy=y+9; const sx=M+W*0.58;
+    if(lines.length){ doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(30); doc.text(lines,sx,sy+3); sy+=th2+3; }
+    if(sh){ try{ doc.addImage(q.solImg,'JPEG',sx,sy,W*0.42,sh); }catch(_){} }
+    y+=bh+4; doc.setDrawColor(225); doc.setLineWidth(0.2); doc.line(M,y-2,210-M,y-2);
+  });
+  await _omxShareBlob(doc.output('blob'),'cozumlu-cevap-anahtari.pdf','Çözümlü cevap anahtarı');
+}
+/* panodan / ekrandan soru */
+async function pasteImage(){
+  try{
+    if(!navigator.clipboard || !navigator.clipboard.read) throw new Error('pano');
+    const items=await navigator.clipboard.read(); for(const it of items){ const t=it.types.find(x=>x.indexOf('image/')===0); if(t){ const b=await it.getType(t); await addFiles([new File([b],'pano.'+(t.split('/')[1]||'png'),{type:t})],'img'); toast('Panodaki görsel açıldı · soruların etrafına kutu çiz'); return; } }
+    toast('Panoda görsel yok · önce ekran görüntüsünü kopyala',true);
+  }catch(e){ toast('Pano okunamadı · ekran görüntüsünü Fotoğraf aç ile seç',true); }
+}
+async function screenImage(){
+  try{ const st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false}); const v=document.createElement('video'); v.srcObject=st; v.muted=true; await v.play(); await new Promise(r=>setTimeout(r,400));
+    const c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0); st.getTracks().forEach(t=>t.stop());
+    const b=await new Promise(r=>c.toBlob(r,'image/png')); await addFiles([new File([b],'ekran.png',{type:'image/png'})],'img'); toast('Ekran görüntüsü açıldı · soruların etrafına kutu çiz');
+  }catch(e){ if(e && e.name!=='NotAllowedError') toast('Ekran alınamadı',true); }
+}
+/* test dosyası (.tmt) */
+async function testFileShare(){
+  if(!qs.length) return toast('Önce soru ekle',true);
+  const cfg=cfgNow(), name=(editingTest&&editingTest.name)||[cfg.kind,cfg.lesson,cfg.topic].filter(Boolean).join(' · ')||'Test';
+  const data={app:'testamed',kind:'test',v:1,appVersion:(typeof APP_VERSION!=='undefined'?APP_VERSION:''),name,lesson:cfg.lesson||'',date:new Date().toLocaleDateString('tr-TR'),qs:qs.map(qToRec),cfg};
+  const blob=new Blob([JSON.stringify(data)],{type:'application/json'}), nm=(name.replace(/[^\wğüşıöçĞÜŞİÖÇ\-]+/g,'_')||'test')+'.tmt';
+  await _omxShareBlob(blob,nm,'testamed testi','testamed testi: '+name+' · testamed\'de Test hazırla → Test dosyası aç ile açılır.');
+}
+function testFileOpen(){
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='.tmt,.json,application/json';
+  inp.onchange=async()=>{ const f=inp.files&&inp.files[0]; if(!f) return;
+    try{ const d=JSON.parse(await f.text()); if(!d || d.app!=='testamed' || d.kind!=='test' || !Array.isArray(d.qs)) throw new Error('Bu bir testamed test dosyası değil');
+      const rec={id:'t_'+Date.now(),name:d.name||'Test',lesson:d.lesson||'',date:new Date().toLocaleDateString('tr-TR'),ts:Date.now(),qs:d.qs,cfg:d.cfg||{}};
+      await DB.put('tests',rec); toast('“'+rec.name+'” kitaplığına eklendi'); openTest(rec,true);
+    }catch(e){ toast('Açılamadı: '+e.message,true); } };
+  inp.click();
+}
+function _t2Start(){
+  Q_FIELDS.push('solText','solImg'); U_KEYS.push('solText','solImg');
+  // ⋯ menüsü: çözüm
+  const oa0=openQActions;
+  openQActions=function(q){ const r=oa0.apply(this,arguments);
+    try{ const box=document.querySelector('#tm-dlg .qact'); if(box && q && !_noQ(q) && q.img){ const b=document.createElement('button'); b.type='button'; b.className='sol-act';
+      b.innerHTML='🤖 Çözüm (yapay zekâ / elle)'+((q.solText||q.solImg)?'<small>çözüm var</small>':'<small>çözümlü cevap anahtarına girer</small>'); b.onclick=()=>{ closeTmDlg(); setTimeout(()=>solOpen(q),0); }; box.appendChild(b); } }catch(_){}
+    return r; };
+  // Soru ekle ve Test hazırla pencerelerine satırlar
+  const addRows=(act,ov)=>{ if(!act || act.querySelector('.t2-row')) return; const cx=act.querySelector('.rd-cancel');
+    const mk=(ic,t,s,fn)=>{ const d=document.createElement('div'); d.innerHTML=rdRowHTML(ic,t,s,'class="t2-row"'); const r=d.firstChild; r.onclick=()=>{ ov.remove(); fn(); }; act.insertBefore(r,cx); };
+    mk('img','Panodan yapıştır','Kopyaladığın ekran görüntüsünden soru kırp',pasteImage);
+    if(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) mk('img','Ekrandan al','Açık bir pencereden (Z-kitap, PDF) görüntü al',screenImage);
+    mk('test','Test dosyası aç (.tmt)','Arkadaşının paylaştığı testamed testi',testFileOpen); };
+  if(typeof rdTestStart==='function'){ const t0=rdTestStart; rdTestStart=function(){ const r=t0.apply(this,arguments); try{ const ov=document.querySelector('.rd-act-ov'); addRows(ov&&ov.querySelector('.rd-act'),ov); }catch(_){} return r; }; }
+  if(typeof rdAddQ==='function'){ const a0=rdAddQ; rdAddQ=function(){ const r=a0.apply(this,arguments); try{ const ov=document.querySelector('.rd-act-ov'); addRows(ov&&ov.querySelector('.rd-act'),ov); }catch(_){} return r; }; document.querySelectorAll('.rd-qadd').forEach(b=>{ b.onclick=rdAddQ; }); }
+  // Paylaş düğmesi: PDF / test dosyası / çözümlü cevap anahtarı
+  try{ const sb=$('b-share'); if(sb && !sb.dataset.menu){ sb.dataset.menu='1'; sb.removeAttribute('onclick'); sb.onclick=()=>rdAction('Paylaş','',[
+      {ic:'test',t:'PDF olarak paylaş',s:'Testin yazdırılacak PDF\'i',fn:()=>pdfGo(true)},
+      {ic:'bank',t:'Test dosyası (.tmt)',s:'Meslektaşın testamed\'de açıp düzenleyebilir',fn:testFileShare},
+      {ic:'note',t:'Çözümlü cevap anahtarı (PDF)',s:'Sorular, cevaplar, yapay zekâ ve elle çözümler',fn:solKeyPdf}]); } }catch(_){}
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_t2Start); else _t2Start();
+/* ═════════ SENARYOLU YAZILI: puan tablosu (Soru No · Puan Değeri · Alınan Puan) + senaryo planı (öğrenme çıktısı · soru · puan) ═════════ */
+const PTAB_ROW=5.6, PTAB_GAP=2.6;
+function ptabList(cfg,book){ return ((book&&book.list)||qs).filter(q=>q && !_noQ(q)); }
+function ptabCols(cfg){ const W=PAGE.w-(cfg.mLeft||12)-(cfg.mRight||12); return Math.max(8,Math.min(20,Math.floor((W-24-16)/9))); }
+function ptabH(cfg,book){ const n=ptabList(cfg,book).length; if(!n) return 0; const per=ptabCols(cfg), blocks=Math.ceil((n+1)/per); return blocks*(PTAB_ROW*3)+(blocks-1)*1.5+PTAB_GAP; }
+function _ptabBlocks(cfg,book){
+  const L=ptabList(cfg,book), per=ptabCols(cfg), cells=L.map((q,i)=>({n:String(i+1),p:String(+q.pt||0)})); const tot=L.reduce((a,q)=>a+(+q.pt||0),0);
+  cells.push({n:'Toplam',p:String(Math.round(tot*10)/10),t:1});
+  const B=[]; for(let i=0;i<cells.length;i+=per) B.push(cells.slice(i,i+per)); return B;
+}
+function ptabSvg(cfg,book,W){
+  const B=_ptabBlocks(cfg,book), lab=22, H=ptabH(cfg,book)-PTAB_GAP, th=_thm(cfg);
+  let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="100%" height="100%" font-family="TMSansW, DejaVu Sans, Arial, sans-serif">';
+  B.forEach((cells,bi)=>{ const y0=bi*(PTAB_ROW*3+1.5), cw=(W-lab)/cells.length;
+    ['Soru No','Puan Değeri','Alınan Puan'].forEach((t,r)=>{ const y=y0+r*PTAB_ROW; s+='<rect x="0" y="'+y+'" width="'+lab+'" height="'+PTAB_ROW+'" fill="'+(r===0?'rgba('+th.a.join(',')+',.16)':'#F6F7F8')+'" stroke="#555" stroke-width=".25"/><text x="1.6" y="'+(y+3.75)+'" font-size="2.6" font-weight="700" fill="#222">'+t+'</text>'; });
+    cells.forEach((c,k)=>{ const x=lab+k*cw; ['n','p',''].forEach((f,r)=>{ const y=y0+r*PTAB_ROW; s+='<rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+PTAB_ROW+'" fill="'+(r===0?'rgba('+th.a.join(',')+',.16)':'#fff')+'" stroke="#555" stroke-width=".25"/>'; if(f) s+='<text x="'+(x+cw/2)+'" y="'+(y+3.75)+'" font-size="'+(c.t?2.5:2.8)+'" font-weight="'+(r===0||c.t?700:500)+'" text-anchor="middle" fill="#222">'+esc(c[f])+'</text>'; }); }); });
+  return s+'</svg>';
+}
+function ptabPdf(doc,cfg,book,x,y,W){
+  const B=_ptabBlocks(cfg,book), lab=22, th=_thm(cfg);
+  B.forEach((cells,bi)=>{ const y0=y+bi*(PTAB_ROW*3+1.5), cw=(W-lab)/cells.length;
+    ['Soru No','Puan Değeri','Alınan Puan'].forEach((t,r)=>{ const yy=y0+r*PTAB_ROW; if(r===0){ doc.setFillColor(Math.round(th.a[0]+(255-th.a[0])*0.84),Math.round(th.a[1]+(255-th.a[1])*0.84),Math.round(th.a[2]+(255-th.a[2])*0.84)); } else doc.setFillColor(246,247,248);
+      doc.setDrawColor(85); doc.setLineWidth(0.25); doc.rect(x,yy,lab,PTAB_ROW,'FD'); doc.setFont('helvetica','bold'); doc.setFontSize(7.2); doc.setTextColor(34); doc.text(t,x+1.6,yy+3.8); });
+    cells.forEach((c,k)=>{ const xx=x+lab+k*cw; ['n','p',''].forEach((f,r)=>{ const yy=y0+r*PTAB_ROW; if(r===0) doc.setFillColor(Math.round(th.a[0]+(255-th.a[0])*0.84),Math.round(th.a[1]+(255-th.a[1])*0.84),Math.round(th.a[2]+(255-th.a[2])*0.84)); else doc.setFillColor(255,255,255);
+      doc.rect(xx,yy,cw,PTAB_ROW,'FD'); if(f){ doc.setFont('helvetica',(r===0||c.t)?'bold':'normal'); doc.setFontSize(c.t?6.8:7.6); doc.text(String(c[f]),xx+cw/2,yy+3.8,{align:'center'}); } }); }); });
+}
+/* ── senaryo planı ── */
+function senGet(){ try{ const e=$('f-senplan'); return e&&e.value?JSON.parse(e.value):[]; }catch(_){ return []; } }
+function senSet(v){ const e=$('f-senplan'); if(e) e.value=JSON.stringify(v||[]); try{ saveTmpl(); }catch(_){} }
+function senParse(t){ return String(t||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{ const sq=l.match(/(\d+)\s*soru/i), pt=l.match(/(\d+(?:[.,]\d+)?)\s*puan/i);
+  const code=(l.match(/^([A-ZÇĞİÖŞÜ]{1,4}\.\d+(?:\.\d+)+)/)||[])[1]||'';
+  let text=l.replace(/(\d+)\s*soru/ig,'').replace(/(\d+(?:[.,]\d+)?)\s*puan/ig,'').replace(/\s*[|]\s*/g,' ').replace(/[|·–—\-\s]+$/,'').trim();
+  if(code) text=text.replace(code,'').replace(/^[\s·:\-–—]+/,'').trim();
+  return {code,text,n:sq?+sq[1]:1,pt:pt?+pt[1].replace(',','.'):0}; }); }
+function _senMatch(p,q){ const o=String(q.oc||'').toLocaleLowerCase('tr-TR'); if(!o) return false; if(p.code && o.indexOf(p.code.toLocaleLowerCase('tr-TR'))>=0) return true; const t=String(p.text||'').toLocaleLowerCase('tr-TR'); return !!t && (o===t || o.indexOf(t)>=0 || t.indexOf(o)>=0); }
+function senOpen(){
+  const plan=senGet(); const Q=qs.filter(q=>q && !_noQ(q));
+  document.querySelectorAll('.om-ov').forEach(x=>x.remove());
+  const ov=document.createElement('div'); ov.className='om-ov'; ov.id='sen-ov';
+  const draw=()=>{ const P=senGet(), tot=P.reduce((a,p)=>a+(+p.pt||0),0), ptQ=Q.reduce((a,q)=>a+(+q.pt||0),0);
+    ov.querySelector('#sen-list').innerHTML=P.length?P.map((p,i)=>{ const m=Q.filter(q=>_senMatch(p,q)), got=m.length, gp=m.reduce((a,q)=>a+(+q.pt||0),0), ok=got>=p.n;
+      return '<div class="sen-r'+(ok?' ok':'')+'"><div class="sen-t"><b>'+esc(p.code||('Ö.Ç. '+(i+1)))+'</b><span>'+esc(p.text||'')+'</span></div><div class="sen-c"><em>'+got+' / '+p.n+' soru'+(p.pt?' · '+gp+' / '+p.pt+' puan':'')+'</em><i style="--p:'+Math.min(100,Math.round(got/Math.max(1,p.n)*100))+'%"></i></div>'+
+        '<button type="button" data-asg="'+i+'">Soru bağla</button></div>'; }).join(''):'<p class="om-p">Henüz plan yok. MEB senaryosundaki satırları aşağıya yapıştır.</p>';
+    ov.querySelector('#sen-sum').textContent=P.length?('Plan: '+P.reduce((a,p)=>a+p.n,0)+' soru · '+tot+' puan   ·   Testte: '+Q.length+' soru · '+ptQ+' puan'):''; };
+  ov.innerHTML='<div class="om-box"><div class="om-h"><b>📋 Senaryo planı</b><button type="button" class="om-x" aria-label="Kapat">✕</button></div>'+
+    '<p class="om-p">MEB ortak yazılı senaryosundaki öğrenme çıktılarını, soru sayılarını ve puanlarını yaz; her çıktının kaç sorusu olduğunu ve puanını takip et. “Soru bağla” ile soruları çıktıya bağlarsın; bağlantılar öğrenme çıktısı tablosuna, karneye ve raporlara da girer.</p>'+
+    '<div id="sen-list"></div><div class="sen-sum" id="sen-sum"></div>'+
+    '<label class="om-f"><span>Senaryo satırları (her satıra: kod · öğrenme çıktısı · soru sayısı · puan)</span><textarea id="sen-in" rows="5" placeholder="KİM.10.1.1 Mol kavramını açıklar | 2 soru | 20 puan&#10;KİM.10.1.2 Kimyasal tepkimeleri denkleştirir | 1 soru | 10 puan">'+esc(plan.map(p=>[p.code,p.text].filter(Boolean).join(' ')+' | '+p.n+' soru'+(p.pt?' | '+p.pt+' puan':'')).join('\n'))+'</textarea></label>'+
+    '<div class="om-bt"><button type="button" class="om-cancel">Kapat</button><button type="button" class="om-save">Planı kaydet</button></div></div>';
+  document.body.appendChild(ov); requestAnimationFrame(()=>ov.classList.add('on')); draw();
+  ov.addEventListener('click',e=>{
+    if(e.target===ov || e.target.closest('.om-x') || e.target.closest('.om-cancel')){ ov.remove(); return; }
+    if(e.target.closest('.om-save')){ senSet(senParse($('sen-in').value)); draw(); toast('Senaryo planı kaydedildi'); return; }
+    const a=e.target.closest('[data-asg]'); if(a){ const p=senGet()[+a.dataset.asg]; if(!p) return; const label=[p.code,p.text].filter(Boolean).join(' ');
+      const w=document.createElement('div'); w.className='sen-pick';
+      w.innerHTML='<div class="sen-pw"><b>'+esc(label)+'</b><p>Bu çıktıyı ölçen soruları seç:</p><div class="sen-qs">'+Q.map((q,i)=>'<label class="'+(_senMatch(p,q)?'on':'')+'"><input type="checkbox" data-q="'+i+'"'+(_senMatch(p,q)?' checked':'')+'/><img alt="" src="'+q.img+'"/><span>'+(i+1)+'. soru'+(q.pt?' · '+q.pt+' p':'')+'</span></label>').join('')+'</div><div class="om-bt"><button type="button" class="om-cancel">Vazgeç</button><button type="button" class="om-save">Bağla</button></div></div>';
+      ov.appendChild(w);
+      w.addEventListener('click',ev=>{ if(ev.target===w || ev.target.closest('.om-cancel')){ w.remove(); return; }
+        if(ev.target.closest('.om-save')){ w.querySelectorAll('[data-q]').forEach(c=>{ const q=Q[+c.dataset.q]; if(c.checked) q.oc=label; else if(_senMatch(p,q)) delete q.oc; }); w.remove(); draw(); try{ drawRows(); }catch(_){} try{ draftSave&&draftSave(); }catch(_){} toast('Sorular bağlandı'); } });
+      w.addEventListener('change',ev=>{ const c=ev.target.closest('[data-q]'); if(c) c.closest('label').classList.toggle('on',c.checked); }); }
+  });
+}
+function _senStart(){
+  const y=$('f-yazili'), row=y&&y.closest('.chk');
+  if(row && !$('f-ptab')){ const d=document.createElement('div'); d.className='chk'; d.innerHTML='<input type="checkbox" id="f-ptab" onchange="preview()"/><label for="f-ptab">Puan tablosu (Soru No · Puan Değeri · Alınan Puan) — yazılıda ilk sayfanın üstünde</label>';
+    row.parentNode.insertBefore(d,row.nextSibling);
+    const h=document.createElement('input'); h.type='hidden'; h.id='f-senplan'; d.appendChild(h);
+    const b=document.createElement('button'); b.type='button'; b.className='set-act'; b.textContent='📋 Senaryo planı (öğrenme çıktısı · soru · puan)'; b.onclick=senOpen; d.parentNode.insertBefore(b,d.nextSibling); }
+  TMPL_FIELDS.push('f-ptab','f-senplan');
+  try{ const t=JSON.parse(localStorage.getItem(TMPL_KEY)||'{}'); if('f-ptab' in t) $('f-ptab').checked=!!t['f-ptab']; if(t['f-senplan']) $('f-senplan').value=t['f-senplan']; }catch(_){}
+  const c0=cfgNow; cfgNow=function(){ const c=c0.apply(this,arguments); try{ c.ptab=!!($('f-ptab')&&$('f-ptab').checked); c.senplan=senGet(); }catch(_){} return c; };
+  const a0=applyTestRecord; applyTestRecord=function(t){ const r=a0.apply(this,arguments); try{ const c=(t&&t.cfg)||{}; if($('f-ptab')) $('f-ptab').checked=!!c.ptab; if($('f-senplan')) $('f-senplan').value=JSON.stringify(c.senplan||[]); }catch(_){} return r; };
+  if(typeof presetApply==='function'){ const p0=presetApply; presetApply=function(p){ try{ if(p && p.v && !('f-ptab' in p.v) && $('f-ptab')) $('f-ptab').checked=false; }catch(_){} return p0.apply(this,arguments); }; }
+  // başlık yüksekliği: puan tablosu payı
+  const hh0=headerH;
+  headerH=function(cfg){ const h=hh0.apply(this,arguments); try{ if(cfg && cfg.yazili && cfg.ptab) return h+ptabH(cfg,(typeof BOOKS!=='undefined'&&BOOKS[currentBookIdx])||null); }catch(_){} return h; };
+  // önizleme
+  const dp0=drawPages;
+  drawPages=function(){ const r=dp0.apply(this,arguments);
+    try{ if(CFG && CFG.yazili && CFG.ptab){ const pg=document.querySelector('#pages .pg:not(.pg-cover)'); if(pg){ const mL=CFG.mLeft||12, mR=CFG.mRight||12, mT=CFG.mTop||12, W=PAGE.w-mL-mR, book=BOOKS[currentBookIdx]||{list:qs};
+      const H=ptabH(CFG,book)-PTAB_GAP, y=mT+hh0(CFG)+0.6; const d=document.createElement('div'); d.className='ab ptab';
+      d.style.cssText='left:'+(mL/PAGE.w*100)+'%;top:'+(y/PAGE.h*100)+'%;width:'+(W/PAGE.w*100)+'%;height:'+(H/PAGE.h*100)+'%'; d.innerHTML=ptabSvg(CFG,book,W); pg.appendChild(d); } } }catch(e){ console.warn(e); }
+    return r; };
+  // PDF
+  const db0=drawBook;
+  drawBook=function(doc,book,first){ const n0=doc.internal.getNumberOfPages(); const r=db0.apply(this,arguments);
+    try{ if(CFG && CFG.yazili && CFG.ptab){ const p=first?n0:n0+1, cur=doc.internal.getNumberOfPages(); doc.setPage(p); const mL=CFG.mLeft||12, mR=CFG.mRight||12, mT=CFG.mTop||12;
+      ptabPdf(doc,CFG,book,mL,mT+hh0(CFG)+0.6,PAGE.w-mL-mR); doc.setPage(cur); } }catch(e){ console.warn(e); }
+    return r; };
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_senStart); else _senStart();
+/* ═════════ DENEME / KİTAPÇIK BİRLEŞTİR — kayıtlı testleri tek kitapçıkta: her ders kendi anteniyle bölüm olur ═════════ */
+let FAS={sel:[],num:'bolum',key:1,optic:0,cover:1};
+async function fasOpen(){
+  let tests=[]; try{ tests=await DB.all('tests'); }catch(_){}
+  tests=tests.filter(t=>t && Array.isArray(t.qs) && t.qs.length).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  if(!tests.length) return toast('Önce birkaç testi Kaydet ile kitaplığa kaydet',true);
+  FAS.tests=tests; FAS.sel=FAS.sel.filter(id=>tests.some(t=>t.id===id));
+  document.querySelectorAll('.om-ov').forEach(x=>x.remove());
+  const ov=document.createElement('div'); ov.className='om-ov'; ov.id='fas-ov'; document.body.appendChild(ov);
+  const draw=()=>{ const T=FAS.tests, S=FAS.sel.map(id=>T.find(t=>t.id===id)).filter(Boolean), nq=S.reduce((a,t)=>a+t.qs.filter(q=>q && !_noQ(q)).length,0);
+    ov.innerHTML='<div class="om-box"><div class="om-h"><b>📚 Deneme · kitapçık birleştir</b><button type="button" class="om-x" aria-label="Kapat">✕</button></div>'+
+      '<p class="om-p">Kayıtlı testlerini seç; her biri kendi anteniyle bir bölüm olur (Türkçe, Matematik, Fen…). Kapakta ders-soru tablosu, sonda bölüm bölüm cevap anahtarı olur.</p>'+
+      '<div class="om-sec">Bölümler ('+S.length+') · '+nq+' soru</div><div class="fas-sel">'+(S.length?S.map((t,i)=>'<div class="fas-r on"><b>'+(i+1)+'</b><span>'+esc(t.name)+'<small>'+t.qs.filter(q=>q&&!_noQ(q)).length+' soru · '+esc((t.cfg&&t.cfg.lesson)||t.lesson||'')+'</small></span><button type="button" data-up="'+i+'" aria-label="Yukarı">↑</button><button type="button" data-dn="'+i+'" aria-label="Aşağı">↓</button><button type="button" data-rm="'+t.id+'" aria-label="Çıkar">✕</button></div>').join(''):'<p class="om-p">Aşağıdan test seç.</p>')+'</div>'+
+      '<div class="om-sec">Kitaplıktaki testler</div><div class="fas-all">'+T.filter(t=>!FAS.sel.includes(t.id)).map(t=>'<button type="button" class="fas-r" data-add="'+t.id+'"><span>'+esc(t.name)+'<small>'+t.qs.filter(q=>q&&!_noQ(q)).length+' soru · '+esc(t.date||'')+'</small></span><i>＋</i></button>').join('')+'</div>'+
+      '<div class="om-sec">Ayarlar</div>'+
+      '<div class="om-seg2"><span>Numaralar</span><button type="button" data-num="bolum" class="'+(FAS.num==='bolum'?'on':'')+'">Her bölüm 1\'den</button><button type="button" data-num="kesintisiz" class="'+(FAS.num!=='bolum'?'on':'')+'">Kesintisiz</button></div>'+
+      '<label class="om-tg"><input type="checkbox" data-o="cover"'+(FAS.cover?' checked':'')+'/><span>Kapak sayfası<small>Düzen\'deki kapak tasarımıyla; ders-soru tablosu bölümlerden dolar</small></span></label>'+
+      '<label class="om-tg"><input type="checkbox" data-o="key"'+(FAS.key?' checked':'')+'/><span>Sonda cevap anahtarı<small>Bölüm bölüm, yatay dizilim</small></span></label>'+
+      '<label class="om-tg"><input type="checkbox" data-o="optic"'+(FAS.optic?' checked':'')+'/><span>Her bölüme optik form</span></label>'+
+      '<div class="om-bt"><button type="button" class="om-cancel">Kapat</button><button type="button" class="om-save"'+(S.length?'':' disabled')+'>PDF oluştur</button></div></div>'; };
+  draw(); requestAnimationFrame(()=>ov.classList.add('on'));
+  ov.addEventListener('click',async e=>{ const t=e.target;
+    if(t===ov || t.closest('.om-x') || t.closest('.om-cancel')){ ov.remove(); return; }
+    const a=t.closest('[data-add]'); if(a){ FAS.sel.push(a.dataset.add); draw(); return; }
+    const r=t.closest('[data-rm]'); if(r){ FAS.sel=FAS.sel.filter(x=>x!==r.dataset.rm); draw(); return; }
+    const u=t.closest('[data-up]'); if(u){ const i=+u.dataset.up; if(i>0){ [FAS.sel[i-1],FAS.sel[i]]=[FAS.sel[i],FAS.sel[i-1]]; draw(); } return; }
+    const d=t.closest('[data-dn]'); if(d){ const i=+d.dataset.dn; if(i<FAS.sel.length-1){ [FAS.sel[i+1],FAS.sel[i]]=[FAS.sel[i],FAS.sel[i+1]]; draw(); } return; }
+    const n=t.closest('[data-num]'); if(n){ FAS.num=n.dataset.num; draw(); return; }
+    if(t.closest('.om-save')){ const b=t.closest('.om-save'); b.disabled=true; b.textContent='Hazırlanıyor…'; try{ await fasBuild(); }catch(er){ toast('Oluşturulamadı: '+er.message,true); } b.disabled=false; b.textContent='PDF oluştur'; } });
+  ov.addEventListener('change',e=>{ const c=e.target.closest('[data-o]'); if(c) FAS[c.dataset.o]=c.checked?1:0; });
+}
+async function fasBuild(){
+  if(!pdfReady||!window.jspdf) throw new Error('PDF motoru hazır değil');
+  try{ await vkFontReady(); }catch(_){}
+  const S=FAS.sel.map(id=>FAS.tests.find(t=>t.id===id)).filter(Boolean); if(!S.length) return;
+  // mevcut durumu sakla
+  const snap={qs:qs.slice(),edit:editingTest,CFG,HDR,BOOKS,PAGES,cb:currentBookIdx,f:{}};
+  TMPL_FIELDS.concat(['f-info']).forEach(id=>{ const e=$(id); if(e) snap.f[id]=e.type==='checkbox'?e.checked:e.value; });
+  const cfg0=cfgNow();
+  const doc=newPdfDoc({unit:'mm',format:'a4',orientation:'portrait',compress:true});
+  const keys=[]; let first=true, off=0;
+  try{
+    // kapak: bölümlerden ders tablosu
+    if(FAS.cover){ const all=[]; const secs=S.map(t=>{ const Q=t.qs.filter(q=>q && !_noQ(q)); all.push(...Q); return {name:(t.cfg&&t.cfg.lesson)||t.name,n:Q.length,time:''}; });
+      const cv=Object.assign({},COV_DEF,cfg0.cov||{}); if(!cv.st || cv.st==='egimli') cv.st='deneme'; if(!cv.lbl) cv.lbl='DENEME SINAVI'; if(!cv.ttl) cv.ttl=secs.map(x=>x.name).join(' · '); cv.e=Object.assign({},COV_DEF.e,cv.e||{},{tab:1});
+      const cc=Object.assign({},cfg0,{sections:secs,cov:cv,coverTime:cfg0.coverTime||''}); setOrient(cc); CFG=cc;
+      try{ doc.addImage(coverImage(cc,{list:all,letter:''}),'JPEG',0,0,PAGE.w,PAGE.h); first=false; }catch(_){} }
+    for(const t of S){
+      applyTestRecord(t);
+      const cfg=cfgNow(); Object.assign(cfg,{cover:false,optic:false,key:false,ocTable:false,book:1,stuOn:false}); setOrient(cfg); CFG=cfg;
+      await reflowText(cfg); HDR=headerImage(cfg);
+      const list=qs.slice(), pages=layout(list,cfg);
+      if(FAS.num!=='bolum' && off){ pages.forEach(p=>(p.items||[]).forEach(it=>{ if(it.num>0) it.num+=off; })); }
+      const book={letter:'',list,pages,omrCode:1}; BOOKS=[book]; PAGES=pages; currentBookIdx=0;
+      drawBook(doc,book,first); first=false;
+      if(FAS.optic){ try{ drawOptic(doc,book); }catch(_){} }
+      const Q=list.filter(q=>q && !_noQ(q)); keys.push({name:cfg.lesson||t.name,start:FAS.num==='bolum'?1:off+1,a:Q.map(q=>String(q.ans||'—').trim())}); off+=Q.length;
+    }
+    if(FAS.key) _fasKey(doc,keys,cfg0);
+  } finally {
+    // geri yükle
+    qs.length=0; snap.qs.forEach(q=>qs.push(q)); editingTest=snap.edit;
+    Object.entries(snap.f).forEach(([id,v])=>{ const e=$(id); if(!e) return; if(e.type==='checkbox') e.checked=!!v; else { if(id==='f-template'){ try{ fillTemplateSelect(v); }catch(_){} } e.value=v; } });
+    CFG=snap.CFG; HDR=snap.HDR; BOOKS=snap.BOOKS; PAGES=snap.PAGES; currentBookIdx=snap.cb; if(CFG) setOrient(CFG);
+    try{ drawTray(); }catch(_){} try{ drawRows(); }catch(_){}
+  }
+  window.__fasDoc=doc;
+  const nm=((cfg0.kind||'deneme')+'-'+S.length+'-bolum').replace(/[^\wğüşıöçĞÜŞİÖÇ\-]+/g,'_')+'.pdf';
+  await _omxShareBlob(doc.output('blob'),nm,'Deneme kitapçığı');
+}
+function _fasKey(doc,keys,cfg){
+  doc.addPage('a4','portrait'); const th=_thm(cfg), M=14, W=210-2*M; let y=M+6;
+  doc.setFont('helvetica','bold'); doc.setFontSize(15); doc.setTextColor(th.d[0],th.d[1],th.d[2]); doc.text('CEVAP ANAHTARI',M,y);
+  doc.setDrawColor(th.a[0],th.a[1],th.a[2]); doc.setLineWidth(0.7); doc.line(M,y+3,M+W,y+3); y+=13;
+  const cols=10, cw=W/cols;
+  keys.forEach(k=>{ const rows=Math.ceil(k.a.length/cols); if(y+8+rows*9>285){ doc.addPage('a4','portrait'); y=M+6; }
+    doc.setFillColor(th.d[0],th.d[1],th.d[2]); doc.roundedRect(M,y-5,W,7.5,1.5,1.5,'F'); doc.setTextColor(255); doc.setFontSize(10.5); doc.setFont('helvetica','bold'); doc.text(String(k.name).toLocaleUpperCase('tr-TR')+'  ·  '+k.a.length+' soru',M+3,y); y+=8;
+    k.a.forEach((a,i)=>{ const r=Math.floor(i/cols), c=i%cols, x=M+c*cw, yy=y+r*9+5; doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(110); doc.text((k.start+i)+'.',x+2,yy); doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.setTextColor(th.d[0],th.d[1],th.d[2]); doc.text(a,x+11,yy); });
+    y+=rows*9+8; });
+}
+/* ═════════ VİDEO DERS SAHNELERİ — YouTube (16:9), Reels/Shorts (9:16) ve kare sahneler: markalı başlık + soru + çözüm alanı ═════════ */
+const VDS_F={yatay:[1920,1080],dikey:[1080,1920],kare:[1080,1080]};
+let VDS={f:'yatay',sol:'kareli',title:'',cover:1,i:0};
+function _vdsList(){ const src=(BOOKS[currentBookIdx]&&BOOKS[currentBookIdx].list)||qs; return src.filter(q=>q && !_noQ(q) && q.img); }
+function vdsScene(k){
+  const cfg=CFG||cfgNow(), th=_thm(cfg), [W,H]=VDS_F[VDS.f], c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+  const F='"Plus Jakarta Sans",TMSansW,"DejaVu Sans",Arial,sans-serif', rgb=a=>'rgb('+a.join(',')+')', L=_vdsList();
+  const title=VDS.title||[cfg.lesson,cfg.topic].filter(Boolean).join(' · ')||'Soru çözümü', tch=cfg.teacher||'';
+  g.fillStyle='#F4F6F3'; g.fillRect(0,0,W,H);
+  const bar=Math.round(H*(VDS.f==='dikey'?0.075:0.1));
+  const gr=g.createLinearGradient(0,0,W,0); gr.addColorStop(0,rgb(th.d)); gr.addColorStop(1,rgb(th.m)); g.fillStyle=gr; g.fillRect(0,0,W,bar); g.fillStyle=rgb(th.a); g.fillRect(0,bar,W,Math.round(bar*0.07));
+  let lx=Math.round(bar*0.35);
+  if(cfg.logo && window._logoImg){ const s=bar*0.66; g.fillStyle='#fff'; g.beginPath(); g.roundRect?g.roundRect(lx,(bar-s)/2,s,s,s*0.2):g.rect(lx,(bar-s)/2,s,s); g.fill(); try{ g.drawImage(window._logoImg,lx+s*0.08,(bar-s)/2+s*0.08,s*0.84,s*0.84); }catch(_){} lx+=s+bar*0.25; }
+  g.fillStyle='#fff'; g.textBaseline='middle'; let fs=Math.round(bar*0.36); g.font='800 '+fs+'px '+F; const maxT=W-lx-bar*0.35-(tch?g.measureText(tch).width+bar*0.6:0); while(g.measureText(title).width>maxT && fs>14){ fs-=2; g.font='800 '+fs+'px '+F; } g.fillText(title,lx,bar/2);
+  if(tch){ g.font='600 '+Math.round(bar*0.26)+'px '+F; g.textAlign='right'; g.fillStyle='rgba(255,255,255,.88)'; g.fillText(tch,W-bar*0.35,bar/2); g.textAlign='left'; }
+  const pad=Math.round(W*0.03), top=bar+Math.round(bar*0.07)+pad;
+  if(k<0){ // kapak sahnesi
+    g.fillStyle=rgb(th.d); g.textAlign='center'; let s=Math.round(Math.min(W,H)*0.09); g.font='800 '+s+'px '+F; while(g.measureText(title).width>W*0.86 && s>20){ s-=3; g.font='800 '+s+'px '+F; } g.fillText(title,W/2,H*0.46);
+    g.fillStyle=rgb(th.a); g.fillRect(W/2-W*0.08,H*0.46+s*0.75,W*0.16,Math.max(6,s*0.09));
+    g.fillStyle='#4B5563'; g.font='600 '+Math.round(s*0.42)+'px '+F; g.fillText([L.length+' soru',tch].filter(Boolean).join(' · '),W/2,H*0.46+s*1.5); g.textAlign='left'; return c; }
+  const q=L[k]; if(!q) return c;
+  const side=VDS.f==='yatay' && VDS.sol!=='yok', qx=pad, qw=side?Math.round(W*0.56):W-2*pad, qhMax=VDS.f==='yatay'?H-top-pad:(VDS.sol==='yok'?H-top-pad:Math.round((H-top-pad)*0.5));
+  // soru kartı
+  const im=_vdsImg(q.img); let iw=qw-pad*0.8, ih=iw*q.h/q.w; if(ih>qhMax-pad*0.8){ ih=qhMax-pad*0.8; iw=ih*q.w/q.h; }
+  const nb=Math.round(bar*0.62), bh=Math.round(nb*0.8), ctop=top+bh+Math.round(pad*0.35);
+  if(ih>qhMax-pad*0.8-bh){ ih=qhMax-pad*0.8-bh-pad*0.35; iw=ih*q.w/q.h; }
+  const cardH=ih+pad*0.8; g.fillStyle='#fff'; g.save(); g.shadowColor='rgba(0,0,0,.12)'; g.shadowBlur=24; g.beginPath(); g.roundRect?g.roundRect(qx,ctop,qw,cardH,22):g.rect(qx,ctop,qw,cardH); g.fill(); g.restore();
+  if(im && im.complete && im.naturalWidth) g.drawImage(im,qx+(qw-iw)/2,ctop+pad*0.4,iw,ih);
+  // numara rozeti
+  g.fillStyle=rgb(th.m); g.beginPath(); g.roundRect?g.roundRect(qx,top,nb*2,bh,nb*0.2):g.rect(qx,top,nb*2,bh); g.fill(); g.fillStyle='#fff'; g.font='800 '+Math.round(nb*0.46)+'px '+F; g.textAlign='center'; g.fillText((k+1)+'. soru',qx+nb,top+bh/2); g.textAlign='left';
+  // çözüm alanı
+  if(VDS.sol!=='yok'){ let sx,sy,sw,sh; if(side){ sx=qx+qw+pad; sy=top; sw=W-sx-pad; sh=H-top-pad; } else { sx=pad; sy=ctop+cardH+pad; sw=W-2*pad; sh=H-sy-pad; }
+    if(sh>40){ g.fillStyle='#fff'; g.beginPath(); g.roundRect?g.roundRect(sx,sy,sw,sh,22):g.rect(sx,sy,sw,sh); g.fill(); g.save(); g.beginPath(); g.roundRect?g.roundRect(sx,sy,sw,sh,22):g.rect(sx,sy,sw,sh); g.clip();
+      const step=Math.round(Math.min(W,H)*0.035); g.strokeStyle='#E2E8E4'; g.lineWidth=1.5; g.beginPath();
+      if(VDS.sol==='kareli'){ for(let x=sx+step;x<sx+sw;x+=step){ g.moveTo(x,sy); g.lineTo(x,sy+sh); } for(let y=sy+step;y<sy+sh;y+=step){ g.moveTo(sx,y); g.lineTo(sx+sw,y); } }
+      else if(VDS.sol==='cizgili'){ for(let y=sy+step*1.5;y<sy+sh;y+=step*1.5){ g.moveTo(sx+step,y); g.lineTo(sx+sw-step,y); } }
+      g.stroke(); g.restore(); g.strokeStyle=rgb(th.a); g.lineWidth=3; g.beginPath(); g.roundRect?g.roundRect(sx,sy,sw,sh,22):g.rect(sx,sy,sw,sh); g.stroke();
+      g.fillStyle=rgb(th.d); g.font='800 '+Math.round(bar*0.3)+'px '+F; g.fillText('Çözüm',sx+pad*0.6,sy+pad*0.75); } }
+  return c;
+}
+const _vdsIC={}; function _vdsImg(u){ if(_vdsIC[u]) return _vdsIC[u]; const im=new Image(); im.src=u; _vdsIC[u]=im; return im; }
+async function _vdsReady(){ await Promise.all(_vdsList().map(q=>new Promise(r=>{ const im=_vdsImg(q.img); if(im.complete) r(); else { im.onload=r; im.onerror=r; } }))); }
+async function vdsOpen(){
+  if(!_vdsList().length) return toast('Önce teste soru ekle',true);
+  await _vdsReady();
+  document.querySelectorAll('.cov-ov').forEach(x=>x.remove());
+  const ov=document.createElement('div'); ov.className='cov-ov'; ov.id='vds-ov';
+  ov.innerHTML='<div class="cov-top"><b>🎬 Video ders sahneleri</b><button type="button" class="cov-x" data-v="x" aria-label="Kapat">✕</button></div>'+
+    '<div class="cov-tabs">'+[['yatay','YouTube 16:9'],['dikey','Reels · Shorts 9:16'],['kare','Kare']].map(f=>'<button type="button" data-f="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>'+
+    '<div class="cov-stage"><button type="button" class="cov-ar" data-v="prev" aria-label="Önceki">‹</button><div class="cov-pg"><img id="vds-img" alt="Sahne"/></div><button type="button" class="cov-ar" data-v="next" aria-label="Sonraki">›</button></div>'+
+    '<div class="cov-name" id="vds-name"></div>'+
+    '<div class="cov-form"><div class="cov-sec">Çözüm alanı</div><div class="cov-seg">'+[['kareli','Kareli'],['cizgili','Çizgili'],['bos','Boş'],['yok','Yok']].map(s=>'<button type="button" data-s="'+s[0]+'">'+s[1]+'</button>').join('')+'</div>'+
+      '<label class="cov-f w"><span>Başlık</span><input id="vds-t" placeholder="boşsa ders · konu" value="'+esc(VDS.title)+'"/></label>'+
+      '<label class="cov-c"><input type="checkbox" id="vds-cv"'+(VDS.cover?' checked':'')+'/> Başta kapak sahnesi</label>'+
+      '<p class="cov-hint">Her soru bir sahne olur. PDF\'i iPad\'de GoodNotes, Notability ya da ekran kaydıyla anlatırken açarsın; logo ve renkler Düzen ayarlarından gelir.</p></div>'+
+    '<div class="cov-bot"><button type="button" class="cov-cancel" data-v="png">Görselleri paylaş</button><button type="button" class="cov-ok" data-v="pdf">PDF oluştur</button></div>';
+  document.body.appendChild(ov); requestAnimationFrame(()=>ov.classList.add('on'));
+  const total=()=>_vdsList().length+(VDS.cover?1:0);
+  const show=()=>{ VDS.i=Math.max(0,Math.min(total()-1,VDS.i)); const k=VDS.cover?VDS.i-1:VDS.i; $('vds-img').src=vdsScene(k).toDataURL('image/jpeg',0.8); $('vds-name').textContent=(VDS.i+1)+' / '+total()+(k<0?' · kapak':' · '+(k+1)+'. soru');
+    ov.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===VDS.f)); ov.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===VDS.sol)); };
+  show();
+  ov.addEventListener('click',async e=>{ const b=e.target.closest('[data-v],[data-f],[data-s]'); if(!b) return;
+    if(b.dataset.f){ VDS.f=b.dataset.f; return show(); } if(b.dataset.s){ VDS.sol=b.dataset.s; return show(); }
+    const k=b.dataset.v; if(k==='x'){ ov.remove(); return; } if(k==='prev'){ VDS.i--; return show(); } if(k==='next'){ VDS.i++; return show(); }
+    if(k==='pdf') return vdsPdf(); if(k==='png') return vdsPng(); });
+  ov.addEventListener('input',e=>{ if(e.target.id==='vds-t'){ VDS.title=e.target.value; show(); } });
+  ov.addEventListener('change',e=>{ if(e.target.id==='vds-cv'){ VDS.cover=e.target.checked?1:0; show(); } });
+}
+async function vdsPdf(){
+  if(!pdfReady||!window.jspdf) return toast('PDF motoru hazır değil',true);
+  const [W,H]=VDS_F[VDS.f], mmW=VDS.f==='dikey'?150:(VDS.f==='kare'?200:300), mmH=mmW*H/W;
+  const doc=new window.jspdf.jsPDF({unit:'mm',format:[mmW,mmH],orientation:W>H?'landscape':'portrait',compress:true});
+  const ks=(VDS.cover?[-1]:[]).concat(_vdsList().map((_,i)=>i));
+  ks.forEach((k,i)=>{ if(i) doc.addPage([mmW,mmH],W>H?'landscape':'portrait'); doc.addImage(vdsScene(k).toDataURL('image/jpeg',0.88),'JPEG',0,0,mmW,mmH); });
+  window.__vdsDoc=doc;
+  await _omxShareBlob(doc.output('blob'),'video-ders-sahneleri.pdf','Video ders sahneleri');
+}
+async function vdsPng(){
+  const ks=(VDS.cover?[-1]:[]).concat(_vdsList().map((_,i)=>i)); const files=[];
+  for(const k of ks){ const b=await new Promise(r=>vdsScene(k).toBlob(r,'image/png')); files.push(new File([b],'sahne-'+(k<0?'kapak':(k+1))+'.png',{type:'image/png'})); }
+  try{ if(navigator.canShare && navigator.canShare({files})){ await navigator.share({files,title:'Video ders sahneleri'}); return; } }catch(e){ if(e && e.name==='AbortError') return; }
+  for(const f of files){ await _omxShareBlob(f,f.name,'Sahne'); }
+}
+function _vdsStart(){
+  if(typeof classMenu==='function'){ const cm0=classMenu; classMenu=function(){ const r=cm0.apply(this,arguments);
+    try{ const ov=document.querySelector('.rd-act-ov'), act=ov&&ov.querySelector('.rd-act'); if(act && !act.querySelector('.vds-row')){ const d=document.createElement('div'); d.innerHTML=rdRowHTML('test','🎬 Video ders sahneleri','YouTube 16:9 · Reels 9:16 · kare · soru + çözüm alanı','class="vds-row"'); const row=d.firstChild; row.onclick=()=>{ ov.remove(); vdsOpen(); }; act.insertBefore(row,act.querySelector('.rd-cancel')); } }catch(_){}
+    return r; };
+    const sh=$('b-show'); if(sh) sh.onclick=classMenu; }
+  // Kitaplık / ana ekran: deneme birleştir
+  try{ const tools=document.querySelector('#rd-home .rdh-tools'); if(tools && !tools.querySelector('[data-a="fas"]')){ const t=document.createElement('div'); t.innerHTML=rdRowHTML('lib','Deneme · kitapçık birleştir','Kayıtlı testleri tek kitapçıkta','data-a="fas"',''); const r=t.firstChild; r.onclick=e=>{ e.stopPropagation(); fasOpen(); }; tools.appendChild(r); } }catch(_){}
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_vdsStart); else _vdsStart();
 /* ═════ Kılavuz: yeni özellikler ═════ */
 function _g8Start(){
   if(typeof GUIDE==='undefined') return;
@@ -20502,6 +21160,19 @@ function _g8Start(){
     {t:'✍️ Elle gir: optik form yoksa öğrencinin cevaplarını harf harf yazarak ya da dokunarak girersin; puan hemen hesaplanır.', s:'Elle gir: optik form yoksa öğrencinin cevaplarını elle girersin.'},
     {t:'📱 Dijital optik: bağlantıyı paylaş ya da karekodu tahtada göster. Öğrenci telefonda adını yazıp işaretler, “Öğretmenime gönder” ile sonuç WhatsApp\'tan sana gelir. Gelen mesajları kopyalayıp Gelen sonuçlar kutusuna yapıştır; sonuçlar optik sonuçlarına, karneye ve hata defterine girer. İstersen öğrenci gönderince puanını görür.',
      s:'Dijital optik: öğrenciler bağlantıyı ya da karekodu açıp cevaplarını telefonda işaretler, sonuç WhatsApp\'tan sana gelir. Gelen mesajları yapıştırınca sonuçlar optik sonuçlarına eklenir.'}]);
+  add('genel',[{t:'Ana ekrandaki Araçlar başlığında Sınıflarım, Analiz ve raporlar, Özel ders, Grafik · şekil ve Deneme · kitapçık birleştir de var.',s:'Ana ekrandaki araçlar bölümünde sınıflarım, analiz ve raporlar, özel ders, grafik şekil ve deneme kitapçık birleştir de var.'}]);
+  add('ekle',['Panodan yapıştır: başka bir uygulamada (Z-kitap, yayınevi sitesi, PDF) ekran görüntüsü alıp kopyalarsan Test hazırla → Panodan yapıştır ile açılır, sorunun etrafına kutu çizersin. Bilgisayarda Ekrandan al ile açık bir pencereden görüntü alınır.',
+    'Test dosyası aç (.tmt): meslektaşının paylaştığı testamed testini açar; kitaplığına eklenir ve düzenlemeye hazır gelir.']);
+  add('sorular',[{t:'🤖 Çözüm: sorunun ⋯ menüsünde yapay zekâyla çözüm alırsın (anahtar girdiysen doğrudan, girmediysen soru ve istem ChatGPT, Gemini ya da Claude uygulamasına gider) ya da ✍️ Elle çiz ile kareli alana kendi çözümünü yazarsın. Paylaş → Çözümlü cevap anahtarı hepsini tek PDF yapar.',
+    s:'Çözüm: sorunun üç nokta menüsünden yapay zekâyla çözüm alır ya da elle çizersin. Paylaş menüsündeki çözümlü cevap anahtarı hepsini tek PDF yapar.'}]);
+  add('kitapcik',[{t:'📋 Senaryolu yazılı: Yazılı sınav modunda Puan tablosu kutusu ilk sayfanın üstüne Soru No · Puan Değeri · Alınan Puan tablosunu koyar. Senaryo planı penceresine MEB senaryosundaki öğrenme çıktılarını, soru sayılarını ve puanları yazar, soruları çıktılara bağlarsın; eksik ve tamam olanları görürsün.',
+    s:'Senaryolu yazılı: yazılı modunda puan tablosu ilk sayfanın üstüne gelir. Senaryo planında öğrenme çıktılarını, soru sayılarını ve puanları takip edersin.'},
+    {t:'📚 Deneme · kitapçık birleştir: kayıtlı testlerini seç (Türkçe, Matematik, Fen…); her biri kendi anteniyle bölüm olur. Kapakta ders-soru tablosu, sonda bölüm bölüm yatay cevap anahtarı, istersen her bölüme optik form. Numaralar her bölümde 1\'den ya da kesintisiz.',
+     s:'Deneme kitapçık birleştir: kayıtlı testleri tek kitapçıkta birleştirir; her test bir bölüm olur, kapakta ders tablosu, sonda cevap anahtarı yer alır.'}]);
+  add('onizleme',[{t:'🎬 Video ders sahneleri: Sunum menüsünden; her soru YouTube (16:9), Reels/Shorts (9:16) ya da kare bir sahne olur: markalı başlık, büyük soru ve kareli/çizgili çözüm alanı. PDF\'i tablette açıp anlatırken kaydedersin.',
+    s:'Video ders sahneleri: her soruyu YouTube, Reels ya da kare boyutunda, başlıklı ve çözüm alanlı bir sahneye çevirir.'}]);
+  add('optik',[{t:'📊 Analiz ve raporlar: bütün sınavların sonuçlarını sınıfa göre birleştirir; ortalama başarı, öğretmen için öneriler, öğrenme çıktısı analizi, öğrenci sıralaması, öğrenci gelişim raporu (resim) ve sınıf raporu (PDF). 👥 Sınıflarım\'daki listeyle süzülür.',
+    s:'Analiz ve raporlar: bütün sınavların sonuçlarını sınıfa göre birleştirir; öneriler, öğrenme çıktısı analizi, öğrenci sıralaması ve öğrenci raporları verir.'}]);
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_g8Start); else _g8Start();
 
