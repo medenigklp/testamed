@@ -2567,6 +2567,8 @@ body.dop-on>*:not(.dop-st):not(#toast){display:none!important}
 .fas-r i{font:800 18px var(--body);font-style:normal;color:var(--or)}
 .om-save:disabled{opacity:.5}
 @media (max-width:420px){.rp-row{grid-template-columns:24px 20px 1fr 44px 64px 52px;font-size:12px}.rp-row span:nth-child(4){display:none}}
+/* .f içindeki onay kutuları metin kutusu gibi çiziliyordu (işaret görünmüyordu): yerel görünüm geri gelir */
+.f .chk input[type=checkbox]{-webkit-appearance:auto;appearance:auto;width:21px;height:21px;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;flex:0 0 auto;margin:0;accent-color:var(--or)}
 </style>
 <base target="_blank">
 </head>
@@ -7531,7 +7533,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.11.30.3';
+const APP_VERSION='2026.11.30.4';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
