@@ -5339,7 +5339,30 @@ function spread(){
 }
 let _pvT=null;
 /* ── Antet şablonu listesi: çekirdek set önde, gerisi "tümünü göster" ile ── */
+/* kaldırılan antet şablonları → en yakın yeni şablon (eski testler ve ayarlar için) */
+const TPL_FIX={'serit':'yn-hap','blokcapraz':'yn-bento','firca':'yn-defter','ciftton':'yn-bento','chevron':'yn-kemer','halka':'yn-muhur','petek-serit':'yn-iskelet','hedef':'yn-muhur','kose-kurdele':'yn-lejant','spiral':'yn-defter','yildiz':'yn-defter','bulut':'yn-mesh','mozaik':'yn-yarimton','noktali':'yn-yarimton','kurdele':'yn-lejant','bant':'yn-defter','orbital':'yn-ikon','ofis-sekme':'yn-hap','ofis-atac':'yn-bilet','ofis-kareli':'yn-grafik','ofis-etiket':'yn-bilet','ts-polygon':'yn-yarimton','kurumsal':'yn-akademik','studio':'yn-panel','dalga-cift':'yn-mesh','dalga-alt':'yn-mesh','dalga-yumusak':'yn-mesh','capraz-dalga':'yn-mesh','alt-dalga':'yn-mesh','kose-kivrim':'yn-mesh','wave':'yn-mesh','molecule':'yn-iskelet','hexagon':'yn-iskelet','blueprint':'yn-grafik','editorial':'yn-numara','sidebar':'yn-sirt','diagonal':'yn-hap','badge':'yn-muhur','erlen':'yn-ikon','kristal':'yn-iskelet','corner':'yn-cizgi','kapsul':'yn-ikon','bulten':'yn-akademik','monogram':'yn-numara','kutu3':'yn-bento'};
+function tplFix(v){ return (v && TPL_FIX[v]) || v; }
 const TPL_LIST=[
+  {v:'yn-bento', g:'★ Yeni · Modern', t:'Bento — Kart Izgarası', core:1},
+  {v:'yn-bilet', g:'★ Yeni · Modern', t:'Sınav Bileti — Biniş Kartı', core:1},
+  {v:'yn-panel', g:'★ Yeni · Modern', t:'Gösterge Paneli — Bilgi Kutucukları', core:1},
+  {v:'yn-hap', g:'★ Yeni · Modern', t:'Hap Etiketler — Modern Arayüz', core:1},
+  {v:'yn-mesh', g:'★ Yeni · Modern', t:'Renk Paneli — Yumuşak Geçiş', core:1},
+  {v:'yn-yarimton', g:'★ Yeni · Modern', t:'Yarım Ton — Nokta Geçişi', core:1},
+  {v:'yn-brutal', g:'★ Yeni · Modern', t:'Neo-Brütal — Kalın Çizgi, Sert Gölge', core:1},
+  {v:'yn-kemer', g:'★ Yeni · Modern', t:'Retro Kemer — Gökkuşağı Yayları', core:1},
+  {v:'yn-lux', g:'★ Yeni · Zarif & Resmî', t:'Zarif — İnce Çizgi ve Süs', core:1},
+  {v:'yn-akademik', g:'★ Yeni · Zarif & Resmî', t:'Akademik — Resmî Başlık + Bilgi Satırı', core:1},
+  {v:'yn-muhur', g:'★ Yeni · Zarif & Resmî', t:'Mühür — Dairesel Yazı', core:1},
+  {v:'yn-lejant', g:'★ Yeni · Zarif & Resmî', t:'Kesik Köşe — Etiketli Çerçeve', core:1},
+  {v:'yn-ayna', g:'★ Yeni · Zarif & Resmî', t:'Ayna — Orta Çizgiyle Simetrik', core:1},
+  {v:'yn-numara', g:'★ Yeni · Zarif & Resmî', t:'Dev Rakam — Sınav Numarası', core:1},
+  {v:'yn-cizgi', g:'★ Yeni · Zarif & Resmî', t:'Tek Çizgi — Çok Sade, Az Yer', core:1},
+  {v:'yn-sirt', g:'★ Yeni · Zarif & Resmî', t:'Kitap Sırtı — Dikey Ders Etiketi', core:1},
+  {v:'yn-ikon', g:'★ Yeni · Bilim & Defter', t:'Ders Simgesi — Derse Göre İkon', core:1},
+  {v:'yn-grafik', g:'★ Yeni · Bilim & Defter', t:'Grafik Kâğıdı — Derse Göre Eğri', core:1},
+  {v:'yn-iskelet', g:'★ Yeni · Bilim & Defter', t:'İskelet Formül — Aspirin ve Kafein', core:1},
+  {v:'yn-defter', g:'★ Yeni · Bilim & Defter', t:'Nokta Defter — Fosforlu Kalem', core:1},
   {v:'sk-guilos', g:'✦ Seçkin Seri', t:'Guilloş — Banknot Güvenlik Deseni', core:1},
   {v:'sk-defne', g:'✦ Seçkin Seri', t:'Defne Çelengi — Diploma Zarafeti', core:1},
   {v:'sk-deco', g:'✦ Seçkin Seri', t:'Art Deco — Altın Işınlar', core:1},
@@ -5359,81 +5382,36 @@ const TPL_LIST=[
   {v:'sk-formul', g:'✦ Seçkin Seri', t:'Formül Dokusu — Kimya Defteri', core:1},
   {v:'sk-molekul', g:'✦ Seçkin Seri', t:'3B Molekül — Parlak Küreler', core:1},
   {v:'letterhead', g:'Kendi Antetin', t:'Antetli Kağıda Bas (üst boş)', core:1},
-  {v:'serit',      g:'Yeni · Modern', t:'Şerit — Eğik Kutu + Renk Şeridi', core:1},
-  {v:'blokcapraz', g:'Yeni · Modern', t:'Gece Bloğu — Çapraz Çizgiler', core:1},
-  {v:'kapsul',     g:'Yeni · Modern', t:'Kapsül — Ortada Amblem', core:1},
   {v:'gradyan',    g:'Yeni · Modern', t:'Gün Batımı — Renk Geçişli', core:1},
-  {v:'firca',      g:'Yeni · Modern', t:'Fırça — El Boyaması Vuruşlar', core:1},
-  {v:'ciftton',    g:'Yeni · Modern', t:'İki Ton — Koyu + Açık Blok', core:1},
   {v:'resmi-yazili',g:'Yeni · Resmî & Klasik', t:'Resmî Yazılı — Okul + Öğretim Yılı + Puan', core:1},
   {v:'gazete',     g:'Yeni · Resmî & Klasik', t:'Gazete — Manşet Başlık', core:1},
   {v:'kose-ucgen', g:'Yeni · Geometrik', t:'Köşe Üçgenleri — İki Köşe', core:1},
-  {v:'chevron',    g:'Yeni · Geometrik', t:'Ok Şerit — İleri Oklar', core:1},
-  {v:'halka',      g:'Yeni · Geometrik', t:'Halkalar — İç İçe Daireler', core:1},
-  {v:'petek-serit',g:'Yeni · Geometrik', t:'Petek Şerit — Altta Altıgenler', core:1},
-  {v:'hedef',      g:'Yeni · Geometrik', t:'Hedef — Halka + Ok', core:1},
-  {v:'kose-kurdele',g:'Yeni · Geometrik', t:'Köşe Kurdelesi — Çapraz Bant', core:1},
-  {v:'spiral',     g:'Yeni · Eğlenceli', t:'Spiralli Defter — Çizgili Sayfa', core:1},
-  {v:'yildiz',     g:'Yeni · Eğlenceli', t:'Yıldızlar — Neşeli', core:1},
-  {v:'bulut',      g:'Yeni · Eğlenceli', t:'Bulutlar — Yumuşak Gökyüzü', core:1},
   {v:'tablo',      g:'Yeni · Kart & Tablo', t:'Bilgi Tablosu — Resmî Hücreler', core:1},
-  {v:'kutu3',      g:'Yeni · Kart & Tablo', t:'Üç Kart — Renkli Üst Çizgi', core:1},
   {v:'cerceve2',   g:'Yeni · Kart & Tablo', t:'Sekmeli Çerçeve — Modern', core:1},
-  {v:'monogram',   g:'Yeni · Kart & Tablo', t:'Harf Rozeti — Büyük Baş Harf', core:1},
   {v:'topografik', g:'Yeni · Desenli', t:'Topografik — İnce Dalga Çizgileri', core:1},
-  {v:'mozaik',     g:'Yeni · Desenli', t:'Mozaik — Üçgen Desen', core:1},
-  {v:'noktali',    g:'Yeni · Desenli', t:'Noktalı Doku — Yarım Ton', core:1},
-  {v:'kurdele',    g:'Yeni · Desenli', t:'Kurdele — Ortada Şerit', core:1},
-  {v:'bant',       g:'Yeni · Desenli', t:'Defter & Bant — Eğlenceli', core:1},
   {v:'benzen',     g:'Yeni · Kimya',  t:'Benzen — Aromatik Halkalar', core:1},
-  {v:'erlen',      g:'Yeni · Kimya',  t:'Laboratuvar — Erlenmeyer', core:1},
   {v:'spektrum',   g:'Yeni · Kimya',  t:'Spektrum — Emisyon Çizgileri', core:1},
   {v:'reaktif',    g:'Yeni · Kimya',  t:'Reaktif — Şişe Etiketi', core:1},
-  {v:'orbital',    g:'Yeni · Kimya',  t:'Orbital — Atom Yörüngesi', core:1},
-  {v:'kristal',    g:'Yeni · Kimya',  t:'Kristal — İyonik Kafes', core:1},
   {v:'dereceli',   g:'Yeni · Kimya',  t:'Dereceli — Büret Ölçeği', core:1},
   {v:'maarif',     g:'Yeni · Sınav',  t:'Maarif — Ortalanmış Resmî Başlık', core:1},
   {v:'ts-modul',   g:'Önerilen',      t:'▦ Modül — İnce Çift Çizgi', core:1},
-  {v:'ofis-sekme', g:'Ofis / Kırtasiye', t:'Dosya Sekmesi — Klasör Kulakçığı', core:1},
-  {v:'ofis-atac',  g:'Ofis / Kırtasiye', t:'Ataçlı Şerit — Dosya Kapağı', core:1},
-  {v:'ofis-kareli',g:'Ofis / Kırtasiye', t:'▩ Kareli Kart — Not Kağıdı Dokusu', core:1},
-  {v:'ofis-etiket',g:'Ofis / Kırtasiye', t:'Etiket — Köşe Kıvrımlı Kart', core:1},
   {v:'ts-kurumsal',g:'Önerilen',      t:'▰ Kurumsal Blok — Koyu Blok + Bant', core:1},
   {v:'ts-geometrik',g:'Önerilen',     t:'◤ Geometrik — Çapraz Katmanlar', core:1},
-  {v:'ts-polygon', g:'Önerilen',      t:'◈ Polygon — Ağ Deseni', core:1},
-  {v:'kurumsal',   g:'Önerilen',      t:'Kurumsal — Dalgalı Antet + Mühür', core:1},
-  {v:'studio',     g:'Önerilen',      t:'Studio — İki Bloklu Yatay', core:1},
   {v:'periodic',   g:'Kimya',         t:'Periyodik — Element Hücresi', core:1},
   {v:'resmi',      g:'Sınav',         t:'Resmî — Sınav Kağıdı (D-Y-NET)', core:1},
   {v:'osym',       g:'Sınav',         t:'ÖSYM — Sınav Formatı', core:1},
   {v:'minimal',    g:'Sade',          t:'Minimal — Tek Satır', core:1},
-  {v:'dalga-cift',   g:'Dalga',  t:'≋ Çift Dalga — Simetrik'},
-  {v:'dalga-alt',    g:'Dalga',  t:'〜 Dalga Alt — Ters Dalga'},
-  {v:'dalga-yumusak',g:'Dalga',  t:'⌇ Yumuşak Dalga — Yan Hizalı'},
-  {v:'capraz-dalga', g:'Dalga',  t:'Çapraz Dalga — Üst Blok + Çift Renk'},
-  {v:'alt-dalga',    g:'Dalga',  t:'◡ Alt Dalga — Logo Üstte'},
-  {v:'kose-kivrim',  g:'Dalga',  t:'◜ Köşe Kıvrım — Logo + Kıvrım'},
-  {v:'wave',         g:'Dalga',  t:'Wave — Akan Kesim'},
-  {v:'molecule',   g:'Kimya',   t:'Molekül — Atom-Bağ Motifi'},
-  {v:'hexagon',    g:'Kimya',   t:'Hexagon — Bal Peteği'},
-  {v:'blueprint',  g:'Kimya',   t:'Blueprint — Deney Defteri'},
   {v:'cerceveli',  g:'Klasik',  t:'▭ Çerçeveli — Klasik Zarif'},
   {v:'serif',      g:'Klasik',  t:'Serif — Akademik Klasik'},
-  {v:'bulten',     g:'Klasik',  t:'▬ Bülten — Üst Bant + Ders'},
-  {v:'editorial',  g:'Klasik',  t:'Editoryal — Dergi Kapağı'},
-  {v:'sidebar',    g:'Klasik',  t:'Sidebar — Yan Panel'},
-  {v:'diagonal',   g:'Sade',    t:'◣ Diyagonal — Çapraz Kesim'},
   {v:'solvurgu',   g:'Sade',    t:'▌Sol Vurgu — Minimal Bant'},
   {v:'ribbon',     g:'Sade',    t:'Ribbon — Yan Şeritli'},
   {v:'band',       g:'Sade',    t:'Bant — Üst Renkli Bant'},
-  {v:'corner',     g:'Sade',    t:'Köşe — Minimal Aksan'},
   {v:'stripe',     g:'Sade',    t:'Stripe — Çift Çizgi'},
-  {v:'badge',      g:'Sade',    t:'Badge — Madalyon'}
 ];
 let _tplAll=true;
 function fillTemplateSelect(keep){
   const sel=document.getElementById('f-template'); if(!sel) return;
-  const cur=keep||sel.value||'periodic';
+  const cur=tplFix(keep||sel.value||'periodic');
   // seçili şablon çekirdek sette değilse listeyi otomatik aç
   const rec=TPL_LIST.find(x=>x.v===cur);
   if(rec && !rec.core) _tplAll=true;
@@ -6347,7 +6325,7 @@ function applyTestRecord(t){
     set('f-cols',c.cols);set('f-sol',c.sol);set('f-max',c.max);
     if($('f-orient')) $('f-orient').value=c.landscape?'yatay':'dikey';
     set('f-book',c.book);set('f-sep',c.sep);set('f-vsep',c.vsep);set('f-gutter',c.gutter);set('f-fill',c.fill);set('f-qfont',c.qfont);set('f-qsize',c.qsize);
-    set('f-template',c.template||'ribbon');
+    set('f-template',tplFix(c.template||'ribbon'));
     set('f-soltype',c.soltype||'blank');
     try{ fillThemeOptions(); }catch(_){}
     set('f-hdrcustom',c.hdrcustom); set('f-hdrtheme',c.hdrtheme||'emerald');
@@ -6427,9 +6405,30 @@ function roundRectPath(g,x,y,w,h,r){
 }
 
 function headerH(cfg){ 
+  if(cfg && TPL_FIX[cfg.template]) cfg=Object.assign({},cfg,{template:TPL_FIX[cfg.template]});
   let h;
   switch(cfg.template){
     case 'minimal': h=15; break;
+    case 'yn-bento': h=30; break;
+    case 'yn-bilet': h=27; break;
+    case 'yn-panel': h=27; break;
+    case 'yn-hap': h=25; break;
+    case 'yn-mesh': h=27; break;
+    case 'yn-yarimton': h=27; break;
+    case 'yn-brutal': h=28; break;
+    case 'yn-kemer': h=27; break;
+    case 'yn-lux': h=29; break;
+    case 'yn-akademik': h=32; break;
+    case 'yn-muhur': h=30; break;
+    case 'yn-lejant': h=27; break;
+    case 'yn-ayna': h=25; break;
+    case 'yn-numara': h=27; break;
+    case 'yn-cizgi': h=20; break;
+    case 'yn-sirt': h=27; break;
+    case 'yn-ikon': h=25; break;
+    case 'yn-grafik': h=27; break;
+    case 'yn-iskelet': h=27; break;
+    case 'yn-defter': h=28; break;
     case 'sk-guilos': h=30; break;
     case 'sk-defne': h=32; break;
     case 'sk-deco': h=30; break;
@@ -7900,7 +7899,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.5.2';
+const APP_VERSION='2026.12.5.3';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -7989,7 +7988,7 @@ const GUIDE=[
   sp:'Düzen ekranındaki Görünüm satırı testin görünüşünü belirler. Açılan sayfanın üstündeki antet önizlemesi her değişikliği hemen gösterir.',
   li:[{t:'⭐ Kayıtlı ayarlarım (Düzen ekranındaki son satır): bütün ayarları (antet, renk, logo, künye, sayfa düzeni, kitapçık…) bir adla kaydet; sonra tek dokunuşla uygula. Yanlışlıkla uyguladıysan ↩ Önceki ayarlar geri getirir; Düzenle ile adını değiştirir, günceller ya da silersin.',
         s:'Düzen ekranının son satırı olan Kayıtlı ayarlarım bölümünde bütün ayarları, yani antet, renk, logo, künye, sayfa düzeni ve kitapçık ayarlarını bir adla kaydedersin; sonra tek dokunuşla uygularsın. Yanlışlıkla uyguladıysan Önceki ayarlar düğmesi geri getirir.'},
-      'Başlık Şablonu antet tasarımıdır; Şablonları resimli gör ile 89 şablonun hepsini görerek seçersin.',
+      'Başlık Şablonu antet tasarımıdır; Şablonları resimli gör ile 64 şablonun hepsini görerek seçersin. ★ Yeni gruplarında 20 yeni antet var: bento kartlar, sınav bileti, gösterge paneli, hap etiketler, renk paneli, yarım ton, neo-brütal, retro kemer, zarif, akademik, mühür, kesik köşe, ayna, dev rakam, tek çizgi, kitap sırtı, derse göre simge, grafik kâğıdı (derse göre eğri), iskelet formül ve nokta defter. Eski bir testte kaldırılan bir antet varsa en yakın yeni antet kendiliğinden seçilir.',
       {t:'✦ Seçkin Seri: resimli listenin en üstünde 18 özel antet var: Guilloş, Defne Çelengi, Art Deco, Mermer, İsviçre, Aurora, Kâğıt Kesik, Hologram, Buzlu Cam, Sulu Boya, Bauhaus, Memphis, Seigaiha, İzometrik, Prizma, Minyatür Periyodik, Formül Dokusu ve 3B Molekül. Hepsi seçtiğin antet rengine uyar; föy ayarlarında da seçilebilir.', s:'Seçkin Seri: resimli listenin en üstünde on sekiz özel antet var. Guilloş, Defne Çelengi, Art Deco, Mermer, İsviçre, Aurora, Kâğıt Kesik, Hologram, Buzlu Cam, Sulu Boya, Bauhaus, Memphis, Seigaiha, İzometrik, Prizma, Minyatür Periyodik, Formül Dokusu ve üç boyutlu Molekül. Hepsi seçtiğin antet rengine uyar; föy ayarlarında da seçilebilir.'},
       'Antetli Kağıda Bas şablonu, matbaadan aldığın antetli kâğıt için üst kısmı boş bırakır.',
       'Antet Rengi: 71 hazır renk. Renk düğmelerinden seçilir, artı ile hepsi açılır. Kendi rengin düğmesiyle istediğin rengi seçersen bütün tonlar ondan üretilir.',
@@ -8265,6 +8264,7 @@ window.addEventListener('load',()=>{ appVerUI(); setTimeout(()=>checkUpdate(fals
 
 /* Başlık Çizim Motoru (5 Renk, ÖSYM Şablonu & Yazı Görünürlük Düzeltmesi) */
 function headerImage(cfg){
+  if(cfg && TPL_FIX[cfg.template]) cfg=Object.assign({},cfg,{template:TPL_FIX[cfg.template]});
   const K=cfg._K||8;
   const mLeft=cfg.mLeft||12, mRight=cfg.mRight||12;
   const wmm=PAGE.w-mLeft-mRight, hmm=baseHeaderH(cfg);
@@ -8547,6 +8547,622 @@ function headerImage(cfg){
     g.lineCap='butt';
   }
 
+
+  /* ═════════ ★ YENİ NESİL — 20 modern antet (yn-*) ═════════
+     Baskıya uygun (beyaz zemin, ölçülü renk), temanın renkleriyle; boş alanlar düşer, logo için ayrılmış yer vardır. */
+  if(String(cfg.template||'').indexOf('yn-')===0){
+    const T=cfg.template, mm=v=>v*K;
+    g.textBaseline='alphabetic'; g.textAlign='left';
+    const _h2=v=>{ v=String(v||'#000000').trim();
+      if(v[0]==='#'){ v=v.slice(1); if(v.length===3) v=v.split('').map(ch=>ch+ch).join(''); return [parseInt(v.substr(0,2),16),parseInt(v.substr(2,2),16),parseInt(v.substr(4,2),16)]; }
+      const m=v.match(/\d+(\.\d+)?/g)||[0,0,0]; return [+m[0],+m[1],+m[2]]; };
+    const hx=v=>'#'+_h2(v).map(n=>Math.max(0,Math.min(255,Math.round(n))).toString(16).padStart(2,'0')).join('');
+    const rgba=(v,a)=>{ const q=_h2(v); return 'rgba('+q[0]+','+q[1]+','+q[2]+','+a+')'; };
+    const mixk=(v,t)=>{ const q=_h2(v); return 'rgb('+q.map(n=>Math.round(n*(1-t))).join(',')+')'; };
+    const hueSh=(v,dh,dl)=>{ const q=_hexHsl(hx(v)); return _hslHex((((q[0]+dh)%1)+1)%1,q[1],Math.max(0,Math.min(1,q[2]+(dl||0)))); };
+    const seeded=s=>{ let h=2166136261; for(const ch of String(s)) h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0; return ()=>{ h=(Math.imul(h,1664525)+1013904223)>>>0; return h/4294967296; }; };
+    const rnd=seeded(T);
+    const D=pal.d, M=pal.m, A=pal.a, INK=pal.ink, G1='#4B5563', G2='#6B7280', LN='#E3E7EC';
+    const tch=String(cfg.teacher||'').trim(), cls=String(cfg.cls||'').trim(), dt=String(cfg.date||'').trim(), yr=String(cfg.year||'').trim();
+    const kindRaw=String(cfg.kind||'').trim()||'Test 1', topRaw=String(cfg.topic||'').trim();
+    const dateLine=[cls,dt].filter(Boolean).join('  ·  ');
+    const hasLogo=!!(cfg.logo && cfg.logo.url && window._logoImg);
+    const hasInfo=!!(school||tch||dateLine||yr);
+    const eduYr=(()=>{ if(yr) return yr; const m=dt.match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})/);
+      const d=m?new Date(+m[3],+m[2]-1,+m[1]):new Date(), Y=d.getFullYear(); return d.getMonth()>=8? Y+'–'+(Y+1) : (Y-1)+'–'+Y; })();
+    // sınav adındaki son sayı: "1. Dönem 2. Yazılı" → 2 · YAZILI · 1. DÖNEM
+    const _kt=kindRaw.split(/\s+/); let _ni=-1; for(let i=_kt.length-1;i>=0;i--){ if(/\d/.test(_kt[i])){ _ni=i; break; } }
+    const KN=_ni>=0?_kt[_ni].replace(/[^\d]/g,'').slice(0,3):'';
+    const KA=_ni>=0?up(_kt.slice(_ni+1).join(' ')):'', KB=_ni>=0?up(_kt.slice(0,_ni).join(' ')):up(kindRaw);
+    const SUBJ=(()=>{ const L=lesson;
+      if(/KİMYA/.test(L)) return 'kim'; if(/FİZİK/.test(L)) return 'fiz'; if(/BİYOLOJİ/.test(L)) return 'biy';
+      if(/GEOMETRİ/.test(L)) return 'geo'; if(/MATEMATİK/.test(L)) return 'mat'; if(/FEN/.test(L)) return 'fen';
+      if(/COĞRAFYA/.test(L)) return 'cog'; if(/İNGİLİZCE|ALMANCA|FRANSIZCA|ARAPÇA|YABANCI/.test(L)) return 'dil'; return 'kit'; })();
+    const done=()=>{ g.textAlign='left'; g.globalAlpha=1; g.globalCompositeOperation='source-over'; g.shadowColor='rgba(0,0,0,0)'; g.shadowBlur=0; g.shadowOffsetX=0; g.shadowOffsetY=0; try{ g.setLineDash([]); }catch(_){} return c.toDataURL('image/jpeg',0.95); };
+    const fin=pos=>{ done(); return stamp(pos); };
+
+    /* ── yazı yardımcıları ── */
+    // tek satır: o={s:punto mm, w:ağırlık, c:renk, a:hiza, mw:en çok genişlik px, f:aile, r:rol, tr:harf aralığı mm, it:italik, dry:yalnız ölç}
+    const tx=(t,x,y,o)=>{ o=o||{}; if(!t) return {w:0,s:0};
+      const f=o.f||DISP, w0=o.r?wt(o.r,o.w||'700'):(o.w||'700'); let fs=o.r?z(o.r,o.s):o.s; const tr=(o.tr||0)*K;
+      const ms=()=>{ g.font=(o.it?'italic ':'')+w0+' '+(fs*K)+'px '+f; return tr?spacedW(t,tr):g.measureText(t).width; };
+      let wd=ms(); if(o.mw) while(wd>o.mw && fs>1.2){ fs-=0.1; wd=ms(); }
+      if(o.dry) return {w:wd,s:fs};
+      g.fillStyle=o.c||INK; const a=o.a||'left'; let sx=x; if(a==='center') sx=x-wd/2; else if(a==='right') sx=x-wd;
+      g.textAlign='left'; if(tr) spaced(t,sx,y,tr); else g.fillText(t,sx,y); return {w:wd,s:fs}; };
+    // dikey yığın: boş satırlar düşer, kalanlar ortalanır; pre() yazının arkasına çizim yapabilir
+    const VS=(items,o)=>{ const L=(items||[]).filter(Boolean), out=[]; if(!L.length) return out;
+      const lead=(o.lead!=null?o.lead:0.9), CAP=0.82; let tot=0;
+      L.forEach((it,i)=>{ tot+=it.size*CAP+(i?lead:0)+(it.gap||0); });
+      let y=o.top/K+Math.max(0,(o.bottom-o.top)/K-tot)/2; const al=o.align||'left';
+      L.forEach((it,i)=>{ if(i) y+=lead; y+=it.size*CAP;
+        g.font=it.w+' '+(it.size*K)+'px '+it.fam; const wd=it.track?spacedW(it.t,it.track):g.measureText(it.t).width;
+        let sx=o.x; if(al==='center') sx=o.x-wd/2; else if(al==='right') sx=o.x-wd;
+        if(o.pre){ g.save(); o.pre(it,sx,y*K,wd,i); g.restore(); }
+        g.font=it.w+' '+(it.size*K)+'px '+it.fam; g.fillStyle=it.color||INK; g.textAlign='left';
+        if(it.track) spaced(it.t,sx,y*K,it.track); else g.fillText(it.t,sx,y*K);
+        out.push({it:it,x:sx,y:y*K,w:wd}); y+=(it.gap||0); });
+      return out; };
+    const LK=(mw,o)=>{ o=o||{}; const t=o.text!=null?o.text:kind; return line(t, o.s||TS.tag, mw, o.w||'800', 'kind', {color:o.c||M, track:(o.tr!=null?o.tr:0.45)*K, body:o.body}); };
+    const LL=(mw,o)=>{ o=o||{}; const l=line(lesson, o.s||TS.xl, mw, o.w||'800', 'lesson', {color:o.c||INK, track:(o.tr||0)*K}); if(l&&o.hl) l.hl=1; return l; };
+    const LT=(mw,o)=>{ o=o||{}; return line(o.up?topic:topRaw, o.s||TS.xs, mw, o.w||'600', 'topic', {color:o.c||G1, body:1}); };
+    const MAIN=(x,top,bot,al,mw,o)=>{ o=o||{}; return VS([o.noKind?null:LK(mw,o.k), LL(mw,o.l), o.noTopic?null:LT(mw,o.t)], {x:x, top:top, bottom:bot, align:al, lead:(o.lead!=null?o.lead:1.2), pre:o.pre}); };
+    const INFOI=(mw,o)=>{ o=o||{}; const p1=o.noSchool?'':school, p2=o.noTeacher?'':tch, dl=(o.dl!=null)?o.dl:(o.noDate?'':dateLine);
+      return lines2(p1||p2, o.ss||TS.xs, mw, '800', 'teacher', o.sc||INK).concat([
+                  line(p1?p2:'', TS.cap*1.1, mw, '600', 'teacher', {color:o.tc||G1, body:1}),
+                  line(dl, TS.cap*1.1, mw, '700', null, {color:o.dc||G1, body:1}),
+                  line(o.noYear?'':yr, TS.cap, mw, '600', null, {color:o.yc||G2, body:1}) ]).filter(Boolean); };
+    const INFO=(x,top,bot,al,mw,o)=>VS(INFOI(mw,o),{x:x, top:top, bottom:bot, align:al, lead:((o&&o.lead!=null)?o.lead:1.0)});
+    // yığının yüksekliği (px) ve en geniş satırı — içeriğe göre kart boyu için
+    const VSH=(items,lead)=>{ const L=(items||[]).filter(Boolean); let h=0, w=0; L.forEach((it,i)=>{ h+=it.size*0.82+(i?(lead!=null?lead:1.0):0)+(it.gap||0);
+      g.font=it.w+' '+(it.size*K)+'px '+it.fam; w=Math.max(w,it.track?spacedW(it.t,it.track):g.measureText(it.t).width); }); return {h:h*K, w:w}; };
+    const ital=l=>{ if(l && !/italic/.test(l.w)) l.w='italic '+l.w; return l; };
+    // en çok iki satır, aynı punto (uzun okul adları için)
+    const lines2=(t,s,mw,w,role,col,body)=>{ if(!t) return [];
+      const F=body?BODY:DISP, w0=role?wt(role,w):w, fs0=role?z(role,s):s; let fs=fs0;
+      const meas=x=>{ g.font=w0+' '+(fs*K)+'px '+F; return g.measureText(x).width; };
+      const mk=x=>({t:x,size:fs,w:w0,fam:F,color:col,track:0,gap:0});
+      if(meas(t)<=mw) return [mk(t)];
+      fs=fs0*0.88; if(meas(t)<=mw) return [mk(t)];
+      const ws=t.split(/\s+/); if(ws.length<2){ while(meas(t)>mw && fs>1.2) fs-=0.1; return [mk(t)]; }
+      fs=fs0*0.9; let best=null;
+      for(let i=1;i<ws.length;i++){ const a=ws.slice(0,i).join(' '), b=ws.slice(i).join(' '), m=Math.max(meas(a),meas(b)); if(!best||m<best.m) best={a:a,b:b,m:m}; }
+      while(Math.max(meas(best.a),meas(best.b))>mw && fs>1.2) fs-=0.1;
+      return [mk(best.a),mk(best.b)]; };
+    const chip=(t,x,y,h,o)=>{ o=o||{}; const fs=o.s||TS.tag*0.95, tr=(o.tr!=null?o.tr:0.25)*K;
+      g.font=(o.w||'800')+' '+(fs*K)+'px '+(o.f||BODY); const tw=spacedW(t,tr), pw=tw+mm(o.pad!=null?o.pad:2.6)*2;
+      roundRectPath(g,x,y,pw,h,h/2);
+      if(o.fill){ g.fillStyle=o.fill; g.fill(); }
+      if(o.stroke){ g.strokeStyle=o.stroke; g.lineWidth=mm(o.lw||0.28); g.stroke(); }
+      g.fillStyle=o.c||INK; g.textAlign='left'; spaced(t,x+(pw-tw)/2,y+h/2+fs*K*0.36,tr); return pw; };
+    const chipW=(t,o)=>{ o=o||{}; const fs=o.s||TS.tag*0.95; g.font=(o.w||'800')+' '+(fs*K)+'px '+(o.f||BODY); return spacedW(t,(o.tr!=null?o.tr:0.25)*K)+mm(o.pad!=null?o.pad:2.6)*2; };
+
+    /* ── logo: şablonun ayırdığı kutuya oturur (boyut/konum ayarları geçerli kalır) ── */
+    const logoBox=(x,y,w,h,al)=>{ if(!hasLogo) return 0;
+      try{ const r=(cfg.logo.w||1)/(cfg.logo.h||1); let lw=w, lh=lw/r; if(lh>h){ lh=h; lw=lh*r; }
+        const lx=al==='left'?x:(al==='right'?x+w-lw:x+(w-lw)/2);
+        g.drawImage(window._logoImg,lx,y+(h-lh)/2,lw,lh); return lw; }catch(e){ return 0; } };
+    const logoLeft=(x,h)=>{ const lw=logoBox(x,(H-h)/2,h*1.7,h,'left'); return lw?lw+mm(3.4):0; };
+
+    /* ── derse göre ince çizgili simge (24 birimlik ızgara) ── */
+    const icon=(key,cx,cy,s,col,lw)=>{ g.save(); g.strokeStyle=col; g.fillStyle=col; g.lineWidth=lw||s*0.06; g.lineCap='round'; g.lineJoin='round';
+      const u=s/24, X=v=>cx+(v-12)*u, Y=v=>cy+(v-12)*u, circ=(x,y,r,f)=>{ g.beginPath(); g.arc(X(x),Y(y),r*u,0,Math.PI*2); f?g.fill():g.stroke(); };
+      if(key==='kim'){
+        g.beginPath(); g.moveTo(X(8.6),Y(2.6)); g.lineTo(X(15.4),Y(2.6));
+        g.moveTo(X(10.2),Y(2.6)); g.lineTo(X(10.2),Y(9.2)); g.lineTo(X(4.4),Y(19)); g.quadraticCurveTo(X(3.7),Y(21.3),X(6.2),Y(21.3));
+        g.lineTo(X(17.8),Y(21.3)); g.quadraticCurveTo(X(20.3),Y(21.3),X(19.6),Y(19)); g.lineTo(X(13.8),Y(9.2)); g.lineTo(X(13.8),Y(2.6)); g.stroke();
+        g.beginPath(); g.moveTo(X(6.9),Y(15)); g.quadraticCurveTo(X(9.4),Y(13.8),X(12),Y(15)); g.quadraticCurveTo(X(14.6),Y(16.2),X(17.1),Y(15)); g.stroke();
+        circ(10.2,18.2,1.0); circ(13.9,18.7,0.65); circ(12.1,11.9,0.55);
+      } else if(key==='fiz'||key==='fen'){
+        for(let i=0;i<3;i++){ g.save(); g.translate(cx,cy); g.rotate(i*Math.PI/3); g.beginPath(); g.ellipse(0,0,10.2*u,3.9*u,0,0,Math.PI*2); g.stroke(); g.restore(); }
+        circ(12,12,1.8,1); circ(21.2,12,0.95,1);
+      } else if(key==='biy'){
+        const A0=4.4, y0=2.6, y1=21.4, ph=t=>t*Math.PI*2*1.15;
+        for(let s2=0;s2<2;s2++){ g.beginPath(); for(let i=0;i<=48;i++){ const t=i/48, y=y0+(y1-y0)*t, x=12+A0*Math.sin(ph(t)+(s2?Math.PI:0)); if(i) g.lineTo(X(x),Y(y)); else g.moveTo(X(x),Y(y)); } g.stroke(); }
+        for(let i=1;i<10;i++){ const t=i/10, y=y0+(y1-y0)*t, xa=12+A0*Math.sin(ph(t)), xb=12-A0*Math.sin(ph(t)); if(Math.abs(xa-xb)>2.2){ g.beginPath(); g.moveTo(X(xa),Y(y)); g.lineTo(X(xb),Y(y)); g.stroke(); } }
+      } else if(key==='mat'){
+        g.beginPath(); g.moveTo(X(3.5),Y(20.5)); g.lineTo(X(21.5),Y(20.5)); g.moveTo(X(3.5),Y(20.5)); g.lineTo(X(3.5),Y(2.5));
+        g.moveTo(X(19.8),Y(19.2)); g.lineTo(X(21.5),Y(20.5)); g.lineTo(X(19.8),Y(21.8)); g.moveTo(X(2.2),Y(4.2)); g.lineTo(X(3.5),Y(2.5)); g.lineTo(X(4.8),Y(4.2)); g.stroke();
+        g.beginPath(); g.moveTo(X(5.5),Y(17.5)); g.bezierCurveTo(X(8),Y(3.5),X(11.4),Y(4),X(12.8),Y(11.6)); g.bezierCurveTo(X(14.2),Y(18.6),X(17.6),Y(13),X(19.6),Y(5.6)); g.stroke();
+        circ(12.8,11.6,1.0,1);
+      } else if(key==='geo'){
+        const a=[3.5,20], b=[20.5,20], cc=[9,4.5];
+        g.beginPath(); g.moveTo(X(a[0]),Y(a[1])); g.lineTo(X(b[0]),Y(b[1])); g.lineTo(X(cc[0]),Y(cc[1])); g.closePath(); g.stroke();
+        const la=Math.hypot(b[0]-cc[0],b[1]-cc[1]), lb=Math.hypot(cc[0]-a[0],cc[1]-a[1]), lc=Math.hypot(b[0]-a[0],b[1]-a[1]), pr=la+lb+lc;
+        const ix=(la*a[0]+lb*b[0]+lc*cc[0])/pr, iy=(la*a[1]+lb*b[1]+lc*cc[1])/pr, ar=Math.abs((b[0]-a[0])*(cc[1]-a[1])-(cc[0]-a[0])*(b[1]-a[1]))/2;
+        circ(ix,iy,ar/(pr/2)); circ(ix,iy,0.7,1);
+        g.beginPath(); g.arc(X(a[0]),Y(a[1]),4*u,-Math.atan2(a[1]-cc[1],cc[0]-a[0]),0); g.stroke();
+      } else if(key==='cog'){
+        circ(12,12,9); g.beginPath(); g.moveTo(X(3),Y(12)); g.lineTo(X(21),Y(12)); g.stroke();
+        g.beginPath(); g.ellipse(cx,cy,4.4*u,9*u,0,0,Math.PI*2); g.stroke();
+        g.beginPath(); g.moveTo(X(4.6),Y(7.4)); g.quadraticCurveTo(X(12),Y(9.4),X(19.4),Y(7.4)); g.moveTo(X(4.6),Y(16.6)); g.quadraticCurveTo(X(12),Y(14.6),X(19.4),Y(16.6)); g.stroke();
+      } else if(key==='dil'){
+        roundRectPath(g,X(2.5),Y(3.5),15*u,10*u,3*u); g.stroke();
+        g.beginPath(); g.moveTo(X(6),Y(13.5)); g.lineTo(X(5),Y(17)); g.lineTo(X(9.5),Y(13.5)); g.stroke();
+        g.beginPath(); g.moveTo(X(19.5),Y(9.5)); g.lineTo(X(21.5),Y(9.5)); g.quadraticCurveTo(X(21.5),Y(9.5),X(21.5),Y(11.5)); g.lineTo(X(21.5),Y(17)); g.lineTo(X(19),Y(17)); g.lineTo(X(20),Y(20.5)); g.lineTo(X(15.5),Y(17)); g.lineTo(X(12),Y(17)); g.lineTo(X(12),Y(15.5)); g.stroke();
+        circ(6.5,8.5,0.85,1); circ(10,8.5,0.85,1); circ(13.5,8.5,0.85,1);
+      } else {
+        g.beginPath(); g.moveTo(X(12),Y(6)); g.quadraticCurveTo(X(7.5),Y(3.6),X(2.5),Y(5)); g.lineTo(X(2.5),Y(19)); g.quadraticCurveTo(X(7.5),Y(17.6),X(12),Y(20));
+        g.quadraticCurveTo(X(16.5),Y(17.6),X(21.5),Y(19)); g.lineTo(X(21.5),Y(5)); g.quadraticCurveTo(X(16.5),Y(3.6),X(12),Y(6)); g.lineTo(X(12),Y(20)); g.stroke();
+        [9,12,15].forEach(v=>{ g.beginPath(); g.moveTo(X(5),Y(v-0.6)); g.lineTo(X(9.6),Y(v+0.2)); g.moveTo(X(14.4),Y(v+0.2)); g.lineTo(X(19),Y(v-0.6)); g.stroke(); });
+      }
+      g.restore(); };
+
+    /* 1 ── BENTO — kart ızgarası */
+    if(T==='yn-bento'){
+      const gp=mm(1.6), R=mm(2.4), y0=mm(0.3), hh=H-mm(0.6);
+      const stats=[['SINIF',cls],['TARİH',dt]].filter(s=>s[1]); let yrUsed=false;
+      const tStat=!school && !hasLogo && !!tch && stats.length<2; if(tStat) stats.push(['ÖĞRETMEN',tch]);
+      if(stats.length<2 && yr){ stats.push(['ÖĞRETİM YILI',yr]); yrUsed=true; }
+      const p1=school||tch, p2=school?tch:'', hasC=!!(school||hasLogo||(tch&&!tStat));
+      let wA=W, wB=0, wC=0;
+      if(hasC && stats.length){ wA=W*0.45; wB=W*0.17; wC=W-wA-wB-2*gp; }
+      else if(hasC){ wA=W*0.6; wC=W-wA-gp; }
+      else if(stats.length){ wA=W*0.76; wB=W-wA-gp; }
+      g.fillStyle=D; roundRectPath(g,0,y0,wA,hh,R); g.fill();
+      const isz=Math.min(hh*1.05,wA*0.34);
+      g.save(); roundRectPath(g,0,y0,wA,hh,R); g.clip(); icon(SUBJ,wA-isz*0.36,y0+hh*0.58,isz,'rgba(255,255,255,0.16)',mm(0.75)); g.restore();
+      MAIN(mm(4.2), y0+mm(2.2), y0+hh-mm(2.2), 'left', wA-mm(8)-isz*0.5, {k:{c:mixw(A,0.42)}, l:{c:'#ffffff'}, t:{c:'rgba(255,255,255,0.8)'}});
+      if(wB){ const bx=wA+gp, n=Math.min(2,stats.length), ch=(hh-gp*(n-1))/n;
+        stats.slice(0,2).forEach((s,i)=>{ const by=y0+i*(ch+gp);
+          g.fillStyle=mixw(A,0.87); roundRectPath(g,bx,by,wB,ch,R); g.fill();
+          tx(s[0], bx+mm(2.8), by+mm(n>1?3.7:4.6), {s:TS.xxs*1.1, w:'800', c:M, tr:0.3, f:BODY, mw:wB-mm(5.6)});
+          tx(s[1], bx+mm(2.8), by+ch-mm(n>1?2.4:3.6), {s:n>1?TS.sm:TS.md, w:'800', c:INK, mw:wB-mm(5.6), r:s[0]==='ÖĞRETMEN'?'teacher':null}); }); }
+      if(wC){ const cx0=W-wC; g.fillStyle=mixw(M,0.93); roundRectPath(g,cx0,y0,wC,hh,R); g.fill();
+        let x1=cx0+mm(3.4);
+        if(hasLogo){ const ls=Math.min(hh-mm(5),wC*0.34), ly=y0+(hh-ls)/2; g.fillStyle='#fff'; roundRectPath(g,x1,ly,ls,ls,mm(1.8)); g.fill();
+          logoBox(x1+mm(1.1),ly+mm(1.1),ls-mm(2.2),ls-mm(2.2),'center'); x1+=ls+mm(3); }
+        const mw=W-mm(3)-x1, it=lines2(p1, TS.sm, mw, '800', 'teacher', INK);
+        it.push(line(p2, TS.xs*0.92, mw, '600', 'teacher', {color:G1, body:1}));
+        if(yr && !yrUsed) it.push(line(yr, TS.cap, mw, '600', null, {color:G2, body:1}));
+        VS(it,{x:x1, top:y0+mm(2), bottom:y0+hh-mm(2), align:'left', lead:0.95}); }
+      return done();
+    }
+
+    /* 2 ── SINAV BİLETİ — biniş kartı */
+    if(T==='yn-bilet'){
+      const R=mm(2.6), x0=mm(0.3), y0=mm(0.3), w0=W-mm(0.6), h0=H-mm(0.6), nr=mm(1.9);
+      const hasStub=!!(cls||dt), SWd=hasStub?Math.max(mm(34),Math.min(W*0.23,mm(50))):mm(24), px=W-SWd, bh=mm(6.2);
+      g.save(); roundRectPath(g,x0,y0,w0,h0,R); g.clip();
+      g.fillStyle=mixw(A,0.9); g.fillRect(px,0,W-px,H);
+      g.fillStyle=D; g.fillRect(0,0,px,bh); g.restore();
+      g.strokeStyle=M; g.lineWidth=mm(0.32); roundRectPath(g,x0,y0,w0,h0,R); g.stroke();
+      g.fillStyle='#fff'; g.beginPath(); g.arc(px,y0,nr,0,Math.PI*2); g.fill(); g.beginPath(); g.arc(px,H-y0,nr,0,Math.PI*2); g.fill();
+      g.beginPath(); g.arc(px,y0,nr,0,Math.PI); g.stroke(); g.beginPath(); g.arc(px,H-y0,nr,Math.PI,Math.PI*2); g.stroke();
+      g.save(); g.setLineDash([mm(0.9),mm(0.8)]); g.strokeStyle=rgba(M,0.7); g.lineWidth=mm(0.26);
+      g.beginPath(); g.moveTo(px,y0+nr+mm(0.9)); g.lineTo(px,H-y0-nr-mm(0.9)); g.stroke(); g.restore();
+      // üst bant: okul · öğretim yılı
+      const bandT=school||up(tch)||lesson, bandTch=!school&&!!tch, yrT=eduYr;
+      const yW=tx(yrT,0,0,{s:TS.cap*1.05,w:'700',f:BODY,tr:0.2,dry:1}).w;
+      tx(bandT, mm(4), bh/2+TS.cap*1.15*K*0.36, {s:TS.cap*1.15, w:'800', c:'#fff', f:BODY, tr:0.35, mw:px-nr-mm(9)-yW});
+      tx(yrT, px-nr-mm(2.6), bh/2+TS.cap*1.05*K*0.36, {s:TS.cap*1.05, w:'700', c:mixw(A,0.45), f:BODY, tr:0.2, a:'right'});
+      // gövde: ders → sınav, altta konu / öğretmen
+      let mx=mm(4); const my0=bh+mm(1.2), my1=H-mm(1.5);
+      const fields=[['KONU',topRaw],['ÖĞRETMEN',bandTch?'':tch]].filter(f=>f[1]), rowH=fields.length?mm(7.6):0;
+      if(hasLogo){ const lw=logoBox(mx,my0+mm(0.6),(my1-my0)*1.3,my1-my0-mm(1.2),'left'); if(lw) mx+=lw+mm(3.2); }
+      const avail=px-nr-mm(3)-mx;
+      const ls=tx(lesson,0,0,{s:TS.xl*1.1,w:'800',r:'lesson',mw:avail*0.56,dry:1});
+      const base=(my0+my1-rowH)/2+ls.s*K*0.38;
+      tx(lesson, mx, base, {s:TS.xl*1.1, w:'800', r:'lesson', c:INK, mw:avail*0.56});
+      const ax0=mx+ls.w+mm(2.6), ax1=ax0+mm(5.6), ay=base-ls.s*K*0.36;
+      g.strokeStyle=A; g.lineWidth=mm(0.45); g.lineCap='round'; g.lineJoin='round'; g.beginPath(); g.moveTo(ax0,ay); g.lineTo(ax1,ay);
+      g.moveTo(ax1-mm(1.5),ay-mm(1.3)); g.lineTo(ax1,ay); g.lineTo(ax1-mm(1.5),ay+mm(1.3)); g.stroke(); g.lineCap='butt';
+      tx(kind, ax1+mm(2.6), base, {s:TS.sm, w:'800', r:'kind', c:M, mw:px-nr-mm(3)-(ax1+mm(2.6))});
+      if(fields.length){ const fy=my1-rowH, fw=px-nr-mm(3)-mx, wts=fields.length===2?[0.62,0.38]:[1]; let fx=mx;
+        g.strokeStyle=LN; g.lineWidth=mm(0.25); g.beginPath(); g.moveTo(mx,fy); g.lineTo(px-nr-mm(2),fy); g.stroke();
+        fields.forEach((f,i)=>{ const w=fw*wts[i];
+          tx(f[0], fx, fy+mm(3.1), {s:TS.xxs, w:'800', c:G2, f:BODY, tr:0.3});
+          tx(f[1], fx, fy+mm(6.5), {s:TS.tag*1.05, w:'700', c:INK, f:BODY, r:f[0]==='KONU'?'topic':'teacher', mw:w-mm(3)});
+          fx+=w; }); }
+      // koçan: sınıf / tarih + barkod
+      const sx=px+nr+mm(1.4), sw=W-mm(3.2)-sx, bc=seeded(lesson+kind+dt+cls);
+      const bTop=H-mm(hasStub?7.6:15), bBot=H-mm(2.8);
+      let bx=sx; g.fillStyle=INK; while(true){ const w=mm(0.22+bc()*0.62); if(bx+w>W-mm(3.2)) break; g.fillRect(bx,bTop,w,bBot-bTop); bx+=w+mm(0.24+bc()*0.5); }
+      if(hasStub){ const it=[], rows=[['SINIF',cls],['TARİH',dt]].filter(r=>r[1]);
+        rows.forEach((r,i)=>{ it.push(line(r[0],TS.xxs,sw,'800',null,{color:G2,body:1,track:0.3*K}));
+          const v=line(r[1], (r[0]==='SINIF'||rows.length===1)?TS.lg:TS.tag*1.15, sw, '800', null, {color:INK}); if(i<rows.length-1) v.gap=1.5; it.push(v); });
+        VS(it,{x:sx, top:mm(1.4), bottom:bTop-mm(0.8), align:'left', lead:0.7}); }
+      else { const code=(lesson.replace(/[^A-ZÇĞİÖŞÜ]/g,'').slice(0,3)||'TST')+'-'+String(KN||'1').padStart(2,'0');
+        tx(code, sx, bTop-mm(2.2), {s:TS.cap, w:'800', c:G2, f:BODY, tr:0.4, mw:sw}); }
+      return done();
+    }
+
+    /* 3 ── NEO-BRÜTAL — kalın çizgi, sert gölge */
+    if(T==='yn-brutal'){
+      const BK=mixk(D,0.55), LW=mm(0.5), SH=mm(1.5), R=mm(1.4), y0=mm(0.5), hh=H-y0-SH-mm(0.4);
+      const box=(x,y,w,h,fill,sh)=>{ g.fillStyle=sh; roundRectPath(g,x+SH,y+SH,w,h,R); g.fill();
+        g.fillStyle=fill; roundRectPath(g,x,y,w,h,R); g.fill(); g.strokeStyle=BK; g.lineWidth=LW; g.stroke(); };
+      let x=mm(0.5);
+      if(hasLogo){ const s=hh; box(x,y0,s,s,'#fff',BK); logoBox(x+mm(1.6),y0+mm(1.6),s-mm(3.2),s-mm(3.2),'center'); x+=s+SH+mm(2.6); }
+      // sınıf, yıldız rozette; bilgi kartı içeriğe göre daralır
+      const burst=!!cls, iOpt={sc:BK, tc:rgba(BK,0.82), dc:BK, yc:rgba(BK,0.7), dl:burst?dt:dateLine};
+      const iItems=hasInfo?INFOI(W*0.3-mm(6.4),iOpt):[], iM=VSH(iItems,1.0);
+      const infoW=iItems.length?Math.max(W*0.17,Math.min(W*0.3,iM.w+mm(7.6))):0, mw=W-x-SH-mm(0.4)-(infoW?infoW+SH+mm(2.8):0);
+      box(x,y0,mw,hh,mixw(A,0.7),BK);
+      const br=Math.min(hh*0.4,mm(10.5)), bcx=x+mw-br-mm(3.6), bcy=y0+hh/2;
+      { const spk=14; g.save(); g.translate(bcx,bcy); g.rotate(0.18); g.beginPath();
+        for(let i=0;i<spk*2;i++){ const a=i*Math.PI/spk, r=i%2?br*0.8:br; if(i) g.lineTo(r*Math.cos(a),r*Math.sin(a)); else g.moveTo(r*Math.cos(a),r*Math.sin(a)); }
+        g.closePath(); g.fillStyle=burst?'#fff':A; g.fill(); g.strokeStyle=BK; g.lineWidth=mm(0.42); g.stroke();
+        if(burst) tx(cls,0,TS.md*K*0.36,{s:TS.md,w:'800',c:BK,a:'center',mw:br*1.35}); else icon(SUBJ,0,0,br*1.05,BK,mm(0.42));
+        g.restore(); }
+      const sh2=mm(4.9), kmw=mw-br*2-mm(14), kr=tx(kind,0,0,{s:TS.tag,w:'800',r:'kind',tr:0.3,mw:kmw,dry:1}), sw2=kr.w+mm(5.4);
+      g.save(); g.translate(x+mm(3.6)+sw2/2, y0+mm(2.5)+sh2/2); g.rotate(-0.045);
+      g.fillStyle=BK; roundRectPath(g,-sw2/2+mm(0.8),-sh2/2+mm(0.8),sw2,sh2,sh2/2); g.fill();
+      g.fillStyle='#fff'; roundRectPath(g,-sw2/2,-sh2/2,sw2,sh2,sh2/2); g.fill(); g.strokeStyle=BK; g.lineWidth=mm(0.4); g.stroke();
+      tx(kind,0,kr.s*K*0.36,{s:TS.tag,w:'800',r:'kind',tr:0.3,c:BK,a:'center',mw:kmw});
+      g.restore();
+      const tmw=mw-mm(7.2)-br*2-mm(3);
+      VS([LL(tmw,{s:TS.xl*1.2,c:BK}), LT(tmw,{c:rgba(BK,0.85),w:'700'})],{x:x+mm(3.6), top:y0+mm(2.5)+sh2+mm(0.4), bottom:y0+hh-mm(1.4), align:'left', lead:1.1});
+      if(infoW){ const ix=W-SH-mm(0.4)-infoW; box(ix,y0,infoW,hh,'#fff',A);
+        INFO(ix+mm(3.4), y0+mm(1.6), y0+hh-mm(1.6), 'left', infoW-mm(6.8), iOpt); }
+      return done();
+    }
+
+    /* 4 ── RENK PANELİ — yumuşak geçiş (mesh) + doku */
+    if(T==='yn-mesh'){
+      const PW=Math.min(W*0.2,mm(40)), R=mm(2.8);
+      g.save(); roundRectPath(g,0,0,PW,H,R); g.clip();
+      g.fillStyle=M; g.fillRect(0,0,PW,H);
+      const blob=(x,y,r,col)=>{ const gr=g.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,rgba(col,1)); gr.addColorStop(1,rgba(col,0)); g.fillStyle=gr; g.fillRect(0,0,PW,H); };
+      blob(PW*0.1,H*0.12,PW*0.95,A); blob(PW*0.98,H*0.95,PW*0.95,D); blob(PW*0.02,H*1.02,PW*0.7,hueSh(A,0.09,0.05)); blob(PW*0.95,H*0.02,PW*0.55,mixw(A,0.5));
+      const gr=seeded('grain'), n=Math.round(PW*H/(K*K)*1.5);
+      for(let i=0;i<n;i++){ g.fillStyle=i%2?'rgba(255,255,255,0.11)':'rgba(0,0,0,0.09)'; g.fillRect(gr()*PW,gr()*H,mm(0.18),mm(0.18)); }
+      g.restore();
+      if(hasLogo){ const rr=Math.min(PW,H)*0.38; g.fillStyle='#fff'; g.beginPath(); g.arc(PW/2,H/2,rr,0,Math.PI*2); g.fill(); logoBox(PW/2-rr*0.7,H/2-rr*0.7,rr*1.4,rr*1.4,'center'); }
+      else icon(SUBJ,PW/2,H/2,Math.min(PW,H)*0.62,'#fff',mm(0.55));
+      const x0=PW+mm(4.8), ix=W-mm(0.5), iw=hasInfo?Math.min(W*0.28,mm(56)):0;
+      if(iw){ g.strokeStyle=LN; g.lineWidth=mm(0.25); g.beginPath(); g.moveTo(ix-iw-mm(3),mm(3.2)); g.lineTo(ix-iw-mm(3),H-mm(3.2)); g.stroke(); INFO(ix,mm(2),H-mm(2),'right',iw); }
+      MAIN(x0,mm(1.8),H-mm(2.4),'left',(iw?ix-iw-mm(6.5):ix)-x0);
+      const ug=g.createLinearGradient(x0,0,x0+(W-x0)*0.7,0); ug.addColorStop(0,A); ug.addColorStop(1,rgba(A,0)); g.fillStyle=ug; g.fillRect(x0,H-mm(0.9),W-x0,mm(0.5));
+      return done();
+    }
+
+    /* 5 ── ZARİF — ince çift çizgi, ortada süs */
+    if(T==='yn-lux'){
+      g.fillStyle=D; g.fillRect(0,mm(0.35),W,mm(0.45)); g.fillRect(0,mm(1.4),W,mm(0.14)); g.fillRect(0,H-mm(0.8),W,mm(0.45)); g.fillRect(0,H-mm(1.54),W,mm(0.14));
+      [mm(0.97), H-mm(0.97)].forEach(cy=>{ g.fillStyle='#fff'; g.fillRect(W/2-mm(4.4),cy-mm(1.2),mm(8.8),mm(2.4));
+        g.fillStyle=A; g.save(); g.translate(W/2,cy); g.rotate(Math.PI/4); g.fillRect(-mm(0.75),-mm(0.75),mm(1.5),mm(1.5)); g.restore();
+        [-1,1].forEach(s=>{ g.beginPath(); g.arc(W/2+s*mm(2.7),cy,mm(0.34),0,Math.PI*2); g.fill(); }); });
+      const cw=W*0.46, sideW=W*0.25;
+      VS([LK(cw*0.74,{tr:0.9,w:'700'}), LL(cw,{s:TS.xl*1.1,w:'700',tr:0.9}), ital(line(topRaw,TS.xs*1.05,cw,'600','topic',{color:G1,body:1}))],
+         {x:W/2, top:mm(2.4), bottom:H-mm(2.4), align:'center', lead:1.35,
+          pre:(it,sx,y,wd,i)=>{ if(i===0 && it.t===kind){ const ym=y-it.size*K*0.36; g.strokeStyle=rgba(M,0.7); g.lineWidth=mm(0.18);
+            g.beginPath(); g.moveTo(sx-mm(2.2),ym); g.lineTo(sx-mm(9),ym); g.moveTo(sx+wd+mm(2.2),ym); g.lineTo(sx+wd+mm(9),ym); g.stroke(); } }});
+      let lx=mm(0.4);
+      if(hasLogo){ const lh=H*0.52, lw=logoBox(lx,(H-lh)/2,lh*1.5,lh,'left'); if(lw) lx+=lw+mm(3); }
+      const lmw=sideW-(lx-mm(0.4));
+      const sTr=school?tx(school,0,0,{s:TS.cap*1.1,w:'800',f:BODY,tr:0.25,r:'teacher',dry:1}):{w:0};
+      const sIt=(sTr.w<=lmw)?[line(school,TS.cap*1.1,lmw,'800','teacher',{color:INK,body:1,track:0.25*K})]:lines2(school,TS.cap*1.1,lmw,'800','teacher',INK,1);
+      VS(sIt.concat([ital(line(tch,TS.cap*1.25,lmw,'600','teacher',{color:G1,body:1}))]),{x:lx,top:mm(2.6),bottom:H-mm(2.6),align:'left',lead:1.05});
+      VS([line(cls,TS.cap*1.25,sideW,'800',null,{color:INK,body:1,track:0.25*K}), line(dt,TS.cap*1.1,sideW,'600',null,{color:G1,body:1}), line(yr,TS.cap,sideW,'600',null,{color:G2,body:1})],{x:W-mm(0.4),top:mm(2.6),bottom:H-mm(2.6),align:'right',lead:1.05});
+      return done();
+    }
+
+    /* 6 ── DEV RAKAM — editoryal sınav numarası */
+    if(T==='yn-numara'){
+      const N=KN||(lesson.replace(/[^A-ZÇĞİÖŞÜ]/g,'')[0]||'1');
+      let fs=H*1.3; g.font='800 '+fs+'px '+DISP; let m=g.measureText(N);
+      const target=H-mm(2.2), asc=(m.actualBoundingBoxAscent||fs*0.72); fs*=target/asc; g.font='800 '+fs+'px '+DISP; m=g.measureText(N);
+      const nl=m.actualBoundingBoxLeft||0, nw=(m.actualBoundingBoxRight!=null)?(m.actualBoundingBoxRight+nl):m.width, base=H-mm(1.1);
+      const ngr=g.createLinearGradient(0,base-target,0,base); ngr.addColorStop(0,A); ngr.addColorStop(1,M);
+      g.fillStyle=ngr; g.textAlign='left'; g.fillText(N,mm(0.4)+nl,base);
+      const rx0=mm(0.4)+nw+mm(2.8);
+      g.fillStyle=D; g.fillRect(rx0,mm(2.4),mm(0.3),H-mm(4.8));
+      const SW=stampW(), ix=W-mm(0.5)-SW, iw=hasInfo?Math.min(W*0.28,mm(56)):0, x0=rx0+mm(4);
+      if(iw) INFO(ix,mm(2),H-mm(2),'right',iw);
+      const lab=KN?[KA,KB].filter(Boolean).join('  ·  '):kind;
+      MAIN(x0,mm(1.8),H-mm(1.8),'left',(iw?ix-iw-mm(4):ix)-x0,{k:{text:lab}});
+      return fin('TR');
+    }
+
+    /* 7 ── HAP ETİKETLER — modern arayüz */
+    if(T==='yn-hap'){
+      const SW=stampW(), rx=W-mm(0.5)-SW, x0=mm(0.5);
+      const iw=(school||tch||yr)?Math.min(W*0.3,mm(62)):0, colW=(iw?rx-iw-mm(4):rx)-x0;
+      const ch=mm(4.8), cy=mm(1.8); let cx=x0;
+      [[kind,1],[cls,0],[dt,0]].filter(c=>c[0]).forEach(c=>{ const w=chipW(c[0]); if(cx+w>x0+colW) return;
+        chip(c[0],cx,cy,ch,c[1]?{fill:D,c:'#fff'}:{stroke:rgba(M,0.55),c:M}); cx+=w+mm(1.6); });
+      MAIN(x0,cy+ch+mm(1.0),H-mm(2.2),'left',colW,{noKind:1,l:{s:TS.xl*1.08}});
+      if(iw) INFO(rx,mm(2),H-mm(2.6),'right',iw,{noDate:1});
+      g.fillStyle=LN; g.fillRect(0,H-mm(0.55),W,mm(0.3));
+      g.fillStyle=A; roundRectPath(g,x0,H-mm(1.05),mm(26),mm(0.95),mm(0.47)); g.fill();
+      return fin('TR');
+    }
+
+    /* 8 ── MÜHÜR — dairesel yazı */
+    if(T==='yn-muhur'){
+      const R=H/2-mm(0.6), cx=mm(0.6)+R, cy=H/2, ri=R-mm(4.4);
+      g.strokeStyle=M; g.lineWidth=mm(0.42); g.beginPath(); g.arc(cx,cy,R-mm(0.21),0,Math.PI*2); g.stroke();
+      g.lineWidth=mm(0.22); g.beginPath(); g.arc(cx,cy,ri,0,Math.PI*2); g.stroke();
+      g.fillStyle=rgba(M,0.6); const rd=ri-mm(1.0), nd=Math.max(12,Math.round(2*Math.PI*rd/mm(1.25)));
+      for(let i=0;i<nd;i++){ const a=i/nd*Math.PI*2; g.beginPath(); g.arc(cx+rd*Math.cos(a),cy+rd*Math.sin(a),mm(0.17),0,Math.PI*2); g.fill(); }
+      { const r=R-mm(2.3), circ=2*Math.PI*r; let F=TS.xxs*1.5*K;
+        const mw=s=>{ g.font='800 '+F+'px '+BODY; return g.measureText(s).width; };
+        const ab=t=>[['MESLEKİ VE TEKNİK ANADOLU LİSESİ','MTAL'],['ANADOLU İMAM HATİP LİSESİ','AİHL'],['İMAM HATİP ORTAOKULU','İHO'],['İMAM HATİP LİSESİ','İHL'],
+          ['SOSYAL BİLİMLER LİSESİ','SBL'],['ANADOLU LİSESİ','AL'],['FEN LİSESİ','FL'],['ORTAOKULU','OO'],['İLKOKULU','İO']].reduce((x,p)=>x.replace(p[0],p[1]),t);
+        const nm=school||up(tch)||lesson;
+        let unit=[nm, eduYr].filter(Boolean).join('  •  ')+'  •  ';
+        if(mw(unit)>circ*0.97){ const u2=[ab(nm), eduYr].filter(Boolean).join('  •  ')+'  •  '; if(mw(u2)<mw(unit)) unit=u2; }
+        if(mw(unit)>circ*0.97 && eduYr) unit=unit.replace('  •  '+eduYr,'');
+        while(mw(unit)>circ*0.97 && F>mm(0.95)) F*=0.95;
+        let s=unit; while(mw(s+unit)<=circ*0.98) s+=unit;
+        g.font='800 '+F+'px '+BODY; const chs=[...s], cws=chs.map(ch=>g.measureText(ch).width), ex=(circ-cws.reduce((a,b)=>a+b,0))/chs.length;
+        let ang=-Math.PI/2-(cws[0]+ex)/2/r; g.fillStyle=M; g.textAlign='center';
+        chs.forEach((ch,i)=>{ const a=ang+(cws[i]+ex)/2/r; g.save(); g.translate(cx+r*Math.cos(a),cy+r*Math.sin(a)); g.rotate(a+Math.PI/2); g.fillText(ch,0,F*0.36); g.restore(); ang+=(cws[i]+ex)/r; });
+        g.textAlign='left'; }
+      const ci=rd-mm(1.2);
+      if(hasLogo) logoBox(cx-ci*0.72,cy-ci*0.72,ci*1.44,ci*1.44,'center'); else icon(SUBJ,cx,cy,ci*1.5,D,mm(0.5));
+      const ip=[school?tch:'', dateLine].filter(Boolean), iw=ip.length?Math.min(W*0.27,mm(54)):0, ix=W-mm(0.5), x0=cx+R+mm(5);
+      if(iw) VS([line(ip[0],TS.xs,iw,'800','teacher',{color:INK}), line(ip[1]||'',TS.cap*1.1,iw,'700',null,{color:G1,body:1})],{x:ix,top:mm(2),bottom:H-mm(2),align:'right',lead:1.1});
+      MAIN(x0,mm(2),H-mm(2),'left',(iw?ix-iw-mm(4):ix)-x0);
+      return done();
+    }
+
+    /* 9 ── DERS SİMGESİ — derse göre ikon */
+    if(T==='yn-ikon'){
+      const S=H-mm(2.4), ty=(H-S)/2, R=mm(3.4), lx=mm(0.4);
+      if(hasLogo){ g.fillStyle='#fff'; roundRectPath(g,lx,ty,S,S,R); g.fill(); g.strokeStyle=LN; g.lineWidth=mm(0.3); g.stroke(); logoBox(lx+mm(2),ty+mm(2),S-mm(4),S-mm(4),'center'); }
+      else { const gr=g.createLinearGradient(lx,ty,lx+S,ty+S); gr.addColorStop(0,A); gr.addColorStop(1,D); g.fillStyle=gr; roundRectPath(g,lx,ty,S,S,R); g.fill();
+        const hl=g.createLinearGradient(0,ty,0,ty+S*0.55); hl.addColorStop(0,'rgba(255,255,255,0.24)'); hl.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=hl; roundRectPath(g,lx,ty,S,S*0.55,R); g.fill();
+        icon(SUBJ,lx+S/2,ty+S/2,S*0.62,'#fff',mm(0.55)); }
+      const x0=lx+S+mm(4.6), ix=W-mm(0.5), iw=hasInfo?Math.min(W*0.3,mm(60)):0;
+      if(iw) INFO(ix,mm(1.8),H-mm(1.8),'right',iw);
+      MAIN(x0,mm(1.6),H-mm(1.6),'left',(iw?ix-iw-mm(4):ix)-x0);
+      return done();
+    }
+
+    /* 10 ── YARIM TON — nokta geçişi */
+    if(T==='yn-yarimton'){
+      const s=mm(1.3), X0=W*0.4;
+      for(let row=0, y=s*0.4; y<H+s; row++, y+=s*0.866){
+        for(let x=X0+(row%2?s/2:0); x<W+s; x+=s){
+          const dx=(W-x)/(W-X0), dy=y/H, d=Math.sqrt(dx*dx*0.85+dy*dy*0.32); let f=Math.max(0,1-d); f=f*f*(3-2*f);
+          const r=s*0.54*f; if(r<mm(0.07)) continue;
+          g.fillStyle=f>0.55?M:A; g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill(); } }
+      const imw=Math.min(W*0.28,mm(56)), iIt=hasInfo?INFOI(imw-mm(6.4)):[], iM=VSH(iIt,1.0);
+      if(iIt.length){ const iw=Math.max(W*0.16,Math.min(imw,iM.w+mm(6.8))), chh=Math.min(H-mm(5.4),Math.max(mm(11),iM.h+mm(6.2))), cx0=W-iw-mm(2.8), cy0=(H-chh)/2;
+        g.save(); g.shadowColor='rgba(15,23,42,0.2)'; g.shadowBlur=mm(1.6); g.shadowOffsetY=mm(0.4); g.fillStyle='#fff'; roundRectPath(g,cx0,cy0,iw,chh,mm(2.2)); g.fill(); g.restore();
+        g.fillStyle=A; g.fillRect(cx0+mm(3.4),cy0,mm(8),mm(0.7));
+        VS(iIt,{x:cx0+mm(3.4),top:cy0+mm(1.5),bottom:cy0+chh-mm(1.0),align:'left',lead:1.0}); }
+      let x0=mm(0.5); x0+=logoLeft(x0,H*0.62);
+      MAIN(x0,mm(1.8),H-mm(1.8),'left',W*0.52-x0);
+      return done();
+    }
+
+    /* 11 ── RETRO KEMER — gökkuşağı yayları */
+    if(T==='yn-kemer'){
+      const t=mm(2.9), gq=mm(0.45), r0=mm(5.6), Rout=r0+4*t+3*gq, cx=mm(0.6)+Rout, cy=H-mm(0.25);
+      const cols=[D,M,A,mixw(A,0.55)];
+      for(let i=0;i<4;i++){ const ro=Rout-i*(t+gq), ri=ro-t; g.beginPath(); g.arc(cx,cy,ro,Math.PI,2*Math.PI); g.arc(cx,cy,ri,2*Math.PI,Math.PI,true); g.closePath(); g.fillStyle=cols[i]; g.fill(); }
+      g.fillStyle=mixw(A,0.78); g.beginPath(); g.arc(cx,cy,r0-mm(1.2),Math.PI,2*Math.PI); g.closePath(); g.fill();
+      const sx=cx+Rout+mm(3);
+      for(let i=0;i<4;i++){ g.fillStyle=cols[i]; g.fillRect(sx,H-mm(0.6)-(3-i)*mm(0.95)-mm(0.6),W-sx,mm(0.6)); }
+      const SW=stampW(), rx=W-mm(0.5)-SW, x0=cx+Rout+mm(4.4), iw=hasInfo?Math.min(W*0.28,mm(56)):0;
+      if(iw) INFO(rx,mm(1.2),H-mm(4.8),'right',iw);
+      MAIN(x0,mm(1.2),H-mm(4.8),'left',(iw?rx-iw-mm(4):rx)-x0);
+      return fin('TR');
+    }
+
+    /* 12 ── NOKTA DEFTER — fosforlu kalem + yapışkan not */
+    if(T==='yn-defter'){
+      const R=mm(2.4);
+      g.save(); roundRectPath(g,mm(0.2),mm(0.2),W-mm(0.4),H-mm(0.4),R); g.clip();
+      g.fillStyle=mixw(A,0.955); g.fillRect(0,0,W,H);
+      g.fillStyle=rgba(M,0.3); const st=mm(2.6);
+      for(let y=st*0.7;y<H;y+=st) for(let x=st*0.7;x<W;x+=st){ g.beginPath(); g.arc(x,y,mm(0.17),0,Math.PI*2); g.fill(); }
+      g.restore();
+      g.strokeStyle=mixw(M,0.72); g.lineWidth=mm(0.25); roundRectPath(g,mm(0.2),mm(0.2),W-mm(0.4),H-mm(0.4),R); g.stroke();
+      const nIt=[].concat(lines2(school||tch,TS.xs,W*0.27-mm(6),'800','teacher',INK),[line(school?tch:'',TS.cap*1.1,W*0.27-mm(6),'600','teacher',{color:INK,body:1}), line(dateLine,TS.cap*1.1,W*0.27-mm(6),'800',null,{color:INK,body:1})]).filter(Boolean);
+      const nM=VSH(nIt,1.0), noteOn=nIt.length>0, nw=noteOn?Math.max(W*0.17,Math.min(W*0.27,nM.w+mm(7))):0, nh=Math.min(H-mm(5.6),Math.max(mm(13),nM.h+mm(7)));
+      if(noteOn){ g.save(); g.translate(W-mm(3.4)-nw/2,H/2+mm(0.3)); g.rotate(0.028);
+        g.save(); g.shadowColor='rgba(0,0,0,0.2)'; g.shadowBlur=mm(1.3); g.shadowOffsetY=mm(0.6); g.fillStyle=mixw(A,0.66); g.fillRect(-nw/2,-nh/2,nw,nh); g.restore();
+        g.save(); g.rotate(-0.07); g.fillStyle='rgba(255,255,255,0.62)'; g.fillRect(-mm(6),-nh/2-mm(1.7),mm(12),mm(3.4)); g.restore();
+        VS(nIt,{x:-nw/2+mm(3.2),top:-nh/2+mm(1.8),bottom:nh/2-mm(1.2),align:'left',lead:1.0});
+        g.restore(); }
+      let x0=mm(4);
+      if(hasLogo){ const ls=H*0.64; g.save(); g.translate(x0+ls/2,H/2); g.rotate(-0.04);
+        g.save(); g.shadowColor='rgba(0,0,0,0.18)'; g.shadowBlur=mm(1.0); g.shadowOffsetY=mm(0.4); g.fillStyle='#fff'; roundRectPath(g,-ls/2,-ls/2,ls,ls,mm(1.6)); g.fill(); g.restore();
+        logoBox(-ls/2+mm(1.4),-ls/2+mm(1.4),ls-mm(2.8),ls-mm(2.8),'center'); g.restore(); x0+=ls+mm(4.2); }
+      const mw=(noteOn?W-nw-mm(9.5):W-mm(4))-x0;
+      const mark=(x,y,w,h)=>{ g.fillStyle=rgba(A,0.4); g.beginPath(); const j=()=>(rnd()-0.5)*h*0.16, n=7;
+        g.moveTo(x+j(),y+j()); for(let i=1;i<=n;i++) g.lineTo(x+w*i/n+j(),y-h*0.05*i/n+j()); for(let i=n;i>=0;i--) g.lineTo(x+w*i/n+j(),y+h-h*0.05*i/n+j()); g.closePath(); g.fill(); };
+      const star=(sx,sy,r)=>{ g.strokeStyle=M; g.lineWidth=mm(0.32); g.lineJoin='round'; g.beginPath();
+        for(let i=0;i<=10;i++){ const a=-Math.PI/2+i*Math.PI/5, rr=(i%2?r*0.45:r)*(1+(rnd()-0.5)*0.14); if(i) g.lineTo(sx+rr*Math.cos(a),sy+rr*Math.sin(a)); else g.moveTo(sx+rr*Math.cos(a),sy+rr*Math.sin(a)); }
+        g.stroke(); g.lineCap='round'; g.beginPath(); g.moveTo(sx+r*1.5,sy-r*1.0); g.lineTo(sx+r*2.2,sy-r*1.5); g.moveTo(sx+r*1.7,sy+r*0.1); g.lineTo(sx+r*2.5,sy+r*0.1); g.stroke(); };
+      MAIN(x0,mm(2),H-mm(2),'left',mw-mm(6),{l:{s:TS.xl*1.06,hl:1},lead:1.35,pre:(it,sx,y,wd,i)=>{
+        if(it.hl) mark(sx-mm(1.3),y-it.size*K*0.5,wd+mm(2.8),it.size*K*0.6);
+        else if(i===0 && it.t===kind) star(sx+wd+mm(2.6),y-it.size*K*0.36,mm(1.25)); }});
+      return done();
+    }
+
+    /* 13 ── AKADEMİK — resmî başlık + bilgi satırı */
+    if(T==='yn-akademik'){
+      const cells=[['KONU',topRaw,2.3],['ÖĞRETMEN',tch,1.4],['SINIF',cls,0.8],['TARİH',dt,1.0]].filter(c=>c[1]);
+      const tH=cells.length?mm(9.4):0, topH=H-tH-(tH?mm(1.0):0);
+      const es=Math.min(topH-mm(2.6),mm(19)), ey=(topH-es)/2;
+      const emb=(x)=>{ g.strokeStyle=M; g.lineWidth=mm(0.35); g.beginPath(); g.arc(x+es/2,ey+es/2,es/2-mm(0.2),0,Math.PI*2); g.stroke();
+        g.lineWidth=mm(0.15); g.beginPath(); g.arc(x+es/2,ey+es/2,es/2-mm(1.1),0,Math.PI*2); g.stroke(); icon(SUBJ,x+es/2,ey+es/2,es*0.56,M,mm(0.42)); };
+      if(hasLogo){ logoBox(mm(0.6),ey,es*1.3,es,'left'); emb(W-mm(0.6)-es); } else emb(mm(0.6));
+      const cw=W-2*(es*(hasLogo?1.3:1)+mm(5)), it=lines2(school, TS.sm, cw, '800', 'teacher', INK);
+      it.push(line(lesson+'  ·  '+kind, TS.md, cw, '800', 'lesson', {color:M}));
+      it.push(line(up(eduYr)+' EĞİTİM-ÖĞRETİM YILI', TS.cap*1.05, cw, '700', null, {color:G2, body:1, track:0.3*K}));
+      VS(it,{x:W/2,top:mm(1.0),bottom:topH-mm(0.4),align:'center',lead:1.15});
+      if(cells.length){ const ty=H-tH-mm(0.3), tw=W-mm(0.6), tot=cells.reduce((a,c)=>a+c[2],0); let x=mm(0.3);
+        g.fillStyle=mixw(A,0.93); g.fillRect(x,ty,tw,mm(4.2));
+        g.strokeStyle=D; g.lineWidth=mm(0.28); g.strokeRect(x,ty,tw,tH);
+        cells.forEach((c,i)=>{ const w=tw*c[2]/tot; if(i){ g.lineWidth=mm(0.18); g.beginPath(); g.moveTo(x,ty); g.lineTo(x,ty+tH); g.stroke(); }
+          tx(c[0],x+mm(2.2),ty+mm(2.9),{s:TS.xxs,w:'800',c:M,f:BODY,tr:0.3,mw:w-mm(4)});
+          tx(c[1],x+mm(2.2),ty+tH-mm(1.7),{s:TS.tag*1.05,w:'700',c:INK,f:BODY,r:c[0]==='KONU'?'topic':(c[0]==='ÖĞRETMEN'?'teacher':null),mw:w-mm(4.4)});
+          x+=w; }); }
+      return done();
+    }
+
+    /* 14 ── GÖSTERGE PANELİ — bilgi kutucukları */
+    if(T==='yn-panel'){
+      const cand=[['SINIF',cls],['TARİH',dt],['ÖĞRETİM YILI',yr],['ÖĞRETMEN',tch]].filter(c=>c[1]).slice(0,3), tIn=cand.some(c=>c[0]==='ÖĞRETMEN');
+      const th=mm(11.6), R=mm(2.2), gap=mm(1.6), rx=W-mm(0.5); let tot=0;
+      const tiles=cand.map(c=>{ g.font='800 '+(TS.sm*K)+'px '+DISP; const vw=g.measureText(c[1]).width; g.font='800 '+(TS.xxs*1.05*K)+'px '+BODY;
+        const w=Math.max(mm(19),Math.min(mm(44),Math.max(vw,spacedW(c[0],0.28*K))+mm(7))); tot+=w; return [c,w]; });
+      tot+=gap*Math.max(0,tiles.length-1);
+      const ty=H-th-mm(1.0); let tx0=rx-tot;
+      tiles.forEach(([c,w])=>{ g.fillStyle=mixw(A,0.89); roundRectPath(g,tx0,ty,w,th,R); g.fill();
+        g.fillStyle=A; g.beginPath(); g.arc(tx0+w-mm(2.5),ty+mm(2.5),mm(0.75),0,Math.PI*2); g.fill();
+        tx(c[0],tx0+mm(2.6),ty+mm(3.8),{s:TS.xxs*1.05,w:'800',c:M,f:BODY,tr:0.28,mw:w-mm(6.6)});
+        tx(c[1],tx0+mm(2.6),ty+th-mm(2.6),{s:TS.sm,w:'800',c:INK,mw:w-mm(5.2),r:c[0]==='ÖĞRETMEN'?'teacher':null});
+        tx0+=w+gap; });
+      const st=[school, tIn?'':tch].filter(Boolean).join('  ·  ');
+      let stW=0; if(st){ const it=lines2(st,TS.cap*1.25,Math.max(tot,W*0.36),'800',null,INK,1); stW=VSH(it,0.6).w; VS(it,{x:rx,top:mm(0.8),bottom:ty-mm(0.9),align:'right',lead:0.6}); }
+      let x0=mm(0.5); x0+=logoLeft(x0,H*0.62);
+      MAIN(x0,mm(1.8),H-mm(1.8),'left',rx-Math.max(tot,stW)-mm(5)-x0);
+      return done();
+    }
+
+    /* 15 ── KİTAP SIRTI — dikey ders etiketi */
+    if(T==='yn-sirt'){
+      const SPW=mm(10.5);
+      g.fillStyle=D; g.fillRect(0,0,SPW,H); g.fillStyle=A; g.fillRect(0,0,SPW,mm(3.4)); g.fillStyle='rgba(255,255,255,0.4)'; g.fillRect(0,mm(3.4),SPW,mm(0.22));
+      g.fillStyle=A; g.fillRect(SPW+mm(0.8),0,mm(0.35),H);
+      g.save(); g.translate(SPW/2,H-mm(2.4)); g.rotate(-Math.PI/2);
+      const lsp=lesson.split(/\s*·\s*/), lsM=lsp[0]||lesson, lsR=lsp.slice(1).join('  ·  ');
+      const lr=tx(lsM,0,0,{s:TS.sm*1.25,w:'800',r:'lesson',tr:0.55,mw:H-mm(7.6),dry:1});
+      tx(lsM,0,lr.s*K*0.36,{s:TS.sm*1.25,w:'800',r:'lesson',tr:0.55,c:'#fff',mw:H-mm(7.6)});
+      g.restore();
+      const SW=stampW(), rx=W-mm(0.5)-SW, x0=SPW+mm(5);
+      const ip=[tch,dateLine].filter(Boolean), iw=(ip.length||yr)?Math.min(W*0.28,mm(56)):0;
+      if(iw) VS([line(ip[0]||'',TS.xs,iw,'800','teacher',{color:INK}), line(ip[1]||'',TS.cap*1.1,iw,'700',null,{color:G1,body:1}), line(yr,TS.cap,iw,'600',null,{color:G2,body:1})],{x:rx,top:mm(2),bottom:H-mm(2),align:'right',lead:1.05});
+      const mw=(iw?rx-iw-mm(4):rx)-x0;
+      VS([line([school,lsR].filter(Boolean).join('  ·  '),TS.cap*1.1,mw,'800','teacher',{color:M,body:1,track:0.35*K}), line(kind,TS.lg*1.05,mw,'800','kind',{color:INK}), LT(mw)],{x:x0,top:mm(1.8),bottom:H-mm(1.8),align:'left',lead:1.25});
+      return fin('TR');
+    }
+
+    /* 16 ── İSKELET FORMÜL — aspirin ve kafein */
+    if(T==='yn-iskelet'){
+      const SW=stampW(), rx=W-mm(0.5)-SW, iw=hasInfo?Math.min(W*0.25,mm(50)):0;
+      const z0=W*0.4, z1=(iw?rx-iw-mm(5):rx-mm(4)); let b=Math.min(mm(4.0),H*0.15);
+      const mol=(atoms,bonds,ox,oy,rot,col,lab)=>{ const c0=Math.cos(rot), s0=Math.sin(rot), tp=(x,y)=>[ox+(x*c0-y*s0)*b, oy+(x*s0+y*c0)*b];
+        const P=atoms.map(a=>{ const p=tp(a[0],a[1]); return [p[0],p[1],a[2]||'',a[3]||'c']; });
+        g.strokeStyle=col; g.lineWidth=mm(0.28); g.lineCap='round';
+        const seg=(x1,y1,x2,y2)=>{ g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke(); };
+        bonds.forEach(bd=>{ const p=P[bd[0]], q=P[bd[1]]; let x1=p[0],y1=p[1],x2=q[0],y2=q[1]; const dx=x2-x1, dy=y2-y1, L=Math.hypot(dx,dy), ux=dx/L, uy=dy/L, trm=b*0.36;
+          if(p[2]){ x1+=ux*trm; y1+=uy*trm; } if(q[2]){ x2-=ux*trm; y2-=uy*trm; }
+          let nx=-uy, ny=ux; const off=b*0.17;
+          if(bd[2]===2 && !bd[3]){ seg(x1+nx*off/1.6,y1+ny*off/1.6,x2+nx*off/1.6,y2+ny*off/1.6); seg(x1-nx*off/1.6,y1-ny*off/1.6,x2-nx*off/1.6,y2-ny*off/1.6); return; }
+          seg(x1,y1,x2,y2);
+          if(bd[2]===2){ const rc=tp(bd[3][0],bd[3][1]), mx=(p[0]+q[0])/2, my=(p[1]+q[1])/2; if((rc[0]-mx)*nx+(rc[1]-my)*ny<0){ nx=-nx; ny=-ny; }
+            const a1=p[2]?0.3:0.17, a2=q[2]?0.7:0.83; seg(p[0]+(q[0]-p[0])*a1+nx*off,p[1]+(q[1]-p[1])*a1+ny*off,p[0]+(q[0]-p[0])*a2+nx*off,p[1]+(q[1]-p[1])*a2+ny*off); } });
+        g.fillStyle=lab; g.font='700 '+(b*0.56)+'px '+BODY; g.textAlign='left';
+        P.forEach(p=>{ if(!p[2]) return; const w0=g.measureText(p[2][0]).width; const sx=p[3]==='r'?p[0]-g.measureText(p[2]).width+w0/2:(p[3]==='l'?p[0]-w0/2:p[0]-g.measureText(p[2]).width/2);
+          g.fillStyle='#fff'; g.fillRect(sx-mm(0.15),p[1]-b*0.24,g.measureText(p[2]).width+mm(0.3),b*0.46); g.fillStyle=lab; g.fillText(p[2],sx,p[1]+b*0.2); }); };
+      const h3=0.866, rc1=[0,0];
+      const ASP=[[0,-1],[h3,-0.5],[h3,0.5],[0,1],[-h3,0.5],[-h3,-0.5],[0,-2],[-h3,-2.5,'O'],[h3,-2.5,'OH','l'],[2*h3,-1,'O'],[3*h3,-0.5],[3*h3,0.5,'O'],[4*h3,-1]];
+      const ASPB=[[0,1,2,rc1],[1,2,1],[2,3,2,rc1],[3,4,1],[4,5,2,rc1],[5,0,1],[0,6,1],[6,7,2],[6,8,1],[1,9,1],[9,10,1],[10,11,2],[10,12,1]];
+      const pc=[h3+0.688,0], pR=0.8507, pv=a=>[pc[0]+pR*Math.cos(a),pc[1]+pR*Math.sin(a)], d2r=Math.PI/180;
+      const n7=pv(-72*d2r), c8=pv(0), n9=pv(72*d2r), m7=[n7[0]+0.309,n7[1]-0.951];
+      const CAF=[[0,-1],[h3,-0.5],[h3,0.5],[0,1,'N'],[-h3,0.5],[-h3,-0.5,'N'],[0,-2,'O'],[-2*h3,1,'O'],[-2*h3,-1],[0,2],[n7[0],n7[1],'N'],[c8[0],c8[1]],[n9[0],n9[1],'N'],[m7[0],m7[1]]];
+      const CAFB=[[5,4,1],[4,3,1],[3,2,1],[2,1,2,pc],[1,0,1],[0,5,1],[0,6,2],[4,7,2],[5,8,1],[3,9,1],[1,10,1],[10,11,1],[11,12,2,pc],[12,2,1],[10,13,1]];
+      // yerleşim: iki molekülün döndürülmüş sınır kutusuna göre; sığmazsa küçülür, yine sığmazsa yalnız aspirin
+      const bbox=(atoms,rot)=>{ const c0=Math.cos(rot), s0=Math.sin(rot); let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+        atoms.forEach(a=>{ const x=a[0]*c0-a[1]*s0, y=a[0]*s0+a[1]*c0, ex=a[2]?0.45:0.1; x0=Math.min(x0,x-ex); x1=Math.max(x1,x+ex+(a[2]&&a[2].length>1?0.4:0)); y0=Math.min(y0,y-ex); y1=Math.max(y1,y+ex); });
+        return {x0:x0,x1:x1,y0:y0,y1:y1,w:x1-x0,h:y1-y0}; };
+      const rA=-0.12, rC=0.22, bA=bbox(ASP,rA), bC=bbox(CAF,rC), gu=1.5, zw=z1-z0, col=rgba(M,0.55), lab=rgba(M,0.8);
+      const hMax=H-mm(4.4);
+      let two=true; b=Math.min(b,hMax/Math.max(bA.h,bC.h),zw/(bA.w+bC.w+gu));
+      if(b<mm(2.5)){ two=false; b=Math.min(mm(4.0),H*0.15,hMax/bA.h,zw/bA.w); }
+      if(b>=mm(2.2)){
+        if(two){ const tw=(bA.w+bC.w+gu)*b, xa=(z0+z1)/2-tw/2;
+          mol(ASP,ASPB,xa-bA.x0*b,H/2-(bA.y0+bA.y1)/2*b,rA,col,lab);
+          mol(CAF,CAFB,xa+(bA.w+gu)*b-bC.x0*b,H/2-(bC.y0+bC.y1)/2*b+mm(0.6),rC,col,lab); }
+        else mol(ASP,ASPB,(z0+z1)/2-(bA.x0+bA.x1)/2*b,H/2-(bA.y0+bA.y1)/2*b,rA,col,lab); }
+      if(iw) INFO(rx,mm(2),H-mm(2),'right',iw);
+      let x0=mm(0.5); x0+=logoLeft(x0,H*0.62);
+      MAIN(x0,mm(1.8),H-mm(1.8),'left',z0-x0-mm(2));
+      return fin('TR');
+    }
+
+    /* 17 ── GRAFİK KÂĞIDI — eksen ve eğri (derse göre) */
+    if(T==='yn-grafik'){
+      const GW=Math.min(W*0.25,mm(48)), gx=W-GW-mm(0.4), gy=mm(0.4), gh=H-mm(0.8), R=mm(2.4);
+      g.save(); roundRectPath(g,gx,gy,GW,gh,R); g.clip(); g.fillStyle='#fff'; g.fillRect(gx,gy,GW,gh);
+      for(let v=0; v<=GW/K+1; v++){ const X=gx+mm(v); g.strokeStyle=v%5===0?rgba(A,0.42):rgba(A,0.17); g.lineWidth=mm(v%5===0?0.13:0.06); g.beginPath(); g.moveTo(X,gy); g.lineTo(X,gy+gh); g.stroke(); }
+      for(let u=0; u<=gh/K+1; u++){ const Y=gy+gh-mm(u); g.strokeStyle=u%5===0?rgba(A,0.42):rgba(A,0.17); g.lineWidth=mm(u%5===0?0.13:0.06); g.beginPath(); g.moveTo(gx,Y); g.lineTo(gx+GW,Y); g.stroke(); }
+      const ox=gx+mm(5), oy=gy+gh-mm(4.5), ax1=gx+GW-mm(2.6), ay1=gy+mm(2.6);
+      g.strokeStyle=D; g.lineWidth=mm(0.32); g.lineCap='round'; g.lineJoin='round';
+      g.beginPath(); g.moveTo(ox,oy); g.lineTo(ax1,oy); g.moveTo(ox,oy); g.lineTo(ox,ay1);
+      g.moveTo(ax1-mm(1.2),oy-mm(0.8)); g.lineTo(ax1,oy); g.lineTo(ax1-mm(1.2),oy+mm(0.8)); g.moveTo(ox-mm(0.8),ay1+mm(1.2)); g.lineTo(ox,ay1); g.lineTo(ox+mm(0.8),ay1+mm(1.2)); g.stroke();
+      let f, kt=null;
+      if(SUBJ==='kim'){ f=t=>0.08+0.84/(1+Math.exp(-(t-0.55)*15)); kt=0.55; }
+      else if(SUBJ==='fiz'||SUBJ==='fen'){ f=t=>0.5+0.42*Math.exp(-t*2.4)*Math.cos(t*Math.PI*6.4); }
+      else if(SUBJ==='mat'||SUBJ==='geo'){ f=t=>0.1+0.78*Math.pow((t-0.52)/0.52,2); kt=0.52; }
+      else f=t=>0.5+0.34*Math.sin(t*Math.PI*2.2);
+      const cw=ax1-ox-mm(2.4), chh=oy-ay1-mm(2.2), P=t=>[ox+mm(0.6)+cw*t, oy-chh*f(t)];
+      if(kt!=null){ const q=P(kt); g.save(); g.setLineDash([mm(0.6),mm(0.6)]); g.strokeStyle=rgba(D,0.55); g.lineWidth=mm(0.2); g.beginPath(); g.moveTo(q[0],oy); g.lineTo(q[0],q[1]); g.lineTo(ox,q[1]); g.stroke(); g.restore(); }
+      g.strokeStyle=A; g.lineWidth=mm(0.55); g.beginPath(); for(let i=0;i<=140;i++){ const q=P(i/140); if(i) g.lineTo(q[0],q[1]); else g.moveTo(q[0],q[1]); } g.stroke();
+      if(kt!=null){ const q=P(kt); g.fillStyle='#fff'; g.strokeStyle=D; g.lineWidth=mm(0.3); g.beginPath(); g.arc(q[0],q[1],mm(0.85),0,Math.PI*2); g.fill(); g.stroke(); }
+      g.restore();
+      g.strokeStyle=rgba(A,0.6); g.lineWidth=mm(0.25); roundRectPath(g,gx,gy,GW,gh,R); g.stroke();
+      const lab=SUBJ==='kim'?['pH','V']:((SUBJ==='fiz'||SUBJ==='fen')?['x','t']:['y','x']);
+      tx(lab[0],ox+mm(1.4),ay1+mm(1.9),{s:TS.xxs*1.25,w:'800',c:D,f:BODY});
+      tx(lab[1],ax1-mm(0.2),oy-mm(1.2),{s:TS.xxs*1.25,w:'800',c:D,f:BODY,a:'right'});
+      const ix=gx-mm(4.4), iw=hasInfo?Math.min(W*0.25,mm(50)):0;
+      if(iw) INFO(ix,mm(2),H-mm(2),'right',iw);
+      let x0=mm(0.5); x0+=logoLeft(x0,H*0.62);
+      MAIN(x0,mm(1.8),H-mm(1.8),'left',(iw?ix-iw-mm(4):ix)-x0);
+      return done();
+    }
+
+    /* 18 ── TEK ÇİZGİ — çok sade, az yer */
+    if(T==='yn-cizgi'){
+      const y1=H*0.47, yl=H*0.615, y2=H*0.86;
+      let x0=mm(0.4);
+      if(hasLogo){ const lw=logoBox(x0,mm(1.2),mm(15),yl-mm(2.4),'left'); if(lw) x0+=lw+mm(3); }
+      const right=[cls,dt].filter(Boolean).join('  ·  '), rw=right?tx(right,0,0,{s:TS.xs,w:'700',f:BODY,dry:1}).w:0;
+      const avail=W-mm(0.4)-x0-(rw?rw+mm(5):0);
+      const lr=tx(lesson,x0,y1,{s:TS.lg*1.1,w:'800',r:'lesson',c:INK,mw:avail*0.55});
+      tx(kind,x0+lr.w+mm(3.2),y1,{s:TS.sm,w:'600',r:'kind',c:M,mw:avail-lr.w-mm(3.2)});
+      if(right) tx(right,W-mm(0.4),y1,{s:TS.xs,w:'700',c:INK,f:BODY,a:'right'});
+      g.fillStyle=D; g.fillRect(0,yl,W,mm(0.22));
+      g.fillStyle=A; g.fillRect(x0,yl-mm(0.34),lr.w,mm(0.9));
+      const sub=up([school,tch,topRaw,yr].filter(Boolean).join('   ·   '));
+      if(sub) tx(sub,x0,y2,{s:TS.cap*1.1,w:'700',c:G1,f:BODY,tr:0.15,mw:W-mm(0.4)-x0});
+      return done();
+    }
+
+    /* 19 ── KESİK KÖŞE — etiketli çerçeve */
+    if(T==='yn-lejant'){
+      const cut=mm(3.0), ft=mm(2.9), fb=H-mm(2.9), fl=mm(0.5), fr=W-mm(0.5), lh=mm(5.0);
+      const cham=(x1,y1,x2,y2,c0)=>{ g.beginPath(); g.moveTo(x1+c0,y1); g.lineTo(x2-c0,y1); g.lineTo(x2,y1+c0); g.lineTo(x2,y2-c0); g.lineTo(x2-c0,y2); g.lineTo(x1+c0,y2); g.lineTo(x1,y2-c0); g.lineTo(x1,y1+c0); g.closePath(); };
+      cham(fl,ft,fr,fb,cut); g.strokeStyle=M; g.lineWidth=mm(0.36); g.stroke();
+      cham(fl+mm(1.0),ft+mm(1.0),fr-mm(1.0),fb-mm(1.0),cut-mm(0.4)); g.strokeStyle=rgba(A,0.55); g.lineWidth=mm(0.15); g.stroke();
+      const lx=mm(7.5), kr=tx(kind,0,0,{s:TS.tag,w:'800',r:'kind',tr:0.32,mw:W*0.55,dry:1}), lw2=kr.w+mm(5.6);
+      g.fillStyle='#fff'; g.fillRect(lx-mm(1.3),ft-lh/2-mm(0.4),lw2+mm(2.6),lh+mm(0.8));
+      cham(lx,ft-lh/2,lx+lw2,ft+lh/2,mm(1.1)); g.fillStyle=D; g.fill();
+      tx(kind,lx+lw2/2,ft+kr.s*K*0.36,{s:TS.tag,w:'800',r:'kind',tr:0.32,mw:W*0.55,c:'#fff',a:'center'});
+      if(dateLine){ const dr=tx(dateLine,0,0,{s:TS.cap*1.15,w:'800',f:BODY,tr:0.2,dry:1}), dw=dr.w+mm(5), dx=W-mm(7.5)-dw;
+        g.fillStyle='#fff'; g.fillRect(dx-mm(1.3),fb-lh/2-mm(0.4),dw+mm(2.6),lh+mm(0.8));
+        cham(dx,fb-lh/2,dx+dw,fb+lh/2,mm(1.1)); g.fillStyle='#fff'; g.fill(); g.strokeStyle=M; g.lineWidth=mm(0.3); g.stroke();
+        tx(dateLine,dx+dw/2,fb+TS.cap*1.15*K*0.36,{s:TS.cap*1.15,w:'800',f:BODY,tr:0.2,c:M,a:'center'}); }
+      let x0=fl+mm(5.4);
+      if(hasLogo){ const lh2=(fb-ft)*0.6, lw=logoBox(x0,(ft+fb)/2-lh2/2,lh2*1.6,lh2,'left'); if(lw) x0+=lw+mm(3.4); }
+      const iw=(school||tch||yr)?Math.min(W*0.3,mm(60)):0, ix=fr-mm(5.4), mw=(iw?ix-iw-mm(4):ix)-x0;
+      if(iw) INFO(ix,ft+mm(2.2),fb-mm(2.2),'right',iw,{noDate:1});
+      MAIN(x0,ft+mm(2.4),fb-mm(2.2),'left',mw,{noKind:1});
+      return done();
+    }
+
+    /* 20 ── AYNA — orta çizgiyle simetrik */
+    if(T==='yn-ayna'){
+      const cx=W/2, gp=mm(4.8);
+      g.strokeStyle=D; g.lineWidth=mm(0.3); g.beginPath(); g.moveTo(cx,mm(2.2)); g.lineTo(cx,H-mm(2.2)); g.stroke();
+      g.save(); g.translate(cx,H/2); g.rotate(Math.PI/4); g.fillStyle='#fff'; g.fillRect(-mm(1.5),-mm(1.5),mm(3),mm(3)); g.fillStyle=A; g.fillRect(-mm(0.95),-mm(0.95),mm(1.9),mm(1.9)); g.restore();
+      const lx=mm(0.4), lh=H*0.6, lw=hasLogo?logoBox(lx,(H-lh)/2,lh*1.6,lh,'left'):0;
+      const lmw=cx-gp-(lw?lx+lw+mm(3):lx), rmw=W-mm(0.4)-cx-gp;
+      if(hasInfo){ MAIN(cx-gp,mm(1.8),H-mm(1.8),'right',lmw); INFO(cx+gp,mm(1.8),H-mm(1.8),'left',rmw); }
+      else { MAIN(cx-gp,mm(1.8),H-mm(1.8),'right',lmw,{noTopic:1}); VS([LT(rmw,{s:TS.xs*1.1})],{x:cx+gp,top:mm(1.8),bottom:H-mm(1.8),align:'left'}); }
+      return done();
+    }
+
+    return done();
+  }
 
   /* ═════════ ✦ SEÇKİN SERİ — 18 yeni antet (sk-*) ═════════
      Hepsi temanın renklerini (pal.d / pal.m / pal.a) kullanır; desenler tohumlu rastgelelikle her çizimde aynı çıkar. */
@@ -13501,12 +14117,12 @@ function foyAdd(type,kind){
 /* ═══════════ FÖY: antet, sütun, alt bilgi + yeni bloklar ═══════════ */
 const FOYSET_KEY='testamed_foyset';
 const FOY_PRESETS=[
-  {n:'Turuncu şerit', tpl:'serit',      hc:'amber',   c:'#C2410C'},
-  {n:'Gece + yeşil',  tpl:'blokcapraz', hc:'emerald', c:'#15803D'},
-  {n:'Mor kapsül',    tpl:'kapsul',     hc:'purple',  c:'#7C3AED'},
+  {n:'Turuncu hap',   tpl:'yn-hap',     hc:'amber',   c:'#C2410C'},
+  {n:'Yeşil bento',   tpl:'yn-bento',   hc:'emerald', c:'#15803D'},
+  {n:'Mor simge',     tpl:'yn-ikon',    hc:'purple',  c:'#7C3AED'},
   {n:'Gün batımı',    tpl:'gradyan',    hc:'crimson', c:'#DC2626'},
-  {n:'Mavi fırça',    tpl:'firca',      hc:'navy',    c:'#1D4ED8'},
-  {n:'İki ton',       tpl:'ciftton',    hc:'teal',    c:'#0F766E'},
+  {n:'Mavi defter',   tpl:'yn-defter',  hc:'navy',    c:'#1D4ED8'},
+  {n:'Turkuaz kemer', tpl:'yn-kemer',   hc:'teal',    c:'#0F766E'},
   {n:'Periyodik',     tpl:'periodic',   hc:'emerald', c:'#0E7C5A'},
   {n:'Sade',          tpl:'minimal',    hc:'dark',    c:'#334155'}
 ];
@@ -13520,7 +14136,7 @@ function foySet(){
   const v=id=>{ const e=$(id); return e? (e.type==='checkbox'? e.checked : e.value) : null; };
   const on=v('foy-hdr-on');
   return { hdrOn: on==null?true:!!on, ders:(v('foy-ders')||'').trim(), sinif:(v('foy-sinif')||'').trim(),
-    unite:(v('foy-unite')||'').trim(), sag:(v('foy-sag')||'').trim(), tpl:v('foy-tpl')||'serit', hc:v('foy-hcolor')||'amber',
+    unite:(v('foy-unite')||'').trim(), sag:(v('foy-sag')||'').trim(), tpl:v('foy-tpl')||'yn-hap', hc:v('foy-hcolor')||'amber',
     cols:+(v('foy-cols')||1)===2?2:1, gutter:(v('foy-gutter')||'').trim(), footer:(v('foy-footer')||'').trim(),
     wmOn:!!v('foy-wm-on'), wmOp:v('foy-wm-op')||'10', wmSz:v('foy-wm-sz')||'110' };
 }
@@ -13541,7 +14157,7 @@ function foySetLoad(){
   set('foy-ders', d.ders!=null? d.ders : 'KİMYA');
   set('foy-sinif', d.sinif||''); set('foy-unite', d.unite||'');
   set('foy-sag', d.sag!=null? d.sag : (($('f-teacher')&&$('f-teacher').value)||''));
-  set('foy-tpl', d.tpl||'serit'); set('foy-hcolor', d.hc||'amber'); set('foy-cols', d.cols||1);
+  set('foy-tpl', tplFix(d.tpl||'yn-hap')); set('foy-hcolor', d.hc||'amber'); set('foy-cols', d.cols||1);
   set('foy-gutter', d.gutter||''); set('foy-footer', d.footer||'');
   set('foy-wm-on', !!d.wmOn); set('foy-wm-op', d.wmOp||'10'); set('foy-wm-sz', d.wmSz||'110');
   const pr=$('foy-presets');
@@ -18951,9 +19567,9 @@ const FOY_DESIGNS=[
   {n:'Periyodik',    tpl:'sk-periyodik',hc:'emerald', frame:'none',         hs:'numara', vk:'yan'},
   {n:'Sulu Boya',    tpl:'sk-suluboya', hc:'rose',    frame:'none',         hs:'etiket', vk:'bulut'},
   {n:'Hologram',     tpl:'sk-hologram', hc:'purple',  frame:'none',         hs:'numara', vk:'kesik'},
-  {n:'Turuncu Şerit',tpl:'serit',       hc:'amber',   frame:'none',         hs:'bant',   vk:'serit'},
-  {n:'Dosya',        tpl:'blokcapraz',  hc:'emerald', frame:'folder-light', hs:'bant',   vk:'serit'},
-  {n:'Spiral Defter',tpl:'kapsul',      hc:'rose',    frame:'spiral',       hs:'etiket', vk:'yapiskan'},
+  {n:'Hap Etiket',   tpl:'yn-hap',      hc:'amber',   frame:'none',         hs:'bant',   vk:'serit'},
+  {n:'Dosya',        tpl:'yn-bilet',    hc:'emerald', frame:'folder-light', hs:'bant',   vk:'serit'},
+  {n:'Spiral Defter',tpl:'yn-defter',   hc:'rose',    frame:'spiral',       hs:'etiket', vk:'yapiskan'},
   {n:'Çizgili Defter',tpl:'minimal',    hc:'navy',    frame:'defter',       hs:'cizgi',  vk:'defter'},
   {n:'Gün Batımı',   tpl:'gradyan',     hc:'crimson', frame:'none',         hs:'bant',   vk:'golge'},
   {n:'Mermer',       tpl:'sk-mermer',   hc:'slate',   frame:'none',         hs:'cizgi',  vk:'gazete'},
@@ -20051,6 +20667,378 @@ function _covStart(){
   _covSum();
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_covStart); else _covStart();
+/* ═══════════ Yeni kapaklar: 10 özgün tasarım ═══════════
+   Bento kartlar · sınav bileti · topografik harita · çini yıldızları · periyodik tablo · retro güneş ·
+   Bauhaus afiş · buzlu cam · İsviçre afiş · molekül ağı. Hepsi kapak öğelerine (etiket, öğrenci, tablo,
+   açıklamalar, rozet, öğretmen) ve logo konumuna uyar; açıklamalar kalan yere sığacak puntoyla yazılır. */
+(function(){
+  if(typeof COV_STYLES==='undefined' || typeof COV_DRAW==='undefined') return;
+  const NEW=[['bento','Bento Kartlar'],['bilet','Sınav Bileti'],['topo','Topografik Harita'],['cini','Çini Yıldızları'],['periyodik','Periyodik Tablo'],
+             ['retro','Retro Güneş'],['bauhaus','Bauhaus Afiş'],['cam','Buzlu Cam'],['isvicre','İsviçre Afiş'],['ag','Molekül Ağı']];
+  const at=COV_STYLES.findIndex(s=>s[0]==='egimli')+1;
+  COV_STYLES.splice(Math.max(1,at),0,...NEW.filter(n=>!COV_STYLES.some(s=>s[0]===n[0])));
+
+  /* ── renk ve yardımcılar ── */
+  const rgb=s=>{ s=String(s||'#000'); if(s[0]==='#'){ let h=s.slice(1); if(h.length===3) h=h.split('').map(c=>c+c).join(''); return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)]; }
+    const m=s.match(/\d+(\.\d+)?/g)||[0,0,0]; return [+m[0],+m[1],+m[2]]; };
+  const rgba=(s,a)=>{ const q=rgb(s); return 'rgba('+q[0]+','+q[1]+','+q[2]+','+a+')'; };
+  const mixw=(s,t)=>{ const q=rgb(s); return 'rgb('+q.map(v=>Math.round(v+(255-v)*t)).join(',')+')'; };
+  const mixk=(s,t)=>{ const q=rgb(s); return 'rgb('+q.map(v=>Math.round(v*(1-t))).join(',')+')'; };
+  const hex=s=>'#'+rgb(s).map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+  const hue=(s,dh,dl)=>{ try{ const q=_hexHsl(hex(s)); return _hslHex((((q[0]+dh)%1)+1)%1,q[1],Math.max(0,Math.min(1,q[2]+(dl||0)))); }catch(_){ return s; } };
+  const seed=str=>{ let h=2166136261; for(const ch of String(str)) h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0; return ()=>{ h=(Math.imul(h,1664525)+1013904223)>>>0; return h/4294967296; }; };
+  const subj=l=>{ l=String(l||'').toLocaleUpperCase('tr-TR');
+    if(/KİMYA/.test(l)) return 'kim'; if(/FİZİK/.test(l)) return 'fiz'; if(/BİYOLOJİ/.test(l)) return 'biy'; if(/GEOMETRİ/.test(l)) return 'geo';
+    if(/MATEMATİK/.test(l)) return 'mat'; if(/FEN/.test(l)) return 'fiz'; if(/COĞRAFYA/.test(l)) return 'cog'; return 'kit'; };
+  const wordOf=t=>{ const k=String(t||'').trim().split(/\s+/); let i=k.length-1; while(i>=0 && !/\d/.test(k[i])) i--; const a=k.slice(i+1).join(' '), b=k.slice(0,Math.max(0,i)).join(' ').replace(/\d+\.?/g,' ').replace(/\s+/g,' ').trim(); return a||b; };
+  const kindNo=d=>{ const m=String(d.kind||'').match(/\d+/g); return d.o.no || (m?m[m.length-1]:''); };
+  // derse göre ince çizgili simge (24 birimlik ızgara; px)
+  function icon(g,key,cx,cy,s,col,lw){ g.save(); g.strokeStyle=col; g.fillStyle=col; g.lineWidth=lw||s*0.05; g.lineCap='round'; g.lineJoin='round';
+    const u=s/24, X=v=>cx+(v-12)*u, Y=v=>cy+(v-12)*u, circ=(x,y,r,f)=>{ g.beginPath(); g.arc(X(x),Y(y),r*u,0,Math.PI*2); f?g.fill():g.stroke(); };
+    if(key==='kim'){ g.beginPath(); g.moveTo(X(8.6),Y(2.6)); g.lineTo(X(15.4),Y(2.6)); g.moveTo(X(10.2),Y(2.6)); g.lineTo(X(10.2),Y(9.2)); g.lineTo(X(4.4),Y(19));
+      g.quadraticCurveTo(X(3.7),Y(21.3),X(6.2),Y(21.3)); g.lineTo(X(17.8),Y(21.3)); g.quadraticCurveTo(X(20.3),Y(21.3),X(19.6),Y(19)); g.lineTo(X(13.8),Y(9.2)); g.lineTo(X(13.8),Y(2.6)); g.stroke();
+      g.beginPath(); g.moveTo(X(6.9),Y(15)); g.quadraticCurveTo(X(9.4),Y(13.8),X(12),Y(15)); g.quadraticCurveTo(X(14.6),Y(16.2),X(17.1),Y(15)); g.stroke(); circ(10.2,18.2,1); circ(13.9,18.7,0.65); circ(12.1,11.9,0.55); }
+    else if(key==='fiz'){ for(let i=0;i<3;i++){ g.save(); g.translate(cx,cy); g.rotate(i*Math.PI/3); g.beginPath(); g.ellipse(0,0,10.2*u,3.9*u,0,0,Math.PI*2); g.stroke(); g.restore(); } circ(12,12,1.8,1); circ(21.2,12,0.95,1); }
+    else if(key==='biy'){ const A0=4.4, ph=t=>t*Math.PI*2*1.15; for(let k=0;k<2;k++){ g.beginPath(); for(let i=0;i<=48;i++){ const t=i/48, y=2.6+18.8*t, x=12+A0*Math.sin(ph(t)+(k?Math.PI:0)); i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y)); } g.stroke(); }
+      for(let i=1;i<10;i++){ const t=i/10, y=2.6+18.8*t, xa=12+A0*Math.sin(ph(t)), xb=12-A0*Math.sin(ph(t)); if(Math.abs(xa-xb)>2.2){ g.beginPath(); g.moveTo(X(xa),Y(y)); g.lineTo(X(xb),Y(y)); g.stroke(); } } }
+    else if(key==='mat'){ g.beginPath(); g.moveTo(X(3.5),Y(20.5)); g.lineTo(X(21.5),Y(20.5)); g.moveTo(X(3.5),Y(20.5)); g.lineTo(X(3.5),Y(2.5)); g.stroke();
+      g.beginPath(); g.moveTo(X(5.5),Y(17.5)); g.bezierCurveTo(X(8),Y(3.5),X(11.4),Y(4),X(12.8),Y(11.6)); g.bezierCurveTo(X(14.2),Y(18.6),X(17.6),Y(13),X(19.6),Y(5.6)); g.stroke(); circ(12.8,11.6,1,1); }
+    else if(key==='geo'){ g.beginPath(); g.moveTo(X(3.5),Y(20)); g.lineTo(X(20.5),Y(20)); g.lineTo(X(9),Y(4.5)); g.closePath(); g.stroke(); circ(10.4,14.6,4.3); circ(10.4,14.6,0.7,1); }
+    else if(key==='cog'){ circ(12,12,9); g.beginPath(); g.moveTo(X(3),Y(12)); g.lineTo(X(21),Y(12)); g.stroke(); g.beginPath(); g.ellipse(cx,cy,4.4*u,9*u,0,0,Math.PI*2); g.stroke(); }
+    else { g.beginPath(); g.moveTo(X(12),Y(6)); g.quadraticCurveTo(X(7.5),Y(3.6),X(2.5),Y(5)); g.lineTo(X(2.5),Y(19)); g.quadraticCurveTo(X(7.5),Y(17.6),X(12),Y(20));
+      g.quadraticCurveTo(X(16.5),Y(17.6),X(21.5),Y(19)); g.lineTo(X(21.5),Y(5)); g.quadraticCurveTo(X(16.5),Y(3.6),X(12),Y(6)); g.lineTo(X(12),Y(20)); g.stroke(); }
+    g.restore(); }
+  // iri başlık: tek satıra sığmazsa iki satır (mm; dönen: son taban çizgisi)
+  function bigT(X,t,x,y,w,s1,s2,col,al,f,halo){ const g=X.g, mm=X.mm; f=f||X.DISP; t=String(t||''); if(!t) return y;
+    const draw=(ln,yy,s)=>{ if(halo){ X.font('800',s,f); g.save(); g.lineJoin='round'; g.strokeStyle=halo; g.lineWidth=mm(s*0.16); g.textAlign=al||'left'; let z=s; while(z>2 && g.measureText(ln).width>mm(w)){ z-=0.25; X.font('800',z,f); } g.strokeText(ln,mm(x),mm(yy)); g.restore(); } X.text(ln,x,yy,s,'800',col,al,w,f); };
+    X.font('800',s1,f); if(g.measureText(t).width<=mm(w)){ draw(t,y+s1*0.72,s1); return y+s1*0.72; }
+    const L=X.wrap(t,s2,w,'800',f); if(L.length<=1){ draw(t,y+s2*0.72,s2); return y+s2*0.72; }
+    const L2=[L[0],L.slice(1).join(' ')]; let yy=y; L2.forEach((ln,i)=>{ yy+=s2*0.72+(i?s2*0.32:0); draw(ln,yy,s2); }); return yy; }
+  function pill(X,t,x,y,s,fill,col,f,al){ const g=X.g, mm=X.mm; f=f||X.BODY; X.font('800',s,f); const w=g.measureText(t).width/mm(1)+s*2.6, h=s*2.5, x0=al==='right'?x-w:(al==='center'?x-w/2:x);
+    g.fillStyle=fill; X.rr(x0,y-h/2,w,h,h/2); g.fill(); X.text(t,x0+w/2,y+s*0.36,s,'800',col,'center',null,f,0.25); return w; }
+  function notesH(X,w,s,f,noEnd){ const d=X._d; const rows=d.notes.concat(noEnd?[]:['Başarılar dileriz.']).map(t=>X.wrap(t,s,w-16,'500',f||X.BODY)); const n=rows.reduce((a,r)=>a+r.length,0); return 12+n*s*1.55+rows.length*2.4+3; }
+  // alt bölüm: öğrenci, ders ve D-Y-N tabloları, açıklamalar
+  function body(X,x,y,w,yMax,o){ o=o||{}; const d=X._d, e=d.o.e, g=X.g, f=o.f||X.BODY, col=o.col||X.D, gap=o.gap!=null?o.gap:7, fh=o.fh!==undefined?o.fh:_rgbS(X.th.a,0.14);
+    if(e.ogr && !o.noStu){ y+=_covStu(X,x,y,w,o.stu||'kutu',col,f)+gap; }
+    if(e.tab && !o.noTab){ y+=_covTable(X,x,y,w,o.th||['DERS','SORU SAYISI','SÜRE'],_covDersRows(d),col,f,fh)+gap; }
+    if(e.dyn){ y+=_covTable(X,x,y,w,o.dh||['DOĞRU','YANLIŞ','BOŞ','NET','PUAN'],[['','','','','']],col,f,fh)+gap; }
+    if(e.yonerge){ const head=o.head!=null?o.head:'AÇIKLAMALAR', extra=(head&&!o.bar)?4:0; let s=null;
+      for(const z of [3.5,3.3,3.1,2.9,2.7]){ if(notesH(X,w,z,f)+extra<=yMax-y){ s=z; break; } }
+      const keep=d.notes;
+      if(s==null && keep.length>1){ s=2.7; let k=keep.length; while(k>1){ d.notes=keep.slice(0,k); if(notesH(X,w,s,f)+extra<=yMax-y) break; k--; } if(notesH(X,w,s,f)+extra>yMax-y){ d.notes=keep; s=null; } }
+      if(s!=null){ y+=extra; const h=notesH(X,w,s,f);
+        if(o.ncard){ g.fillStyle=o.ncard; X.rr(x,y,w,h,o.r!=null?o.r:3); g.fill(); }
+        y+=_covNotes(X,x,y,w,head,Object.assign({s:s,f:f,col:col,bar:o.bar,r:o.r,box:o.box,bc:o.bc,tc:o.tc}))+gap; }
+      d.notes=keep; }
+    return y; }
+  // okul adı: harf aralığı da hesaba katılarak sığdırılır; two=true ise gerekirse iki satır (dönen: eklenen yükseklik, mm)
+  function sLine(X,t,x,y,s,w,col,al,maxW,f,ls,two){ const g=X.g, mm=X.mm; f=f||X.BODY; t=String(t||''); if(!t) return 0;
+    const n=[...t].length, wid=(z,l)=>{ X.font(w,z,f); return g.measureText(t).width/mm(1)+(l||0)*n; };
+    let z=s, l=ls||0; while(z>2.6 && wid(z,l)>maxW) z-=0.1;
+    if(wid(z,l)>maxW && l){ l=0; z=s; while(z>2.6 && wid(z,0)>maxW) z-=0.1; }
+    if(wid(z,l)<=maxW || !two){ X.text(t,x,y,z,w,col,al,maxW,f,l); return 0; }
+    const z2=s*0.9, L=X.wrap(t,z2,maxW,w,f), a=L[0]||t, b=L.slice(1).join(' ');
+    X.text(a,x,y,z2,w,col,al,maxW,f,0); if(b) X.text(b,x,y+z2*1.25,z2,w,col,al,maxW,f,0); return b?z2*1.25:0; }
+  function logoAt(X,x,y,s,bg){ const d=X._d; if(d.o.lp==='yok' || !d.logo) return false; return _covLogo(X,x,y,s,bg); }
+  function teacher(X,x,y,al,col,col2,f){ const d=X._d; if(!(d.o.e.ogrt && d.teacher)) return; X.text(d.teacher,x,y,3.8,'800',col,al,X.W*0.5,f||X.BODY); X.text('Ders Öğretmeni',x,y+4.6,2.9,'600',col2||'#7b8591',al,null,f||X.BODY); }
+  function grain(X,x0,y0,w,h,n,a){ const g=X.g, mm=X.mm, r=seed('grain'+w+h); for(let i=0;i<n;i++){ g.fillStyle=i%2?'rgba(255,255,255,'+a+')':'rgba(0,0,0,'+a+')'; g.fillRect(mm(x0+r()*w),mm(y0+r()*h),mm(0.25),mm(0.25)); } }
+
+  Object.assign(COV_DRAW,{
+  /* 1 ── BENTO KARTLAR */
+  bento(X){ const d=X._d, e=d.o.e, W=X.W, H=X.H, g=X.g, mm=X.mm, M=13, G=4, R=5, bw=W-2*M;
+    const card=(x,y,w,h,fill,stroke)=>{ X.rr(x,y,w,h,R); if(fill){ g.fillStyle=fill; g.fill(); } if(stroke){ g.strokeStyle=stroke; g.lineWidth=mm(0.35); g.stroke(); } };
+    const lab=(t,x,y,col,al)=>X.text(t,x,y,2.6,'800',col,al||'left',null,X.BODY,0.35);
+    const T1=mixw(X.A,0.85), T2=mixw(X.MID,0.92), BR=_rgbS(X.th.d,0.18);
+    let y=M; card(M,y,bw,20,T2);
+    let lx=M+5; if(logoAt(X,M+3.5,y+3,14,'#fff')) lx=M+22;
+    const tW=(e.ogrt&&d.teacher)?58:0;
+    X.text(X.up(d.school),lx,y+9.4,4.2,'800',X.D,'left',bw-(lx-M)-tW-8);
+    X.text([d.cls,d.date].filter(Boolean).join('  ·  '),lx,y+15.2,3.2,'600',X.MID,'left',bw*0.5,X.BODY);
+    if(tW){ X.text(d.teacher,W-M-5,y+9.4,3.6,'800',X.D,'right',tW,X.BODY); X.text('Ders Öğretmeni',W-M-5,y+15.2,2.8,'600',X.MID,'right',null,X.BODY); }
+    y+=20+G;
+    const st0=[(d.letter&&e.rozet)?1:0,d.time,d.date,d.cls].filter(Boolean).length?21+G:0;
+    const est=(e.ogr?37+G:0)+(e.dyn?16+G:0)+((e.tab&&d.sections)?8*(d.sections.length+1)+G:0)+(e.yonerge?notesH(X,bw,3.5,X.BODY)+G:0);
+    const sw=58, aw=bw-sw-G, ah=88+Math.max(0,Math.min(44,(H-M)-(y+88+G+st0+est))), bh=(ah-G)/2, bx=M+aw+G;
+    card(M,y,aw,ah,X.D);
+    g.save(); X.rr(M,y,aw,ah,R); g.clip(); icon(g,subj(d.lesson),mm(M+aw-22),mm(y+ah-24),mm(70),'rgba(255,255,255,0.12)',mm(1.2)); g.restore();
+    let ty=y+15+(ah-88)*0.45;
+    if(e.etiket){ pill(X,X.up(d.lbl),M+8,ty-1.6,3.1,X.A,'#fff'); ty+=11; }
+    ty=bigT(X,X.up(d.ttl),M+8,ty,aw-16,17,12,'#fff','left');
+    if(d.sub){ ty+=8.5; X.text(d.sub,M+8,ty,4.6,'700','rgba(255,255,255,.84)','left',aw-16,X.BODY); }
+    const no=kindNo(d);
+    card(bx,y,sw,bh,X.A);
+    if(no){ X.text(no,bx+sw/2,y+bh*0.64,23,'800','#fff','center',sw-8); lab(X.up(wordOf(d.kind)||'SINAV'),bx+sw/2,y+bh-4.4,'rgba(255,255,255,.92)','center'); }
+    else icon(g,subj(d.lesson),mm(bx+sw/2),mm(y+bh/2),mm(bh*0.62),'#fff',mm(0.8));
+    card(bx,y+bh+G,sw,bh,T1);
+    const showL=!!(d.letter && e.rozet);
+    lab(showL?'KİTAPÇIK':'SORU',bx+6,y+bh+G+8,X.MID);
+    X.text(showL?d.letter:String(d.n),bx+sw/2,y+bh+G+bh*0.8,showL?24:20,'800',X.D,'center',sw-10);
+    y+=ah+G;
+    const st=[showL?['SORU',String(d.n)]:null,['SÜRE',d.time?d.time+' dk':''],['TARİH',d.date],['SINIF',d.cls]].filter(s=>s&&s[1]).slice(0,3);
+    if(st.length){ const cw=(bw-G*(st.length-1))/st.length;
+      st.forEach((s,i)=>{ const cx=M+i*(cw+G); card(cx,y,cw,21,[T2,'#fff',T1][i%3],i%3===1?BR:null); lab(s[0],cx+6,y+7.8,X.MID); X.text(s[1],cx+6,y+16.6,6,'800',X.D,'left',cw-12); });
+      y+=21+G; }
+    if(e.ogr){ card(M,y,bw,37,'#fff',BR); _covStu(X,M+6,y+5,bw-12,'cizgi'); y+=37+G; }
+    body(X,M,y,bw,H-M,{noStu:1,noTab:!d.sections,ncard:T2,box:false,r:R,head:'',gap:G});
+  },
+
+  /* 2 ── SINAV BİLETİ */
+  bilet(X){ const d=X._d, e=d.o.e, W=X.W, H=X.H, g=X.g, mm=X.mm, M=14;
+    g.fillStyle=mixw(X.A,0.93); g.fillRect(0,0,mm(W),mm(H));
+    g.fillStyle=_rgbS(X.th.m,0.13); for(let yy=5; yy<H; yy+=5) for(let xx=5; xx<W; xx+=5){ g.beginPath(); g.arc(mm(xx),mm(yy),mm(0.32),0,Math.PI*2); g.fill(); }
+    const x0=M, y0=18, x1=W-M, y1=y0+122, R=5, stub=54, px=x1-stub, nr=4.6;
+    const path=()=>{ g.beginPath(); g.moveTo(mm(x0+R),mm(y0)); g.lineTo(mm(px-nr),mm(y0)); g.arc(mm(px),mm(y0),mm(nr),Math.PI,0,true); g.lineTo(mm(x1-R),mm(y0)); g.arcTo(mm(x1),mm(y0),mm(x1),mm(y0+R),mm(R));
+      g.lineTo(mm(x1),mm(y1-R)); g.arcTo(mm(x1),mm(y1),mm(x1-R),mm(y1),mm(R)); g.lineTo(mm(px+nr),mm(y1)); g.arc(mm(px),mm(y1),mm(nr),0,Math.PI,true); g.lineTo(mm(x0+R),mm(y1));
+      g.arcTo(mm(x0),mm(y1),mm(x0),mm(y1-R),mm(R)); g.lineTo(mm(x0),mm(y0+R)); g.arcTo(mm(x0),mm(y0),mm(x0+R),mm(y0),mm(R)); g.closePath(); };
+    g.save(); g.shadowColor='rgba(15,23,42,.18)'; g.shadowBlur=mm(4); g.shadowOffsetY=mm(1.4); path(); g.fillStyle='#fff'; g.fill(); g.restore();
+    g.save(); path(); g.clip(); g.fillStyle=X.D; g.fillRect(mm(x0),mm(y0),mm(px-x0),mm(20)); g.fillStyle=mixw(X.A,0.86); g.fillRect(mm(px),mm(y0),mm(x1-px),mm(y1-y0)); g.restore();
+    g.save(); g.setLineDash([mm(1.6),mm(1.3)]); g.strokeStyle=_rgbS(X.th.m,0.6); g.lineWidth=mm(0.4); g.beginPath(); g.moveTo(mm(px),mm(y0+nr+2)); g.lineTo(mm(px),mm(y1-nr-2)); g.stroke(); g.restore();
+    let lx=x0+8; if(logoAt(X,x0+6,y0+3.5,13,'#fff')) lx=x0+24;
+    sLine(X,X.up(d.school),lx,y0+11.6,3.9,'800','#fff','left',px-lx-34,X.BODY,0.3);
+    X.text('SINAV KARTI',px-6,y0+11.6,2.8,'800',mixw(X.A,0.4),'right',null,X.BODY,0.5);
+    let y=y0+34;
+    if(e.etiket && X.up(d.lbl)!==X.up(d.kind)){ X.text(X.up(d.lbl),x0+8,y,3.4,'800',X.MID,'left',px-x0-16,X.BODY,0.5); y+=6; } else y+=3;
+    const mw=px-x0-16; X.font('800',15); let tz=15; const tt=X.up(d.ttl); while(tz>7 && g.measureText(tt).width>mm(mw*0.58)){ tz-=0.5; X.font('800',tz); }
+    const tw=g.measureText(tt).width/mm(1); X.text(tt,x0+8,y+tz*0.72,tz,'800',X.D,'left');
+    const ax=x0+8+tw+4, ay=y+tz*0.36; g.strokeStyle=X.A; g.lineWidth=mm(0.9); g.lineCap='round'; g.lineJoin='round'; g.beginPath(); g.moveTo(mm(ax),mm(ay)); g.lineTo(mm(ax+11),mm(ay));
+    g.moveTo(mm(ax+7.5),mm(ay-3.2)); g.lineTo(mm(ax+11),mm(ay)); g.lineTo(mm(ax+7.5),mm(ay+3.2)); g.stroke(); g.lineCap='butt';
+    X.text(X.up(d.kind),ax+15,y+tz*0.72,6,'800',X.MID,'left',px-8-(ax+15));
+    y+=tz*0.72+8;
+    if(d.sub){ X.text(d.sub,x0+8,y,4.6,'700','#374151','left',mw,X.BODY); y+=4; }
+    const F=[['SINIF',d.cls],['TARİH',d.date],['SÜRE',d.time?d.time+' dk':''],['SORU',String(d.n)],['ÖĞRETMEN',(e.ogrt&&d.teacher)?d.teacher:'']].filter(f=>f[1]);
+    const fy0=y1-36; X.line(x0+8,fy0-4,px-8,fy0-4,'#E5E7EB',0.35);
+    const cw=(px-x0-16)/3; F.slice(0,6).forEach((f,i)=>{ const cx=x0+8+(i%3)*cw, cy=fy0+Math.floor(i/3)*15;
+      X.text(f[0],cx,cy+3,2.5,'800','#6B7280','left',null,X.BODY,0.35); X.text(f[1],cx,cy+9.6,4.6,'800',X.D,'left',cw-4,X.BODY); });
+    const sx=px+7, sw=x1-px-14;
+    if(d.letter && e.rozet){ X.text('KİTAPÇIK',sx,y0+16,2.8,'800',X.MID,'left',null,X.BODY,0.4); X.text(d.letter,sx+sw/2,y0+50,34,'800',X.D,'center'); }
+    else { const no=kindNo(d); X.text('NO',sx,y0+16,2.8,'800',X.MID,'left',null,X.BODY,0.4); X.text(no||'01',sx+sw/2,y0+50,28,'800',X.D,'center',sw); }
+    X.text('SIRA NO',sx,y0+66,2.6,'800',X.MID,'left',null,X.BODY,0.4); g.strokeStyle=X.D; g.lineWidth=mm(0.35); X.rr(sx,y0+69,sw,12,2); g.stroke();
+    const bc=seed(d.lesson+d.kind+d.date+d.cls); let bx=sx; const bt=y1-22, bb=y1-9; g.fillStyle='#111827';
+    while(true){ const w=0.3+bc()*0.9; if(bx+w>sx+sw) break; g.fillRect(mm(bx),mm(bt),mm(w),mm(bb-bt)); bx+=w+0.35+bc()*0.7; }
+    X.text((d.lesson||'TEST').slice(0,3).toLocaleUpperCase('tr-TR')+'-'+String(kindNo(d)||'1').padStart(2,'0')+(d.cls?'-'+d.cls.replace(/\s/g,''):''),sx+sw/2,y1-4.6,2.5,'700','#4B5563','center',sw,X.BODY,0.3);
+    const cy0=y1+10; g.fillStyle='#fff'; X.rr(M,cy0,W-2*M,H-M-cy0,5); g.fill();
+    body(X,M+7,cy0+8,W-2*M-14,H-M-4,{head:'AÇIKLAMALAR'});
+  },
+
+  /* 3 ── TOPOGRAFİK HARİTA */
+  topo(X){ const d=X._d, e=d.o.e, W=X.W, H=X.H, g=X.g, mm=X.mm, M=15;
+    g.fillStyle=mixw(X.A,0.95); g.fillRect(0,0,mm(W),mm(H));
+    const r=seed(d.school+'|'+d.lesson+'|'+d.kind), hills=[]; for(let i=0;i<8;i++) hills.push([r()*W,r()*H,22+r()*42,(r()<0.3?-1:1)*(0.6+r()*0.9)]);
+    const Fv=(x,y)=>{ let v=0; hills.forEach(h=>{ const dx=x-h[0], dy=y-h[1]; v+=h[3]*Math.exp(-(dx*dx+dy*dy)/(2*h[2]*h[2])); }); return v+0.06*Math.sin(x*0.07+y*0.045); };
+    const st=2, NX=Math.ceil(W/st)+1, NY=Math.ceil(H/st)+1, V=[]; let mn=1e9, mx=-1e9;
+    for(let j=0;j<NY;j++){ const row=new Float32Array(NX); for(let i=0;i<NX;i++){ const v=Fv(i*st,j*st); row[i]=v; if(v<mn) mn=v; if(v>mx) mx=v; } V.push(row); }
+    const nL=22;
+    for(let L=0;L<nL;L++){ const lv=mn+(mx-mn)*(L+0.5)/nL, idxL=L%5===2; g.beginPath();
+      for(let j=0;j<NY-1;j++){ const r0=V[j], r1=V[j+1]; for(let i=0;i<NX-1;i++){ const a=r0[i], b=r0[i+1], c=r1[i+1], q=r1[i];
+        const k=(a>lv?8:0)|(b>lv?4:0)|(c>lv?2:0)|(q>lv?1:0); if(k===0||k===15) continue;
+        const x=i*st, y=j*st, T=[x+st*(lv-a)/(b-a),y], Rr=[x+st,y+st*(lv-b)/(c-b)], B=[x+st*(lv-q)/(c-q),y+st], Lf=[x,y+st*(lv-a)/(q-a)];
+        const s2=(p,o)=>{ g.moveTo(mm(p[0]),mm(p[1])); g.lineTo(mm(o[0]),mm(o[1])); };
+        switch(k){ case 1: case 14: s2(Lf,B); break; case 2: case 13: s2(B,Rr); break; case 3: case 12: s2(Lf,Rr); break; case 4: case 11: s2(T,Rr); break;
+          case 5: s2(Lf,T); s2(B,Rr); break; case 6: case 9: s2(T,B); break; case 7: case 8: s2(Lf,T); break; case 10: s2(Lf,B); s2(T,Rr); break; } } }
+      g.strokeStyle=idxL?_rgbS(X.th.m,0.5):_rgbS(X.th.a,0.36); g.lineWidth=mm(idxL?0.45:0.25); g.stroke(); }
+    // kuzey oku
+    const nx=W-M-8, ny=M+10; g.fillStyle=X.D; g.beginPath(); g.moveTo(mm(nx),mm(ny-8)); g.lineTo(mm(nx+3.4),mm(ny+4)); g.lineTo(mm(nx),mm(ny+1.6)); g.closePath(); g.fill();
+    g.fillStyle='#fff'; g.strokeStyle=X.D; g.lineWidth=mm(0.35); g.beginPath(); g.moveTo(mm(nx),mm(ny-8)); g.lineTo(mm(nx-3.4),mm(ny+4)); g.lineTo(mm(nx),mm(ny+1.6)); g.closePath(); g.fill(); g.stroke();
+    X.text('K',nx,ny-10,3.6,'800',X.D,'center',null,X.BODY);
+    let lx=M; if(logoAt(X,M,M,16,'#fff')) lx=M+22;
+    const ex=sLine(X,X.up(d.school),lx,M+7,4,'800',X.D,'left',W-2*M-30-(lx-M),X.BODY,0.3,true);
+    X.text([d.cls,d.date].filter(Boolean).join('  ·  '),lx,M+13+ex,3.2,'700',X.MID,'left',W*0.5,X.BODY);
+    let y=64;
+    if(e.etiket){ pill(X,X.up(d.lbl),M,y,3.2,X.D,'#fff'); y+=9; }
+    y=bigT(X,X.up(d.ttl),M,y,W-2*M-(d.letter&&e.rozet?34:0),20,14,X.D,'left',null,'rgba(255,255,255,.92)');
+    if(d.sub){ y+=9; X.text(d.sub,M,y,5.2,'700',X.MID,'left',W-2*M); }
+    _covBadge(X,W-M-14,72,13,'daire','#fff',X.D,X.A);
+    const cy0=Math.max(y+14,118); g.save(); g.shadowColor='rgba(15,23,42,.16)'; g.shadowBlur=mm(3.5); g.shadowOffsetY=mm(1); g.fillStyle='#fff'; X.rr(M,cy0,W-2*M,H-M-cy0,4); g.fill(); g.restore();
+    const sy=H-M-9, sx=W-M-52; for(let i=0;i<4;i++){ g.fillStyle=i%2?'#fff':X.D; g.fillRect(mm(sx+i*10),mm(sy),mm(10),mm(1.6)); } g.strokeStyle=X.D; g.lineWidth=mm(0.3); g.strokeRect(mm(sx),mm(sy),mm(40),mm(1.6));
+    [0,2,4].forEach(i=>X.text(String(Math.round(d.n*i/4)),sx+i*10,sy+5.2,2.5,'700',X.D,'center',null,X.BODY)); X.text('SORU',sx+44,sy+1.8,2.5,'800',X.MID,'left',null,X.BODY,0.3);
+    const yb=body(X,M+8,cy0+9,W-2*M-16,sy-8,{head:'AÇIKLAMALAR'});
+    teacher(X,M+8,Math.min(H-M-10,Math.max(yb+2,H-M-14)),'left',X.D);
+  },
+
+  /* 4 ── ÇİNİ YILDIZLARI — Selçuklu yıldız-haç deseni */
+  cini(X){ const d=X._d, e=d.o.e, W=X.W, H=X.H, g=X.g, mm=X.mm, B=18, s=9, Rs=s/2, ri=Rs*0.7654;
+    const star=(cx,cy,R0,r0)=>{ g.beginPath(); for(let k=0;k<16;k++){ const a=k*Math.PI/8, rr=k%2?r0:R0, x=cx+rr*Math.cos(a), y=cy+rr*Math.sin(a); k?g.lineTo(mm(x),mm(y)):g.moveTo(mm(x),mm(y)); } g.closePath(); };
+    g.save(); g.beginPath(); g.rect(0,0,mm(W),mm(H)); g.rect(mm(B),mm(B),mm(W-2*B),mm(H-2*B)); g.clip('evenodd');
+    g.fillStyle=X.D; g.fillRect(0,0,mm(W),mm(H));
+    const ox=(W-Math.floor(W/s)*s)/2, oy=(H-Math.floor(H/s)*s)/2;
+    for(let y=oy-s; y<=H+s; y+=s) for(let x=ox-s; x<=W+s; x+=s){
+      star(x,y,Rs,ri); g.fillStyle=mixw(X.A,0.2); g.fill(); g.strokeStyle='rgba(255,255,255,.85)'; g.lineWidth=mm(0.28); g.stroke();
+      star(x,y,Rs*0.52,ri*0.52); g.fillStyle=X.D; g.fill();
+      g.fillStyle='rgba(255,255,255,.9)'; g.beginPath(); g.arc(mm(x),mm(y),mm(0.55),0,Math.PI*2); g.fill();
+      g.fillStyle=mixw(X.A,0.55); g.beginPath(); g.arc(mm(x+s/2),mm(y+s/2),mm(0.6),0,Math.PI*2); g.fill(); }
+    g.restore();
+    g.strokeStyle=X.A; g.lineWidth=mm(1.0); g.strokeRect(mm(B+0.5),mm(B+0.5),mm(W-2*B-1),mm(H-2*B-1));
+    g.strokeStyle=X.D; g.lineWidth=mm(0.3); g.strokeRect(mm(B+2.4),mm(B+2.4),mm(W-2*B-4.8),mm(H-2*B-4.8));
+    const L=B+12, Rr=W-B-12, cw=Rr-L, cx=W/2; let y=B+12;
+    const mr=15, my=y+mr; g.fillStyle=mixw(X.A,0.9); g.beginPath(); g.arc(mm(cx),mm(my),mm(mr),0,Math.PI*2); g.fill(); g.strokeStyle=X.D; g.lineWidth=mm(0.5); g.stroke();
+    star(cx,my,mr*0.86,mr*0.86*0.7654); g.strokeStyle=X.A; g.lineWidth=mm(0.4); g.stroke();
+    if(!logoAt(X,cx-9,my-9,18,'#fff')){ if(d.letter && e.rozet) X.text(d.letter,cx,my+5,15,'800',X.D,'center'); else { const no=kindNo(d); if(no) X.text(no,cx,my+5.4,15,'800',X.D,'center'); else icon(g,subj(d.lesson),mm(cx),mm(my),mm(16),X.D,mm(0.55)); } }
+    y=my+mr+11;
+    y+=sLine(X,X.up(d.school),cx,y,4.2,'800',X.D,'center',cw,X.DISP,0.6,true); y+=6.4;
+    X.text([d.cls,d.date].filter(Boolean).join('  ·  '),cx,y,3.3,'600',X.MID,'center',cw,X.BODY); y+=9;
+    const orn=yy=>{ X.line(cx-34,yy,cx-6,yy,X.A,0.35); X.line(cx+6,yy,cx+34,yy,X.A,0.35); g.save(); g.translate(mm(cx),mm(yy)); g.rotate(Math.PI/4); g.fillStyle=X.D; g.fillRect(mm(-1.6),mm(-1.6),mm(3.2),mm(3.2)); g.restore(); };
+    orn(y); y+=10;
+    if(e.etiket){ X.text(X.up(d.lbl),cx,y,4.4,'800',X.MID,'center',cw,null,0.9); y+=5; }
+    y=bigT(X,X.up(d.ttl),cx,y,cw,16,12,X.D,'center');
+    if(d.sub){ y+=8.5; X.text(d.sub,cx,y,5,'600','#374151','center',cw,X.BODY); }
+    if(d.letter && e.rozet && d.logo && d.o.lp!=='yok'){ y+=8; X.text(d.letter+' KİTAPÇIĞI',cx,y,3.6,'800',X.A,'center',null,X.BODY,0.5); }
+    y+=8; orn(y); y+=10;
+    const yb=body(X,L,y,cw,H-B-24,{stu:'cizgi'});
+    teacher(X,cx,Math.min(H-B-14,Math.max(yb+2,H-B-18)),'center',X.D);
+  },
+
+  /* 5 ── PERİYODİK TABLO */
+  periyodik(X){ const d=X._d, e=d.o.e, W=X.W, H=X.H, g=X.g, mm=X.mm, M=12;
+    const SYM='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+    const pitch=(W-2*M)/18, cs=pitch*0.88, top=M+16, hl=+kindNo(d)||0;
+    const cells=[]; const put=(r,c,z)=>cells.push([r,c,z]);
+    put(0,0,1); put(0,17,2); [3,4].forEach((z,i)=>put(1,i,z)); for(let i=0;i<6;i++) put(1,12+i,5+i); [11,12].forEach((z,i)=>put(2,i,z)); for(let i=0;i<6;i++) put(2,12+i,13+i);
+    for(let i=0;i<18;i++) put(3,i,19+i); for(let i=0;i<18;i++) put(4,i,37+i);
+    put(5,0,55); put(5,1,56); put(5,2,-57); for(let i=3;i<18;i++) put(5,i,72+i-3); put(6,0,87); put(6,1,88); put(6,2,-89); for(let i=3;i<18;i++) put(6,i,104+i-3);
+    cells.forEach(([r,c,z])=>{ const x=M+c*pitch, y=top+r*pitch, blk=c<2?0:(c<12?1:2), on=z===hl;
+      g.fillStyle=on?X.A:[mixw(X.D,0.82),mixw(X.MID,0.88),mixw(X.A,0.8)][blk]; X.rr(x,y,cs,cs,1.2); g.fill();
+      if(z>0){ X.text(String(z),x+1,y+2.4,1.6,'700',on?'#fff':_rgbS(X.th.d,0.6),'left',null,X.BODY); X.text(SYM[z-1],x+cs/2,y+cs*0.74,3.2,'800',on?'#fff':X.D,'center',cs-1,X.BODY); }
+      else X.text(z===-57?'57–71':'89–103',x+cs/2,y+cs*0.62,1.5,'700',_rgbS(X.th.d,0.6),'center',cs-0.6,X.BODY); });
+    let lx=M; if(logoAt(X,M,M-2,14)) lx=M+19;
+    sLine(X,X.up(d.school),lx,M+5.6,3.9,'800',X.D,'left',W-2*M-(lx-M)-60,X.BODY,0.3);
+    X.text([d.cls,d.date].filter(Boolean).join('  ·  '),W-M,M+5.6,3.3,'700',X.MID,'right',58,X.BODY);
+    const ty=top+7*pitch+8, ts=53;
+    g.fillStyle=X.D; X.rr(M,ty,ts,ts,4); g.fill(); g.strokeStyle=X.A; g.lineWidth=mm(1); X.rr(M+2.5,ty+2.5,ts-5,ts-5,2.6); g.stroke();
+    const no=kindNo(d)||String(d.n); X.text(no,M+7,ty+12,7,'800','#fff','left',24);
+    X.text(d.n+' soru',M+ts-7,ty+10.6,3,'700','rgba(255,255,255,.8)','right',30,X.BODY);
+    const L0=String(d.lesson||d.ttl||'Test').trim(), sym=L0.charAt(0).toLocaleUpperCase('tr-TR')+(L0.charAt(1)||'').toLocaleLowerCase('tr-TR');
+    X.text(sym,M+ts/2,ty+35.5,23,'800','#fff','center',ts-10);
+    X.text(X.up(L0),M+ts/2,ty+43.6,3.4,'800','rgba(255,255,255,.9)','center',ts-8,X.BODY,0.3);
+    X.text(d.time?d.time+' dakika':(d.date||''),M+ts/2,ty+48.6,2.7,'600','rgba(255,255,255,.7)','center',ts-8,X.BODY);
+    const rx=M+ts+9, rw=W-M-rx; let y=ty+6;
+    if(e.etiket){ X.text(X.up(d.lbl),rx,y+3,3.8,'800',X.MID,'left',rw,null,0.6); y+=7; }
+    y=bigT(X,X.up(d.ttl),rx,y,rw-(d.letter&&e.rozet?24:0),15,11,X.D,'left');
+    if(d.sub){ y+=8; X.text(d.sub,rx,y,4.6,'700','#374151','left',rw,X.BODY); }
+    if(e.ogrt && d.teacher){ X.text(d.teacher,rx,ty+ts-6.4,3.6,'800',X.D,'left',rw,X.BODY); X.text('Ders Öğretmeni',rx,ty+ts-2,2.8,'600','#7b8591','left',null,X.BODY); }
+    _covBadge(X,W-M-11,ty+11,10.5,'kare','#fff',X.A);
+    body(X,M,ty+ts+9,W-2*M,H-M,{head:'AÇIKLAMALAR'});
+  },
+
+  /* 6 ── RETRO GÜNEŞ */
+  retro(X){ const d=X._d, e=d.o.e, W=X.W, H=X.H, g=X.g, mm=X.mm, M=14, cols=[X.D,X.MID,X.A,mixw(X.A,0.5)];
+    g.fillStyle=mixw(X.A,0.94); g.fillRect(0,0,mm(W),mm(150));
+    let lx=M; if(logoAt(X,M,M-1,14,'#fff')) lx=M+19;
+    sLine(X,X.up(d.school),lx,M+5.2,3.9,'800',X.D,'left',W-2*M-(lx-M)-52,X.BODY,0.3);
+    X.text([d.cls,d.date].filter(Boolean).join('  ·  '),W-M,M+5.2,3.2,'700',X.MID,'right',48,X.BODY);
+    let y=M+14;
+    if(e.etiket){ X.text(X.up(d.lbl),W/2,y+4,4.2,'800',X.MID,'center',W-2*M,null,0.8); y+=8; }
+    y=bigT(X,X.up(d.ttl),W/2,y,W-2*M,19,13,X.D,'center');
+    if(d.sub){ y+=8.4; X.text(d.sub,W/2,y,5,'700','#374151','center',W-2*M,X.BODY); }
+    const cy=Math.max(y+80,128), ro0=Math.min(72,cy-y-8), t=ro0*0.125, gp=ro0*0.035;
+    for(let i=0;i<4;i++){ const ro=ro0-i*(t+gp), ri=ro-t; g.beginPath(); g.arc(mm(W/2),mm(cy),mm(ro),Math.PI,2*Math.PI); g.arc(mm(W/2),mm(cy),mm(ri),2*Math.PI,Math.PI,true); g.closePath(); g.fillStyle=cols[i]; g.fill(); }
+    const rs=ro0-4*(t+gp)-1.5; g.fillStyle=mixw(X.A,0.8); g.beginPath(); g.arc(mm(W/2),mm(cy),mm(rs),Math.PI,2*Math.PI); g.closePath(); g.fill();
+    const no=(d.letter&&e.rozet)?d.letter:kindNo(d); if(no) X.text(no,W/2,cy-3,rs*0.95,'800',X.D,'center',rs*1.6);
+    for(let i=0;i<4;i++){ g.fillStyle=cols[i]; g.fillRect(0,mm(cy+0.8+i*3.8),mm(W),mm(2.6)); }
+    if(d.letter&&e.rozet) X.text('KİTAPÇIK',W/2,cy-rs*0.95-1.5,2.6,'800',X.D,'center',null,X.BODY,0.4);
+    const yb=body(X,M,cy+24,W-2*M,H-M-10,{head:'AÇIKLAMALAR',bar:1,r:3});
+    teacher(X,W-M,Math.min(H-M-4,Math.max(yb+2,H-M-8)),'right',X.D);
+  },
+
+  /* 7 ── BAUHAUS AFİŞ */
+  bauhaus(X){ const d=X._d, e=d.o.e, W=X.W, H=X.H, g=X.g, mm=X.mm, M=13, gx=M, gy=26, cw=(W-2*M)/4, ch=34, gp=1.4;
+    const T=mixw(X.A,0.82), T2=mixw(X.MID,0.86), BK=mixk(X.D,0.5);
+    let lx=M; if(logoAt(X,M,M-3,12)) lx=M+16;
+    sLine(X,X.up(d.school),lx,M+4.2,3.8,'800',BK,'left',W-2*M-(lx-M)-52,X.BODY,0.3);
+    X.text([d.cls,d.date].filter(Boolean).join('  ·  '),W-M,M+4.2,3.2,'700',X.MID,'right',48,X.BODY);
+    const cell=(c,r,bg,fn,cs)=>{ const x=gx+c*cw+gp/2, y=gy+r*ch+gp/2, w=cw*(cs||1)-gp, h=ch-gp; g.save(); g.beginPath(); g.rect(mm(x),mm(y),mm(w),mm(h)); g.clip(); g.fillStyle=bg; g.fillRect(mm(x),mm(y),mm(w),mm(h)); if(fn) fn(x,y,w,h); g.restore(); };
+    const disk=(x,y,r,col,a0,a1)=>{ g.fillStyle=col; g.beginPath(); g.moveTo(mm(x),mm(y)); g.arc(mm(x),mm(y),mm(r),a0||0,a1==null?Math.PI*2:a1); g.closePath(); g.fill(); };
+    cell(0,0,T,(x,y,w,h)=>disk(x,y+h,h,X.D,-Math.PI/2,0));
+    cell(1,0,X.A,(x,y,w,h)=>disk(x+w/2,y+h/2,h*0.34,'#fff'));
+    cell(2,0,T2,(x,y,w,h)=>{ disk(x+w/2,y,h*0.62,X.D,0,Math.PI); });
+    cell(3,0,'#fff',(x,y,w,h)=>{ g.fillStyle=X.MID; g.beginPath(); g.moveTo(mm(x+w*0.12),mm(y+h)); g.lineTo(mm(x+w*0.5),mm(y+h*0.12)); g.lineTo(mm(x+w*0.88),mm(y+h)); g.closePath(); g.fill(); });
+    cell(0,1,'#fff',(x,y,w,h)=>{ g.fillStyle=BK; g.fillRect(mm(x),mm(y),mm(2.6),mm(h)); let yy=y+9;
+      if(e.etiket){ X.text(X.up(d.lbl),x+7,yy,3.4,'800',X.MID,'left',w-12,null,0.6); yy+=4; }
+      yy=bigT(X,X.up(d.ttl),x+7,yy,w-12,15,10,BK,'left'); if(d.sub){ yy+=6.6; X.text(d.sub,x+7,yy,4.2,'700','#374151','left',w-12,X.BODY); } },3);
+    const no=kindNo(d);
+    cell(3,1,BK,(x,y,w,h)=>{ disk(x+w/2,y+h/2,h*0.42,X.A); if(no) X.text(no,x+w/2,y+h/2+h*0.17,h*0.46,'800','#fff','center',w*0.6); else icon(g,subj(d.lesson),mm(x+w/2),mm(y+h/2),mm(h*0.5),'#fff',mm(0.7)); });
+    cell(0,2,T2,(x,y,w,h)=>disk(x+w/2,y+h,h*0.7,X.A,Math.PI,2*Math.PI));
+    cell(1,2,X.D,(x,y,w,h)=>disk(x+w,y,h*0.9,X.A,Math.PI/2,Math.PI));
+    cell(2,2,'#fff',(x,y,w,h)=>{ g.strokeStyle=BK; g.lineWidth=mm(2.4); g.beginPath(); g.arc(mm(x+w/2),mm(y+h/2),mm(h*0.3),0,Math.PI*2); g.stroke(); disk(x+w/2,y+h/2,h*0.09,X.A); });
+    cell(3,2,(d.letter&&e.rozet)?X.A:T,(x,y,w,h)=>{ if(d.letter&&e.rozet){ X.text('KİTAPÇIK',x+w/2,y+7,2.6,'800','#fff','center',null,X.BODY,0.4); X.text(d.letter,x+w/2,y+h*0.84,h*0.62,'800','#fff','center'); }
+      else { for(let i=0;i<5;i++){ g.fillStyle=i%2?X.D:'transparent'; g.fillRect(mm(x),mm(y+i*h/5),mm(w),mm(h/5)); } } });
+    const yb=body(X,M,gy+3*ch+10,W-2*M,H-M-10,{head:'AÇIKLAMALAR',col:BK});
+    teacher(X,W-M,Math.min(H-M-4,Math.max(yb+2,H-M-8)),'right',BK);
+  },
+
+  /* 8 ── BUZLU CAM */
+  cam(X){ const d=X._d, e=d.o.e, W=X.W, H=X.H, g=X.g, mm=X.mm, M=15;
+    g.fillStyle=X.MID; g.fillRect(0,0,mm(W),mm(H));
+    const blob=(x,y,r,col)=>{ const gr=g.createRadialGradient(mm(x),mm(y),0,mm(x),mm(y),mm(r)); gr.addColorStop(0,rgba(col,1)); gr.addColorStop(1,rgba(col,0)); g.fillStyle=gr; g.fillRect(0,0,mm(W),mm(H)); };
+    blob(W*0.1,H*0.08,W*0.85,X.A); blob(W*0.98,H*0.95,W*0.95,X.D); blob(W*0.02,H*0.98,W*0.7,hue(X.A,0.09,0.06)); blob(W*0.95,H*0.05,W*0.55,mixw(X.A,0.5));
+    grain(X,0,0,W,H,9000,0.06);
+    g.fillStyle='rgba(255,255,255,.12)'; g.beginPath(); g.arc(mm(W-30),mm(46),mm(34),0,Math.PI*2); g.fill(); g.beginPath(); g.arc(mm(26),mm(H-60),mm(22),0,Math.PI*2); g.fill();
+    let lx=M; if(logoAt(X,M,M,15,'#fff')) lx=M+21;
+    const ex=sLine(X,X.up(d.school),lx,M+7,4,'800','#fff','left',W-2*M-(lx-M)-34,X.BODY,0.3,true);
+    X.text([d.cls,d.date].filter(Boolean).join('  ·  '),lx,M+13+ex,3.2,'700','rgba(255,255,255,.82)','left',W*0.5,X.BODY);
+    if(d.letter && e.rozet){ g.fillStyle='rgba(255,255,255,.28)'; g.strokeStyle='rgba(255,255,255,.75)'; g.lineWidth=mm(0.5); X.rr(W-M-26,M-2,26,26,6); g.fill(); g.stroke(); X.text(d.letter,W-M-13,M+17.5,17,'800','#fff','center'); }
+    const cx0=M, cy0=44, cwid=W-2*M, chh=H-M-cy0;
+    g.save(); g.shadowColor='rgba(0,0,0,.22)'; g.shadowBlur=mm(8); g.shadowOffsetY=mm(2); g.fillStyle='rgba(255,255,255,.8)'; X.rr(cx0,cy0,cwid,chh,8); g.fill(); g.restore();
+    const hl=g.createLinearGradient(0,mm(cy0),0,mm(cy0+40)); hl.addColorStop(0,'rgba(255,255,255,.65)'); hl.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=hl; X.rr(cx0,cy0,cwid,40,8); g.fill();
+    g.strokeStyle='rgba(255,255,255,.95)'; g.lineWidth=mm(0.6); X.rr(cx0,cy0,cwid,chh,8); g.stroke();
+    const L=cx0+10, w=cwid-20; let y=cy0+14;
+    if(e.etiket){ pill(X,X.up(d.lbl),L,y,3.2,X.D,'#fff'); y+=9; }
+    y=bigT(X,X.up(d.ttl),L,y,w,18,13,X.D,'left');
+    if(d.sub){ y+=8.6; X.text(d.sub,L,y,5,'700',X.MID,'left',w,X.BODY); }
+    y+=8; g.fillStyle=X.A; X.rr(L,y,26,1.4,0.7); g.fill(); y+=9;
+    const yb=body(X,L,y,w,cy0+chh-12,{head:'AÇIKLAMALAR',fh:_rgbS(X.th.a,0.12)});
+    teacher(X,L+w,Math.min(cy0+chh-9,Math.max(yb+2,cy0+chh-13)),'right',X.D);
+  },
+
+  /* 9 ── İSVİÇRE AFİŞ — tipografik ızgara */
+  isvicre(X){ const d=X._d, e=d.o.e, W=X.W, H=X.H, g=X.g, mm=X.mm, M=14, BK=mixk(X.D,0.55), C=6, cw=(W-2*M)/C;
+    for(let i=0;i<=C;i++) X.line(M+i*cw,M,M+i*cw,H-M,'#EEF0F3',0.18);
+    const no=kindNo(d);
+    g.fillStyle=X.A; g.beginPath(); g.arc(mm(W-M-30),mm(56),mm(34),0,Math.PI*2); g.fill();
+    if(no) X.text(no,W-M-30,51,26,'800','#fff','center',44); else icon(g,subj(d.lesson),mm(W-M-30),mm(42),mm(24),'#fff',mm(0.8));
+    let lx=M; if(logoAt(X,M,M,14)) lx=M+19;
+    const ex=sLine(X,X.up(d.school),lx,M+5,3.6,'800',BK,'left',cw*3.4-(lx-M),X.BODY,0.3,true);
+    X.text([d.cls,d.date].filter(Boolean).join('  ·  '),lx,M+10.4+ex,3,'700','#6B7280','left',cw*3.4,X.BODY);
+    let y=M+46;
+    if(e.etiket){ X.text(X.up(d.lbl),M,y,4,'800',X.MID,'left',cw*3.6,null,0.7); y+=5; }
+    const tt=X.up(d.ttl); X.font('800',44); let tz=44; while(tz>14 && g.measureText(tt).width>mm(W-2*M)){ tz-=1; X.font('800',tz); }
+    X.text(tt,M-0.8,y+tz*0.9,tz,'800',BK,'left'); y+=tz*0.9+7;
+    if(d.sub){ X.text(d.sub,M,y,5.4,'700',BK,'left',W-2*M,X.BODY); y+=6; }
+    y+=6;
+    const F=[['SINAV',d.kind],['SINIF',d.cls],['TARİH',d.date],['SÜRE',d.time?d.time+' dk':''],['SORU',String(d.n)],['KİTAPÇIK',(d.letter&&e.rozet)?d.letter:'']].filter(f=>f[1]);
+    const per=Math.min(F.length,3), fw=(W-2*M)/per;
+    F.forEach((f,i)=>{ const x=M+(i%per)*fw, yy=y+Math.floor(i/per)*15; X.line(x,yy,x+fw-4,yy,BK,0.5); X.text(f[0],x,yy+4.6,2.5,'800','#6B7280','left',null,X.BODY,0.4); X.text(f[1],x,yy+11,4.8,'800',BK,'left',fw-6,X.BODY); });
+    y+=Math.ceil(F.length/per)*15+4;
+    g.fillStyle=BK; g.fillRect(mm(M),mm(y),mm(W-2*M),mm(1.6)); y+=10;
+    const yb=body(X,M,y,W-2*M,H-M-10,{head:'AÇIKLAMALAR',col:BK,fh:'rgba(0,0,0,0.06)'});
+    teacher(X,M,Math.min(H-M-4,Math.max(yb+2,H-M-8)),'left',BK);
+  },
+
+  /* 10 ── MOLEKÜL AĞI */
+  ag(X){ const d=X._d, e=d.o.e, W=X.W, H=X.H, g=X.g, mm=X.mm, M=15;
+    const oc=document.createElement('canvas'); oc.width=X.c.width; oc.height=X.c.height; const o=oc.getContext('2d');
+    const r=seed(d.lesson+d.kind+d.school), P=[];
+    for(let i=0;i<90 && P.length<60;i++){ const u=Math.pow(r(),0.6), v=Math.pow(r(),1.3), x=W*(0.22+0.82*u), y=4+96*v; if(y<34 && x<W*0.62) continue; P.push([x,y,0.7+r()*2.2,r()]); }
+    o.lineCap='round';
+    P.forEach((p,i)=>{ const nb=P.map((q,j)=>[j,Math.hypot(q[0]-p[0],q[1]-p[1])]).filter(x=>x[0]!==i).sort((a,b)=>a[1]-b[1]).slice(0,3);
+      nb.forEach(([j,dd],k)=>{ if(dd>42) return; const q=P[j]; o.strokeStyle=_rgbS(X.th.m,0.38); o.lineWidth=mm(k?0.25:0.4); o.beginPath(); o.moveTo(mm(p[0]),mm(p[1])); o.lineTo(mm(q[0]),mm(q[1])); o.stroke();
+        if(k===0 && p[3]>0.72){ const nx=-(q[1]-p[1])/dd, ny=(q[0]-p[0])/dd; o.beginPath(); o.moveTo(mm(p[0]+nx*1.1),mm(p[1]+ny*1.1)); o.lineTo(mm(q[0]+nx*1.1),mm(q[1]+ny*1.1)); o.stroke(); } }); });
+    P.forEach(p=>{ const col=p[3]<0.33?X.A:(p[3]<0.66?X.MID:X.D); o.fillStyle=col; o.beginPath(); o.arc(mm(p[0]),mm(p[1]),mm(p[2]),0,Math.PI*2); o.fill();
+      if(p[2]>2){ o.fillStyle='rgba(255,255,255,.55)'; o.beginPath(); o.arc(mm(p[0]-p[2]*0.3),mm(p[1]-p[2]*0.3),mm(p[2]*0.35),0,Math.PI*2); o.fill(); } });
+    o.globalCompositeOperation='destination-in'; const gr=o.createLinearGradient(mm(W*0.15),mm(H*0.6),mm(W),0); gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(0.45,'rgba(0,0,0,.55)'); gr.addColorStop(1,'rgba(0,0,0,1)'); o.fillStyle=gr; o.fillRect(0,0,oc.width,oc.height);
+    g.drawImage(oc,0,0);
+    let lx=M; if(logoAt(X,M,M,15,'#fff')) lx=M+21;
+    const ex=sLine(X,X.up(d.school),lx,M+7,4,'800',X.D,'left',W*0.55-(lx-M),X.BODY,0.3,true);
+    X.text([d.cls,d.date].filter(Boolean).join('  ·  '),lx,M+13+ex,3.2,'700',X.MID,'left',W*0.5,X.BODY);
+    let y=72;
+    if(e.etiket){ pill(X,X.up(d.lbl),M,y,3.2,X.A,'#fff'); y+=9; }
+    y=bigT(X,X.up(d.ttl),M,y,W*0.72,20,14,X.D,'left',null,'rgba(255,255,255,.9)');
+    if(d.sub){ y+=9; X.text(d.sub,M,y,5.2,'700',X.MID,'left',W*0.72,X.BODY); }
+    _covBadge(X,W-M-13,y-8,12,'hex','#fff',X.D);
+    const yb=body(X,M,Math.max(y+16,128),W-2*M,H-M-10,{head:'AÇIKLAMALAR',bar:1,r:3});
+    teacher(X,W-M,Math.min(H-M-4,Math.max(yb+2,H-M-8)),'right',X.D);
+  }
+  });
+})();
 /* ═════════ TEST TASARIMLARI — aynı test, farklı tasarımlar (antet + renk + numara + yazı tipi + çizgiler) ═════════
    Soru çerçevelerine dokunmaz (sınıf testleri ferah kalsın). */
 const TEST_DESIGNS=[
@@ -20065,13 +21053,17 @@ const TEST_DESIGNS=[
   {n:'3B Molekül',     tpl:'sk-molekul',   th:'sky',     qn:'daire',     hf:'teknik',  vs:'kesik', lc:'tema', fs:'hap'},
   {n:'Formül Dokusu',  tpl:'sk-formul',    th:'purple',  qn:'etiket',    hf:'teknik',  vs:'kesik', lc:'tema', fs:'cizgi'},
   {n:'Benzen',         tpl:'benzen',       th:'emerald', qn:'daire_bos', hf:'modern',  vs:'kesik', lc:'tema', fs:'cizgi'},
-  {n:'Laboratuvar',    tpl:'erlen',        th:'teal',    qn:'kapsul',    hf:'yumusak', vs:'kesik', lc:'tema', fs:'hap'},
+  {n:'Ders Simgesi',   tpl:'yn-ikon',      th:'teal',    qn:'kapsul',    hf:'yumusak', vs:'kesik', lc:'tema', fs:'hap'},
   {n:'Gazete',         tpl:'gazete',       th:'dark',    qn:'altcizgi',  hf:'kitap',   vs:'duz',   lc:'gri',  fs:'sade'},
-  {n:'Editoryal',      tpl:'editorial',    th:'crimson', qn:'buyuk',     hf:'zarif',   vs:'duz',   lc:'tema', fs:'cizgi'},
+  {n:'Dev Rakam',      tpl:'yn-numara',    th:'crimson', qn:'buyuk',     hf:'zarif',   vs:'duz',   lc:'tema', fs:'cizgi'},
   {n:'Gün Batımı',     tpl:'gradyan',      th:'orange',  qn:'golge',     hf:'genis',   vs:'kesik', lc:'tema', fs:'hap'},
   {n:'Memphis',        tpl:'sk-memphis',   th:'purple',  qn:'kurdele',   hf:'yumusak', vs:'kesik', lc:'tema', fs:'hap'},
-  {n:'Spiral Defter',  tpl:'spiral',       th:'rose',    qn:'yanbar',    hf:'yuvarlak',vs:'kesik', lc:'tema', fs:'cizgi'},
-  {n:'Bülten',         tpl:'bulten',       th:'indigo',  qn:'kare',      hf:'jakarta', vs:'duz',   lc:'tema', fs:'ikiton'},
+  {n:'Nokta Defter',   tpl:'yn-defter',    th:'rose',    qn:'yanbar',    hf:'yuvarlak',vs:'kesik', lc:'tema', fs:'cizgi'},
+  {n:'Bento',          tpl:'yn-bento',     th:'indigo',  qn:'kare',      hf:'jakarta', vs:'duz',   lc:'tema', fs:'ikiton'},
+  {n:'Sınav Bileti',   tpl:'yn-bilet',     th:'navy',    qn:'rozet',     hf:'jakarta', vs:'kesik', lc:'tema', fs:'hap'},
+  {n:'Akademik',       tpl:'yn-akademik',  th:'dark',    qn:'siyah',     hf:'ciddi',   vs:'duz',   lc:'gri',  fs:'sade'},
+  {n:'Zarif',          tpl:'yn-lux',       th:'gold',    qn:'cerceve',   hf:'zarif',   vs:'duz',   lc:'tema', fs:'cizgi'},
+  {n:'Retro Kemer',    tpl:'yn-kemer',     th:'orange',  qn:'yumusak',   hf:'genis',   vs:'kesik', lc:'tema', fs:'hap'},
   {n:'Maarif',         tpl:'maarif',       th:'navy',    qn:'siyah',     hf:'ciddi',   vs:'duz',   lc:'gri',  fs:'sade'},
   {n:'Minimal',        tpl:'minimal',      th:'slate',   qn:'cizgili',   hf:'avenir',  vs:'yok',   lc:'gri',  fs:'sade'}
 ];
@@ -21519,8 +22511,8 @@ function _g8Start(){
   add('sorular',['Yazılı (metin) sorularda ⋯ → Soru editöründe düzenle ile metni, formülleri, şıkları ve grafiği sonradan değiştirirsin.']);
   add('sablon',[{t:'✨ Test tasarımları: Düzen\'deki Test tasarımları satırı (önizlemede ✨ Tasarım) testini 20 hazır tasarımda gösterir; antet, renk, soru numarası, yazı tipi ve çizgiler birlikte değişir, soru çerçevelerine dokunmaz. Uygula; beğenmezsen ↩ Geri al.',
     s:'Test tasarımları: Düzen ekranındaki Test tasarımları satırı testini yirmi hazır tasarımda gösterir; antet, renk, soru numarası, yazı tipi ve çizgiler birlikte değişir. Beğenmezsen geri alırsın.'}]);
-  add('kitapcik',[{t:'🎨 Kapak tasarımı: 10 kapak var (Eğimli Blok, Kurumsal, Resmi Sınav, Deneme Sınavı, Yayınevi, Akademik Sade, Geometrik, Dergi Kapağı, Klasik Çerçeve, Yan Panel). Kitapçık rozeti, üst etiket, öğrenci bilgileri, ders-soru-süre tablosu, doğru-yanlış-net tablosu, açıklamalar ve öğretmen adı tek tek açılıp kapanır; başlık, etiket, sınav numarası ve açıklamalar düzenlenir; logo sol, orta ya da sağda durur.',
-    s:'Kapak tasarımı: on kapak tasarımı var. Kapaktaki öğeler tek tek açılıp kapanır; başlık, etiket, sınav numarası ve açıklamalar düzenlenir.'},
+  add('kitapcik',[{t:'🎨 Kapak tasarımı: 20 kapak var. Yeniler: Bento Kartlar, Sınav Bileti, Topografik Harita, Çini Yıldızları, Periyodik Tablo, Retro Güneş, Bauhaus Afiş, Buzlu Cam, İsviçre Afiş, Molekül Ağı. Ötekiler: Eğimli Blok, Kurumsal, Resmi Sınav, Deneme Sınavı, Yayınevi, Akademik Sade, Geometrik, Dergi Kapağı, Klasik Çerçeve, Yan Panel. Kitapçık rozeti, üst etiket, öğrenci bilgileri, ders-soru-süre tablosu, doğru-yanlış-net tablosu, açıklamalar ve öğretmen adı tek tek açılıp kapanır; başlık, etiket, sınav numarası ve açıklamalar düzenlenir; logo sol, orta ya da sağda durur.',
+    s:'Kapak tasarımı: yirmi kapak tasarımı var (onu yeni: bento, sınav bileti, topografik harita, çini, periyodik tablo, retro güneş, Bauhaus, buzlu cam, İsviçre afiş, molekül ağı). Kapaktaki öğeler tek tek açılıp kapanır; başlık, etiket, sınav numarası ve açıklamalar düzenlenir.'},
     {t:'Arka kapak: Kapak tasarımı penceresindeki Arka kapak sekmesinden Sade Çerçeve, Renkli Bant ya da Koyu Zemin seçersin; “Başarılar Dileriz!” mesajı, açıklama ve alt bilgiyle kitapçığın sonuna eklenir.',
      s:'Arka kapak: sade çerçeve, renkli bant ya da koyu zemin seçersin; mesaj ve alt bilgiyle kitapçığın sonuna eklenir.'}]);
   add('onizleme',[
@@ -23520,13 +24512,25 @@ function _u3Start(){
   }
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_u3Start); else _u3Start();
+/* ═══════════ Antet şablonları: kaldırılan eski şablonlar yeni karşılıklarına yönlenir ═══════════
+   Eski test, ayar şablonu ya da föy kaydı açıldığında seçim kutusu boş kalmaz (TPL_FIX). */
+(function(){
+  const d=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
+  if(!d || !d.set) return;
+  ['f-template','foy-tpl'].forEach(id=>{
+    const el=document.getElementById(id); if(!el || el._tplHook) return; el._tplHook=1;
+    try{ Object.defineProperty(el,'value',{configurable:true,
+      get(){ return d.get.call(this); },
+      set(v){ d.set.call(this,(typeof tplFix==='function')?tplFix(v):v); }}); }catch(_){}
+  });
+})();
 /* ═════════ KİLİTLER — seçkin özellikler kodla açılır ═════════
    Kodsuz herkeste: soru kırpma, dizgi, 4 antet, föy (4 tasarım), cevap anahtarı, kitapçık, basılı optik form, PDF.
    Her özellik grubunun kendi kodu var; sahip şifresi hepsini açar. Uygulamada kodların yalnızca SHA-256 özeti durur;
    açılan kodun özeti cihazda saklanır ve yedeğe girmez. Uygulama sunucusuz olduğundan kilit sıradan kullanıcı içindir. */
 const LK_KEY='testamed_kod';
 const LK_G={
-  tasarim:{t:'Bütün antetler ve tasarımlar', s:'85 antet daha, kapak ve arka kapak, 20 test tasarımı, bütün föy tasarımları, soru numarası stilleri', ic:'🎨'},
+  tasarim:{t:'Bütün antetler ve tasarımlar', s:'60 antet daha (20 yeni), kapak ve arka kapak, 24 test tasarımı, bütün föy tasarımları, soru numarası stilleri', ic:'🎨'},
   logo:{t:'Logo, filigran ve temizleme', s:'Logo, filigran, kitaptaki filigranı ve lekeyi silme', ic:'🖼️'},
   optik:{t:'Optik okuma ve karne', s:'Telefonla optik okuma, karne, hata analiz defteri, veliye gönder, dijital optik', ic:'📷'},
   editor:{t:'Soru editörü ve grafik', s:'Formüllü soru yazma, grafik ve şekil, bağlam temelli soru, soru üzerine işaretleme', ic:'∑'},
@@ -23537,7 +24541,7 @@ const LK_G={
 };
 const LK_H={"632affef408d81fcc18bdb2f8c7560a6866f90aed2e9c0fc51cae3564d8642a5":"*","80bf873834637d0678af33cdf45dbebfc8f09c7a4903e4c720239ec5ebee3670":"tasarim","aa7cce966e7351a709b7880ea23bc80e0e1e337b8de5ccb60b794df28963fd28":"logo","ae4b2c8ef7cd27e4855a19879f39a344ca1de0d6e4da3a4386b400a51bab8d47":"optik","323ba4e5d9a695d76543b7f95e5394ec96cf2e82ab56abba9314feca7dfa5fc6":"editor","80540116150808f27f6dff63607ff1ab19de8d181f9b37025ba88813dcef734e":"yz","4400e5a7667b9a8b6b066db36ab8ed8ef8bc0fa93d0391178407b602c8d64d2f":"sunum","5c351936b4680282f0f86fe3a566ec4742272abe47b7be9ea82e275d76624880":"sinif","3fc9837845162bf2b6db706b461ddfe81cb8edc852175b975f04d0b61e88a2d1":"ozel"};
 const LK_FREE_TPL=['periodic','maarif','resmi','minimal'];          // test antetleri
-const LK_FREE_FTPL=['serit','gradyan','periodic','minimal'];        // föy antetleri (4 hazır tema da bunlar)
+const LK_FREE_FTPL=['yn-hap','gradyan','periodic','minimal'];        // föy antetleri (4 hazır tema da bunlar)
 const LK_FREE_FD=['Turuncu Şerit','Gün Batımı','Çizgili Defter','Sade']; // föy tasarımları
 const LK_FREE_FRAME=['none','defter'];
 let LK_ON=new Set();
