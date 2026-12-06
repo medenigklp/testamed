@@ -3282,6 +3282,7 @@ body.oto-open #toast{z-index:10060}
             <div class="foy-row"><label>Sayfa düzeni</label><select id="foy-cols" onchange="foySetSave()" style="flex:1;min-width:0">
               <option value="1">Tek sütun</option><option value="2">İki sütun</option></select></div>
             <input class="foy-in" id="foy-gutter" placeholder="Sütun arası dikey yazı (iki sütunda, isteğe bağlı)" oninput="foySetSave()"/>
+            <select class="foy-in" id="foy-guttcase" onchange="foySetSave()"><option value="buyuk">Sütun yazısı: BÜYÜK HARF</option><option value="kucuk">Sütun yazısı: küçük harf</option><option value="aynen">Sütun yazısı: yazdığım gibi</option></select>
             <input class="foy-in" id="foy-footer" placeholder="Alt bilgi yazısı (örn. @kimyamed)" oninput="foySetSave()"/>
             <label class="foy-chk"><input type="checkbox" id="foy-wm-on" onchange="foySetSave();foyWmHint()"/> Logo filigranı (her sayfanın ortasında, soluk)</label>
             <div class="foy-two">
@@ -3836,6 +3837,21 @@ body.oto-open #toast{z-index:10060}
           <select id="f-guttpos" onchange="preview()">
             <option value="orta" selected>Ortada</option>
             <option value="ust">Üstte</option>
+          </select>
+        </div>
+      </div>
+      <div class="r2">
+        <div class="f"><label>PDF'te soru kalitesi</label>
+          <select id="f-vecq" onchange="preview()">
+            <option value="orijinal" selected>Orijinal (keskin)</option>
+            <option value="resim">Resim</option>
+          </select>
+        </div>
+        <div class="f"><label>Sütun yazısının harfleri</label>
+          <select id="f-guttcase" onchange="preview()">
+            <option value="buyuk" selected>BÜYÜK HARF</option>
+            <option value="kucuk">küçük harf</option>
+            <option value="aynen">Yazdığım gibi</option>
           </select>
         </div>
       </div>
@@ -5168,11 +5184,13 @@ async function qcApplyAll(){
 
 /* Ayarlar & Şablonlar */
 const TMPL_KEY='testamed_tmpl';
+/* sütun arası yazının harfleri: büyük (varsayılan), küçük, yazıldığı gibi */
+function _gutTxt(t,c){ t=String(t||''); return c==='kucuk'?t.toLocaleLowerCase('tr-TR'):(c==='aynen'?t:t.toLocaleUpperCase('tr-TR')); }
 const TMPL_FIELDS=['f-sep','f-vsep','f-gutter','f-fill','f-frame','f-framenosol','f-key','f-keypos','f-pts','f-optic','f-qr','f-lhgap','f-lhbar',
   'f-school','f-lesson','f-teacher','f-class','f-cols','f-orient','f-conthdr','f-yazili','f-sol','f-book','f-template','f-soltype','f-hdrtheme','f-qnumformat','f-mleft','f-mright','f-mtop','f-mbot','f-watermark','f-wm-op','f-wm-sz','f-wm-x','f-wm-y','f-wm-ang','f-wm-style','f-wm-area','f-wm-preset','f-logo-wm','f-logo-sz','f-logo-op','f-qfont','f-qsize','f-hfont','hz-all','hz-kind','hz-lesson','hz-topic','hz-teacher','hw-kind','hw-lesson','hw-topic','hw-teacher'];
 TMPL_FIELDS.push('f-hdrcustom','f-blockcustom');
 TMPL_FIELDS.push('f-chem-on','f-chem-els','f-chem-mode','f-chem-extra','f-lqr','f-octable','f-stu-on','f-stu-list','f-stu-shuffle');
-TMPL_FIELDS.push('f-logo-align','f-logo-dx','f-logo-dy','f-logo-bg','f-blockcolor','f-numcolor','f-linecolor','f-footstyle','f-foottext','f-contstyle','f-guttpos','f-qgap','f-cover','f-cover-time','f-cover-note');
+TMPL_FIELDS.push('f-logo-align','f-logo-dx','f-logo-dy','f-logo-bg','f-blockcolor','f-numcolor','f-linecolor','f-footstyle','f-foottext','f-contstyle','f-guttpos','f-guttcase','f-vecq','f-qgap','f-cover','f-cover-time','f-cover-note');
 function loadTmpl(){
   try{ fillThemeOptions(); }catch(_){}
   setTimeout(()=>{try{['kind','lesson','topic','teacher'].forEach(hzLabel);}catch(_){}} ,0);
@@ -6421,7 +6439,7 @@ function applyTestRecord(t){
     $('f-info').checked=!!c.info;$('f-pts').checked=!!c.pts;$('f-key').checked=!!c.key; if($('f-keypos')&&c.keypos)$('f-keypos').value=c.keypos; if($('f-frame')&&c.frame)$('f-frame').value=c.frame;
     $('f-optic').checked=!!c.optic;$('f-qr').checked=!!c.qr;
     set('f-blockcustom',c.blockcustom); set('f-blockcolor',c.blockcolor||'tema'); set('f-numcolor',c.numcolor||'siyah'); set('f-linecolor',c.linecolor||'gri'); set('f-footstyle',c.footstyle||'sade');
-    set('f-foottext',c.foottext||''); set('f-contstyle',c.contstyle||'sade'); set('f-guttpos',c.guttpos||'orta');
+    set('f-foottext',c.foottext||''); set('f-contstyle',c.contstyle||'sade'); set('f-guttpos',c.guttpos||'orta'); set('f-guttcase',c.guttcase||'buyuk'); set('f-vecq',c.vecq||'orijinal');
     set('f-qgap',c.qgap!=null?c.qgap:4); if($('qgap-val')&&$('f-qgap')) $('qgap-val').textContent=$('f-qgap').value;
     if($('f-cover')) $('f-cover').checked=!!c.cover; set('f-cover-time',c.coverTime||''); set('f-cover-note',c.coverNote||'');
     try{ fillThemeSwatches(); }catch(_){}
@@ -8010,7 +8028,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.6.1';
+const APP_VERSION='2026.12.6.2';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -8125,7 +8143,7 @@ const GUIDE=[
       'Sayfa yönü dikey ya da yatay olur; sütun sayısı birden altıya kadar çıkar.',
       'Yerleşim: Dengeli soruları sayfalara eşit dağıtır, Sıkı sayfayı sonuna kadar doldurur.',
       'Çözüm alanı kareli, çizgili ya da boş olur; varsayılan çözüm boşluğunu da seçersin.',
-      'Sorular ve sütunlar arasına noktalı ya da düz çizgi koyabilir, sütun arasına yazı ekleyebilirsin.',
+      'Sorular ve sütunlar arasına noktalı ya da düz çizgi koyabilir, sütun arasına yazı ekleyebilirsin; yazı büyük harfle, küçük harfle ya da yazdığın gibi basılır.',
       'Yazılı sınav modu puan kutuları, Ad-Soyad hanesi ve çizgili cevap alanı ekler.',
       'Öğrenci bilgi kutusu, ikinci sayfadan itibaren üst bilgi çubuğu, her soruda puan ve cevap anahtarı buradan açılır.',
       'Cevap anahtarı son sayfada, her sayfanın altında ya da her sorunun yanında olabilir; sonuncusu öğretmen nüshası içindir.',
@@ -8153,6 +8171,7 @@ const GUIDE=[
  {id:'pdf', ic:'📄', t:'PDF, paylaşma ve kaydetme', s:'PDF ve paylaşma',
   li:['PDF oluştur dosyayı hazırlar; PDF\'i kaydet ile indirir ya da yeni sekmede açarsın.',
       'Paylaş, PDF\'i doğrudan WhatsApp\'a, Mail\'e ya da Dosyalar\'a gönderir.',
+      'PDF\'ten kırptığın sorular PDF\'e kitaptaki orijinal hâliyle (vektörel) konur: yazılar ve çizimler büyütünce ve yazdırınca kitaptaki kadar keskin kalır. Bunun için kitabın PDF\'i uygulamada açık olmalı; açık değilse ya da soruyu silgi, Temizle ya da Netleştir ile değiştirdiysen soru resim olarak girer. Düzen → Sayfa düzeni → PDF\'te soru kalitesi\'nden Resim\'i seçersen hep resim kullanılır.',
       'Kaydet, testi Kitaplık\'taki Testlerim\'e saklar; sonra açıp düzenleyebilirsin. Bir kez kaydettikten sonra Kaydet aynı testi günceller.',
       'PDF oluştur ve Paylaş önce testi kontrol eder: cevabı işaretlenmemiş soru, 100 etmeyen puan, bulanık basılacak görsel, iki kez eklenmiş soru ya da boş bilgi kutusu varsa söyler.',
       'Düzelt seni sorunun olduğu yere götürür; Yine de PDF oluştur ile olduğu gibi devam edersin. Bu uyarıları bu test için bir daha gösterme kutusunu işaretlersen aynı uyarı tekrar çıkmaz.']},
@@ -12670,7 +12689,7 @@ function drawPages(){
         }
         if(CFG.gutter && c===Math.ceil(nc/2)){
           const g=document.createElement('div'); g.className='gt';
-          const gtx=CFG.gutter.toLocaleUpperCase('tr-TR'), gwm=_twMm(gtx,2.47,700);
+          const gtx=_gutTxt(CFG.gutter,CFG.guttcase), gwm=_twMm(gtx,2.47,700);
           const gy=(CFG.guttpos==='ust') ? top+2+gwm/2 : (top+bot)/2;
           g.textContent=gtx;
           g.style.cssText='left:'+pct(gx,PAGE.w)+';top:'+pct(gy,PAGE.h)+';'+(CFG.linecolor==='tema'?'color:'+_rgbS(_thm(CFG).m)+';':'');
@@ -12843,6 +12862,8 @@ function cfgNow(){
     foottext: ($('f-foottext') && $('f-foottext').value.trim()) || '',
     contstyle: ($('f-contstyle') && $('f-contstyle').value) || 'sade',
     guttpos: ($('f-guttpos') && $('f-guttpos').value) || 'orta',
+    guttcase: ($('f-guttcase') && $('f-guttcase').value) || 'buyuk',
+    vecq: ($('f-vecq') && $('f-vecq').value) || 'orijinal',
     qgap: _ival('f-qgap',4),
     cover: $('f-cover') ? $('f-cover').checked : false,
     coverTime: _ival('f-cover-time',0),
@@ -12946,7 +12967,7 @@ function newPdfDoc(opts){
 }
 /* PDF üret → blob; yazı tipi sorununda bir kez standart yazı tipiyle yeniden dene */
 function makePdfBlob(){
-  const once=()=>{ const doc=makePdf(); return {doc,blob:doc.output('blob')}; };
+  const once=()=>{ if(typeof _vecRec!=='undefined' && _vecRec) _vecRec.length=0; const doc=makePdf(); return {doc,blob:doc.output('blob')}; };
   try{ return once(); }
   catch(e){ if(window._trFontOff) throw e; window._trFontOff=true; return once(); }
 }
@@ -13715,7 +13736,7 @@ function drawBook(doc, book, first){
         doc.text(String(it.q.pt||''), px+pw*0.75, py+4, {align:'center'});
         doc.setFontSize(6); doc.text('puan', px+pw*0.25, py+4, {align:'center'});
       }
-      doc.addImage(it.q.img,'JPEG',it.x,it.y+TITLE_H+noff,it.w,it.h);
+      if(!(typeof _vecTake==='function' && _vecTake(doc,it.q,it.x,it.y+TITLE_H+noff,it.w,it.h))) doc.addImage(it.q.img,'JPEG',it.x,it.y+TITLE_H+noff,it.w,it.h);
 
       // PDF İçi Çözüm Izgarası Çizimi (Kareli Defter)
       if(it.sol>0 && CFG){
@@ -13761,7 +13782,7 @@ function drawBook(doc, book, first){
         }
         if(CFG.gutter && c===Math.ceil(nc/2)){
           doc.setFont('helvetica','bold'); doc.setFontSize(7);
-          const gt=CFG.gutter.toLocaleUpperCase('tr-TR'), gw=doc.getTextWidth(gt);
+          const gt=_gutTxt(CFG.gutter,CFG.guttcase), gw=doc.getTextWidth(gt);
           const gy=(CFG.guttpos==='ust') ? top+2+gw/2 : (top+bot)/2;
           doc.setFillColor(255,255,255); doc.rect(gx-1.9, gy-gw/2-1.6, 3.8, gw+3.2, 'F');
           const gc=(CFG.linecolor==='tema')?_thm(CFG).m:[150,150,150]; doc.setTextColor(gc[0],gc[1],gc[2]);
@@ -13913,9 +13934,9 @@ function fileName(){
   return p.replace(/[^\wğüşıöçĞÜŞİÖÇ\-]+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'')+'.pdf';
 }
 let pdfUrl=null;
-function makeFile(){
+async function makeFile(){
   try{
-    const {blob}=makePdfBlob();
+    const r=await vecPdfBlob(), blob=r.blob, vq=r.vq||{};
     const name=fileName();
     if(pdfUrl){ try{URL.revokeObjectURL(pdfUrl);}catch(_){} }
     pdfUrl=URL.createObjectURL(blob);
@@ -13924,6 +13945,9 @@ function makeFile(){
     const kb=Math.round(blob.size/1024);
     $('dl-name').textContent='✓ '+name+'  ·  '+kb+' KB';
     let hint='Kaydet\'e dokununca dosya <b>İndirilenler</b> klasörüne iner.';
+    if(vq.n) hint+='<br><b>'+vq.n+' soru</b> kitaptaki orijinal hâliyle (vektörel) kondu; büyütünce ve yazdırınca kitaptaki kadar keskin olur.';
+    if(vq.miss) hint+='<br>'+vq.miss+' sorunun kitabı şu an açık değil, onlar resim olarak girdi. Kitabın PDF’ini açıp yeniden PDF oluşturursan onlar da orijinal kalitede olur.';
+    if(vq.off) hint+='<br>Orijinal kalite için gereken bileşen yüklenemedi (internet yok); sorular resim olarak girdi.';
     $('dl-hint').innerHTML=hint;
     const v=$('dl-view'); v.src=pdfUrl; v.style.display='block';
     $('dl').style.display='block';
@@ -13932,16 +13956,16 @@ function makeFile(){
     toast('PDF üretilemedi: '+e.message,true);
   }
 }
-function openPdf(){
+async function openPdf(){
   try{
-    if(!pdfUrl) makeFile();
+    if(!pdfUrl) await makeFile();
     const w=window.open(pdfUrl,'_blank');
     if(!w) toast('Tarayıcı yeni sekmeyi engelledi',true);
   }catch(e){ toast('Açılamadı: '+e.message,true); }
 }
 async function sharePdf(){
   try{
-    const {blob}=makePdfBlob();
+    const {blob}=await vecPdfBlob();
     const file=new File([blob],fileName(),{type:'application/pdf'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){
       await navigator.share({title:'Sınav',files:[file]});
@@ -14248,7 +14272,7 @@ function foySet(){
   const on=v('foy-hdr-on');
   return { hdrOn: on==null?true:!!on, ders:(v('foy-ders')||'').trim(), sinif:(v('foy-sinif')||'').trim(),
     unite:(v('foy-unite')||'').trim(), sag:(v('foy-sag')||'').trim(), tpl:v('foy-tpl')||'yn-hap', hc:v('foy-hcolor')||'amber',
-    cols:+(v('foy-cols')||1)===2?2:1, gutter:(v('foy-gutter')||'').trim(), footer:(v('foy-footer')||'').trim(),
+    cols:+(v('foy-cols')||1)===2?2:1, gutter:(v('foy-gutter')||'').trim(), guttcase:v('foy-guttcase')||'buyuk', footer:(v('foy-footer')||'').trim(),
     wmOn:!!v('foy-wm-on'), wmOp:v('foy-wm-op')||'10', wmSz:v('foy-wm-sz')||'110' };
 }
 function foySetSave(){ try{ localStorage.setItem(FOYSET_KEY, JSON.stringify(foySet())); }catch(_){} foySetSummary(); foyHdrPreview(); }
@@ -14269,7 +14293,7 @@ function foySetLoad(){
   set('foy-sinif', d.sinif||''); set('foy-unite', d.unite||'');
   set('foy-sag', d.sag!=null? d.sag : (($('f-teacher')&&$('f-teacher').value)||''));
   set('foy-tpl', tplFix(d.tpl||'yn-hap')); set('foy-hcolor', d.hc||'amber'); set('foy-cols', d.cols||1);
-  set('foy-gutter', d.gutter||''); set('foy-footer', d.footer||'');
+  set('foy-gutter', d.gutter||''); set('foy-guttcase', d.guttcase||'buyuk'); set('foy-footer', d.footer||'');
   set('foy-wm-on', !!d.wmOn); set('foy-wm-op', d.wmOp||'10'); set('foy-wm-sz', d.wmSz||'110');
   const pr=$('foy-presets');
   if(pr) pr.innerHTML=FOY_PRESETS.map((p,i)=>'<button type="button" onclick="foyPreset('+i+')" style="--pc:'+p.c+'"><i></i>'+p.n+'</button>').join('');
@@ -15871,9 +15895,9 @@ async function foyBuild(mode){
       const LS=segs.reduce((a,g)=>(g[1]-g[0])>(a[1]-a[0])?g:a,[top,top]);
       if(ST.gutter && LS[1]-LS[0]>40){
         doc.setFillColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(7);
-        const gw=doc.getTextWidth(ST.gutter.toLocaleUpperCase('tr'))+4, gy=(LS[0]+LS[1])/2;
+        const gtx=_gutTxt(ST.gutter,ST.guttcase), gw=doc.getTextWidth(gtx)+4, gy=(LS[0]+LS[1])/2;
         doc.rect(xm-2, gy-gw/2, 4, gw, 'F');
-        doc.setTextColor(thc[0],thc[1],thc[2]); textRot(doc, ST.gutter.toLocaleUpperCase('tr'), xm+0.88, gy, 90, 'center');
+        doc.setTextColor(thc[0],thc[1],thc[2]); textRot(doc, gtx, xm+0.88, gy, 90, 'center');
       }
     }
     const fy=(FRAME==='none')?(297-7):Math.min(291,FR.BOT+7);
@@ -16556,7 +16580,7 @@ function pdfChecks(){
       d:'Toplam 100 olmalıysa Düzen ekranında “Toplam puan”ı yeniden yaz; puan sorulara kendiliğinden dağılır.',fix:'pts'});
   }
   const low=[];
-  (PAGES||[]).forEach(pg=>(pg.items||[]).forEach(it=>{ const q=it.q; if(!q || q.type==='note' || q.src || !q.w || !it.w) return; if(q.w/it.w<3) low.push({id:q.id,num:it.num}); }));
+  (PAGES||[]).forEach(pg=>(pg.items||[]).forEach(it=>{ const q=it.q; if(!q || q.type==='note' || q.src || !q.w || !it.w) return; if(q.w/it.w<3 && !(typeof vecOk==='function' && vecWant() && vecOk(q))) low.push({id:q.id,num:it.num}); }));
   if(low.length) out.push({k:'low:'+low.map(x=>x.id).join(','),lv:'warn',ic:'🔍',t:low.length+' soru bulanık basılabilir',
     d:'Görüntü çözünürlüğü düşük ('+low.slice(0,8).map(x=>x.num+'.').join(' ')+(low.length>8?' …':'')+' soru). Soruyu küçültmek ya da sayfayı büyütüp daha yakından kırpmak netleştirir.',fix:'sel',ids:low.map(x=>x.id)});
   const seen=new Map(), dup=[];
@@ -17551,7 +17575,7 @@ function _foySetApply(st){
   if(!st) return;
   const set=(id,val)=>{ const e=$(id); if(!e||val==null) return; if(e.type==='checkbox') e.checked=!!val; else e.value=val; };
   set('foy-hdr-on',st.hdrOn); set('foy-ders',st.ders); set('foy-sinif',st.sinif); set('foy-unite',st.unite); set('foy-sag',st.sag);
-  set('foy-tpl',st.tpl); set('foy-hcolor',st.hc); set('foy-cols',st.cols); set('foy-gutter',st.gutter); set('foy-footer',st.footer);
+  set('foy-tpl',st.tpl); set('foy-hcolor',st.hc); set('foy-cols',st.cols); set('foy-gutter',st.gutter); set('foy-guttcase',st.guttcase||'buyuk'); set('foy-footer',st.footer);
   set('foy-wm-on',st.wmOn); set('foy-wm-op',st.wmOp); set('foy-wm-sz',st.wmSz);
   try{ foySetSave(); foyApplyHc(st.hc,true); }catch(_){}
 }
@@ -24633,7 +24657,8 @@ async function otoCrop(doc,pn,box,hi,klasik,lastY){
   const k=sw>MAXW?MAXW/sw:1, dw=Math.round(sw*k), dh=Math.round(sh*k);
   const t=document.createElement('canvas'); t.width=dw+PAD*2; t.height=dh+PAD*2; const g=t.getContext('2d');
   g.fillStyle='#fff'; g.fillRect(0,0,t.width,t.height); g.imageSmoothingQuality='high'; g.drawImage(cv,sx,sy,sw,sh,PAD,PAD,dw,dh);
-  return {img:t.toDataURL('image/jpeg',hi?0.9:0.8), w:t.width, h:t.height, crop:{x:(box.x0+sx/s)/box.W, y:(box.y0+sy/s)/box.H, w:(sw/s)/box.W, h:(sh/s)/box.H}};
+  return {img:t.toDataURL('image/jpeg',hi?0.9:0.8), w:t.width, h:t.height, crop:{x:(box.x0+sx/s)/box.W, y:(box.y0+sy/s)/box.H, w:(sw/s)/box.W, h:(sh/s)/box.H, vr:+p.rotate||0,
+    ...(box.nx0!=null?{m:[box.nx0/box.W, box.ny0/box.H, (box.nx1-box.nx0)/box.W, (box.ny1-box.ny0)/box.H]}:{})}};
 }
 async function otoCropQ(q,hi){ const key=hi?'_hi':'_lo'; if(q[key]) return q[key]; const box=Object.assign({},q.box,{W:q.W,H:q.H});
   q[key]=await otoCrop(OTO.doc,q.pn,box,hi,!q.opt,q.lastY); return q[key]; }
@@ -24797,6 +24822,7 @@ async function otoAddAsk(){
   if(real){ mode=await otoMsg('Testte '+real+' soru var','Seçilen sorular bu testin yerine mi geçsin, sonuna mı eklensin?',[['Vazgeç','no'],['Sonuna ekle','add'],['Yerine koy','rep',1]]); if(mode==='no') return; }
   await otoAdd(mode);
 }
+const _otoVec=c=>{ try{ return typeof _vecFp==='function'?{fp:_vecFp(OTO.doc), vk:imgKey(c.img)}:{}; }catch(_){ return {}; } };
 async function otoAdd(mode){
   const P=OTO.pick.slice(); if(!P.length) return; OTO.busy=true; OTO.stop=false; OTO.step='bul'; otoDraw();
   const items=[], book=kbBookName(OTO.doc.name); let k=0; const n=P.length;
@@ -24805,10 +24831,10 @@ async function otoAdd(mode){
       let gid=null;
       if(u.g){ const c=await otoCropG(u.g,true); if(c){ gid='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
         items.push({id:'q_'+Date.now()+'_'+Math.random().toString(36).slice(2,6), img:c.img, w:c.w, h:c.h, pt:0, ans:'', sol:0, pageBreak:false,
-          crop:Object.assign({d:OTO.doc.id, p:u.g.pn, r:0, f:0, b:book},c.crop), kb:{b:book, p:u.g.pn-OTO.R.ofs}, ctx:{id:gid, num:false, box:false, dir:u.g.tail||CTX_DIR_DEF}}); } }
+          crop:Object.assign({d:OTO.doc.id, p:u.g.pn, r:0, f:0, b:book},c.crop,_otoVec(c)), kb:{b:book, p:u.g.pn-OTO.R.ofs}, ctx:{id:gid, num:false, box:false, dir:u.g.tail||CTX_DIR_DEF}}); } }
       for(const q of u.qs){ const c=await otoCropQ(q,true); if(!c) continue;
         const it={id:'q_'+Date.now()+'_'+Math.random().toString(36).slice(2,6), img:c.img, w:c.w, h:c.h, pt:0, ans:q.opt?(q.ans||''):'', sol:null, pageBreak:false,
-          crop:Object.assign({d:OTO.doc.id, p:q.pn, r:0, f:0, b:book},c.crop), kb:{b:book, p:q.bp}, oto:{k:q.key, a:q.ans?1:0}};
+          crop:Object.assign({d:OTO.doc.id, p:q.pn, r:0, f:0, b:book},c.crop,_otoVec(c)), kb:{b:book, p:q.bp}, oto:{k:q.key, a:q.ans?1:0}};
         if(gid) it.grp=gid; items.push(it); } }
   }catch(err){ console.warn('oto add',err); }
   OTO.busy=false;
@@ -24838,7 +24864,8 @@ async function otoBank(){
   for(const q of all){ if(OTO.stop) break; k++; _otoProg('Bankam’a kaydediliyor… '+k+' / '+all.length,k,all.length);
     const c=await otoCropQ(q,true); if(!c) continue; const key=imgKey(c.img); if(keys.has(key)){ dup++; continue; }
     const rec={id:'q_'+Date.now()+'_'+k+Math.random().toString(36).slice(2,6), img:c.img, w:c.w, h:c.h, src:null, cw:0, ans:q.opt?(q.ans||''):'', sol:null, pageBreak:false, link:null, oc:null,
-      lesson:lesson, topic:q.sub||q.main||'Genel', tags:['otomatik'].concat(q.main&&q.main!==q.sub?[q.main]:[]), ts:Date.now(), hash:key, book:book, page:q.bp};
+      lesson:lesson, topic:q.sub||q.main||'Genel', tags:['otomatik'].concat(q.main&&q.main!==q.sub?[q.main]:[]), ts:Date.now(), hash:key, book:book, page:q.bp,
+      crop:Object.assign({d:null, p:q.pn, r:0, f:0, b:book},c.crop,_otoVec(c))};
     try{ await DB.put('bank',rec); keys.add(key); n++; }catch(e){ toast('Kaydedilemedi: '+((e&&e.message)||'cihazda yer kalmamış olabilir'),true); break; }
     if(!OTO.pick.some(u=>u.qs.indexOf(q)>=0)) delete q._hi;
   }
@@ -24872,6 +24899,219 @@ function _otoStart(){
     if(g && !g.li.some(x=>(x.t||x)===it.t)) g.li.push(it); }
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_otoStart); else _otoStart();
+/* ═══════════ Orijinal kalite (vektörel) PDF ═══════════
+   PDF'ten kırpılan sorular, PDF oluşturulurken resim yerine kitabın PDF'indeki orijinal hâliyle yerleştirilir:
+   yazılar ve çizimler vektörel kalır; büyütünce ve yazdırınca kitaptaki kadar keskindir. Kırpımın dışında kalan
+   yazılar (öteki sorular, cevap anahtarı) dosyaya alınmaz. Kitabın PDF'i açık değilse, soru silgi / temizle /
+   netleştir / kırpma ile değiştirildiyse ya da sayfa ince açıyla düzeltildiyse soru resim olarak girer.
+   Ayrıca PDF'ten elle kırpılan soru, ekrandaki görüntüden değil PDF'in kendisinden yüksek çözünürlükle alınır. */
+const VEC_LIB='https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';
+let _vecRec=null, _vecLast=null;
+const _vecSrcC=new Map();
+
+/* ── matris yardımcıları (PDF düzeni: x'=a·x+c·y+e, y'=b·x+d·y+f; _vecMul(m1,m2): önce m2, sonra m1) ── */
+function _vecMul(m1,m2){ return [m1[0]*m2[0]+m1[2]*m2[1], m1[1]*m2[0]+m1[3]*m2[1], m1[0]*m2[2]+m1[2]*m2[3], m1[1]*m2[2]+m1[3]*m2[3], m1[0]*m2[4]+m1[2]*m2[5]+m1[4], m1[1]*m2[4]+m1[3]*m2[5]+m1[5]]; }
+function _vecInv(m){ const d=m[0]*m[3]-m[1]*m[2]; if(!d) return [1,0,0,1,0,0]; return [m[3]/d,-m[1]/d,-m[2]/d,m[0]/d,(m[2]*m[5]-m[3]*m[4])/d,(m[1]*m[4]-m[0]*m[5])/d]; }
+function _vecPt(m,x,y){ return [m[0]*x+m[2]*y+m[4], m[1]*x+m[3]*y+m[5]]; }
+function _vecBox(m,x0,y0,x1,y1){ const P=[_vecPt(m,x0,y0),_vecPt(m,x1,y0),_vecPt(m,x0,y1),_vecPt(m,x1,y1)];
+  return {x0:Math.min(...P.map(p=>p[0])), y0:Math.min(...P.map(p=>p[1])), x1:Math.max(...P.map(p=>p[0])), y1:Math.max(...P.map(p=>p[1]))}; }
+
+/* ── içerik akışı süzgeci: kırpımın dışında başlayan yazı gösterme işlemleri atılır (yol, görüntü, q/Q dengesi aynen kalır).
+   Bir satırın bütün parçaları satır başına göre aynı kararı alır; Td/T* satır başına göre olduğundan yerleşim kaymaz. ── */
+const _VWS='\0\t\n\f\r ', _VDL='()<>[]{}/%';
+function vecFilter(s,clip){
+  const n=s.length; let i=0, opStart=0, ops=[], drop=0, show=0; const out=[];
+  let ctm=[1,0,0,1,0,0], st=[], tm=[1,0,0,1,0,0], tlm=[1,0,0,1,0,0], fs=10, tl=0;
+  const cw=clip.x1-clip.x0, padL=Math.max(20,cw*0.25);
+  const nums=()=>ops.filter(v=>typeof v==='number');
+  const keepShow=()=>{ show++; const M=_vecMul(ctm,tm), x=M[4], y=M[5], sz=Math.max(1,fs*Math.hypot(M[2],M[3]));
+    const k=y>=clip.y0-0.35*sz && y<=clip.y1+0.95*sz && x>=clip.x0-padL && x<=clip.x1+2;
+    if(!k) drop++; return k; };
+  while(i<n){
+    const ch=s[i];
+    if(_VWS.indexOf(ch)>=0){ i++; continue; }
+    if(ch==='%'){ while(i<n && s[i]!=='\n' && s[i]!=='\r') i++; continue; }
+    if(ch==='('){ let d=0; for(;i<n;i++){ const c=s[i]; if(c==='\\'){ i++; continue; } if(c==='(') d++; else if(c===')'){ d--; if(d===0){ i++; break; } } } ops.push('s'); continue; }
+    if(ch==='<'){ if(s[i+1]==='<'){ i+=2; ops.push('<<'); continue; } const j=s.indexOf('>',i); i=j<0?n:j+1; ops.push('s'); continue; }
+    if(ch==='>'){ i+=(s[i+1]==='>')?2:1; ops.push('>>'); continue; }
+    if(ch==='['||ch===']'||ch==='{'||ch==='}'){ i++; ops.push(ch); continue; }
+    if(ch==='/'){ i++; while(i<n && _VWS.indexOf(s[i])<0 && _VDL.indexOf(s[i])<0) i++; ops.push('n'); continue; }
+    let j=i; while(j<n && _VWS.indexOf(s[j])<0 && _VDL.indexOf(s[j])<0) j++;
+    if(j===i){ i++; continue; }
+    const tok=s.slice(i,j); i=j;
+    if(/^[+-]?(\d+\.?\d*|\.\d+)$/.test(tok)){ ops.push(+tok); continue; }
+    if(tok==='true'||tok==='false'||tok==='null'){ ops.push('k'); continue; }
+    let keep=true;
+    if(tok==='BI'){ const k=s.indexOf('ID',i); if(k>=0){ const re=/\sEI(?=[\s<\/\[(%]|$)/g; re.lastIndex=k+3; const r=re.exec(s); i=r?r.index+3:n; } else i=n; }
+    else if(tok==='q') st.push(ctm.slice());
+    else if(tok==='Q'){ if(st.length) ctm=st.pop(); }
+    else if(tok==='cm'){ const a=nums(); if(a.length>=6) ctm=_vecMul(ctm,a.slice(-6)); }
+    else if(tok==='BT'){ tm=[1,0,0,1,0,0]; tlm=[1,0,0,1,0,0]; }
+    else if(tok==='Tm'){ const a=nums(); if(a.length>=6){ tm=a.slice(-6); tlm=tm.slice(); } }
+    else if(tok==='Td'||tok==='TD'){ const a=nums(); if(a.length>=2){ const tx=a[a.length-2], ty=a[a.length-1]; if(tok==='TD') tl=-ty; tlm=_vecMul(tlm,[1,0,0,1,tx,ty]); tm=tlm.slice(); } }
+    else if(tok==='T*'){ tlm=_vecMul(tlm,[1,0,0,1,0,-tl]); tm=tlm.slice(); }
+    else if(tok==='TL'){ const a=nums(); if(a.length) tl=a[a.length-1]; }
+    else if(tok==='Tf'){ const a=nums(); if(a.length) fs=a[a.length-1]; }
+    else if(tok==='Tj'||tok==='TJ') keep=keepShow();
+    else if(tok==="'"||tok==='"'){ tlm=_vecMul(tlm,[1,0,0,1,0,-tl]); tm=tlm.slice(); keep=keepShow(); }
+    out.push(keep?s.slice(opStart,i):'\n');
+    opStart=i; ops=[];
+  }
+  out.push(s.slice(opStart));
+  return {s:out.join(''), drop:drop, show:show};
+}
+const _vecL1=b=>{ let s=''; for(let i=0;i<b.length;i+=8192) s+=String.fromCharCode.apply(null,b.subarray(i,Math.min(b.length,i+8192))); return s; };
+const _vecB=s=>{ const u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i)&255; return u; };
+
+/* ── kütüphane, kaynak kitaplar ── */
+function vecLib(){
+  if(window.PDFLib) return Promise.resolve(window.PDFLib);
+  if(vecLib.p) return vecLib.p;
+  vecLib.p=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=VEC_LIB; s.async=true;
+    s.onload=()=>window.PDFLib?res(window.PDFLib):(vecLib.p=null,rej(new Error('pdf-lib'))); s.onerror=()=>{ vecLib.p=null; s.remove(); rej(new Error('pdf-lib yüklenemedi')); };
+    document.head.appendChild(s); });
+  return vecLib.p;
+}
+function _vecFp(d){ try{ const p=d&&d.pdf; return (p&&p.fingerprints&&p.fingerprints[0])||(p&&p.fingerprint)||''; }catch(_){ return ''; } }
+function _vecDoc(c){ if(!c || !c.fp || typeof docs==='undefined') return null; return docs.find(d=>d && d.kind==='pdf' && d.pdf && !d._vecBad && _vecFp(d)===c.fp)||null; }
+function vecWant(){ try{ const c=(typeof CFG!=='undefined' && CFG)?CFG:null; return !c || c.vecq!=='resim'; }catch(_){ return true; } }
+/* soru orijinal hâliyle konabilir mi: PDF'ten kırpılmış, sonra görüntüsü değiştirilmemiş, kitabı açık */
+function vecData(q){ const c=q&&q.crop; return !!(c && c.fp && c.vk && c.p>0 && c.w>0 && c.h>0 && !(+c.f) && !c.cl && !q.img0 && q.img && c.vk===imgKey(q.img)); }
+function vecOk(q){ return vecData(q) && !!_vecDoc(q.crop); }
+function _vecTake(doc,q,x,y,w,h){
+  if(!_vecRec || !vecOk(q)) return false;
+  let pg=1; try{ pg=doc.getCurrentPageInfo().pageNumber; }catch(_){ try{ pg=doc.getNumberOfPages(); }catch(__){} }
+  _vecRec.push({pg,x,y,w,h,q}); return true;
+}
+// kitabın pdf-lib kopyası birkaç dakika bellekte kalır (art arda PDF'lerde yeniden okunmaz), sonra bırakılır
+function _vecKeep(){ clearTimeout(_vecKeep.t); _vecKeep.t=setTimeout(()=>{ _vecSrcC.clear(); },180000); }
+async function _vecSrc(d,PL){
+  const fp=_vecFp(d); _vecKeep(); if(_vecSrcC.has(fp)) return _vecSrcC.get(fp);
+  let doc=null;
+  try{ const bytes=await d.pdf.getData(); doc=await PL.PDFDocument.load(bytes,{updateMetadata:false}); }
+  catch(e){ d._vecBad=true; try{ console.warn('vec kaynak',e&&e.message); }catch(_){} return null; }
+  while(_vecSrcC.size>=2) _vecSrcC.delete(_vecSrcC.keys().next().value);
+  const S={fp, doc, pages:{}}; _vecSrcC.set(fp,S); return S;
+}
+async function _vecBase(doc,PL){ return PL.PDFDocument.load(doc.output('arraybuffer'),{updateMetadata:false}); }
+
+/* ── yerleştirme: makePdf'in boş bıraktığı soru yerlerine kaynak sayfanın kırpılmış bölgesi ── */
+async function _vecRaster(out,page,r,PL){
+  const u=String(r.q.img||''), b64=u.slice(u.indexOf(',')+1), bin=atob(b64), by=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) by[i]=bin.charCodeAt(i);
+  const im=/^data:image\/png/i.test(u)?await out.embedPng(by):await out.embedJpg(by), MM=72/25.4, H=page.getHeight();
+  page.drawImage(im,{x:r.x*MM, y:H-(r.y+r.h)*MM, width:r.w*MM, height:r.h*MM});
+}
+async function vecApply(doc,rec,PL){
+  const out=await _vecBase(doc,PL), pages=out.getPages(), MM=72/25.4;
+  const by=new Map(); rec.forEach(r=>{ const fp=r.q.crop.fp; if(!by.has(fp)) by.set(fp,[]); by.get(fp).push(r); });
+  let k=0, done=0; const XC=new Map();   // aynı kırpım (öğrenciye özel kopyalar, kitapçıklar) tek nesne
+  for(const [fp,list] of by){
+    const d=_vecDoc(list[0].q.crop); const S=d?await _vecSrc(d,PL):null;
+    const copier=S?PL.PDFObjectCopier.for(S.doc.context,out.context):null, P={};
+    for(const r of list){
+      const c=r.q.crop, page=pages[r.pg-1]; if(!page) continue;
+      try{
+      if(!S) throw new Error('kaynak');
+      let I=P[c.p];
+      if(!I){ const sp=S.doc.getPage(c.p-1), node=sp.node;
+        const resRaw=node.Resources()||node.getInheritableAttribute(PL.PDFName.of('Resources'));
+        const res=resRaw?copier.copy(S.doc.context.lookup(resRaw)||resRaw):out.context.obj({});
+        const cont=node.Contents(); const arr=!cont?[]:(cont instanceof PL.PDFArray?cont.asArray().map(x=>S.doc.context.lookup(x)):[S.doc.context.lookup(cont)||cont]);
+        let cs=''; arr.forEach(st=>{ cs+=_vecL1(st instanceof PL.PDFRawStream?PL.decodePDFRawStream(st).decode():st.getContents())+'\n'; });
+        const pj=await d.pdf.getPage(c.p);
+        I=P[c.p]={res, cs, view:pj.view, pj, vps:{}}; }
+      const vr=c.vr||0, vp=I.vps[vr]||(I.vps[vr]=I.pj.getViewport({scale:1,rotation:vr}));
+      const VW=vp.width, VH=vp.height, T=vp.transform, inv=_vecInv(T);
+      const X0=c.x*VW, Y0=c.y*VH, Wc=c.w*VW, Hc=c.h*VH;
+      const clip=_vecBox(inv,X0,Y0,X0+Wc,Y0+Hc);
+      const xk=[fp,c.p,vr,c.x,c.y,c.w,c.h].join('|'); let ref=XC.get(xk);
+      if(!ref){ const f=vecFilter(I.cs,clip), v=I.view;
+        ref=out.context.register(out.context.flateStream(_vecB(f.s),{Type:'XObject',Subtype:'Form',FormType:1,BBox:[v[0],v[1],v[2],v[3]],Matrix:[1,0,0,1,0,0],Resources:I.res}));
+        XC.set(xk,ref); }
+      // resmin içindeki kırpım alanı (resim kenarında PAD kadar beyaz pay var)
+      const qw=r.q.w||1, qh=r.q.h||1, px=PAD*r.w/qw, py=PAD*r.h/qh;
+      const H=page.getHeight(), dx=(r.x+px)*MM, dw=(r.w-2*px)*MM, dh=(r.h-2*py)*MM, dy=H-(r.y+py)*MM-dh;
+      const M=_vecMul([dw,0,0,-dh,dx,dy+dh],_vecMul([1/Wc,0,0,1/Hc,-X0/Wc,-Y0/Hc],T));
+      try{ page.node.normalize(); }catch(_){}
+      const name=page.node.newXObject('Vq'+(k++),ref);
+      const ops=[PL.pushGraphicsState(),PL.rectangle(dx,dy,dw,dh),PL.clip(),PL.endPath(),PL.pushGraphicsState(),PL.concatTransformationMatrix(...M),PL.drawObject(name),PL.popGraphicsState()];
+      if(c.m){ const N=_vecMul([dw,0,0,-dh,dx,dy+dh],[1/Wc,0,0,1/Hc,-X0/Wc,-Y0/Hc]), b=_vecBox(N,c.m[0]*VW,c.m[1]*VH,(c.m[0]+c.m[2])*VW,(c.m[1]+c.m[3])*VH);
+        ops.push(PL.setFillingRgbColor(1,1,1),PL.rectangle(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0),PL.fill()); }
+      ops.push(PL.popGraphicsState());
+      page.pushOperators(...ops); if(!(typeof _noQ==='function' && _noQ(r.q))) done++;
+      }catch(e){ try{ console.warn('vec soru',e&&e.message); }catch(_){} await _vecRaster(out,page,r,PL); }
+    }
+  }
+  return {bytes:await out.save(), n:done};
+}
+
+/* ── sarmalayıcı: PDF üreten işlevi orijinal kaliteyle çalıştırır; olmazsa resimli PDF ── */
+function vecCount(list){ const L=(list||qs).filter(q=>q && q.type!=='note' && q.img); let pdfq=0, data=0, open=0;
+  L.forEach(q=>{ if(q.crop && q.crop.p) pdfq++; if(vecData(q)){ data++; if(_vecDoc(q.crop)) open++; } }); return {pdfq, data, open, miss:data-open}; }
+async function vecWrap(make,onBusy){
+  if(!vecWant()) return make();
+  const cnt=vecCount(); if(!cnt.open) return Object.assign(make(),{vq:{n:0,miss:cnt.miss}});
+  let PL; try{ PL=await vecLib(); }catch(_){ return Object.assign(make(),{vq:{n:0,miss:cnt.miss,off:1}}); }
+  if(onBusy) try{ onBusy(); }catch(_){}
+  // kaynak kitaplar önce açılır (şifreli ya da bozuk olan resimle kalır)
+  const need=new Map(); qs.forEach(q=>{ if(vecOk(q)){ const d=_vecDoc(q.crop); if(d) need.set(_vecFp(d),d); } });
+  for(const d of need.values()) await _vecSrc(d,PL);
+  _vecRec=[]; let r, rec;
+  try{ r=make(); rec=_vecRec.slice(); } finally{ _vecRec=null; }
+  if(!rec.length) return Object.assign(r,{vq:{n:0,miss:cnt.miss}});
+  try{ const o=await vecApply(r.doc,rec,PL); return {doc:r.doc, blob:new Blob([o.bytes],{type:'application/pdf'}), vq:{n:o.n, miss:vecCount().miss}}; }
+  catch(e){ try{ console.warn('vec',e); }catch(_){} return Object.assign(make(),{vq:{n:0,miss:cnt.miss,err:1}}); }
+}
+function _vecHash(t){ let h=0x811c9dc5; for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return t.length+':'+h.toString(36); }
+function _vecSig(){
+  try{ return _vecHash(JSON.stringify([CFG, currentBookIdx, (BOOKS||[]).map(b=>[b.letter,(b.list||[]).map(q=>q&&q.id)]),
+    qs.map(q=>q?[q.id,imgKey(q.img),q.type,q.ans,q.zoom,q.sol,q.pt,q.offX,q.offY,q.pageBreak,q.grp,q.ctx,q.note,q.noteOn,q.text,q.half,q.oc,q.link,q.w,q.h,q.type]:0),
+    (typeof docs!=='undefined'?docs.map(_vecFp):[])])); }catch(_){ return String(Date.now()); }
+}
+/* PDF oluştur / paylaş: aynı test için son üretilen dosya yeniden kullanılır (paylaşma izni beklemeden) */
+async function vecPdfBlob(){
+  const sig=_vecSig(); if(_vecLast && _vecLast.sig===sig && Date.now()-_vecLast.t<120000) return _vecLast.r;
+  let t=null; const busy=()=>{ t=setTimeout(()=>{ try{ toast('PDF hazırlanıyor · sorular kitaptaki orijinal hâliyle yerleştiriliyor…'); }catch(_){} },350); };
+  const r=await vecWrap(()=>makePdfBlob(),busy); if(t) clearTimeout(t);
+  _vecLast={sig, r, t:Date.now()}; return r;
+}
+
+/* ── kırpım bilgisi: kitabın kimliği, görüntünün o anki imzası; PDF'ten elle kırpılan soru yüksek çözünürlükle yeniden alınır ── */
+async function _vecRender(d,c){
+  const p=await d.pdf.getPage(c.p), vr=c.vr||0, v1=p.getViewport({scale:1,rotation:vr});
+  const X0=c.x*v1.width, Y0=c.y*v1.height, bw=Math.max(4,c.w*v1.width), bh=Math.max(4,c.h*v1.height);
+  const s=Math.min(4.2,MAXW/bw), W=Math.max(1,Math.round(bw*s)), H=Math.max(1,Math.round(bh*s));
+  if(W*H>12e6) return null;
+  const vp=p.getViewport({scale:s,rotation:vr,offsetX:-X0*s,offsetY:-Y0*s});
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,W,H);
+  await p.render({canvasContext:g,viewport:vp}).promise;
+  try{ p.cleanup(); }catch(_){}
+  const t=document.createElement('canvas'); t.width=W+PAD*2; t.height=H+PAD*2; const tg=t.getContext('2d'); tg.fillStyle='#fff'; tg.fillRect(0,0,t.width,t.height); tg.drawImage(cv,PAD,PAD);
+  return {img:t.toDataURL('image/jpeg',0.9), w:t.width, h:t.height};
+}
+async function _vecGrab(){
+  const pc=pendingCropData; if(!pc || !pc.crop || !active || active.kind!=='pdf') return;
+  const c=pc.crop; c.fp=_vecFp(active); c.vr=+c.r||0; if(typeof cleanLv!=='undefined' && cleanLv) c.cl=1;
+  c.vk=imgKey(pc.img);
+  if(+c.f || c.cl || pc.img0 || !c.fp) return;
+  const k0=c.vk, d=active; let hi=null;
+  try{ hi=await _vecRender(d,c); }catch(_){ hi=null; }
+  if(!hi) return;
+  if(pendingCropData===pc && pc.img && imgKey(pc.img)===k0){ pc.img=hi.img; pc.w=hi.w; pc.h=hi.h; c.vk=imgKey(hi.img); return; }
+  const q=(typeof qs!=='undefined')?qs.find(x=>x && x.crop===c):null;
+  if(q && imgKey(q.img)===k0){ q.img=hi.img; q.w=hi.w; q.h=hi.h; c.vk=imgKey(hi.img); try{ drawTray(); }catch(_){} }
+}
+
+/* ── kurulum ── */
+function _vecStart(){
+  if(typeof grab==='function'){ const g0=grab; grab=function(){ const r=g0.apply(this,arguments); try{ _vecGrab(); }catch(_){} return r; }; }
+  // bankaya kaydedilen soru kırpım bilgisini taşır; bankadan teste gelen soru da kitabı açıksa orijinal kalitede basılır
+  if(typeof kbRec==='function'){ const kr=kbRec; kbRec=function(q){ const r=kr.apply(this,arguments)||{}; try{ if(q && q.crop && q.crop.fp && vecData(q)) r.crop=Object.assign({},q.crop,{d:null}); }catch(_){} return r; }; }
+  if(typeof _bankToQ==='function'){ const bq=_bankToQ; _bankToQ=function(r){ const q=bq.apply(this,arguments); try{ if(r && r.crop && r.crop.fp) q.crop=Object.assign({},r.crop,{d:null}); }catch(_){} return q; }; }
+  // kütüphane, PDF açıkken önizlemeye geçince boşta yüklenir (PDF oluştururken beklemesin)
+  if(typeof go==='function'){ const g1=go; go=function(s){ const r=g1.apply(this,arguments); try{ if(s==='prev' && vecWant() && typeof docs!=='undefined' && docs.some(d=>d.kind==='pdf')) setTimeout(()=>{ vecLib().catch(()=>{}); },1200); }catch(_){} return r; }; }
+}
+if(typeof document!=='undefined'){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_vecStart); else _vecStart(); }
 /* ═════════ ÜÇ BELGE + SAYFAYA SIĞDIR ═════════
    Üç belge: aynı testten tek dokunuşla sınav kâğıdı (cevapsız), cevap anahtarı (yatay tablo + çözümler) ve
    çalışma kâğıdı (ad-soyad ve puan kutusu yok, cevaplar son sayfada). Hepsi birlikte paylaşılır.
@@ -25030,13 +25270,13 @@ function u3Open(){
 function u3Run(ov){
   const box=ov.querySelector('.u3'); const want=U3_DOCS.filter(d=>U3.sel[d.k]); if(!want.length) return;
   box.innerHTML='<h3>Belgeler hazırlanıyor…</h3><div class="u3-busy"><i></i><span>'+want.map(d=>d.t).join(', ')+'</span></div>';
-  setTimeout(()=>{
+  setTimeout(async()=>{
     const t0=performance.now(), base=fileName().replace(/\.pdf$/i,''), out=[];
     U3.files.forEach(f=>{ try{ URL.revokeObjectURL(f.url); }catch(_){} });
     try{
-      want.forEach(d=>{ const r=d.k==='exam'?u3ExamDoc():d.k==='key'?u3KeyDoc():u3StudyDoc();
+      for(const d of want){ const r=d.k==='exam'?await vecWrap(u3ExamDoc):d.k==='key'?u3KeyDoc():await vecWrap(u3StudyDoc);
         const nm=base+'-'+({exam:'sinav-kagidi',key:'cevap-anahtari',study:'calisma-kagidi'}[d.k])+'.pdf';
-        out.push(Object.assign({},d,{blob:r.blob,name:nm,url:URL.createObjectURL(r.blob),pages:r.doc.getNumberOfPages(),kb:Math.max(1,Math.round(r.blob.size/1024))})); });
+        out.push(Object.assign({},d,{blob:r.blob,name:nm,url:URL.createObjectURL(r.blob),pages:r.doc.getNumberOfPages(),kb:Math.max(1,Math.round(r.blob.size/1024))})); }
     }catch(e){ box.innerHTML='<h3>Belgeler hazırlanamadı</h3><p>'+esc(e.message||'Bilinmeyen hata')+'</p><div class="u3-btns"><button type="button" data-u="x">Kapat</button></div>'; return; }
     U3.files=out;
     try{ bankMarkUsed(); }catch(_){} try{ tkPdfMade(); }catch(_){}
