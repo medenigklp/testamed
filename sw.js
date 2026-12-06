@@ -11,6 +11,8 @@ const LIBS=[
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+  // orijinal kalite (vektörel) PDF: kitaptaki soru bölgesi PDF'e olduğu gibi konur
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js',
   // formül editörü (KaTeX + kimya eklentisi): ilk açılışta cihaza kaydedilir, formüller internetsiz de dizilir
   'https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js',
