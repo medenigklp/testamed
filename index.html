@@ -3021,6 +3021,35 @@ body.qfocus #pbar #b-u3{display:none!important}
 .oto-mb button{flex:1;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:800 14px var(--body);color:var(--ink2)}
 .oto-mb .pri{background:var(--or);border-color:var(--or);color:#fff}
 body.oto-open #toast{z-index:10060}
+/* PowerPoint sunusu */
+.ppt-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}
+.ppt-modes button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 11px;border-radius:13px;border:1.5px solid var(--line);background:#fff;color:var(--ink2)}
+.ppt-modes button b{font:800 13.5px var(--body);color:var(--ink)}
+.ppt-modes button small{font:600 11.5px/1.3 var(--body);color:var(--soft)}
+.ppt-modes button.on{border-color:#C2410C;background:#FFF7ED}
+.ppt-modes button.on b{color:#9A3412}
+.ppt-st{min-height:6px;margin:8px 0 0}
+.ppt-wait{font:700 13px var(--body);color:var(--soft)}
+.ppt-err{font:700 13px var(--body);color:#B91C1C}
+.ppt-ok{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font:800 13.5px var(--body);color:#15803D}
+.ppt-ok b{color:var(--ink);word-break:break-all}
+.ppt-ok span{font:700 12.5px var(--body);color:var(--soft)}
+.ppt-tip{display:block;font:600 12px/1.4 var(--body);color:var(--soft);margin-top:4px}
+.ppt-box .dop-bt button.pri{background:#C2410C;border-color:#C2410C}
+/* fen: hazır örnekler */
+.fen-pal button.sc{width:118px}
+.fen-pal button.sc canvas{width:100px;height:62px}
+.fen-pal button.sc span{white-space:normal;line-height:1.15;text-align:center}
+/* dijital optik: süre */
+.dop-sure button{padding:9px 4px;font-size:12.5px}
+.dop-sp{margin-top:0}
+.dop-tm{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 18px;background:#ECFDF5;border-bottom:1px solid #A7F3D0}
+.dop-tm i{font-style:normal;font-size:18px}
+.dop-tm b{font:800 22px var(--disp);color:#065F46;font-variant-numeric:tabular-nums}
+.dop-tm span{font:700 12.5px var(--body);color:#047857}
+.dop-tm.az{background:#FFF7ED;border-color:#FED7AA}.dop-tm.az b{color:#C2410C}.dop-tm.az span{color:#C2410C}
+.dop-tm.bitti{background:#FEF2F2;border-color:#FECACA}.dop-tm.bitti b,.dop-tm.bitti span{color:#B91C1C}
+.dop-over .dop-r button{opacity:.55}
 </style>
 <base target="_blank">
 </head>
@@ -8028,7 +8057,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.6.2';
+const APP_VERSION='2026.12.7.1';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -13613,10 +13642,10 @@ function showDraw(){
   const th=_thm(CFG); document.getElementById('sh-num').style.background=_rgbS(th.m);
   document.getElementById('sh-img').src=q.img;
   const av=document.getElementById('sh-ansv'), ab=document.getElementById('sh-ans');
-  const has=!!(q.ans && String(q.ans).trim());
+  const A0=String(q.ans||q.ansT||'').trim(), has=!!A0;
   ab.style.visibility=has?'visible':'hidden';
   ab.textContent=SHOW.rev?'Cevabı gizle':'Cevabı göster';
-  av.textContent=has?('Cevap: '+String(q.ans).trim()):'';
+  av.textContent=has?('Cevap: '+A0):'';
   av.style.background=_rgbS(th.m);
   av.classList.toggle('on', SHOW.rev && has);
   const dots=document.getElementById('sh-dots');
@@ -16025,7 +16054,7 @@ function _lsJSON(k,d){ try{ const v=JSON.parse(localStorage.getItem(k)); return 
 
 /* ── soru kaydı: kitaplığa, taslağa ve yedeğe giden alanlar tek yerde ── */
 const Q_FIELDS=['id','img','w','h','src','cw','pt','ans','sol','pageBreak','frame','frameLabel','type','kind','text','half',
-  'note','noteKind','noteOn','offX','offY','zoom','link','oc','img0','qc','ann','annBase','tags','crop','bid'];
+  'note','noteKind','noteOn','offX','offY','zoom','link','oc','img0','qc','ann','annBase','tags','crop','bid','ansT'];
 function qToRec(q){
   const r={};
   Q_FIELDS.forEach(k=>{ const v=q[k]; if(v!==undefined && v!==null && v!=='') r[k]=v; });
@@ -16447,7 +16476,7 @@ async function presetManage(){
 const UNDO={st:[],re:[],cur:null,t:0,lock:0,max:60};
 // puan (pt) yok: Düzen ekranına her girişte toplam puandan yeniden dağıtılıyor
 const U_KEYS=['img','img0','qc','w','h','zoom','offX','offY','sol','frame','frameLabel','noteOn','noteKind','note','pageBreak',
-  'link','ans','half','text','kind','oc','ann','annBase'];
+  'link','ans','half','text','kind','oc','ann','annBase','ansT'];
 const U_DERIVED={img:1,w:1,h:1};   // yazıyla oluşturulan sorularda görsel ayarlardan yeniden çizilir
 function _uSnap(){
   const lists=BOOKS.length?BOOKS.map(b=>b.list.slice()):null;
@@ -20122,7 +20151,7 @@ function mxEdit(opt){
   const q=opt.q||null, s0=(q&&q.src)||opt.init||{};
   const nOpt=s0.options?s0.options.length:5;
   MXE={q,fromOcr:!!opt.fromOcr,onSave:opt.onSave||null,text:s0.text||'',opts:(s0.options||['','','','','']).slice(0,5),n:(s0.options?nOpt:5),
-    correct:(s0.correct!=null?s0.correct:(q&&q.ans?LET.indexOf(String(q.ans).toUpperCase()):0)),lay:s0.lay||'oto',image:s0.image||'',graph:s0.graph||null,imgMm:s0.imgMm||0,oc:(q&&q.oc)||'',focus:'stem',cat:'temel'};
+    correct:(s0.correct!=null?s0.correct:(q&&q.ans?LET.indexOf(String(q.ans).toUpperCase()):0)),lay:s0.lay||'oto',image:s0.image||'',graph:s0.graph||null,imgMm:s0.imgMm||0,oc:(q&&q.oc)||'',ansT:(q&&q.ansT)||s0.ansT||'',focus:'stem',cat:'temel'};
   while(MXE.opts.length<5) MXE.opts.push('');
   if(MXE.correct<0) MXE.correct=0;
   document.querySelectorAll('.mxe-ov').forEach(x=>x.remove());
@@ -20163,6 +20192,7 @@ function mxEdit(opt){
     if(t.id==='mxe-stem'){ MXE.text=t.value; _mxePrevSoon(); }
     else if(t.classList.contains('mxe-oin')){ MXE.opts[+t.dataset.i]=t.value; _mxePrevSoon(); }
     else if(t.id==='mxe-oc'){ MXE.oc=t.value; }
+    else if(t.id==='mxe-ansT'){ MXE.ansT=t.value; }
     else if(t.id==='mxe-lx'){ _mxeLxPrev(); }
   });
   ov.addEventListener('focusin',e=>{ const t=e.target; if(t.id==='mxe-stem') MXE.focus='stem'; else if(t.classList.contains('mxe-oin')) MXE.focus='o'+t.dataset.i; });
@@ -20248,7 +20278,8 @@ function _mxeOpts(keep){
   box.innerHTML=MXE.n?('<label class="mxe-lb">Şıklar <small>✓ doğru cevap · şıklarda da $…$ kullanabilirsin</small></label>'+
     Array.from({length:MXE.n},(_,i)=>'<div class="mxe-opt"><b>'+LET[i]+')</b><input class="mxe-oin" data-i="'+i+'" value="'+esc(MXE.opts[i]||'')+'" placeholder="'+LET[i]+' şıkkı"/>'+
       '<button type="button" class="mxe-ok1'+(i===MXE.correct?' on':'')+'" data-i="'+i+'" aria-label="'+LET[i]+' doğru cevap">✓</button></div>').join('')):
-    '<p class="mxe-hint">Şıksız (açık uçlu) soru: yazılı kâğıtlarında altına cevap boşluğu bırakılır.</p>';
+    '<p class="mxe-hint">Şıksız (açık uçlu) soru: yazılı kâğıtlarında altına cevap boşluğu bırakılır.</p>'+
+    '<label class="mxe-lb">Cevap <small>isteğe bağlı · cevap anahtarında, sunumda ve PowerPoint\'te görünür</small></label><input id="mxe-ansT" class="mxe-in" value="'+esc(MXE.ansT||'')+'" placeholder="Örn: 0,4 M · 12 cm · X: Na"/>';
 }
 function _mxePic(){
   const b=$('mxe-pic'); if(!b) return;
@@ -20323,10 +20354,10 @@ async function mxeSave(){
     let im; try{ im=renderQuestion(src,cw,pic); } finally { CFG=prevC; }
     const key=cw+'|'+(src.image?'p':'-')+'|'+(cfg.qfont||'sans')+'|'+(cfg.qsize||'normal');
     const ans=src.options.length?LET[src.correct]:'';
-    const oc=(MXE.oc||'').trim();
-    if(MXE.onSave){ MXE.onSave({src,img:im.img,w:im.w,h:im.h,ans,oc}); mxeClose(); return; }
-    if(MXE.q){ const q=MXE.q; Object.assign(q,{img:im.img,w:im.w,h:im.h,cw:key,src,ans:ans||q.ans}); if(oc) q.oc=oc; else delete q.oc; toast('Soru güncellendi'); }
-    else { const nq={id:'t_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),img:im.img,w:im.w,h:im.h,cw:key,src,pt:0,ans,sol:null,pageBreak:false,tags:['editör']}; if(oc) nq.oc=oc; qs.push(nq); toast('Soru teste eklendi'); }
+    const oc=(MXE.oc||'').trim(), ansT=src.options.length?'':String(MXE.ansT||'').trim().slice(0,160);
+    if(MXE.onSave){ MXE.onSave({src,img:im.img,w:im.w,h:im.h,ans,oc,ansT}); mxeClose(); return; }
+    if(MXE.q){ const q=MXE.q; Object.assign(q,{img:im.img,w:im.w,h:im.h,cw:key,src,ans:src.options.length?(ans||q.ans):''}); if(oc) q.oc=oc; else delete q.oc; if(ansT) q.ansT=ansT; else delete q.ansT; toast('Soru güncellendi'); }
+    else { const nq={id:'t_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),img:im.img,w:im.w,h:im.h,cw:key,src,pt:0,ans,sol:null,pageBreak:false,tags:['editör']}; if(oc) nq.oc=oc; if(ansT) nq.ansT=ansT; qs.push(nq); toast('Soru teste eklendi'); }
     const ocr=MXE.fromOcr; mxeClose();
     if(ocr){ try{ pendingCropData=null; hideFloatingCropBar(); }catch(_){} }
     try{ drawTray(); }catch(_){} try{ drawRows(); }catch(_){}
@@ -21480,16 +21511,16 @@ function dopPayload(opt){
   const optN=opt.opt===4?4:5;
   const keys=opt.score?Array.from({length:nb},(_,b)=>((BOOKS&&BOOKS[b])||{list:qs}).list.filter(q=>q && !_noQ(q)).map(q=>String(q.ans||'-').trim().slice(0,1).toUpperCase()||'-').join('')).join(','):'';
   const t=String([cfg.lesson,cfg.kind].filter(Boolean).join(' · ')||'Test').slice(0,30), tch=String(cfg.teacher||'').slice(0,22);
-  return _b64e(['1',_dopCode(),Q.length,optN,nb,t,tch,opt.score?1:0,keys].join('~'));
+  return _b64e(['1',_dopCode(),Q.length,optN,nb,t,tch,opt.score?1:0,keys,Math.max(0,Math.min(300,+opt.sure||0))].join('~'));
 }
-function dopParse(p){ try{ const a=_b64d(p).split('~'); if(a[0]!=='1') return null; return {code:a[1],n:+a[2],opt:+a[3]||5,nb:+a[4]||1,t:a[5]||'Test',tch:a[6]||'',score:a[7]==='1',keys:(a[8]||'').split(',').filter(Boolean)}; }catch(_){ return null; } }
+function dopParse(p){ try{ const a=_b64d(p).split('~'); if(a[0]!=='1') return null; return {code:a[1],n:+a[2],opt:+a[3]||5,nb:+a[4]||1,t:a[5]||'Test',tch:a[6]||'',score:a[7]==='1',keys:(a[8]||'').split(',').filter(Boolean),sure:Math.max(0,Math.min(300,+a[9]||0))}; }catch(_){ return null; } }
 function dopResParse(p){ try{ const a=_b64d(p).split('~'); if(a[0]!=='r1') return null; return {code:a[1],name:a[2]||'Öğrenci',no:a[3]||'',b:+a[4]||0,ans:(a[5]||'').split('').map(c=>c==='-'?'':c),t:+a[6]||Date.now()}; }catch(_){ return null; } }
 
 /* ── öğretmen paneli ── */
 function dopOpen(){
   const Q=qs.filter(q=>q && !_noQ(q)); if(!Q.length) return toast('Önce soruları ekle ve testi oluştur',true);
   const noKey=Q.filter(q=>!q.ans).length;
-  const st=Object.assign({score:1,opt:5},_dopSet());
+  const st=Object.assign({score:1,opt:5,sure:0},_dopSet());
   document.querySelectorAll('.om-ov').forEach(x=>x.remove());
   const ov=document.createElement('div'); ov.className='om-ov'; ov.id='dop-ov';
   ov.innerHTML='<div class="om-box"><div class="om-h"><b>📱 Dijital optik</b><button type="button" class="om-x" aria-label="Kapat">✕</button></div>'+
@@ -21497,6 +21528,8 @@ function dopOpen(){
     (noKey?'<p class="om-warn">⚠️ '+noKey+' sorunun cevabı girilmemiş; o sorular puanlanmaz.</p>':'')+
     '<label class="om-tg"><input type="checkbox" id="dop-score"'+(st.score?' checked':'')+'/><span>Öğrenci gönderince puanını görsün<small>Cevap anahtarı bağlantının içinde gizli durur.</small></span></label>'+
     '<div class="om-seg2"><span>Şık sayısı</span><button type="button" data-o="4" class="'+(st.opt===4?'on':'')+'">4 (A–D)</button><button type="button" data-o="5" class="'+(st.opt!==4?'on':'')+'">5 (A–E)</button></div>'+
+    '<div class="om-seg2 dop-sure"><span>Süre</span>'+[0,20,30,40,60,90].map(m=>'<button type="button" data-su="'+m+'" class="'+((+st.sure||0)===m?'on':'')+'">'+(m?m+' dk':'Yok')+'</button>').join('')+'</div>'+
+    '<p class="om-p dop-sp">Süre seçersen öğrencinin ekranında geri sayım çıkar; süre dolunca işaretleme kapanır ve sonucunu göndermesi istenir. Soruları PDF olarak ya da tahtada (Sunum) gösterebilirsin.</p>'+
     '<div class="dop-qr" id="dop-qr"></div><div class="dop-link" id="dop-link"></div>'+
     '<div class="dop-bt"><button type="button" id="dop-share" class="pri">📤 Bağlantıyı paylaş</button><button type="button" id="dop-full">⛶ Tahtada göster</button></div>'+
     '<div class="om-sec">Gelen sonuçlar</div>'+
@@ -21504,15 +21537,16 @@ function dopOpen(){
     '<div class="dop-bt"><button type="button" id="dop-paste">📋 Panodan yapıştır</button><button type="button" id="dop-add" class="pri">Sonuçları ekle</button></div>'+
     '<div id="dop-msg" class="dop-msg"></div></div>';
   document.body.appendChild(ov); requestAnimationFrame(()=>ov.classList.add('on'));
-  const draw=()=>{ const sc=$('dop-score').checked; _dopSet({score:sc?1:0,opt:st.opt}); const url=_dopUrl()+'?d='+dopPayload({score:sc,opt:st.opt});
+  const draw=()=>{ const sc=$('dop-score').checked; _dopSet({score:sc?1:0,opt:st.opt,sure:+st.sure||0}); const url=_dopUrl()+'?d='+dopPayload({score:sc,opt:st.opt,sure:+st.sure||0});
     $('dop-link').textContent=url; const q=lqrDataURL(url); $('dop-qr').innerHTML=q?'<img alt="Dijital optik karekodu" src="'+q+'"/>':'<p class="om-p">Bağlantı karekoda sığmayacak kadar uzun; bağlantıyı paylaş.</p>'; ov._url=url; };
   draw();
   ov.addEventListener('change',e=>{ if(e.target.id==='dop-score') draw(); });
   ov.addEventListener('click',async e=>{
     if(e.target===ov || e.target.closest('.om-x')){ ov.remove(); return; }
     const ob=e.target.closest('[data-o]'); if(ob){ st.opt=+ob.dataset.o; ov.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('on',x===ob)); draw(); return; }
+    const su=e.target.closest('[data-su]'); if(su){ st.sure=+su.dataset.su; ov.querySelectorAll('[data-su]').forEach(x=>x.classList.toggle('on',x===su)); draw(); return; }
     const id=e.target.closest('button')&&e.target.closest('button').id;
-    if(id==='dop-share'){ const cfg=CFG||cfgNow(), txt=[cfg.lesson,cfg.kind].filter(Boolean).join(' ')+' · dijital optik formu: '+ov._url;
+    if(id==='dop-share'){ const cfg=CFG||cfgNow(), txt=[cfg.lesson,cfg.kind].filter(Boolean).join(' ')+(st.sure?' · süre '+st.sure+' dk':'')+' · dijital optik formu: '+ov._url;
       try{ if(navigator.share){ await navigator.share({text:txt}); return; } }catch(er){ if(er && er.name==='AbortError') return; }
       try{ await navigator.clipboard.writeText(ov._url); toast('Bağlantı kopyalandı'); }catch(_){ toast('Bağlantıyı seçip kopyala',true); } }
     else if(id==='dop-full') dopBoard(ov._url);
@@ -21550,10 +21584,11 @@ function _dopInboxFlush(){ const ib=_dopInbox(); if(!ib.length) return 0; const 
 /* ── öğrenci formu (bağlantı ?d=…) ── */
 function dopStudent(P){
   document.body.classList.add('dop-on');
-  const S={b:0,ans:Array(P.n).fill('')}; const L='ABCDE'.slice(0,P.opt).split('');
+  const S={b:0,ans:Array(P.n).fill(''),over:false}; const L='ABCDE'.slice(0,P.opt).split('');
   const ov=document.createElement('div'); ov.className='dop-st'; ov.id='dop-st';
   const grid=()=>S.ans.map((a,i)=>'<div class="dop-r"><i>'+(i+1)+'</i>'+L.map(l=>'<button type="button" data-q="'+i+'" data-l="'+l+'" class="'+(a===l?'on':'')+'">'+l+'</button>').join('')+'</div>').join('');
   ov.innerHTML='<div class="dop-hd"><small>testamed · dijital optik</small><b>'+esc(P.t)+'</b>'+(P.tch?'<span>'+esc(P.tch)+'</span>':'')+'</div>'+
+    (P.sure?'<div class="dop-tm" id="dop-tm"><i>⏱</i><b id="dop-tmv">'+P.sure+':00</b><span>kalan süre</span></div>':'')+
     '<div class="dop-bd"><label class="dop-f"><span>Adın soyadın</span><input id="dop-name" autocomplete="name" placeholder="Örn. Elif Yıldız"/></label>'+
     '<label class="dop-f"><span>Okul numaran</span><input id="dop-no" inputmode="numeric" placeholder="Örn. 123"/></label>'+
     (P.nb>1?'<div class="dop-f"><span>Kitapçık türün</span><div class="dop-bk">'+Array.from({length:P.nb},(_,b)=>'<button type="button" data-b="'+b+'" class="'+(b===0?'on':'')+'">'+'ABCD'[b]+'</button>').join('')+'</div></div>':'')+
@@ -21562,15 +21597,21 @@ function dopStudent(P){
   document.body.appendChild(ov);
   const cnt=()=>{ const n=S.ans.filter(Boolean).length; $('dop-cnt').textContent=n+' / '+P.n+' soru işaretlendi'; };
   cnt();
+  if(P.sure){ const k='testamed_dop_t_'+P.code; let t0=0; try{ t0=+localStorage.getItem(k)||0; if(!t0 || Date.now()-t0>(P.sure*60000+6*3600000)){ t0=Date.now(); localStorage.setItem(k,String(t0)); } }catch(_){ t0=Date.now(); }
+    const end=t0+P.sure*60000, tick=()=>{ const v=$('dop-tmv'); if(!v){ clearInterval(S.iv); return; } const ms=Math.max(0,end-Date.now()), m=Math.floor(ms/60000), sec=Math.floor(ms/1000)%60;
+      v.textContent=m+':'+String(sec).padStart(2,'0'); const box=$('dop-tm'); if(box) box.classList.toggle('az',ms<5*60000);
+      if(ms<=0 && !S.over){ S.over=true; clearInterval(S.iv); ov.classList.add('dop-over'); if(box){ box.classList.add('bitti'); box.querySelector('span').textContent='süre doldu'; }
+        const sb=$('dop-send'); if(sb){ sb.dataset.ok='1'; sb.textContent='Süre doldu · cevaplarını gönder'; } toast('Süre doldu; cevaplarını şimdi gönder'); } };
+    tick(); S.iv=setInterval(tick,1000); }
   try{ const sv=JSON.parse(localStorage.getItem('testamed_dop_me')||'{}'); if(sv.name) $('dop-name').value=sv.name; if(sv.no) $('dop-no').value=sv.no; }catch(_){}
   ov.addEventListener('click',e=>{
-    const b=e.target.closest('[data-q]'); if(b){ const i=+b.dataset.q; S.ans[i]=S.ans[i]===b.dataset.l?'':b.dataset.l; b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===S.ans[i])); cnt(); const sb=$('dop-send'); if(sb.dataset.ok){ delete sb.dataset.ok; sb.textContent='Bitir ve gönder'; sb.classList.remove('warn'); } return; }
+    const b=e.target.closest('[data-q]'); if(b){ if(S.over) return toast('Süre doldu; işaretleme kapandı',true); const i=+b.dataset.q; S.ans[i]=S.ans[i]===b.dataset.l?'':b.dataset.l; b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===S.ans[i])); cnt(); const sb=$('dop-send'); if(sb.dataset.ok){ delete sb.dataset.ok; sb.textContent='Bitir ve gönder'; sb.classList.remove('warn'); } return; }
     const bk=e.target.closest('[data-b]'); if(bk){ S.b=+bk.dataset.b; ov.querySelectorAll('[data-b]').forEach(x=>x.classList.toggle('on',x===bk)); return; }
     if(e.target.closest('#dop-send')){
       const name=$('dop-name').value.trim(), no=$('dop-no').value.trim(); if(!name){ $('dop-name').focus(); return toast('Adını yaz',true); }
       const bos=S.ans.filter(a=>!a).length, sb=$('dop-send'); if(bos && !sb.dataset.ok){ sb.dataset.ok='1'; sb.textContent=bos+' soru boş · yine de gönder'; sb.classList.add('warn'); return; }
       try{ localStorage.setItem('testamed_dop_me',JSON.stringify({name,no})); }catch(_){}
-      dopStudentDone(P,{name,no,b:S.b,ans:S.ans}); }
+      clearInterval(S.iv); dopStudentDone(P,{name,no,b:S.b,ans:S.ans}); }
   });
 }
 function dopStudentDone(P,r){
@@ -21790,7 +21831,8 @@ function classMenu(){
     {ic:'test',t:'🏁 Takım yarışması',s:'Süre sayacı · takım puanı · sonunda kürsü',fn:()=>{ shxTeamSetup(()=>{ if(!SHX.timer) SHX.timer=60; showStart(); }); }},
     {ic:'test',t:'🎁 Kutu aç',s:'Numaralı kutularda puanlı sorular',fn:()=>gmBoxes()},
     {ic:'test',t:'🎡 Şans çarkı',s:'Çark soru ya da öğrenci seçer',fn:()=>gmWheel()},
-    {ic:'test',t:'📘 Z-kitap (akıllı tahta dosyası)',s:'Büyüteçli, kalemli kitap · tek dosya · internetsiz',fn:()=>zkExport()}
+    {ic:'test',t:'📘 Z-kitap (akıllı tahta dosyası)',s:'Büyüteçli, kalemli kitap · tek dosya · internetsiz',fn:()=>zkExport()},
+    {ic:'test',t:'📊 PowerPoint sunusu (.pptx)',s:'Her soru bir slayt · cevap tıklayınca çıkar · Keynote ve Google Slaytlar da açar',fn:()=>pptOpen()}
   ]);
 }
 function gamesOpen(){
@@ -22049,7 +22091,7 @@ function figOpen(){
   rdAction('Grafik · şekil','Ne çizmek istersin?',[
     {ic:'test',t:'Grafik, tablo, akış şeması',s:'Fonksiyon grafiği, sayı doğrusu, Venn, periyodik tablo',fn:()=>go(grfOpen)},
     {ic:'test',t:'Geometri',s:'Kalemle kabaca çiz, düzgün şekle dönüşsün; açıortay, kenarortay, yükseklik',fn:()=>go(geoOpen)},
-    {ic:'test',t:'Fen şekli',s:'Kimya deney düzenekleri, eğik düzlem, makara, devre, mercek',fn:()=>go(fenOpen)}
+    {ic:'test',t:'Fen şekli',s:'Hazır düzenekler: titrasyon, damıtma, eğik düzlem ve makara, devre, mercek',fn:()=>go(fenOpen)}
   ]);
 }
 function _odStart(){
@@ -22364,7 +22406,8 @@ function _t2Start(){
   try{ const sb=$('b-share'); if(sb && !sb.dataset.menu){ sb.dataset.menu='1'; sb.removeAttribute('onclick'); sb.onclick=()=>rdAction('Paylaş','',[
       {ic:'test',t:'PDF olarak paylaş',s:'Testin yazdırılacak PDF\'i',fn:()=>pdfGo(true)},
       {ic:'bank',t:'Test dosyası (.tmt)',s:'Meslektaşın testamed\'de açıp düzenleyebilir',fn:testFileShare},
-      {ic:'note',t:'Çözümlü cevap anahtarı (PDF)',s:'Sorular, cevaplar, yapay zekâ ve elle çözümler',fn:solKeyPdf}]); } }catch(_){}
+      {ic:'note',t:'Çözümlü cevap anahtarı (PDF)',s:'Sorular, cevaplar, yapay zekâ ve elle çözümler',fn:solKeyPdf},
+      {ic:'test',t:'PowerPoint olarak paylaş (.pptx)',s:'Her soru bir slayt · cevaplar tıklayınca çıkar',fn:()=>pptOpen()}]); } }catch(_){}
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_t2Start); else _t2Start();
 /* ═════════ SENARYOLU YAZILI: puan tablosu (Soru No · Puan Değeri · Alınan Puan) + senaryo planı (öğrenme çıktısı · soru · puan) ═════════ */
@@ -22676,6 +22719,12 @@ function _g8Start(){
      s:'Deneme kitapçık birleştir: kayıtlı testleri tek kitapçıkta birleştirir; her test bir bölüm olur, kapakta ders tablosu, sonda cevap anahtarı yer alır.'}]);
   add('onizleme',[{t:'🎬 Video ders sahneleri: Sunum menüsünden; her soru YouTube (16:9), Reels/Shorts (9:16) ya da kare bir sahne olur: markalı başlık, büyük soru ve kareli/çizgili çözüm alanı. PDF\'i tablette açıp anlatırken kaydedersin.',
     s:'Video ders sahneleri: her soruyu YouTube, Reels ya da kare boyutunda, başlıklı ve çözüm alanlı bir sahneye çevirir.'}]);
+  add('onizleme',[{t:'📊 PowerPoint sunusu: Sunum menüsünden ya da Paylaş menüsünden; her soru bir slayt olur, bağlamı yanında durur. Cevap tıklayınca çıksın (slayt gösterisinde bir dokunuşta cevap belirir), ayrı slaytta, yalnız sonda ya da cevapsız seçersin. Sonda yatay cevap anahtarı, istersen kapak slaytı ve eklediğin çözümler gelir; cevaplar konuşmacı notunda da yazar. Dosya PowerPoint, Keynote ve Google Slaytlar\'da açılır.',
+    s:'PowerPoint sunusu: her soru bir slayt olur. Cevap tıklayınca çıkabilir, ayrı slaytta gelebilir ya da yalnız sondaki cevap anahtarında durur. Dosya PowerPoint, Keynote ve Google Slaytlarda açılır.'}]);
+  add('optik',[{t:'⏱ Dijital optikte süre: Dijital optik penceresinde Süre (20, 30, 40, 60, 90 dk) seçersen öğrencinin telefonunda geri sayım çıkar; son 5 dakikada turuncu olur, süre dolunca işaretleme kapanır ve öğrenciden sonucunu göndermesi istenir. Sayfayı yenilemek süreyi baştan başlatmaz. Soruları PDF olarak gönderebilir ya da Sunum ile tahtada gösterebilirsin.',
+    s:'Dijital optikte süre: süre seçersen öğrencinin ekranında geri sayım çıkar, süre dolunca işaretleme kapanır ve öğrenci sonucunu gönderir.'}]);
+  add('ekle',[{t:'✍️ Açık uçlu soruya cevap: Soru editöründe Şıksız seçince altta Cevap kutusu çıkar (ör. 0,4 M · 12 cm · X: Na). Yazdığın cevap üç belgedeki cevap anahtarında, sunumda “Cevabı göster”de ve PowerPoint\'te görünür.',
+    s:'Açık uçlu soruya cevap: soru editöründe şıksız seçince cevap kutusu çıkar; yazdığın cevap cevap anahtarında, sunumda ve PowerPointte görünür.'}]);
   add('optik',[{t:'📊 Analiz ve raporlar: bütün sınavların sonuçlarını sınıfa göre birleştirir; ortalama başarı, öğretmen için öneriler, öğrenme çıktısı analizi, öğrenci sıralaması, öğrenci gelişim raporu (resim) ve sınıf raporu (PDF). 👥 Sınıflarım\'daki listeyle süzülür.',
     s:'Analiz ve raporlar: bütün sınavların sonuçlarını sınıfa göre birleştirir; öneriler, öğrenme çıktısı analizi, öğrenci sıralaması ve öğrenci raporları verir.'}]);
 }
@@ -23585,6 +23634,411 @@ function _fzUI(){ if(!FEN) return; const o=_fzCur();
     else { bar.hidden=true; if(h) h.hidden=false; } }
   const u=document.querySelector('#fen [data-g="undo"]'), r=document.querySelector('#fen [data-g="redo"]'); if(u) u.disabled=!FEN.undo.length; if(r) r.disabled=!FEN.redo.length; }
 function fenClose(){ const ov=$('fen'); if(ov){ ov.classList.remove('on'); setTimeout(()=>ov.remove(),200); } window.removeEventListener('resize',_fzFit); FEN=null; document.querySelectorAll('.geo-ask').forEach(x=>x.remove()); }
+/* ═════════ FEN ŞEKİLLERİ 2 — yeni kimya ve fizik şekilleri, renk dolgusu, hazır düzenekler ═════════
+   Kimya: ayırma hunisi, spor, soğutucu, damıtma balonu, gaz toplama, saat camı, porselen kapsül, kalorimetre, damlalık, metal çubuk,
+   çökelek; Lewis yapısı, orbital şeması, molekül modeli, pH skalası.
+   Fizik: masa, dinamometre, eşit kollu terazi, bölmeli çubuk, destek, sarkaç, taşırma kabı, sıvıda cisim, dişli, kasnak, prizma,
+   ortam sınırı, perde, ışık kaynağı, göz, dalga, dalga cepheleri, reosta, bobin, pusula, U mıknatıs, elektroskop, manyetik alan.
+   Hazır örnekler: tek dokunuşla gelen, parçaları ayrı ayrı düzenlenebilen düzenekler. */
+const FZ_COL={beyaz:'#fff',acik:'#F3F4F6',gri:'#E5E7EB',koyu:'#9CA3AF',sari:'#FDE68A',turuncu:'#FBD38D',mavi:'#BFDBFE',yesil:'#BBF7D0',kirmizi:'#FECACA',tarama:'#fff'};
+const FZ_COLS=[['beyaz','Beyaz'],['gri','Gri'],['koyu','Koyu'],['sari','Sarı'],['turuncu','Turuncu'],['mavi','Mavi'],['yesil','Yeşil'],['kirmizi','Kırmızı'],['tarama','Tarama']];
+/* yolu renkle ya da çizgili taramayla doldur */
+function _fzPaint(g,path,f,def){ const c=FZ_COL[f]||def||'#fff'; g.fillStyle=c; g.beginPath(); path(g); g.fill();
+  if(f==='tarama'){ g.save(); g.beginPath(); path(g); g.clip(); g.strokeStyle=FZ_INK; g.lineWidth=1.6; g.lineCap='butt'; g.setLineDash([]);
+    for(let x=-1500;x<1500;x+=13){ g.beginPath(); g.moveTo(x,-800); g.lineTo(x+800,800); g.stroke(); } g.restore(); } }
+const FZ_FILLC={k:'f',t:'Renk',y:'s',o:FZ_COLS};
+/* ── kimya ── */
+function _fzAyirma(g,w,h,p){ const T=-h/2,B=h/2,nw=Math.max(8,w*.09),yN=T+h*.12,yS=T+h*.62,sw=Math.max(5,w*.05),yC=T+h*.72,vr=sw*2.2,out=[];
+  const bulb=g=>{ g.moveTo(-nw,yN); g.bezierCurveTo(-w*.52,yN+h*.03,-w*.53,T+h*.3,-w*.4,T+h*.38); g.lineTo(-sw,yS); g.lineTo(-sw,yC); g.lineTo(sw,yC); g.lineTo(sw,yS); g.lineTo(w*.4,T+h*.38); g.bezierCurveTo(w*.53,T+h*.3,w*.52,yN+h*.03,nw,yN); g.closePath(); };
+  const lv=Math.max(0,Math.min(1,p.lv==null?.6:+p.lv)), al=Math.max(.1,Math.min(.9,p.al==null?.5:+p.al)), top=yN+8, y2=yC-(yC-top)*lv, y1=yC-(yC-top)*lv*al;
+  if(lv>0){ g.save(); g.beginPath(); bulb(g); g.clip(); g.fillStyle=p.us==='su'?FZ_LIQ:'#FCEFC0'; g.fillRect(-w,y2,2*w,yC-y2+2); g.fillStyle=FZ_LIQ; g.fillRect(-w,y1,2*w,yC-y1+2);
+    g.strokeStyle=FZ_LIQL; g.lineWidth=2; [y1,y2].forEach(y=>{ g.beginPath(); g.moveTo(-w,y); g.lineTo(w,y); g.stroke(); }); g.restore();
+    if(p.l1 && y1-y2>18) out.push({s:p.l1,x:0,y:(y1+y2)/2,fs:22}); if(p.l2 && yS-y1>18) out.push({s:p.l2,x:0,y:(y1+yS)/2,fs:22}); }
+  _fzPen(g); g.beginPath(); bulb(g); g.stroke();
+  g.fillStyle=FZ_GR; g.beginPath(); g.rect(-nw-4,T,2*nw+8,yN-T-4); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(-sw*.8,yC+vr*.6); g.lineTo(-sw*.8,B-8); g.lineTo(0,B); g.lineTo(sw*.8,B-8); g.lineTo(sw*.8,yC+vr*.6); g.stroke();
+  g.fillStyle='#fff'; g.beginPath(); g.arc(0,yC+vr*.2,vr,0,Math.PI*2); g.fill(); g.stroke();
+  g.lineWidth=FZ_LW+1.4; g.beginPath(); if(p.m==='acik'){ g.moveTo(0,yC+vr*.2-vr+4); g.lineTo(0,yC+vr*.2+vr-4); } else { g.moveTo(-vr+4,yC+vr*.2); g.lineTo(vr-4,yC+vr*.2); } g.stroke();
+  return out; }
+function _fzSpor(g,w,h,p){ const L=-w/2,R=w/2,T=-h/2,B=h/2,rx=L+26,bh=Math.max(14,h*.05),ky=T+h*Math.max(.08,Math.min(.85,p.ky==null?.3:+p.ky)),ex=R-34;
+  _fzPen(g); g.fillStyle=FZ_GR; g.beginPath(); _fzRR(g,L,B-bh,w,bh,4); g.fill(); g.stroke();
+  g.fillStyle=FZ_GL; g.beginPath(); g.rect(rx-6,T,12,B-bh-T); g.fill(); g.stroke();
+  if(p.k!=='yok'){ g.fillStyle=FZ_GR; g.beginPath(); g.rect(rx-12,ky-11,24,22); g.fill(); g.stroke();
+    g.beginPath(); g.rect(rx+12,ky-5,ex-rx-26,10); g.fillStyle=FZ_GL; g.fill(); g.stroke();
+    g.lineWidth=FZ_LW; g.beginPath(); g.moveTo(ex-14,ky-5); g.quadraticCurveTo(ex-14,ky-20,ex,ky-20); g.quadraticCurveTo(ex+14,ky-20,ex+18,ky-10);
+    g.moveTo(ex-14,ky+5); g.quadraticCurveTo(ex-14,ky+20,ex,ky+20); g.quadraticCurveTo(ex+14,ky+20,ex+18,ky+10); g.stroke(); } }
+function _fzSog(g,w,h,p){ const L=-w/2,R=w/2,jl=L+w*.12,jr=R-w*.12,jh=Math.min(h*.3,30),th=Math.max(5,h*.1),nx1=jl+w*.08,nx2=jr-w*.08,out=[];
+  g.fillStyle=FZ_LIQ; g.beginPath(); _fzRR(g,jl,-jh,jr-jl,2*jh,jh*.6); g.fill();
+  g.fillStyle='#fff'; g.fillRect(L,-th,w,2*th);
+  _fzPen(g); g.beginPath(); _fzRR(g,jl,-jh,jr-jl,2*jh,jh*.6); g.stroke();
+  g.beginPath(); g.moveTo(L,-th); g.lineTo(R,-th); g.moveTo(L,th); g.lineTo(R,th); g.stroke();
+  g.fillStyle=FZ_LIQ; [[nx1,1],[nx2,-1]].forEach(([x,s])=>{ g.fillRect(x-6,s>0?jh-2:-h/2,12,h/2-jh+2); g.beginPath(); g.moveTo(x-6,s*jh); g.lineTo(x-6,s*h/2); g.moveTo(x+6,s*jh); g.lineTo(x+6,s*h/2); g.stroke(); });
+  if(+p.sy){ out.push({s:'su girişi',x:nx1+12,y:h/2-10,fs:19,al:'l'},{s:'su çıkışı',x:nx2-12,y:-h/2+10,fs:19,al:'r'}); }
+  return out; }
+function _fzDBalon(g,w,h,p){ const T=-h/2,B=h/2,R=Math.min(w*.36,h*.32),cx=-w*.14,cy=B-R-2,nw=Math.max(9,R*.22),th=Math.asin(Math.min(.95,nw/R)),yj=cy-R*Math.cos(th),ay=T+h*.2,ang=.42;
+  const path=g=>{ g.moveTo(cx-nw,T); g.lineTo(cx-nw,yj); g.arc(cx,cy,R,1.5*Math.PI-th,1.5*Math.PI+th,true); g.lineTo(cx+nw,T); g.closePath(); };
+  if(p.lv>0) _fzLiq(g,path,cy+R-(2*R-10)*Math.min(.9,+p.lv));
+  _fzPen(g); g.beginPath(); g.moveTo(cx-nw-6,T-3); g.quadraticCurveTo(cx-nw,T-1,cx-nw,T+8); g.lineTo(cx-nw,yj); g.arc(cx,cy,R,1.5*Math.PI-th,1.5*Math.PI+th,true); g.lineTo(cx+nw,ay+6); g.moveTo(cx+nw,ay-8); g.lineTo(cx+nw,T+8); g.quadraticCurveTo(cx+nw,T-1,cx+nw+6,T-3); g.stroke();
+  const L2=(w/2-cx-nw)/Math.cos(ang), dx=Math.cos(ang), dy=Math.sin(ang);
+  g.beginPath(); g.moveTo(cx+nw,ay-8); g.lineTo(cx+nw+L2*dx,ay-8+L2*dy); g.moveTo(cx+nw,ay+6); g.lineTo(cx+nw+L2*dx-4,ay+6+L2*dy-2); g.stroke();
+  if(+p.kt){ const rnd=_fzRng(5); for(let i=0;i<5;i++){ g.fillStyle='#6B7280'; g.beginPath(); g.arc(cx-R*.45+rnd()*R*.9,cy+R*.62+rnd()*R*.18,5,0,Math.PI*2); g.fill(); } } }
+function _fzKuvet(g,w,h,p){ const L=-w/2,R=w/2,T=-h/2,B=h/2,tT=T+h*.3,rr=12,lvY=B-(B-tT-10)*Math.max(.1,Math.min(1,p.lv==null?.75:+p.lv));
+  const trough=g=>{ g.moveTo(L,tT); g.lineTo(L,B-rr); g.quadraticCurveTo(L,B,L+rr,B); g.lineTo(R-rr,B); g.quadraticCurveTo(R,B,R,B-rr); g.lineTo(R,tT); g.closePath(); };
+  _fzLiq(g,trough,lvY);
+  const t=p.t||'tup', tx=w*.14, tw=t==='silindir'?w*.11:w*.075, tb=B-h*.14;
+  if(t!=='yok'){ const tube=g=>{ g.moveTo(tx-tw,tb); g.lineTo(tx-tw,T+tw); g.arc(tx,T+tw,tw,Math.PI,0); g.lineTo(tx+tw,tb); g.closePath(); };
+    const gy=T+(tb-T)*Math.max(0,Math.min(.95,p.gz==null?.45:+p.gz));
+    g.save(); g.beginPath(); tube(g); g.clip(); g.fillStyle='#fff'; g.fillRect(tx-tw-2,T-2,2*tw+4,tb-T+4); g.fillStyle=FZ_LIQ; g.fillRect(tx-tw-2,gy,2*tw+4,tb-gy+4);
+      g.strokeStyle=FZ_LIQL; g.lineWidth=2; g.beginPath(); g.moveTo(tx-tw,gy); g.lineTo(tx+tw,gy); g.stroke(); g.restore();
+    _fzPen(g); g.beginPath(); g.moveTo(tx-tw,tb); g.lineTo(tx-tw,T+tw); g.arc(tx,T+tw,tw,Math.PI,0); g.lineTo(tx+tw,tb); g.stroke(); }
+  if(p.bo!==0 && p.bo!=='0'){ const bx=-w*.18, by=tb+16, pth=g=>{ g.moveTo(L+2,tT-26); g.lineTo(bx,tT-26); g.lineTo(bx,by); g.lineTo(t!=='yok'?tx:bx+60,by); g.lineTo(t!=='yok'?tx:bx+60,t!=='yok'?tb-18:by-30); };
+    g.lineJoin='round'; g.lineCap='butt'; g.setLineDash([]); g.strokeStyle=FZ_INK; g.lineWidth=13; g.beginPath(); pth(g); g.stroke(); g.strokeStyle='#fff'; g.lineWidth=7; g.beginPath(); pth(g); g.stroke(); }
+  _fzPen(g); g.beginPath(); g.moveTo(L,tT-6); g.lineTo(L,B-rr); g.quadraticCurveTo(L,B,L+rr,B); g.lineTo(R-rr,B); g.quadraticCurveTo(R,B,R,B-rr); g.lineTo(R,tT-6); g.stroke(); }
+function _fzSaat(g,w,h,p){ const L=-w/2,R=w/2,T=-h/2,B=h/2;
+  if(+p.m){ g.fillStyle='#9CA3AF'; g.beginPath(); g.moveTo(-w*.22,B-h*.42); g.quadraticCurveTo(0,T-h*.4,w*.22,B-h*.42); g.closePath(); g.fill(); }
+  _fzPen(g); g.beginPath(); g.moveTo(L,T+2); g.quadraticCurveTo(0,B+h*.75,R,T+2); g.stroke(); }
+function _fzKapsul(g,w,h,p){ const L=-w/2,R=w/2,T=-h/2,B=h/2;
+  const path=g=>{ g.moveTo(L,T); g.bezierCurveTo(L,B*1.25,R,B*1.25,R,T); g.closePath(); };
+  if(p.lv>0) _fzLiq(g,path,B-(h-6)*Math.min(.92,+p.lv));
+  _fzPen(g); g.beginPath(); g.moveTo(L-10,T-4); g.quadraticCurveTo(L-2,T-3,L,T+4); g.bezierCurveTo(L,B*1.25,R,B*1.25,R,T); g.lineTo(L+6,T); g.stroke(); }
+function _fzKalori(g,w,h,p){ const L=-w/2,R=w/2,T=-h/2,B=h/2,oT=T+h*.2,ins=Math.max(14,w*.09),iL=L+ins,iR=R-ins,iB=B-ins,lt=12;
+  g.save(); g.beginPath(); g.rect(L,oT,w,B-oT); g.rect(iR,oT,iL-iR,iB-oT); g.clip('evenodd'); g.strokeStyle=FZ_INK; g.lineWidth=1.5; for(let x=L-h;x<R+h;x+=12){ g.beginPath(); g.moveTo(x,oT); g.lineTo(x+(B-oT),B); g.stroke(); } g.restore();
+  if(p.lv>0) _fzLiq(g,g2=>g2.rect(iL,oT,iR-iL,iB-oT),iB-(iB-oT-14)*Math.min(.95,+p.lv));
+  _fzPen(g); g.beginPath(); g.rect(L,oT,w,B-oT); g.stroke(); g.beginPath(); g.rect(iL,oT,iR-iL,iB-oT); g.stroke();
+  g.fillStyle=FZ_GR; g.beginPath(); g.rect(L-6,oT-lt,w+12,lt); g.fill(); g.stroke();
+  const tx=L+w*.34, br=9; g.fillStyle='#6B7280'; g.beginPath(); g.arc(tx,iB-24,br-3,0,Math.PI*2); g.fill(); g.fillRect(tx-2,iB-24-(iB-oT)*.5,4,(iB-oT)*.5);
+  _fzPen(g,2.4); g.beginPath(); g.moveTo(tx-4.5,iB-24-br+1); g.lineTo(tx-4.5,T+6); g.arc(tx,T+6,4.5,Math.PI,0); g.lineTo(tx+4.5,iB-24-br+1); g.stroke(); g.beginPath(); g.arc(tx,iB-24,br,0,Math.PI*2); g.stroke();
+  const sx=R-w*.3; _fzPen(g,2.6); g.beginPath(); g.moveTo(sx,T+10); g.lineTo(sx,iB-28); g.moveTo(sx-16,T+10); g.lineTo(sx+16,T+10); g.stroke(); g.beginPath(); g.ellipse(sx,iB-24,w*.12,5,0,0,Math.PI*2); g.stroke(); }
+function _fzDamla(g,w,h,p){ const T=-h/2,B=h/2,bw=w/2-2,bh=h*.26,tw=Math.max(5,w*.2),tT=T+bh,tipY=B-(+p.d?h*.12:0);
+  if(p.lv>0) _fzLiq(g,g2=>{ g2.moveTo(-tw,tT); g2.lineTo(-tw,tipY-h*.2); g2.lineTo(-2,tipY); g2.lineTo(2,tipY); g2.lineTo(tw,tipY-h*.2); g2.lineTo(tw,tT); g2.closePath(); },tipY-(tipY-tT)*Math.min(.95,+p.lv));
+  g.fillStyle='#6B7280'; g.beginPath(); g.moveTo(-bw*.7,tT); g.lineTo(-bw*.7,T+bw); g.arc(0,T+bw,bw*.9,Math.PI,0); g.lineTo(bw*.7,tT); g.closePath(); g.fill(); _fzPen(g); g.stroke();
+  g.beginPath(); g.moveTo(-tw,tT); g.lineTo(-tw,tipY-h*.2); g.lineTo(-2,tipY); g.moveTo(2,tipY); g.lineTo(tw,tipY-h*.2); g.lineTo(tw,tT); g.stroke();
+  if(+p.d){ g.fillStyle=FZ_LIQ; g.beginPath(); const dy=B-h*.05; g.moveTo(0,dy-11); g.quadraticCurveTo(7,dy-1,6,dy+3); g.arc(0,dy+3,6,0,Math.PI); g.quadraticCurveTo(-7,dy-1,0,dy-11); g.fill(); g.lineWidth=2; g.strokeStyle=FZ_LIQL; g.stroke(); } }
+function _fzCubuk(g,w,h,p){ _fzPaint(g,g2=>g2.rect(-w/2,-h/2,w,h),p.f||'gri'); _fzPen(g); g.beginPath(); g.rect(-w/2,-h/2,w,h); g.stroke(); }
+/* çökelek: tüpün / beherin dibinde */
+function _fzCok(g,x0,x1,yB,n,seed,clip){ const rnd=_fzRng(seed||9); g.save(); if(clip){ g.beginPath(); clip(g); g.clip(); } g.fillStyle='#4B5563';
+  for(let i=0;i<n;i++){ const x=x0+rnd()*(x1-x0), y=yB-4-rnd()*rnd()*14; g.beginPath(); g.arc(x,y,2.6+rnd()*1.6,0,Math.PI*2); g.fill(); } g.restore(); }
+/* ── atom · molekül ── */
+function _fzLewis(g,w,h,p){ const n=Math.max(0,Math.min(8,Math.round(p.n==null?6:+p.n))), fs=Math.min(w,h)*.4, r=Math.max(3.2,fs*.085), sp=fs*.21;
+  g.font=_fzFont(fs,1); const tw=g.measureText(String(p.e||'O')).width, dX=tw/2+fs*.32, dY=fs*.8;
+  const singles=Math.min(n,4), pairs=Math.max(0,n-4), dirs=[[0,-1],[1,0],[0,1],[-1,0]];
+  g.fillStyle=FZ_INK;
+  dirs.forEach(([dx,dy],k)=>{ const c=k<pairs?2:(k<singles?1:0), cx=dx*dX, cy=dy*dY;
+    if(c===1){ g.beginPath(); g.arc(cx,cy,r,0,Math.PI*2); g.fill(); }
+    if(c===2){ const ox=dy?sp:0, oy=dx?sp:0; [-1,1].forEach(s=>{ g.beginPath(); g.arc(cx+ox*s,cy+oy*s,r,0,Math.PI*2); g.fill(); }); } });
+  return [{s:p.e||'O',x:0,y:0,fs,b:1}]; }
+const _fzOrbN={s:1,p:3,d:5,f:7};
+function _fzOrbParse(s){ const sup={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'}; s=String(s||'').replace(/[⁰-⁹¹²³]/g,c=>sup[c]||c).replace(/\^/g,'');
+  const out=[]; const re=/([1-7])\s*([spdf])\s*(\d{1,2})/gi; let m; while((m=re.exec(s))){ const l=m[2].toLowerCase(), nb=_fzOrbN[l]; out.push({lb:m[1]+l,nb,e:Math.max(0,Math.min(2*nb,+m[3]))}); } return out.slice(0,7); }
+function _fzOrb(g,w,h,p){ const S=_fzOrbParse(p.c==null?'1s2 2s2 2p4':p.c); if(!S.length) return [];
+  const nb=S.reduce((a,x)=>a+x.nb,0), gaps=S.length-1, gw=.55; let bs=Math.min(h*.56,w/(nb+gaps*gw)); const tot=bs*(nb+gaps*gw); let x=-tot/2; const yT=-h/2+4, out=[];
+  S.forEach(sub=>{ const x0=x; _fzPen(g,2.4);
+    for(let i=0;i<sub.nb;i++){ g.strokeRect(x0+i*bs,yT,bs,bs); }
+    for(let i=0;i<sub.e;i++){ const box=i<sub.nb?i:i-sub.nb, up=i<sub.nb, cx=x0+box*bs+bs*(up?.36:.64), a=bs*.32;
+      g.lineWidth=2.4; g.beginPath(); g.moveTo(cx,yT+bs/2+a); g.lineTo(cx,yT+bs/2-a); g.stroke(); const hy=up?yT+bs/2-a:yT+bs/2+a, s=up?1:-1;
+      g.fillStyle=FZ_INK; g.beginPath(); g.moveTo(cx,hy-s*1); g.lineTo(cx-bs*.1,hy+s*bs*.17); g.lineTo(cx+bs*.1,hy+s*bs*.17); g.closePath(); g.fill(); }
+    out.push({s:sub.lb,x:x0+sub.nb*bs/2,y:yT+bs+Math.min(24,bs*.45)+4,fs:Math.max(15,Math.min(26,bs*.42))});
+    x+=sub.nb*bs+gw*bs; });
+  return out; }
+const FZ_MOL={
+  H2O:{a:[['O',0,0],['H',-.78,.6],['H',.78,.6]],b:[[0,1,1],[0,2,1]]},
+  CO2:{a:[['O',-1.3,0],['C',0,0],['O',1.3,0]],b:[[0,1,2],[1,2,2]]},
+  CH4:{a:[['C',0,0],['H',0,-1.05],['H',0,1.05],['H',-1.05,0],['H',1.05,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]},
+  NH3:{a:[['N',0,-.15],['H',-.95,.48],['H',.95,.48],['H',0,.95]],b:[[0,1,1],[0,2,1],[0,3,1]]},
+  O2:{a:[['O',-.62,0],['O',.62,0]],b:[[0,1,2]]}, N2:{a:[['N',-.62,0],['N',.62,0]],b:[[0,1,3]]},
+  H2:{a:[['H',-.45,0],['H',.45,0]],b:[[0,1,1]]}, Cl2:{a:[['Cl',-.72,0],['Cl',.72,0]],b:[[0,1,1]]},
+  HCl:{a:[['H',-.68,0],['Cl',.55,0]],b:[[0,1,1]]},
+  C2H4:{a:[['C',-.6,0],['C',.6,0],['H',-1.2,-.8],['H',-1.2,.8],['H',1.2,-.8],['H',1.2,.8]],b:[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]]},
+  CH3OH:{a:[['C',-.5,0],['O',.75,0],['H',1.35,-.6],['H',-.5,-1.05],['H',-.5,1.05],['H',-1.55,0]],b:[[0,1,1],[1,2,1],[0,3,1],[0,4,1],[0,5,1]]}
+};
+const FZ_MOLR={H:.3,C:.46,N:.44,O:.43,Cl:.52}, FZ_MOLF={H:'#fff',C:'#9CA3AF',N:'#BFDBFE',O:'#E5E7EB',Cl:'#BBF7D0'};
+function _fzMolDraw(g,w,h,p){ const M=FZ_MOL[p.m]||FZ_MOL.H2O, A=M.a; let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  A.forEach(([e,x,y])=>{ const r=FZ_MOLR[e]||.4; x0=Math.min(x0,x-r); x1=Math.max(x1,x+r); y0=Math.min(y0,y-r); y1=Math.max(y1,y+r); });
+  const s=Math.min((w-8)/(x1-x0),(h-8)/(y1-y0)), cx=(x0+x1)/2, cy=(y0+y1)/2, P=A.map(([e,x,y])=>({e,x:(x-cx)*s,y:(y-cy)*s,r:(FZ_MOLR[e]||.4)*s})), out=[];
+  _fzPen(g,Math.max(2.4,s*.06)); M.b.forEach(([i,j,k])=>{ const a=P[i], b=P[j], L=Math.hypot(b.x-a.x,b.y-a.y)||1, nx=-(b.y-a.y)/L, ny=(b.x-a.x)/L, gp=s*.1;
+    for(let t=0;t<k;t++){ const o=(t-(k-1)/2)*gp; g.beginPath(); g.moveTo(a.x+nx*o,a.y+ny*o); g.lineTo(b.x+nx*o,b.y+ny*o); g.stroke(); } });
+  P.forEach(q=>{ g.fillStyle=FZ_MOLF[q.e]||'#fff'; g.beginPath(); g.arc(q.x,q.y,q.r,0,Math.PI*2); g.fill(); _fzPen(g,2.4); g.stroke();
+    if(p.hf!==0 && p.hf!=='0') out.push({s:q.e,x:q.x,y:q.y+1,fs:Math.max(13,q.r*.95),b:1}); });
+  return out; }
+function _fzPh(g,w,h,p){ const L=-w/2+14,R=w/2-14,T=-h/2,bT=T+h*.2,bH=h*.3,sw=(R-L)/15,out=[];
+  const C=['#EF4444','#F05A3E','#F47A3A','#F89A36','#FBBF24','#E9D11C','#A3D635','#4ADE80','#22C3A6','#22A7D8','#3B82F6','#4F6CF0','#6D5AE6','#8B4FD9','#9D3FC8'];
+  for(let i=0;i<15;i++){ const gr=Math.round(235-i*9); g.fillStyle=p.r==='gri'?'rgb('+gr+','+gr+','+gr+')':C[i]; g.fillRect(L+i*sw,bT,sw+.5,bH); out.push({s:String(i),x:L+(i+.5)*sw,y:bT+bH+16,fs:Math.max(13,Math.min(20,sw*.55))}); }
+  _fzPen(g,2.2); g.strokeRect(L,bT,R-L,bH);
+  const ly=h/2-12; out.push({s:'Asidik',x:L,y:ly,fs:18,al:'l'},{s:'Nötr',x:L+7.5*sw,y:ly,fs:18},{s:'Bazik',x:R,y:ly,fs:18,al:'r'});
+  const v=String(p.v==null?'':p.v).replace(',','.'); if(v!=='' && !isNaN(+v)){ const x=L+(Math.max(0,Math.min(14,+v))+.5)*sw; g.fillStyle=FZ_INK; g.beginPath(); g.moveTo(x,bT-3); g.lineTo(x-9,bT-17); g.lineTo(x+9,bT-17); g.closePath(); g.fill(); }
+  return out; }
+/* ── fizik: mekanik ── */
+function _fzMasa(g,w,h,p){ const L=-w/2,R=w/2,T=-h/2,B=h/2,th=Math.max(12,h*.09),lw=Math.max(10,w*.035);
+  _fzPaint(g,g2=>g2.rect(L,T,w,th),p.f||'acik'); _fzPen(g); g.strokeRect(L,T,w,th);
+  g.fillStyle=FZ_GL; [L+w*.06,R-w*.06-lw].forEach(x=>{ g.beginPath(); g.rect(x,T+th,lw,B-T-th); g.fill(); g.stroke(); }); }
+function _fzDinamo(g,w,h,p){ const T=-h/2,B=h/2,bw=w*.62,bT=T+26,bB=B-48,v=Math.max(0,Math.min(1,p.v==null?.45:+p.v));
+  _fzPen(g,2.6); g.beginPath(); g.arc(0,T+10,9,0,Math.PI*2); g.stroke(); g.beginPath(); g.moveTo(0,T+19); g.lineTo(0,bT); g.stroke();
+  g.fillStyle='#fff'; _fzPen(g); g.beginPath(); _fzRR(g,-bw/2,bT,bw,bB-bT,8); g.fill(); g.stroke();
+  g.lineWidth=1.6; const n=10, y0=bT+14, y1=bB-14; for(let i=0;i<=n;i++){ const y=y0+(y1-y0)*i/n; g.beginPath(); g.moveTo(-bw/2+4,y); g.lineTo(-bw/2+(i%5?10:17),y); g.stroke(); }
+  const py=y0+(y1-y0)*v; g.fillStyle='#DC2626'; g.beginPath(); g.moveTo(-bw/2+19,py); g.lineTo(bw/2-6,py-5); g.lineTo(bw/2-6,py+5); g.closePath(); g.fill();
+  _fzPen(g,2.6); g.beginPath(); g.moveTo(0,bB); g.lineTo(0,B-16); g.stroke(); g.beginPath(); g.arc(0,B-9,8,-Math.PI*.5,Math.PI*1.05); g.stroke(); }
+function _fzTerazi(g,w,h,p){ const T=-h/2,B=h/2,py=T+h*.16,bl=w*.42,tilt=p.e==='sol'?-.11:(p.e==='sag'?.11:0),c=Math.cos(tilt),s=Math.sin(tilt),pd=h*.46,pw=w*.17;
+  _fzPen(g); g.fillStyle=FZ_GR; g.beginPath(); g.moveTo(-w*.16,B); g.lineTo(w*.16,B); g.lineTo(w*.1,B-14); g.lineTo(-w*.1,B-14); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle=FZ_GL; g.beginPath(); g.rect(-6,py,12,B-14-py); g.fill(); g.stroke();
+  const ends=[[-bl,0],[bl,0]].map(([x,y])=>({x:x*c-y*s,y:py+x*s+y*c}));
+  g.lineWidth=FZ_LW+1.4; g.beginPath(); g.moveTo(ends[0].x,ends[0].y); g.lineTo(ends[1].x,ends[1].y); g.stroke();
+  g.fillStyle=FZ_INK; g.beginPath(); g.moveTo(0,py-12); g.lineTo(-9,py+4); g.lineTo(9,py+4); g.closePath(); g.fill();
+  ends.forEach(e=>{ const yP=e.y+pd; _fzPen(g,2); g.beginPath(); g.moveTo(e.x,e.y); g.lineTo(e.x-pw*.9,yP); g.moveTo(e.x,e.y); g.lineTo(e.x+pw*.9,yP); g.stroke();
+    _fzPen(g); g.fillStyle='#fff'; g.beginPath(); g.moveTo(e.x-pw,yP); g.quadraticCurveTo(e.x,yP+pw*.45,e.x+pw,yP); g.closePath(); g.fill(); g.stroke(); }); }
+function _fzBolme(g,w,h,p){ const L=-w/2,T=-h/2,n=Math.max(2,Math.min(16,Math.round(+p.n||8)));
+  _fzPaint(g,g2=>g2.rect(L,T,w,h),p.f||'acik'); _fzPen(g); g.strokeRect(L,T,w,h); g.lineWidth=2; for(let i=1;i<n;i++){ const x=L+w*i/n; g.beginPath(); g.moveTo(x,T); g.lineTo(x,T+h); g.stroke(); } }
+function _fzDestek(g,w,h,p){ const T=-h/2,B=h/2; _fzPaint(g,g2=>{ g2.moveTo(0,T); g2.lineTo(-w/2,B); g2.lineTo(w/2,B); g2.closePath(); },p.f||'gri'); _fzPen(g); g.beginPath(); g.moveTo(0,T); g.lineTo(-w/2,B); g.lineTo(w/2,B); g.closePath(); g.stroke(); }
+function _fzSarkac(g,w,h,p){ const T=-h/2+12,a=Math.max(-70,Math.min(70,p.a==null?30:+p.a))*Math.PI/180,r=Math.max(12,Math.min(26,w*.08)),out=[];
+  const sa=Math.abs(Math.sin(a))||1e-6, Lm=Math.min(h-r-30,(w/2-r-4)/sa), L=Math.max(40,Lm), bx=L*Math.sin(a), by=T+10+L*Math.cos(a);
+  g.save(); g.beginPath(); g.rect(-w*.3,T-12,w*.6,12); g.clip(); g.lineWidth=2; g.strokeStyle=FZ_INK; for(let x=-w*.3;x<w*.3+12;x+=12){ g.beginPath(); g.moveTo(x,T); g.lineTo(x-10,T-10); g.stroke(); } g.restore();
+  _fzPen(g); g.beginPath(); g.moveTo(-w*.3,T); g.lineTo(w*.3,T); g.stroke();
+  if(p.dk!==0 && p.dk!=='0'){ _fzPen(g,2); g.setLineDash([9,7]); g.beginPath(); g.moveTo(0,T); g.lineTo(0,T+10+L+r*.2); g.stroke(); g.setLineDash([]); }
+  if(+p.iz){ _fzPen(g,2); g.setLineDash([8,7]); g.beginPath(); g.moveTo(0,T+10); g.lineTo(-bx,by); g.stroke(); g.beginPath(); g.arc(-bx,by,r,0,Math.PI*2); g.stroke();
+    g.beginPath(); g.arc(0,T+10,L,Math.PI/2-Math.abs(a),Math.PI/2+Math.abs(a)); g.stroke(); g.setLineDash([]); }
+  _fzPen(g,2.4); g.beginPath(); g.moveTo(0,T); g.lineTo(0,T+10); g.lineTo(bx,by); g.stroke();
+  _fzPaint(g,g2=>g2.arc(bx,by,r,0,Math.PI*2),p.f||'gri'); _fzPen(g); g.beginPath(); g.arc(bx,by,r,0,Math.PI*2); g.stroke();
+  if(p.al && Math.abs(a)>.05){ const ar=Math.min(60,L*.3); _fzPen(g,2); g.beginPath(); a>0?g.arc(0,T+10,ar,Math.PI/2-a,Math.PI/2):g.arc(0,T+10,ar,Math.PI/2,Math.PI/2-a); g.stroke();
+    const m=Math.PI/2-a/2; out.push({s:p.al,x:Math.cos(m)*(ar+20),y:T+10+Math.sin(m)*(ar+20),fs:24}); }
+  return out; }
+function _fzTasirma(g,w,h,p){ const L=-w/2,R=w/2-w*.24,T=-h/2,B=h/2,sy=T+h*.2,sh=Math.max(7,h*.035),lv=Math.max(0,Math.min(1,p.lv==null?1:+p.lv)),ly=B-(B-sy-sh)*lv;
+  const cup=g=>{ g.moveTo(L,T); g.lineTo(L,B); g.lineTo(R,B); g.lineTo(R,T); g.closePath(); };
+  if(lv>0) _fzLiq(g,cup,Math.max(ly,sy-sh+2));
+  _fzPen(g); g.beginPath(); g.moveTo(L,T); g.lineTo(L,B); g.lineTo(R,B); g.lineTo(R,sy+sh); g.lineTo(w/2,sy+sh+h*.1); g.moveTo(R,sy-sh); g.lineTo(w/2,sy-sh+h*.1); g.moveTo(R,sy-sh); g.lineTo(R,T); g.stroke(); }
+function _fzSivi(g,w,h,p){ const L=-w/2,R=w/2,T=-h/2,B=h/2,lv=Math.max(.2,Math.min(.95,p.lv==null?.72:+p.lv)),ly=B-(h-8)*lv,s=Math.min(w*.3,h*.26),d=p.d||'yuzer';
+  _fzLiq(g,g2=>{ g2.moveTo(L,T); g2.lineTo(L,B); g2.lineTo(R,B); g2.lineTo(R,T); g2.closePath(); },ly);
+  const bt=Math.max(.1,Math.min(1,p.bt==null?.6:+p.bt)), cy=d==='batar'?B-s/2-3:(d==='askida'?(ly+B)/2:ly+s*(bt-.5)), top=p.k==='top';
+  _fzPaint(g,g2=>{ if(top) g2.arc(0,cy,s/2,0,Math.PI*2); else g2.rect(-s/2,cy-s/2,s,s); },p.f||'gri');
+  _fzPen(g); g.beginPath(); if(top) g.arc(0,cy,s/2,0,Math.PI*2); else g.rect(-s/2,cy-s/2,s,s); g.stroke();
+  if(d==='yuzer'){ g.strokeStyle=FZ_LIQL; g.lineWidth=2; g.beginPath(); g.moveTo(-s/2,ly); g.lineTo(s/2,ly); g.stroke(); }
+  _fzPen(g); g.beginPath(); g.moveTo(L,T); g.lineTo(L,B); g.lineTo(R,B); g.lineTo(R,T); g.stroke(); }
+function _fzDisli(g,w,h,p){ const n=Math.max(6,Math.min(40,Math.round(+p.n||12))), Ro=Math.min(w,h)/2-2, td=Math.max(6,Ro*.17), Rr=Ro-td, step=Math.PI*2/n;
+  g.beginPath(); for(let i=0;i<n;i++){ const a=i*step; const pts=[[Rr,a-step*.5],[Rr,a-step*.3],[Ro,a-step*.18],[Ro,a+step*.18],[Rr,a+step*.3]];
+    pts.forEach(([r,t],k)=>{ const x=Math.cos(t)*r, y=Math.sin(t)*r; (i===0&&k===0)?g.moveTo(x,y):g.lineTo(x,y); }); } g.closePath();
+  g.fillStyle=FZ_COL[p.f]||FZ_GL; g.fill(); _fzPen(g); g.stroke();
+  g.lineWidth=2; g.beginPath(); g.arc(0,0,Rr*.7,0,Math.PI*2); g.stroke(); g.fillStyle='#fff'; g.beginPath(); g.arc(0,0,Math.max(6,Ro*.13),0,Math.PI*2); g.fill(); _fzPen(g,2.4); g.stroke(); }
+function _fzKasnak(g,w,h,p){ const q=p.r==='1:2'?[1,2]:(p.r==='2:1'?[2,1]:[1,1]), rm=Math.min(h/2-3,w*.24), r1=rm*q[0]/Math.max(...q), r2=rm*q[1]/Math.max(...q);
+  const c1={x:-w/2+rm+4,y:0}, c2={x:w/2-rm-4,y:0}, d=c2.x-c1.x;
+  _fzPen(g,2.6);
+  if(p.k==='capraz'){ const b=Math.asin(Math.min(.99,(r1+r2)/d)); [1,-1].forEach(s=>{ const t1=Math.PI/2*s-s*b, x1=c1.x+r1*Math.cos(t1), y1=r1*Math.sin(t1), x2=c2.x-r2*Math.cos(t1), y2=-r2*Math.sin(t1); g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke(); }); }
+  else { const b=Math.asin(Math.max(-.99,Math.min(.99,(r1-r2)/d))); [1,-1].forEach(s=>{ const t=s*(Math.PI/2-b), x1=c1.x+r1*Math.cos(t), y1=r1*Math.sin(t), x2=c2.x+r2*Math.cos(t), y2=r2*Math.sin(t); g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke(); }); }
+  [[c1,r1],[c2,r2]].forEach(([c,r])=>{ g.fillStyle='#fff'; g.beginPath(); g.arc(c.x,0,r,0,Math.PI*2); g.fill(); _fzPen(g); g.stroke(); g.lineWidth=1.8; g.beginPath(); g.arc(c.x,0,r*.82,0,Math.PI*2); g.stroke(); g.fillStyle=FZ_INK; g.beginPath(); g.arc(c.x,0,4.5,0,Math.PI*2); g.fill(); });
+  const out=[]; if(p.l1) out.push({s:p.l1,x:c1.x,y:-r1-18,fs:24}); if(p.l2) out.push({s:p.l2,x:c2.x,y:-r2-18,fs:24}); return out; }
+/* ── fizik: optik ve dalga ── */
+function _fzPrizma(g,w,h,p){ const T=-h/2,B=h/2; g.fillStyle='#EAF2FA'; g.beginPath(); g.moveTo(0,T); g.lineTo(w/2,B); g.lineTo(-w/2,B); g.closePath(); g.fill(); _fzPen(g); g.stroke(); }
+function _fzOrtam(g,w,h,p){ const L=-w/2,R=w/2,T=-h/2,B=h/2,out=[];
+  g.fillStyle=FZ_COL[p.u]||'#fff'; g.fillRect(L,T,w,h/2); g.fillStyle=FZ_COL[p.a]||'#DBEAFE'; g.fillRect(L,0,w,h/2);
+  _fzPen(g); g.beginPath(); g.moveTo(L,0); g.lineTo(R,0); g.stroke();
+  if(p.nr!==0 && p.nr!=='0'){ _fzPen(g,2); g.setLineDash([10,8]); g.beginPath(); g.moveTo(0,T+4); g.lineTo(0,B-4); g.stroke(); g.setLineDash([]); out.push({s:'N',x:12,y:T+16,fs:20,al:'l'}); }
+  if(p.l1) out.push({s:p.l1,x:L+12,y:-22,fs:22,al:'l'}); if(p.l2) out.push({s:p.l2,x:L+12,y:22,fs:22,al:'l'});
+  return out; }
+function _fzPerde(g,w,h,p){ const T=-h/2,B=h/2,bw=Math.max(6,Math.min(14,w*.4)),gp=+p.dl?Math.min(h*.16,40):0;
+  g.fillStyle='#374151'; if(gp){ g.fillRect(-bw/2,T,bw,h/2-gp/2); g.fillRect(-bw/2,gp/2,bw,h/2-gp/2); } else g.fillRect(-bw/2,T,bw,h); }
+function _fzKaynak(g,w,h,p){ const r=Math.min(w,h)/2, c=Math.max(5,r*.22); g.fillStyle='#FACC15'; g.beginPath(); g.arc(0,0,c,0,Math.PI*2); g.fill(); _fzPen(g,2.4); g.stroke();
+  g.lineWidth=2.2; for(let i=0;i<8;i++){ const a=i*Math.PI/4; g.beginPath(); g.moveTo(Math.cos(a)*(c+5),Math.sin(a)*(c+5)); g.lineTo(Math.cos(a)*(r-2),Math.sin(a)*(r-2)); g.stroke(); } }
+function _fzGoz(g,w,h,p){ const L=-w/2,R=w/2,a=h/2-2; g.fillStyle='#fff'; g.beginPath(); g.moveTo(L,0); g.quadraticCurveTo(0,-a*2,R,0); g.quadraticCurveTo(0,a*2,L,0); g.closePath(); g.fill(); _fzPen(g); g.stroke();
+  const ir=a*.72; g.fillStyle='#6B7280'; g.beginPath(); g.arc(w*.12,0,ir,0,Math.PI*2); g.fill(); g.stroke(); g.fillStyle=FZ_INK; g.beginPath(); g.arc(w*.12,0,ir*.45,0,Math.PI*2); g.fill(); }
+function _fzDalga(g,w,h,p){ const L=-w/2,R=w/2,k=p.k||'enine',n=Math.max(.5,Math.min(8,+p.n||2)),a=h/2-6;
+  if(+p.eks){ _fzPen(g,1.8); g.setLineDash([9,7]); g.beginPath(); g.moveTo(L,0); g.lineTo(R,0); g.stroke(); g.setLineDash([]); }
+  if(k==='boyuna'){ const N=Math.round(18*n), lines=[]; let x=0; const dens=t=>1+.75*Math.cos(2*Math.PI*n*t); let tot=0; const S=400; for(let i=0;i<S;i++) tot+=dens(i/S);
+    for(let j=0;j<=N;j++){ const target=tot*j/N; let acc=0, i=0; while(i<S && acc+dens(i/S)<target){ acc+=dens(i/S); i++; } lines.push(L+w*i/S); }
+    _fzPen(g,2.2); lines.forEach(xx=>{ g.beginPath(); g.moveTo(xx,-a*.8); g.lineTo(xx,a*.8); g.stroke(); }); return; }
+  _fzPen(g,2.8); g.beginPath();
+  if(k==='atma'){ const c=+p.c||0, pw=w*.24, up=p.yon==='alt'?1:-1; g.moveTo(L,0); g.lineTo(c-pw/2,0); for(let i=0;i<=40;i++){ const t=i/40; g.lineTo(c-pw/2+pw*t,up*a*Math.sin(Math.PI*t)); } g.lineTo(R,0); g.stroke(); return; }
+  for(let i=0;i<=240;i++){ const t=i/240; const y=-a*Math.sin(2*Math.PI*n*t); i?g.lineTo(L+w*t,y):g.moveTo(L,y); } g.stroke(); }
+function _fzCephe(g,w,h,p){ const L=-w/2,R=w/2,T=-h/2,B=h/2,n=Math.max(2,Math.min(12,Math.round(+p.n||6)));
+  _fzPen(g,2.4);
+  if(p.k==='daire'){ const sx=L+10; g.fillStyle=FZ_INK; g.beginPath(); g.arc(sx,0,6,0,Math.PI*2); g.fill(); const st=(w-24)/n;
+    for(let i=1;i<=n;i++){ const r=st*i; const lim=Math.min(Math.PI/2,Math.asin(Math.min(1,(h/2-4)/r))); g.beginPath(); g.arc(sx,0,r,-lim,lim); g.stroke(); } return; }
+  const yb=+p.ok?B-34:B-4; for(let i=0;i<n;i++){ const x=L+8+(w-16)*i/(n-1); g.beginPath(); g.moveTo(x,T+4); g.lineTo(x,yb); g.stroke(); }
+  if(+p.ok){ const y=B-13, x0=L+(w-110)/2; _fzPen(g,2.4); g.beginPath(); g.moveTo(x0,y); g.lineTo(x0+96,y); g.stroke(); _fzHead(g,{x:x0,y},{x:x0+110,y},2.4); } }
+/* ── fizik: elektrik ve manyetizma ── */
+function _fzReosta(g,w,h,p){ const s=w*.3,a=Math.min(h/2-2,13); _fzPen(g); g.beginPath(); g.moveTo(-w/2,0); g.lineTo(-s,0); const n=6; for(let i=0;i<n;i++) g.lineTo(-s+2*s*(i+.5)/n,(i%2?a:-a)); g.lineTo(s,0); g.lineTo(w/2,0); g.stroke();
+  const x1=-s*.9, y1=h/2-3, x2=s*.95, y2=-h/2+6; _fzPen(g,2.4); g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke(); _fzHead(g,{x:x1,y:y1},{x:x2,y:y2},2.4); }
+function _fzBobin(g,w,h,p){ const L=-w/2,R=w/2,n=Math.max(3,Math.min(24,Math.round(+p.n||8))),cl=L+w*.13,cr=R-w*.13,ry=h/2-6,st=(cr-cl)/n,lean=Math.max(st*.55,6);
+  if(+p.ck){ g.fillStyle=FZ_GR; g.fillRect(cl-6,-ry*.48,cr-cl+12,ry*.96); _fzPen(g,2); g.strokeRect(cl-6,-ry*.48,cr-cl+12,ry*.96); }
+  const pt=t=>({x:cl+lean+(cr-cl-2*lean)*t/n+lean*Math.sin(2*Math.PI*t),y:-ry*Math.cos(2*Math.PI*t),z:Math.sin(2*Math.PI*t)});
+  _fzPen(g,2.4); const N=n*36; let prev=pt(0);
+  for(let i=1;i<=N;i++){ const q=pt(i/36); g.globalAlpha=(prev.z+q.z)/2>=0?1:.35; g.beginPath(); g.moveTo(prev.x,prev.y); g.lineTo(q.x,q.y); g.stroke(); prev=q; }
+  g.globalAlpha=1; const a=pt(0), b=pt(n); g.beginPath(); g.moveTo(L,0); g.lineTo(cl,0); g.lineTo(a.x,a.y); g.moveTo(b.x,b.y); g.lineTo(cr,0); g.lineTo(R,0); g.stroke(); }
+function _fzPusula(g,w,h,p){ const r=Math.min(w,h)/2-2, a=((+p.a||0)-90)*Math.PI/180, ca=Math.cos(a), sa=Math.sin(a), nl=r*.8, nw=r*.2, out=[];
+  g.fillStyle='#fff'; g.beginPath(); g.arc(0,0,r,0,Math.PI*2); g.fill(); _fzPen(g); g.stroke();
+  const P=(u,v)=>({x:u*ca-v*sa,y:u*sa+v*ca});
+  let A=P(nl,0),B1=P(0,nw),C=P(0,-nw); g.fillStyle='#374151'; g.beginPath(); g.moveTo(A.x,A.y); g.lineTo(B1.x,B1.y); g.lineTo(C.x,C.y); g.closePath(); g.fill(); _fzPen(g,2); g.stroke();
+  A=P(-nl,0); g.fillStyle='#fff'; g.beginPath(); g.moveTo(A.x,A.y); g.lineTo(B1.x,B1.y); g.lineTo(C.x,C.y); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle=FZ_INK; g.beginPath(); g.arc(0,0,3.5,0,Math.PI*2); g.fill();
+  if(+p.ny){ const t=P(nl+10,0); out.push({s:'N',x:t.x*.86,y:t.y*.86,fs:Math.max(14,r*.3),b:1}); }
+  return out; }
+function _fzUMik(g,w,h,p){ const L=-w/2,R=w/2,T=-h/2,B=h/2,t=Math.min(w*.26,h*.34),ro=w/2,ri=ro-t,cy=T+ro,ey=B,out=[];
+  const band=g=>{ g.moveTo(L,ey); g.lineTo(L,cy); g.arc(0,cy,ro,Math.PI,0); g.lineTo(R,ey); g.lineTo(R-t,ey); g.lineTo(R-t,cy); g.arc(0,cy,ri,0,Math.PI,true); g.lineTo(L+t,ey); g.closePath(); };
+  g.fillStyle='#fff'; g.beginPath(); band(g); g.fill();
+  const ph=Math.min(h*.28,ey-cy); g.fillStyle='#fff'; g.fillRect(L,ey-ph,t,ph); g.fillStyle='#9CA3AF'; g.fillRect(R-t,ey-ph,t,ph);
+  _fzPen(g); g.beginPath(); band(g); g.stroke(); g.beginPath(); g.moveTo(L,ey-ph); g.lineTo(L+t,ey-ph); g.moveTo(R-t,ey-ph); g.lineTo(R,ey-ph); g.stroke();
+  const fs=Math.min(30,t*.62); out.push({s:'N',x:L+t/2,y:ey-ph/2,fs,b:1},{s:'S',x:R-t/2,y:ey-ph/2,fs,b:1}); return out; }
+function _fzElektroskop(g,w,h,p){ const T=-h/2,B=h/2,kr=Math.min(18,w*.12),jT=T+h*.34,st=T+h*.28,ra=(Math.max(0,Math.min(45,p.a==null?25:+p.a)))*Math.PI/180,rb=B-h*.3,ll=h*.22,out=[];
+  g.fillStyle='#fff'; _fzPen(g); g.beginPath(); _fzRR(g,-w/2,jT,w,B-jT,18); g.fill(); g.stroke();
+  g.fillStyle=FZ_GR; g.beginPath(); g.rect(-w*.16,st,w*.32,jT-st+8); g.fill(); g.stroke();
+  _fzPen(g,3); g.beginPath(); g.moveTo(0,T+kr*2); g.lineTo(0,rb); g.stroke();
+  g.fillStyle=FZ_GL; g.beginPath(); g.arc(0,T+kr,kr,0,Math.PI*2); g.fill(); _fzPen(g); g.stroke();
+  _fzPen(g,2.6); [-1,1].forEach(s=>{ g.beginPath(); g.moveTo(0,rb); g.lineTo(Math.sin(ra)*ll*s,rb+Math.cos(ra)*ll); g.stroke(); });
+  const y=p.y||''; if(y==='+'||y==='−'||y==='-'){ const sg=y==='+'?'+':'−'; out.push({s:sg,x:-kr-12,y:T+kr,fs:22},{s:sg,x:kr+12,y:T+kr,fs:22});
+    if(ra>.05) out.push({s:sg,x:-Math.sin(ra)*ll-14,y:rb+Math.cos(ra)*ll*.6,fs:20},{s:sg,x:Math.sin(ra)*ll+14,y:rb+Math.cos(ra)*ll*.6,fs:20}); }
+  return out; }
+function _fzAlan(g,w,h,p){ const L=-w/2,T=-h/2,cs=Math.max(30,Math.min(60,+p.s||44)),nx=Math.max(1,Math.floor(w/cs)),ny=Math.max(1,Math.floor(h/cs)),ox=L+(w-nx*cs)/2+cs/2,oy=T+(h-ny*cs)/2+cs/2,r=cs*.17;
+  if(+p.cer){ _fzPen(g,2); g.setLineDash([10,8]); g.strokeRect(L,T,w,h); g.setLineDash([]); }
+  _fzPen(g,2.2); for(let i=0;i<nx;i++) for(let j=0;j<ny;j++){ const x=ox+i*cs, y=oy+j*cs;
+    if(p.k==='dis'){ g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.stroke(); g.fillStyle=FZ_INK; g.beginPath(); g.arc(x,y,r*.32,0,Math.PI*2); g.fill(); }
+    else { g.beginPath(); g.moveTo(x-r,y-r); g.lineTo(x+r,y+r); g.moveTo(x+r,y-r); g.lineTo(x-r,y+r); g.stroke(); } } }
+
+/* ── kayıt: şekil tanımları ── */
+(function(){
+  const LV=FZ_LV, R=(k,t,a,b,s,x)=>Object.assign({k,t,y:'r',a,b,s},x||{}), S=(k,t,o,x)=>Object.assign({k,t,y:'s',o},x||{}), BB=(k,t)=>({k,t,y:'b'}), TX=(k,t)=>({k,t,y:'t'});
+  Object.assign(FEN_T,{
+    ayirma:{n:'Ayırma hunisi',w:150,h:330,lp:'sag',p:{lv:.6,al:.5,m:'kapali',us:'yag',l1:'',l2:''},ps:[R('lv','Sıvı seviyesi',0,1,.05,{pc:1}),R('al','Alttaki sıvının payı',.1,.9,.05,{pc:1}),S('us','Üstteki sıvı',[['yag','Yağ (sarı)'],['su','Su rengi']]),S('m','Musluk',[['kapali','Kapalı'],['acik','Açık']]),TX('l1','Üstteki sıvının yazısı'),TX('l2','Alttaki sıvının yazısı')],d:_fzAyirma},
+    spor:{n:'Spor (destek)',w:230,h:440,lp:'alt',p:{ky:.3,k:'var'},ps:[R('ky','Kıskaç yüksekliği',.08,.85,.01,{pc:1}),S('k','Kıskaç',[['var','Var'],['yok','Yok']])],d:_fzSpor,an:(w,h,p)=>[[w/2-34,-h/2+h*(p.ky==null?.3:+p.ky)]]},
+    sogutucu:{n:'Soğutucu',w:380,h:110,lp:'ust',p:{sy:1},ps:[BB('sy','Su girişi / çıkışı yazısı')],d:_fzSog},
+    dbalon:{n:'Damıtma balonu',w:220,h:260,lp:'alt',p:{lv:.3,kt:1},ps:[LV,BB('kt','Kaynama taşı')],d:_fzDBalon},
+    kuvet:{n:'Gaz toplama',w:380,h:230,lp:'alt',p:{lv:.75,t:'tup',gz:.45,bo:1},ps:[R('lv','Su seviyesi',.1,1,.05,{pc:1}),S('t','Ters kap',[['tup','Tüp'],['silindir','Silindir'],['yok','Yok']]),R('gz','Toplanan gaz',0,.95,.05,{pc:1}),BB('bo','Gaz borusu')],d:_fzKuvet},
+    saatcami:{n:'Saat camı',w:190,h:44,lp:'alt',p:{m:1},ps:[BB('m','İçinde katı')],d:_fzSaat},
+    kapsul:{n:'Porselen kapsül',w:210,h:90,lp:'alt',p:{lv:.45},ps:[LV],d:_fzKapsul},
+    kalori:{n:'Kalorimetre',w:240,h:300,lp:'alt',p:{lv:.6},ps:[LV],d:_fzKalori},
+    damla:{n:'Damlalık',w:44,h:200,lp:'sag',p:{lv:.4,d:1},ps:[LV,BB('d','Damla')],d:_fzDamla},
+    cubuk:{n:'Metal çubuk',w:28,h:240,lp:'ust',p:{f:'gri'},ps:[FZ_FILLC],d:_fzCubuk},
+    lewis:{n:'Lewis yapısı',w:150,h:150,ar:1,lp:'alt',p:{e:'O',n:6},ps:[TX('e','Element (ör. O, Na, Cl)'),R('n','Değerlik elektronu',0,8,1)],d:_fzLewis},
+    orbital:{n:'Orbital şeması',w:460,h:120,lp:'alt',p:{c:'1s2 2s2 2p4'},ps:[TX('c','Elektron dizilimi (ör. 1s2 2s2 2p4)')],d:_fzOrb},
+    molekul:{n:'Molekül modeli',w:230,h:170,lp:'alt',p:{m:'H2O',hf:1},ps:[S('m','Molekül',[['H2O','H₂O'],['CO2','CO₂'],['CH4','CH₄'],['NH3','NH₃'],['O2','O₂'],['N2','N₂'],['H2','H₂'],['Cl2','Cl₂'],['HCl','HCl'],['C2H4','C₂H₄'],['CH3OH','CH₃OH']]),BB('hf','Harfler')],d:_fzMolDraw},
+    ph:{n:'pH skalası',w:560,h:130,lp:'alt',p:{r:'renk',v:''},ps:[S('r','Görünüm',[['renk','Renkli'],['gri','Gri']]),TX('v','İşaretlenecek pH (boş: yok)')],d:_fzPh},
+    masa:{n:'Masa',w:440,h:190,lp:'alt',p:{f:'acik'},ps:[{k:'f',t:'Renk',y:'s',o:[['acik','Açık gri']].concat(FZ_COLS)}],d:_fzMasa},
+    dinamo:{n:'Dinamometre',w:64,h:270,lp:'sag',p:{v:.45},ps:[R('v','Gösterge',0,1,.05,{pc:1})],d:_fzDinamo},
+    terazi:{n:'Eşit kollu terazi',w:440,h:270,lp:'alt',p:{e:'denge'},ps:[S('e','Kollar',[['denge','Dengede'],['sol','Sol ağır'],['sag','Sağ ağır']])],d:_fzTerazi},
+    bolmeli:{n:'Bölmeli çubuk',w:480,h:26,lp:'ust',p:{n:8,f:'acik'},ps:[R('n','Bölme sayısı',2,16,1),{k:'f',t:'Renk',y:'s',o:[['acik','Açık gri']].concat(FZ_COLS)}],d:_fzBolme},
+    destek:{n:'Destek',w:60,h:52,lp:'alt',sn:1,p:{f:'gri'},ps:[FZ_FILLC],d:_fzDestek},
+    sarkac:{n:'Basit sarkaç',w:320,h:330,lp:'alt',p:{a:30,dk:1,iz:0,al:'θ',f:'gri'},ps:[R('a','Açı',-70,70,1,{u:'°'}),BB('dk','Dikey kesikli çizgi'),BB('iz','Öbür uç ve yol'),TX('al','Açı yazısı'),FZ_FILLC],d:_fzSarkac},
+    tasirma:{n:'Taşırma kabı',w:220,h:250,lp:'alt',p:{lv:1},ps:[LV],d:_fzTasirma},
+    sivi:{n:'Sıvıda cisim',w:240,h:250,lp:'alt',p:{d:'yuzer',k:'blok',lv:.72,f:'gri',bt:.6},ps:[S('d','Durum',[['yuzer','Yüzer'],['askida','Askıda'],['batar','Batar']]),S('k','Cisim',[['blok','Küp'],['top','Küre']]),R('lv','Sıvı seviyesi',.2,.95,.05,{pc:1}),R('bt','Sıvıdaki kısım (yüzerken)',.1,1,.05,{pc:1,on:P=>(P.d||'yuzer')==='yuzer'}),FZ_FILLC],d:_fzSivi},
+    disli:{n:'Dişli çark',w:170,h:170,ar:1,lp:'ic',p:{n:12,f:'acik'},ps:[R('n','Diş sayısı',6,40,1),{k:'f',t:'Renk',y:'s',o:[['acik','Açık gri']].concat(FZ_COLS)}],d:_fzDisli},
+    kasnak:{n:'Kasnaklar',w:440,h:200,lp:'alt',p:{r:'1:2',k:'duz',l1:'',l2:''},ps:[S('r','Yarıçap oranı',[['1:1','1 : 1'],['1:2','1 : 2'],['2:1','2 : 1']]),S('k','Kayış',[['duz','Düz'],['capraz','Çapraz']]),TX('l1','Sol kasnak yazısı'),TX('l2','Sağ kasnak yazısı')],d:_fzKasnak},
+    prizma:{n:'Prizma',w:210,h:185,lp:'alt',p:{},ps:[],d:_fzPrizma},
+    ortam:{n:'Ortam sınırı',w:460,h:300,lp:'alt',p:{u:'beyaz',a:'mavi',nr:1,l1:'Hava',l2:'Su'},ps:[S('u','Üst ortam',[['beyaz','Beyaz'],['gri','Gri'],['mavi','Mavi'],['sari','Sarı']]),S('a','Alt ortam',[['mavi','Mavi'],['gri','Gri'],['beyaz','Beyaz'],['sari','Sarı']]),BB('nr','Normal'),TX('l1','Üst ortam yazısı'),TX('l2','Alt ortam yazısı')],d:_fzOrtam},
+    perde:{n:'Perde · engel',w:24,h:260,lp:'alt',p:{dl:0},ps:[BB('dl','Ortası delik')],d:_fzPerde},
+    kaynak:{n:'Işık kaynağı',w:64,h:64,ar:1,lp:'alt',p:{},ps:[],d:_fzKaynak},
+    goz:{n:'Göz',w:96,h:52,lp:'alt',p:{},ps:[],d:_fzGoz},
+    dalga:{n:'Dalga',w:480,h:120,lp:'alt',p:{k:'enine',n:2,eks:1,yon:'ust'},ps:[S('k','Tür',[['enine','Enine'],['boyuna','Boyuna'],['atma','Atma']],{re:1}),R('n','Dalga sayısı',.5,8,.5,{on:P=>P.k!=='atma'}),S('yon','Atmanın yönü',[['ust','Yukarı'],['alt','Aşağı']],{on:P=>P.k==='atma'}),BB('eks','Denge çizgisi')],d:_fzDalga},
+    cephe:{n:'Dalga cepheleri',w:320,h:220,lp:'alt',p:{k:'duz',n:6,ok:1},ps:[S('k','Tür',[['duz','Doğrusal'],['daire','Dairesel']]),R('n','Cephe sayısı',2,12,1),BB('ok','Yayılma oku')],d:_fzCephe},
+    reosta:{n:'Reosta',w:150,h:64,lp:'ust',lpo:1,p:{},ps:[],d:_fzReosta},
+    bobin:{n:'Bobin',w:280,h:96,lp:'alt',p:{n:8,ck:1},ps:[R('n','Sarım sayısı',3,24,1),BB('ck','Demir çekirdek')],d:_fzBobin},
+    pusula:{n:'Pusula',w:90,h:90,ar:1,lp:'alt',p:{a:0,ny:0},ps:[R('a','İğnenin yönü',-180,180,15,{u:'°'}),BB('ny','N harfi')],d:_fzPusula},
+    umik:{n:'U mıknatıs',w:180,h:190,lp:'alt',p:{},ps:[],d:_fzUMik},
+    eskop:{n:'Elektroskop',w:150,h:250,lp:'alt',p:{a:25,y:''},ps:[R('a','Yaprak açıklığı',0,45,1,{u:'°'}),S('y','Yük işareti',[['','Yok'],['+','+'],['−','−']])],d:_fzElektroskop},
+    alan:{n:'Manyetik alan',w:300,h:200,lp:'alt',p:{k:'ic',s:44,cer:1},ps:[S('k','Yön',[['ic','× içe doğru'],['dis','• dışa doğru']]),R('s','Sıklık',30,60,2),BB('cer','Çerçeve')],d:_fzAlan,hit:(l,w,h,pd)=>true}
+  });
+  // eğik düzlem, blok, top, araba: renk ve tarama
+  const egD=FEN_T.egik.d; FEN_T.egik.d=function(g,w,h,p,o){ const out=egD(g,w,h,p,o); if(!p.f||p.f==='acik') return out;
+    const L=-w/2,R=w/2,T=-h/2,B=h/2, tri=g2=>{ g2.moveTo(L,B); g2.lineTo(R,B); g2.lineTo(R,T); g2.closePath(); };
+    _fzPaint(g,tri,p.f); _fzPen(g); g.beginPath(); tri(g); g.stroke();
+    const ang=Math.atan2(h,w), ar=Math.min(56,w*.2); g.lineWidth=2.2; g.beginPath(); g.arc(L,B,ar,-ang,0); g.stroke();
+    return out; };
+  FEN_T.egik.ps=FEN_T.egik.ps.concat([{k:'f',t:'Renk',y:'s',o:[['acik','Açık gri']].concat(FZ_COLS)}]);
+  FEN_T.blok.d=(g,w,h,p)=>{ _fzPaint(g,g2=>g2.rect(-w/2,-h/2,w,h),p.f); _fzPen(g); g.beginPath(); g.rect(-w/2,-h/2,w,h); g.stroke(); };
+  FEN_T.top.d=(g,w,h,p)=>{ const r=Math.min(w,h)/2; _fzPaint(g,g2=>g2.arc(0,0,r,0,Math.PI*2),p.f); _fzPen(g); g.beginPath(); g.arc(0,0,r,0,Math.PI*2); g.stroke();
+    if(p.f==='gri'||p.f==='koyu'){ g.strokeStyle='rgba(255,255,255,.75)'; g.lineWidth=Math.max(2,r*.1); g.beginPath(); g.arc(0,0,r*.66,Math.PI*1.1,Math.PI*1.45); g.stroke(); } };
+  FEN_T.araba.d=(g,w,h,p)=>{ const L=-w/2,R=w/2,T=-h/2,B=h/2,wr=h*.2,bb=B-wr*1.1;
+    _fzPaint(g,g2=>_fzRR(g2,L,T,w,bb-T,8),p.f); _fzPen(g); g.beginPath(); _fzRR(g,L,T,w,bb-T,8); g.stroke();
+    [L+w*.24,R-w*.24].forEach(x=>{ g.fillStyle='#fff'; g.beginPath(); g.arc(x,B-wr,wr,0,Math.PI*2); g.fill(); g.stroke(); g.fillStyle=FZ_INK; g.beginPath(); g.arc(x,B-wr,3.5,0,Math.PI*2); g.fill(); }); };
+  ['blok','top','araba'].forEach(k=>{ FEN_T[k].ps=[FZ_FILLC]; });
+  // çökelek: deney tüpü ve beher
+  const tupD=FEN_T.tup.d; FEN_T.tup.d=function(g,w,h,p,o){ const r=tupD(g,w,h,p,o); if(+p.ck){ const tw=Math.max(8,w/2-6); _fzCok(g,-tw+3,tw-3,h/2-2,Math.round(tw*1.6),7,g2=>{ g2.arc(0,h/2-tw,tw-2,0,Math.PI); g2.rect(-tw+2,h/2-tw-16,2*tw-4,16); }); } return r; };
+  FEN_T.tup.ps=FEN_T.tup.ps.concat([BB('ck','Çökelek')]);
+  const behD=FEN_T.beher.d; FEN_T.beher.d=function(g,w,h,p,o){ const r=behD(g,w,h,p,o); if(+p.ck) _fzCok(g,-w/2+8,w/2-8,h/2-2,Math.round(w*.55),11); return r; };
+  FEN_T.beher.ps=FEN_T.beher.ps.concat([BB('ck','Çökelek')]);
+})();
+/* blok, top, araba, mum, destek: masaya da oturur */
+_fzSurfSnap=function(sp,o){ const T=FEN_T[o.t]; if(!T||!T.sn) return false; let best=null, bd=42;
+  (sp.objs||[]).forEach(s=>{ if(s===o) return; let A,B,I;
+    if(s.t==='egik'){ A=_fzL2W(s,-s.w/2,s.h/2); B=_fzL2W(s,s.w/2,-s.h/2); I=_fzL2W(s,s.w/4,s.h/4); }
+    else if(s.t==='zemin'||s.t==='blok'||s.t==='masa'||s.t==='bolmeli'){ A=_fzL2W(s,-s.w/2,-s.h/2); B=_fzL2W(s,s.w/2,-s.h/2); I=_fzL2W(s,0,0); }
+    else return;
+    const dx=B.x-A.x, dy=B.y-A.y, L=Math.hypot(dx,dy)||1; let nx=dy/L, ny=-dx/L; if(((I.x-A.x)*nx+(I.y-A.y)*ny)>0){ nx=-nx; ny=-ny; }
+    const t=((o.x-A.x)*dx+(o.y-A.y)*dy)/(L*L); if(t<-.02||t>1.02) return;
+    const dist=Math.abs((o.x-A.x)*nx+(o.y-A.y)*ny-o.h/2); if(dist<bd){ bd=dist; best={A,dx,dy,nx,ny,t:Math.max(0,Math.min(1,t))}; } });
+  if(!best) return false;
+  const fx=best.A.x+best.dx*best.t, fy=best.A.y+best.dy*best.t; o.x=fx+best.nx*o.h/2; o.y=fy+best.ny*o.h/2;
+  let r=Math.atan2(best.ny,best.nx)*180/Math.PI+90; r=((r%360)+360)%360; if(r>180) r-=360; o.r=Math.round(r*10)/10; return true; };
+/* ── paletler ── */
+(function(){
+  const cat=id=>FEN_PAL.find(c=>c[0]===id);
+  cat('kim')[2].push(['ayirma'],['spor'],['sogutucu'],['dbalon'],['kuvet'],['saatcami'],['kapsul'],['kalori'],['damla'],['cubuk',{lb:'Zn'}],['tup',{n:'Çökelekli tüp',p:{lv:.45,ck:1}}]);
+  FEN_PAL.splice(FEN_PAL.findIndex(c=>c[0]==='kim')+1,0,['mol','⚛️ Atom · molekül',[['lewis'],['lewis',{n:'Lewis: Na',p:{e:'Na',n:1}}],['lewis',{n:'Lewis: Cl',p:{e:'Cl',n:7}}],['orbital'],
+    ['orbital',{n:'Orbital: Fe',p:{c:'1s2 2s2 2p6 3s2 3p6 4s2 3d6'},w:640}],['molekul'],['molekul',{n:'CO₂',p:{m:'CO2'}}],['molekul',{n:'CH₄',p:{m:'CH4'}}],['molekul',{n:'NH₃',p:{m:'NH3'}}],['molekul',{n:'C₂H₄',p:{m:'C2H4'}}],['atom'],['tanecik'],['ph']]]);
+  cat('mek')[2].push(['masa'],['dinamo'],['terazi'],['bolmeli'],['destek'],['sarkac'],['tasirma'],['sivi'],['sivi',{n:'Askıda cisim',p:{d:'askida'}}],['disli'],['kasnak']);
+  cat('elk')[2].push(['reosta',{lb:'R'}],['bobin'],['pusula'],['umik'],['eskop'],['alan']);
+  const op=cat('opt'); op[1]='🔦 Optik · dalga'; op[2].push(['prizma'],['ortam'],['perde'],['kaynak'],['goz'],['dalga'],['dalga',{n:'Boyuna dalga',p:{k:'boyuna',n:3}}],['dalga',{n:'Atma',p:{k:'atma'}}],['cephe'],['cephe',{n:'Dairesel cepheler',p:{k:'daire'}}]);
+})();
+/* ── hazır örnekler: [tür, x, y, {w,h,r,p,lb,lp,fx}] · çizgi: ['@', [[x,y]…], {ar,dash,lw}, yazı] ── */
+const FZ_SC={
+  egikmak:{n:'Eğik düzlem ve makara',o:[['egik',380,420,{w:440,h:254,p:{al:'30°',f:'turuncu',zm:1}}],['@',[[600,293],[610,283]],{lw:'k'}],['makara',610,283,{w:74,h:74,p:{as:'yok'}}],
+    ['blok',382,373,{w:110,h:80,r:-30,lb:'X',lp:'ic'}],['@',[[429,345],[592,251]]],['@',[[646,283],[646,440]]],['blok',646,480,{w:80,h:80,lb:'Y',lp:'ic'}]]},
+  masamak:{n:'Masa ve makara',o:[['zemin',440,541,{w:640}],['masa',420,430,{w:520,h:200}],['blok',330,290,{w:120,h:80,lb:'K',lp:'ic'}],['@',[[680,330],[690,321]],{lw:'k'}],['makara',690,321,{w:64,h:64,p:{as:'yok'}}],
+    ['@',[[390,290],[690,290]]],['@',[[721,321],[721,430]]],['blok',721,470,{w:80,h:80,lb:'L',lp:'ic'}]]},
+  ipdenge:{n:'İplerle asılı cisim',o:[['zemin',470,150,{w:560,r:180}],['@',[[275,161],[500,330]],{},'T1'],['@',[[627,161],[500,330]],{},'T2'],['@',[[500,330],[500,400]]],['blok',500,440,{w:100,h:80,lb:'m',lp:'ic'}],['top',500,330,{w:12,h:12,p:{f:'koyu'}}]]},
+  yayli:{n:'Yay ve blok',o:[['zemin',200,360,{w:300,r:90}],['zemin',480,471,{w:560}],['yay',321,420,{w:220,h:44,lb:'k',lp:'ust'}],['blok',481,420,{w:100,h:80,lb:'m',lp:'ic'}],['@',[[531,420],[661,420]],{ar:'son'},'F']]},
+  tork:{n:'Bölmeli çubukta denge',o:[['zemin',500,417,{w:360}],['destek',500,380,{w:60,h:52}],['bolmeli',500,341,{w:480,h:26,p:{n:8}}],['blok',380,298,{w:60,h:60,lb:'P',lp:'ic'}],['blok',560,293,{w:70,h:70,lb:'2P',lp:'ic'}]]},
+  seri:{n:'Seri devre',o:[['pil',500,200,{w:90,h:64}],['@',[[250,200],[455,200]]],['@',[[545,200],[750,200]]],['direnc',750,350,{w:150,h:40,r:90,lb:'R1'}],['@',[[750,200],[750,275]]],['@',[[750,425],[750,500]]],
+    ['olcer',580,500,{w:120,h:60,p:{k:'A'}}],['@',[[750,500],[640,500]]],['@',[[520,500],[435,500]]],['direnc',360,500,{w:150,h:40,lb:'R2'}],['@',[[285,500],[250,500]]],['anahtar',250,350,{w:150,h:60,r:90,lb:'K'}],['@',[[250,500],[250,425]]],['@',[[250,275],[250,200]]]]},
+  paralel:{n:'Paralel devre',o:[['pil',220,380,{w:90,h:64,r:90}],['@',[[220,335],[220,220],[780,220]]],['@',[[220,425],[220,540],[780,540]]],['ampul',420,380,{w:120,h:60,r:90,lb:'L1'}],['@',[[420,220],[420,320]]],['@',[[420,440],[420,540]]],
+    ['ampul',620,380,{w:120,h:60,r:90,lb:'L2'}],['@',[[620,220],[620,320]]],['@',[[620,440],[620,540]]],['olcer',780,380,{w:120,h:60,r:90,p:{k:'V'}}],['@',[[780,220],[780,320]]],['@',[[780,440],[780,540]]],
+    ['top',420,220,{w:12,h:12,p:{f:'koyu'}}],['top',620,220,{w:12,h:12,p:{f:'koyu'}}],['top',420,540,{w:12,h:12,p:{f:'koyu'}}],['top',620,540,{w:12,h:12,p:{f:'koyu'}}]]},
+  mercek:{n:'İnce kenarlı mercek',o:[['@',[[110,350],[890,350]],{dash:1}],['mercek',500,350,{w:50,h:300}],['@',[[200,350],[200,250]],{ar:'son',lw:'k'}],['@',[[380,342],[380,358]]],['@',[[620,342],[620,358]]],['@',[[260,342],[260,358]]],['@',[[740,342],[740,358]]],
+    ['txt',380,378,{lb:'F'}],['txt',620,378,{lb:'F'}],['txt',260,378,{lb:'2F'}],['txt',740,378,{lb:'2F'}]]},
+  cukur:{n:'Çukur ayna',o:[['@',[[120,350],[790,350]],{dash:1}],['ayna',780,350,{w:40,h:300,p:{k:'cukur'}}],['@',[[420,350],[420,270]],{ar:'son',lw:'k'}],['@',[[540,342],[540,358]]],['@',[[660,342],[660,358]]],['txt',540,378,{lb:'M'}],['txt',660,378,{lb:'F'}]]},
+  kaldirma:{n:'Kaldırma kuvveti',o:[['zemin',500,120,{w:300,r:180}],['beher',500,500,{w:240,h:200,p:{lv:.78}}],['dinamo',500,266,{w:64,h:270}],['@',[[500,401],[500,465]]],['blok',500,500,{w:70,h:70,lb:'X',lp:'ic',p:{f:'gri'}}]]},
+  disliler:{n:'Dişli çarklar',o:[['disli',380,350,{w:200,h:200,p:{n:16},lb:'K',lp:'alt'}],['disli',532,350,{w:140,h:140,p:{n:11},lb:'L',lp:'alt'}],['disli',617,279,{w:110,h:110,p:{n:9},lb:'M',lp:'ust'}]]},
+  kirilma:{n:'Işığın kırılması',o:[['ortam',500,350,{w:520,h:320}],['@',[[330,215],[500,350]],{ar:'orta'}],['@',[[500,350],[613,505]],{ar:'orta'}],['txt',468,296,{lb:'α'}],['txt',525,410,{lb:'β'}]]},
+  dalgaboy:{n:'Dalga boyu ve genlik',o:[['dalga',500,350,{w:600,h:160,p:{n:2,eks:1}}],['@',[[275,250],[575,250]],{ar:'iki'},'λ'],['@',[[605,350],[605,276]],{ar:'iki'},'A']]},
+  titrasyon:{n:'Titrasyon',o:[['spor',330,400,{w:230,h:440,p:{ky:.3}}],['buret',411,230,{w:64,h:420,p:{lv:.8},lb:'NaOH(suda)',lp:'sag'}],['erlen',411,513,{w:150,h:170,p:{lv:.35},lb:'HCl(suda)',lp:'sag'}]]},
+  damitma:{n:'Damıtma',o:[['bek',260,580,{w:96,h:210}],['dbalon',291,360,{w:220,h:260,p:{lv:.35,kt:1}}],['termo',260,163,{w:36,h:270,p:{lv:.45}}],['sogutucu',574,412,{w:380,h:110,r:24,p:{sy:1}}],['erlen',770,600,{w:140,h:170,p:{lv:.2}}]]},
+  suzme:{n:'Süzme',o:[['spor',300,380,{w:230,h:420,p:{ky:.35}}],['huni',381,330,{w:150,h:190,p:{k:'suz'}}],['beher',381,494,{w:170,h:150,p:{lv:.25}}]]},
+  gaztop:{n:'Su üstünde gaz toplama',o:[['erlen',250,520,{w:160,h:200,p:{lv:.3}}],['kuvet',620,470,{w:380,h:230,p:{bo:0,gz:.45}}],['@',[[250,420],[250,370],[560,370],[560,560],[673,560],[673,536]],{lw:'k'}]]},
+  ayirma:{n:'Ayırma hunisi',o:[['spor',300,380,{w:230,h:440,p:{ky:.25}}],['ayirma',381,300,{w:150,h:330,p:{l1:'Yağ',l2:'Su'}}],['beher',381,508,{w:150,h:140,p:{lv:.15}}]]},
+  iletken:{n:'Elektriksel iletkenlik',o:[['beher',500,480,{w:320,h:200,p:{lv:.7},lb:'NaCl(suda)',lp:'alt'}],['cubuk',380,430,{w:22,h:200}],['cubuk',620,430,{w:22,h:200}],['@',[[380,330],[380,170],[395,170]]],['pil',440,170,{w:90,h:64}],['@',[[485,170],[500,170]]],
+    ['ampul',560,170,{w:120,h:60,lb:'L'}],['@',[[620,170],[620,330]]]]},
+  redoks:{n:'Metal çubuk ve çözelti',o:[['beher',360,450,{w:200,h:230,p:{lv:.65},lb:'CuSO4(suda)',lp:'alt'}],['cubuk',360,400,{w:28,h:260,lb:'Zn',lp:'ust'}],['beher',640,450,{w:200,h:230,p:{lv:.65},lb:'ZnSO4(suda)',lp:'alt'}],['cubuk',640,400,{w:28,h:260,lb:'Cu',lp:'ust'}]]},
+  isitma:{n:'Isıtma deneyi',o:[['bek',500,560,{w:96,h:210}],['beher',500,360,{w:200,h:190,p:{lv:.5}}],['termo',530,290,{w:36,h:270,p:{lv:.35}}]]},
+  tupler:{n:'Tüplerde tepkime',o:[['rect',500,478,{w:380,h:26,p:{f:1}}],['tup',380,400,{w:58,h:230,p:{lv:.45},lb:'I',lp:'alt'}],['tup',500,400,{w:58,h:230,p:{lv:.45,ck:1},lb:'II',lp:'alt'}],['tup',620,400,{w:58,h:230,p:{lv:.6},lb:'III',lp:'alt'}]]}
+};
+FEN_PAL.unshift(['fhz','⭐ Hazır: fizik',['egikmak','masamak','ipdenge','yayli','tork','kaldirma','seri','paralel','mercek','cukur','kirilma','dalgaboy','disliler'].map(k=>['#'+k])]);
+FEN_PAL.unshift(['khz','⭐ Hazır: kimya',['titrasyon','damitma','suzme','gaztop','ayirma','iletken','redoks','isitma','tupler'].map(k=>['#'+k])]);
+function _fzScObjs(S){ return S.o.map(a=>{ if(a[0]==='@'){ const o={t:'line',pts:a[1].map(([x,y])=>({x,y})),p:Object.assign({ar:'yok',dash:0,lw:'n'},a[2]||{})}; if(a[3]) o.lb=a[3]; return o; }
+  const T=FEN_T[a[0]]; if(!T) return null; const x=a[3]||{}, o={t:a[0],x:a[1],y:a[2],w:x.w||T.w,h:x.h||T.h,r:x.r||0,p:Object.assign({},T.p,x.p||{})};
+  if(x.lb) o.lb=x.lb; if(x.lp) o.lp=x.lp; if(x.fx) o.fx=1; if(a[0]==='txt'){ o.p.fs=x.p&&x.p.fs||30; _fzTxtFit(o); } return o; }).filter(Boolean); }
+function _fzScBox(objs){ const b={x:1e9,y:1e9,x2:-1e9,y2:-1e9}; objs.forEach(o=>{ const q=o.pts?_fzPtsBox(o.pts):_fzAABB(o,0); b.x=Math.min(b.x,q.x); b.y=Math.min(b.y,q.y); b.x2=Math.max(b.x2,q.x2); b.y2=Math.max(b.y2,q.y2); }); return b; }
+_fzItName=(f=>it=>it[0][0]==='#'?((FZ_SC[it[0].slice(1)]||{}).n||''):f(it))(_fzItName);
+_fzThumb=(f=>function(cv,it){ if(it[0][0]!=='#') return f(cv,it); const S=FZ_SC[it[0].slice(1)]; if(!S) return;
+  const dpr=2, W=100, H=62; cv.width=W*dpr; cv.height=H*dpr; const g=cv.getContext('2d'), objs=_fzScObjs(S), b=_fzScBox(objs), pad=24;
+  const bw=b.x2-b.x+2*pad, bh=b.y2-b.y+2*pad, s=Math.min(W*dpr/bw,H*dpr/bh); g.setTransform(s,0,0,s,W*dpr/2-(b.x+b.x2)/2*s,H*dpr/2-(b.y+b.y2)/2*s);
+  const tx=[], sp={objs}; _FZ_SP=sp; objs.forEach(o=>_fzObj(g,o,tx)); _FZ_SP=null; tx.forEach(t=>_fzTxt(g,t.s,t.x,t.y,t.fs||28,t.al||'c',0,t.b)); })(_fzThumb);
+_fzAdd=(f=>function(it){ if(it[0][0]!=='#') return f(it); const S=FZ_SC[it[0].slice(1)]; if(!S||!FEN) return;
+  const sp=FEN.spec, objs=_fzScObjs(S), b=_fzScBox(objs), had=(sp.objs||[]).length;
+  let need=0; (sp.objs||[]).forEach(o=>{ const q=o.pts?_fzPtsBox(o.pts):_fzAABB(o,0); need=Math.max(need,q.y2); });
+  const dx=FZ_W/2-(b.x+b.x2)/2, top=had?need+40:Math.max(30,(_fzGH(sp)-(b.y2-b.y))/2), dy=top-b.y;
+  _fzPush(); objs.forEach(o=>{ o.id=_fzId(sp); if(o.pts) o.pts.forEach(q=>{ q.x=Math.round((q.x+dx)*10)/10; q.y=Math.round((q.y+dy)*10)/10; }); else { o.x=Math.round((o.x+dx)*10)/10; o.y=Math.round((o.y+dy)*10)/10; } sp.objs.push(o); });
+  FEN.sel=null; FEN.tool='sec'; _fzFit(); _fzDone();
+  toast('Hazır düzenek eklendi · parçaları tek tek taşıyabilir, yazılarını değiştirebilirsin'); })(_fzAdd);
+_fzPal=(f=>function(){ f.apply(this,arguments); const box=$('fen-pal'); if(!box||!FEN) return; const cat=FEN_PAL.find(x=>x[0]===FEN.cat)||FEN_PAL[0];
+  if(cat[2].some(it=>it[0][0]==='#')) box.querySelectorAll('button[data-it]').forEach(b=>b.classList.add('sc')); })(_fzPal);
+/* boş sahnede hazır örnekler sekmesiyle aç */
+fenOpen=(f=>function(spec,onDone){ const r=f.apply(this,arguments); try{ if(FEN && !(FEN.spec.objs||[]).length){ FEN.cat='khz'; _fzPal(); _fzUI(); } }catch(_){} return r; })(fenOpen);
+/* kılavuz */
+function _gfzStart(){
+  if(typeof GUIDE==='undefined') return;
+  const add=(id,items)=>{ const g=GUIDE.find(x=>x.id===id); if(!g) return; items.forEach(it=>{ if(!g.li.some(x=>(x.t||x)===(it.t||it))) g.li.push(it); }); };
+  add('ekle',[{t:'⭐ Fen şekli · hazır örnekler: Hazır: kimya sekmesinde titrasyon, damıtma, süzme, su üstünde gaz toplama, ayırma hunisi, elektriksel iletkenlik, metal çubuk ve çözelti, ısıtma deneyi, tüplerde tepkime; Hazır: fizik sekmesinde eğik düzlem ve makara, masa ve makara, iplerle asılı cisim, yay ve blok, bölmeli çubukta denge, kaldırma kuvveti, seri ve paralel devre, ince kenarlı mercek, çukur ayna, ışığın kırılması, dalga boyu ve genlik, dişli çarklar tek dokunuşla gelir. Parçalar ayrı ayrı taşınır, yazıları ve ayarları değişir.',
+      s:'Fen şeklinde hazır örnekler: titrasyon, damıtma, gaz toplama, devreler, mercek, eğik düzlem ve makara gibi düzenekler tek dokunuşla gelir; parçaları sonra tek tek düzenlersin.'},
+    {t:'🧪 Yeni fen şekilleri: ayırma hunisi, spor, soğutucu, damıtma balonu, gaz toplama, saat camı, porselen kapsül, kalorimetre, damlalık, metal çubuk, çökelekli tüp; Atom · molekül sekmesinde Lewis yapısı, orbital şeması (1s2 2s2 2p4 yaz, kutular ve oklar kendiliğinden), molekül modelleri, pH skalası. Fizikte masa, dinamometre, eşit kollu terazi, bölmeli çubuk, destek, sarkaç, taşırma kabı, sıvıda cisim (yüzer, askıda, batar), dişli çark, kasnaklar, prizma, ortam sınırı, perde, ışık kaynağı, göz, dalga (enine, boyuna, atma), dalga cepheleri, reosta, bobin, pusula, U mıknatıs, elektroskop, manyetik alan. Eğik düzlem, blok, top ve arabada ⚙️ Ayarlar → Renk ile sarı, turuncu, mavi, yeşil ya da çizgili tarama seçilir.',
+      s:'Yeni fen şekilleri: ayırma hunisi, spor, soğutucu, kalorimetre, Lewis yapısı, orbital şeması, molekül modelleri, pH skalası; fizikte dinamometre, terazi, sarkaç, sıvıda cisim, dişli, kasnak, prizma, dalga, bobin, pusula, elektroskop ve daha fazlası. Eğik düzlem ve bloklar renkli ya da taralı olabilir.'},
+    {t:'📈 Yeni grafik hazırları: potansiyel enerji diyagramı (ekzotermik, endotermik), katalizör etkisi, derişim–zaman (giren ve ürün), titrasyon eğrisi, iki maddenin çözünürlüğü, basınç–hacim, iki aracın hız–zamanı, ivme–zaman, kuvvet–uzama, kütle–hacim. Yumuşak eğri kutusu çizgiyi kavisli yapar; 2. çizgi kesikli çizilir. Nokta adlarında boş geçmek için | kullan (Girenler||||Ürünler).',
+      s:'Yeni grafik hazırları: potansiyel enerji diyagramı, katalizör etkisi, derişim zaman, titrasyon eğrisi, iki maddenin çözünürlüğü, basınç hacim, kuvvet uzama gibi grafikler tek dokunuşla gelir. İkinci çizgi kesikli çizilir.'}]);
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_gfzStart); else _gfzStart();
 /* ═════════ DİZGİDE KIRPMA — seçili soruya çift dokun (ya da ✂), kenarları sürükleyip fazlalığı kes ═════════
    Örn. sorunun altında kalan "Diğer sayfaya geçiniz" yazısı ya da yandaki boşluk kesilir. Kırpma tahribatsızdır:
    kırpılmamış hâl q.trim0'da, kesim oranları q.trim'de durur; "Tamamını göster" ile geri gelir. Yandan kırpınca
@@ -25112,6 +25566,232 @@ function _vecStart(){
   if(typeof go==='function'){ const g1=go; go=function(s){ const r=g1.apply(this,arguments); try{ if(s==='prev' && vecWant() && typeof docs!=='undefined' && docs.some(d=>d.kind==='pdf')) setTimeout(()=>{ vecLib().catch(()=>{}); },1200); }catch(_){} return r; }; }
 }
 if(typeof document!=='undefined'){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_vecStart); else _vecStart(); }
+/* ═════════ POWERPOINT SUNUSU (.pptx) — testin soruları slayt olur ═════════
+   Kapak, her soru bir slayt (bağlamı yanında), cevap tıklayınca çıkar ya da ayrı slaytta, sonda yatay cevap anahtarı,
+   çözümler ve konuşmacı notunda cevap. PptxGenJS ilk kullanımda indirilir, servis çalışanı cihaza kaydeder.
+   Dosya PowerPoint, Keynote ve Google Slaytlar'da açılır; slaytlar orada düzenlenebilir. */
+const PPT_LIB='https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js';
+const PPT_SET='testamed_ppt';
+const PPT_MIME='application/vnd.openxmlformats-officedocument.presentationml.presentation';
+const PPT_W=13.333, PPT_H=7.5, PPT_HB=0.62;
+const PPT_MODES=[['tik','Tıklayınca çıksın','Soru slaytında dokununca cevap (ve çözüm) belirir'],['ayri','Ayrı slaytta','Her sorudan sonra cevaplı slayt gelir'],
+  ['son','Yalnız sonda','Cevaplar yalnız son slayttaki yatay anahtarda'],['yok','Cevapsız','Öğrencilere göndermek için: cevap ve not yok']];
+let _pptP=null, _pptOut=null;
+function pptLib(){
+  if(window.PptxGenJS) return Promise.resolve(window.PptxGenJS);
+  if(_pptP) return _pptP;
+  _pptP=new Promise((res,rej)=>{
+    const d=window.define, amd=!!(d && d.amd); if(amd) window.define=undefined;   // AMD yükleyici varsa paket kendini oraya kaydetmesin
+    const s=document.createElement('script'); s.src=PPT_LIB; s.async=true;
+    const back=()=>{ if(amd) window.define=d; };
+    s.onload=()=>{ back(); if(window.PptxGenJS) res(window.PptxGenJS); else { _pptP=null; rej(new Error('PowerPoint bileşeni açılamadı')); } };
+    s.onerror=()=>{ back(); _pptP=null; s.remove(); rej(new Error('PowerPoint bileşeni yüklenemedi (internet?)')); };
+    document.head.appendChild(s); });
+  return _pptP;
+}
+function _pptSet(v){ try{ if(v) localStorage.setItem(PPT_SET,JSON.stringify(v)); return JSON.parse(localStorage.getItem(PPT_SET)||'{}')||{}; }catch(_){ return {}; } }
+const _pptHex=c=>(Array.isArray(c)?c:[30,122,60]).map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('').toUpperCase();
+function _pptList(b){ const src=(BOOKS[b]&&BOOKS[b].list)||qs; return src.filter(q=>q && !_noQ(q) && q.img); }
+const _pptAns=q=>String((q&&q.ans)||'').trim();
+const _pptAnsT=q=>_pptAns(q)?'':String((q&&q.ansT)||'').trim();   // açık uçlu sorunun yazılı cevabı
+const _pptHasSol=q=>!!(q && (String(q.solText||'').trim() || q.solImg));
+const _pptTxt=s=>String(s||'').replace(/\*\*|__/g,'').replace(/\$\$?([^$]*)\$\$?/g,'$1').replace(/\r/g,'').trim().replace(/^çözüm\s*:\s*/i,'');
+/* resim: çok büyükse küçültülür (dosya boyutu), boyutları okunur; aynı resim bir kez işlenir */
+const _pptIC=new Map();
+function _pptImg(url){
+  if(!url) return Promise.resolve(null);
+  if(_pptIC.has(url)) return _pptIC.get(url);
+  const p=new Promise(res=>{ const im=new Image();
+    im.onload=()=>{ const w=im.naturalWidth||1, h=im.naturalHeight||1;
+      if(/^data:image\/(png|jpe?g);base64,/i.test(url) && w<=2200 && h<=2200 && url.length<1.6e6) return res({data:url,w,h});
+      try{ const s=Math.min(1,2000/Math.max(w,h)), c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w*s)); c.height=Math.max(1,Math.round(h*s));
+        const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); res({data:c.toDataURL('image/jpeg',.9),w:c.width,h:c.height}); }
+      catch(_){ res(null); } };
+    im.onerror=()=>res(null); im.src=url; });
+  _pptIC.set(url,p); return p;
+}
+/* bir ya da iki resmi (bağlam + soru) kutuya en büyük hâliyle yerleştir */
+function _pptPlace(ims,X,Y,W,H,gap){
+  ims=ims.filter(Boolean); if(!ims.length) return [];
+  if(ims.length===1){ const r=ims[0], s=Math.min(W/r.w,H/r.h), w=r.w*s, h=r.h*s; return [{im:r,x:X+(W-w)/2,y:Y+(H-h)/2,w,h}]; }
+  const [a,b]=ims, ra=a.h/a.w, rb=b.h/b.w;
+  const cw=Math.min(W,(H-gap)/(ra+rb)), sv=cw*cw*(ra+rb);                 // alt alta: ortak genişlik
+  const ch=Math.min(H,(W-gap)/(1/ra+1/rb)), sh=ch*ch*(1/ra+1/rb);         // yan yana: ortak yükseklik
+  if(sv>=sh){ const th=cw*(ra+rb)+gap, y0=Y+(H-th)/2, x0=X+(W-cw)/2; return [{im:a,x:x0,y:y0,w:cw,h:cw*ra},{im:b,x:x0,y:y0+cw*ra+gap,w:cw,h:cw*rb}]; }
+  const tw=ch/ra+ch/rb+gap, x0=X+(W-tw)/2, y0=Y+(H-ch)/2; return [{im:a,x:x0,y:y0,w:ch/ra,h:ch},{im:b,x:x0+ch/ra+gap,y:y0,w:ch/rb,h:ch}];
+}
+/* çözüm yazısı kutuya sığsın: yaklaşık yazı boyu */
+function _pptFs(txt,w,h){ const n=Math.max(1,String(txt||'').length); return Math.max(11,Math.min(22,Math.floor(Math.sqrt(w*72*h*72/(n*0.62))))); }
+/* ── sunuyu kur ── */
+async function pptBuild(o,onStep){
+  o=Object.assign({ans:'tik',cover:1,sol:1,book:(typeof currentBookIdx==='number'?currentBookIdx:0)},o||{});
+  const P=await pptLib();
+  const cfg=CFG||cfgNow(), th=_thm(cfg), D=_pptHex(th.d), A=_pptHex(th.a), M=_pptHex(th.m||th.a);
+  const list=_pptList(o.book); if(!list.length) throw new Error('Slayta konacak soru yok');
+  const src=(BOOKS[o.book]&&BOOKS[o.book].list)||qs, nb=BOOKS.length>1 && BOOKS[o.book] && BOOKS[o.book].letter?BOOKS[o.book].letter:'';
+  const ansOn=o.ans!=='yok', solOn=(o.ans==='tik'||o.ans==='ayri') && !!o.sol, title=[cfg.lesson,cfg.kind].filter(Boolean).join(' · ')||'Test';
+  const pres=new P(); pres.layout='LAYOUT_WIDE'; pres.title=title; pres.subject='testamed'; pres.author=String(cfg.teacher||'testamed'); pres.company=String(cfg.school||'');
+  pres.theme={headFontFace:'Arial',bodyFontFace:'Arial'};
+  const F='Arial', n=list.length, foot=[cfg.school,cfg.teacher].filter(Boolean).join('  ·  '), anim={}; let sNo=0;
+  const newSlide=()=>{ const s=pres.addSlide(); sNo++; s.background={color:'FFFFFF'}; return s; };
+  const header=(s,left,right)=>{
+    s.addShape(pres.ShapeType.rect,{x:0,y:0,w:PPT_W,h:PPT_HB,fill:{color:D},line:{color:D,width:0}});
+    s.addShape(pres.ShapeType.rect,{x:0,y:PPT_HB,w:PPT_W,h:0.05,fill:{color:A},line:{color:A,width:0}});
+    s.addText(left,{x:0.45,y:0,w:2.6,h:PPT_HB,fontFace:F,fontSize:20,bold:true,color:'FFFFFF',valign:'middle',margin:0});
+    if(right) s.addText(right,{x:2.9,y:0,w:7.6,h:PPT_HB,fontFace:F,fontSize:13,color:'E2E8F0',valign:'middle',margin:0});
+  };
+  const footer=(s,txt)=>{ if(foot) s.addText(foot,{x:0.45,y:7.06,w:8.5,h:0.3,fontFace:F,fontSize:10.5,color:'94A3B8',valign:'middle',margin:0});
+    if(txt) s.addText(txt,{x:PPT_W-2.45,y:7.06,w:2,h:0.3,fontFace:F,fontSize:10.5,color:'94A3B8',align:'right',valign:'middle',margin:0}); };
+  // kapak
+  if(o.cover){
+    const s=newSlide(); s.background={color:D};
+    s.addShape(pres.ShapeType.rect,{x:0,y:0,w:0.28,h:PPT_H,fill:{color:A},line:{color:A,width:0}});
+    s.addShape(pres.ShapeType.rect,{x:0.9,y:2.15,w:1.3,h:0.09,fill:{color:A},line:{color:A,width:0}});
+    s.addText(String(cfg.lesson||'Test'),{x:0.9,y:2.35,w:11.6,h:1.2,fontFace:F,fontSize:46,bold:true,color:'FFFFFF',valign:'top',margin:0,fit:'shrink'});
+    if(cfg.kind) s.addText(String(cfg.kind),{x:0.9,y:3.55,w:11.6,h:0.7,fontFace:F,fontSize:26,color:'E2E8F0',valign:'top',margin:0});
+    const info=[cfg.school,cfg.cls,cfg.teacher].filter(Boolean).join('   ·   ');
+    if(info) s.addText(info,{x:0.9,y:4.45,w:11.6,h:0.6,fontFace:F,fontSize:18,color:'CBD5E1',valign:'top',margin:0});
+    s.addText([n+' soru',nb?nb+' kitapçığı':'',cfg.date||''].filter(Boolean).join('   ·   '),{x:0.9,y:6.35,w:11.6,h:0.5,fontFace:F,fontSize:16,color:'CBD5E1',valign:'middle',margin:0});
+  }
+  // soru slaytları
+  const QX=0.45, QY=PPT_HB+0.3, QH=PPT_H-QY-0.5;
+  const keyRows=[];
+  for(let i=0;i<n;i++){
+    const q=list[i], num=i+1, ans=_pptAns(q), ansT=_pptAnsT(q), sol=solOn && _pptHasSol(q), showA=o.ans==='tik'||o.ans==='ayri', panel=sol||(!!ansT&&showA);
+    if(onStep) onStep(num,n);
+    const root=q.grp?(_ctxRootOf(src,q.grp)||_ctxRootOf(qs,q.grp)):null;
+    const [imQ,imC,imS]=await Promise.all([_pptImg(q.img),root&&root.img?_pptImg(root.img):null,sol&&q.solImg?_pptImg(q.solImg):null]);
+    keyRows.push({num,ans});
+    const notes=ansOn?[ans||ansT?'Cevap: '+(ans||ansT):'',q.oc?'Öğrenme çıktısı: '+q.oc:'',sol&&q.solText?'Çözüm: '+_pptTxt(q.solText):''].filter(Boolean).join('\n'):'';
+    const draw=(s,show)=>{   // show: cevap ögeleri görünür (ayrı slayt) · 'anim': tıklayınca (aynı slayt) · false: yok
+      header(s,num+'. Soru',title+(nb?'  ·  '+nb+' kitapçığı':''));
+      const QW=panel?7.3:(ans&&showA?10.9:PPT_W-2*QX);   // cevaplı ve cevapsız slaytta soru aynı yerde dursun
+      _pptPlace([imC,imQ],QX,QY,QW,QH,0.18).forEach((r,k)=>s.addImage({data:r.im.data,x:r.x,y:r.y,w:r.w,h:r.h,altText:k===0&&imC?'Bağlam':num+'. soru'}));
+      if(!show) return;
+      const names=[];
+      if(panel){
+        const px=QX+QW+0.25, pw=PPT_W-px-0.4, py=QY, ph=QH;
+        s.addShape(pres.ShapeType.roundRect,{x:px,y:py,w:pw,h:ph,fill:{color:'F8FAFC'},line:{color:'E2E8F0',width:1},rectRadius:0.12,objectName:'tmdS1'}); names.push('tmdS1');
+        if(ans||ansT){ s.addText(ans?'Cevap: '+ans:'Cevap',{x:px+0.25,y:py+0.22,w:ans?2.4:1.6,h:0.55,fontFace:F,fontSize:20,bold:true,color:'FFFFFF',align:'center',valign:'middle',margin:0,
+          shape:pres.ShapeType.roundRect,fill:{color:'16A34A'},rectRadius:0.12,objectName:'tmdA1'}); names.push('tmdA1'); }
+        let at=0; if(ansT){ at=Math.min(2.2,0.55+Math.ceil(ansT.length/26)*0.42); s.addText(ansT,{x:px+0.25,y:py+0.9,w:pw-0.5,h:at,fontFace:F,fontSize:ansT.length>60?18:22,bold:true,color:'15803D',valign:'top',margin:0,objectName:'tmdA2'}); names.push('tmdA2'); }
+        if(sol){ s.addText('Çözüm',{x:px+(ans?2.85:(ansT?2.05:0.25)),y:py+0.22,w:1.8,h:0.55,fontFace:F,fontSize:16,bold:true,color:M,valign:'middle',margin:0,objectName:'tmdS2'}); names.push('tmdS2'); }
+        const by=py+0.95+at, bh=ph-1.15-at, bw=pw-0.5; let ty=by, tb=bh;
+        if(sol){
+        if(imS){ const ih=q.solText?bh*0.55:bh, r=_pptPlace([imS],px+0.25,by,bw,ih,0)[0]; if(r){ s.addImage({data:r.im.data,x:r.x,y:r.y,w:r.w,h:r.h,altText:'Çözüm',objectName:'tmdS3'}); names.push('tmdS3'); ty=by+ih+0.15; tb=bh-ih-0.15; } }
+        if(q.solText && tb>0.5){ const t=_pptTxt(q.solText); s.addText(t,{x:px+0.25,y:ty,w:bw,h:tb,fontFace:F,fontSize:_pptFs(t,bw,tb),color:'1F2937',valign:'top',margin:0,objectName:'tmdS4'}); names.push('tmdS4'); }
+        }
+      } else if(ans){
+        s.addText([{text:'CEVAP',options:{fontSize:12,bold:true,breakLine:true}},{text:ans,options:{fontSize:54,bold:true}}],
+          {x:PPT_W-1.95,y:QY+0.05,w:1.5,h:1.45,fontFace:F,color:'FFFFFF',align:'center',valign:'middle',margin:0,shape:pres.ShapeType.roundRect,fill:{color:'16A34A'},rectRadius:0.14,objectName:'tmdA1'});
+        names.push('tmdA1');
+      }
+      if(show==='anim' && names.length) anim[sNo]=names;
+    };
+    const s=newSlide(); draw(s,(o.ans==='tik' && (ans||sol||ansT))?'anim':false); footer(s,num+' / '+n); if(notes) s.addNotes(notes);
+    if(o.ans==='ayri' && (ans||sol||ansT)){ const s2=newSlide(); draw(s2,true); footer(s2,num+' / '+n+' · cevap'); if(notes) s2.addNotes(notes); }
+  }
+  // sonda yatay cevap anahtarı
+  if(ansOn && keyRows.some(r=>r.ans)){
+    const per=n<=10?n:(n<=50?10:20), chunks=[]; for(let i=0;i<n;i+=per) chunks.push(keyRows.slice(i,i+per));
+    const perSlide=5;
+    for(let c=0;c<chunks.length;c+=perSlide){
+      const s=newSlide(); header(s,'Cevap Anahtarı',title+(nb?'  ·  '+nb+' kitapçığı':''));
+      const part=chunks.slice(c,c+perSlide), cols=per, big=per<=10, tw=Math.min(PPT_W-0.9,cols*(big?1.15:0.6)), cw=tw/cols, rowH=big?0.62:0.42;
+      const rows=[]; const b={type:'solid',pt:1,color:'CBD5E1'};
+      part.forEach(ch=>{
+        rows.push(Array.from({length:cols},(_,k)=>({text:ch[k]?String(ch[k].num):'',options:{fill:{color:'F1F5F9'},color:'475569',bold:true,fontSize:big?15:11,align:'center',valign:'middle',border:[b,b,b,b]}})));
+        rows.push(Array.from({length:cols},(_,k)=>({text:ch[k]?(ch[k].ans||'–'):'',options:{fill:{color:'FFFFFF'},color:D,bold:true,fontSize:big?28:16,align:'center',valign:'middle',border:[b,b,b,b]}})));
+      });
+      const th2=rows.length*rowH; s.addTable(rows,{x:(PPT_W-tw)/2,y:Math.max(QY+0.2,QY+(QH-th2)/2-0.2),w:tw,colW:Array(cols).fill(cw),rowH,fontFace:F,margin:0});
+      footer(s,'');
+    }
+  }
+  let blob=await pres.write({outputType:'blob',compression:true});
+  if(Object.keys(anim).length) blob=await _pptAnimate(blob,anim);
+  _pptIC.clear();
+  const name=fileName().replace(/\.pdf$/i,'')+(nb?'_'+nb:'')+'.pptx';
+  return {blob,name,slides:sNo,n};
+}
+/* cevap ögeleri "tıklayınca belirsin": slayt XML'ine giriş animasyonu (Belir) eklenir */
+function _pptTiming(ids){
+  let id=5; const one=(spid,first)=>{ const a=id++, b2=id++;
+    return '<p:par><p:cTn id="'+a+'" presetID="1" presetClass="entr" presetSubtype="0" fill="hold" grpId="0" nodeType="'+(first?'clickEffect':'withEffect')+'"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'+
+      '<p:set><p:cBhvr><p:cTn id="'+b2+'" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn><p:tgtEl><p:spTgt spid="'+spid+'"/></p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>'+
+      '</p:childTnLst></p:cTn></p:par>'; };
+  const inner=ids.map((x,i)=>one(x.id,i===0)).join('');
+  return '<p:timing><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>'+
+    '<p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>'+
+    '<p:par><p:cTn id="3" fill="hold"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst><p:childTnLst>'+
+    '<p:par><p:cTn id="4" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'+inner+'</p:childTnLst></p:cTn></p:par>'+
+    '</p:childTnLst></p:cTn></p:par>'+
+    '</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst>'+
+    '<p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>'+
+    '</p:childTnLst></p:cTn></p:par></p:tnLst>'+
+    (ids.some(x=>x.sp)?'<p:bldLst>'+ids.filter(x=>x.sp).map(x=>'<p:bldP spid="'+x.id+'" grpId="0" animBg="1"/>').join('')+'</p:bldLst>':'')+
+    '</p:timing>';
+}
+async function _pptAnimate(blob,anim){
+  try{
+    const Z=window.JSZip; if(!Z) return blob;
+    const zip=await Z.loadAsync(await blob.arrayBuffer());
+    for(const k of Object.keys(anim)){
+      const path='ppt/slides/slide'+k+'.xml', f=zip.file(path); if(!f) continue;
+      let x=await f.async('string'); if(x.indexOf('<p:timing')>=0) continue;
+      const ids=[]; anim[k].forEach(nm=>{ const m=new RegExp('<(p:sp|p:pic)>\\s*<p:nv(?:Sp|Pic)Pr>\\s*<p:cNvPr id="(\\d+)" name="'+nm+'"').exec(x); if(m) ids.push({id:m[2],sp:m[1]==='p:sp'}); });
+      if(!ids.length) continue;
+      const at=x.lastIndexOf('</p:clrMapOvr>'); if(at<0) continue;
+      x=x.slice(0,at+14)+_pptTiming(ids)+x.slice(at+14);
+      zip.file(path,x);
+    }
+    return await zip.generateAsync({type:'blob',mimeType:PPT_MIME,compression:'DEFLATE',compressionOptions:{level:6}});
+  }catch(e){ console.warn('ppt anim',e); return blob; }
+}
+/* ── pencere ── */
+function pptOpen(){
+  const b0=(typeof currentBookIdx==='number'?currentBookIdx:0);
+  if(!_pptList(b0).length) return toast('PowerPoint\'e konacak soru yok; önce testi oluştur',true);
+  const st=Object.assign({ans:'tik',cover:1,sol:1},_pptSet()); st.book=b0; _pptOut=null;
+  if(!PPT_MODES.some(m=>m[0]===st.ans)) st.ans='tik';
+  const hasSol=qs.some(_pptHasSol), noKey=_pptList(b0).filter(q=>!_pptAns(q)).length;
+  document.querySelectorAll('.om-ov').forEach(x=>x.remove());
+  const ov=document.createElement('div'); ov.className='om-ov'; ov.id='ppt-ov';
+  ov.innerHTML='<div class="om-box ppt-box"><div class="om-h"><b>📊 PowerPoint sunusu</b><button type="button" class="om-x" aria-label="Kapat">✕</button></div>'+
+    '<p class="om-p">Her soru bir slayt olur. Dosyayı PowerPoint, Keynote ya da Google Slaytlar açar; slaytları orada da düzenleyebilirsin.</p>'+
+    '<div class="om-sec">Cevaplar</div><div class="ppt-modes" id="ppt-modes">'+PPT_MODES.map(m=>'<button type="button" data-m="'+m[0]+'" class="'+(st.ans===m[0]?'on':'')+'"><b>'+m[1]+'</b><small>'+m[2]+'</small></button>').join('')+'</div>'+
+    (noKey?'<p class="om-warn">⚠️ '+noKey+' sorunun cevabı girilmemiş; o sorularda cevap gösterilmez.</p>':'')+
+    (BOOKS.length>1?'<div class="om-seg2"><span>Kitapçık</span>'+BOOKS.map((b,i)=>'<button type="button" data-b="'+i+'" class="'+(i===b0?'on':'')+'">'+esc(b.letter||String(i+1))+'</button>').join('')+'</div>':'')+
+    '<label class="om-tg"><input type="checkbox" id="ppt-cover"'+(st.cover?' checked':'')+'/><span>Kapak slaytı<small>Ders, sınav adı, okul ve soru sayısı</small></span></label>'+
+    (hasSol?'<label class="om-tg" id="ppt-solr"><input type="checkbox" id="ppt-sol"'+(st.sol?' checked':'')+'/><span>Çözümleri ekle<small>Eklediğin çözümler cevapla birlikte görünür</small></span></label>':'')+
+    '<div class="ppt-st" id="ppt-st"></div>'+
+    '<div class="dop-bt"><button type="button" id="ppt-go" class="pri">PowerPoint\'i hazırla</button></div>'+
+    '<div class="dop-bt" id="ppt-out" hidden><button type="button" id="ppt-share" class="pri">📤 Paylaş</button><button type="button" id="ppt-dl">⬇ İndir</button></div></div>';
+  document.body.appendChild(ov); requestAnimationFrame(()=>ov.classList.add('on'));
+  const save=()=>{ _pptSet({ans:st.ans,cover:st.cover,sol:st.sol}); };
+  const stale=()=>{ if(!_pptOut) return; _pptOut=null; $('ppt-out').hidden=true; $('ppt-go').hidden=false; $('ppt-st').innerHTML=''; };
+  const solRow=()=>{ const r=$('ppt-solr'); if(r) r.style.display=(st.ans==='tik'||st.ans==='ayri')?'':'none'; };
+  solRow();
+  ov.addEventListener('change',e=>{ const t=e.target; if(t.id==='ppt-cover') st.cover=t.checked?1:0; else if(t.id==='ppt-sol') st.sol=t.checked?1:0; else return; save(); stale(); });
+  ov.addEventListener('click',async e=>{
+    if(e.target===ov || e.target.closest('.om-x')){ ov.remove(); return; }
+    const m=e.target.closest('[data-m]'); if(m){ st.ans=m.dataset.m; ov.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===m)); solRow(); save(); stale(); return; }
+    const bb=e.target.closest('[data-b]'); if(bb){ st.book=+bb.dataset.b; ov.querySelectorAll('[data-b]').forEach(x=>x.classList.toggle('on',x===bb)); stale(); return; }
+    const id=e.target.closest('button')&&e.target.closest('button').id;
+    if(id==='ppt-go'){
+      const b=$('ppt-go'), out=$('ppt-st'); b.disabled=true; b.textContent='Hazırlanıyor…'; out.innerHTML='<span class="ppt-wait">PowerPoint bileşeni yükleniyor…</span>';
+      try{
+        const r=await pptBuild(st,(i,n)=>{ out.innerHTML='<span class="ppt-wait">Slaytlar hazırlanıyor… '+i+' / '+n+'</span>'; });
+        _pptOut=r; const mb=r.blob.size/1048576;
+        out.innerHTML='<div class="ppt-ok">✓ <b>'+esc(r.name)+'</b><span>'+r.slides+' slayt · '+(mb>=1?mb.toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(r.blob.size/1024))+' KB')+'</span></div>'+
+          (st.ans==='tik'?'<small class="ppt-tip">Slayt gösterisinde ekrana ya da kumandaya bir kez dokununca cevap belirir, bir kez daha dokununca sonraki soruya geçer.</small>':'');
+        b.hidden=true; $('ppt-out').hidden=false;
+      }catch(er){ out.innerHTML='<span class="ppt-err">'+esc(er&&er.message||'PowerPoint hazırlanamadı')+'</span>'; }
+      b.disabled=false; b.textContent='PowerPoint\'i hazırla';
+    }
+    else if(id==='ppt-share' && _pptOut){ const cfg=CFG||cfgNow(); await _omxShareBlob(_pptOut.blob,_pptOut.name,[cfg.lesson,cfg.kind].filter(Boolean).join(' ')||'Sunu',''); }
+    else if(id==='ppt-dl' && _pptOut){ const a=document.createElement('a'); a.href=URL.createObjectURL(_pptOut.blob); a.download=_pptOut.name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },3000); }
+  });
+}
 /* ═════════ ÜÇ BELGE + SAYFAYA SIĞDIR ═════════
    Üç belge: aynı testten tek dokunuşla sınav kâğıdı (cevapsız), cevap anahtarı (yatay tablo + çözümler) ve
    çalışma kâğıdı (ad-soyad ve puan kutusu yok, cevaplar son sayfada). Hepsi birlikte paylaşılır.
@@ -25133,7 +25813,7 @@ function _u3With(over,books,fn){
 function _u3Once(make){ try{ return make(); }catch(e){ if(window._trFontOff) throw e; window._trFontOff=true; return make(); } }
 const _u3Let=a=>/^[A-E]$/.test(String(a||'').trim());
 function _u3Real(L){ return (L||qs).filter(q=>q && !_noQ(q)); }
-function _u3HasSol(q){ return !!(q.solText || q.solImg || (String(q.ans||'').trim() && !_u3Let(q.ans))); }
+function _u3HasSol(q){ const a=String(q.ans||q.ansT||'').trim(); return !!(q.solText || q.solImg || (a && !_u3Let(a))); }
 /* cevap kitapçıkları: kitapçık (A/B) ya da öğrenciye özel sıra; aynı sıradakiler birleşir */
 function _u3KeyBooks(){
   let B=(BOOKS&&BOOKS.length)?BOOKS:[{letter:'',list:qs}];
@@ -25159,7 +25839,7 @@ function u3Answers(doc,o){
   const KB=_u3KeyBooks();
   // 1) yatay cevap anahtarı
   KB.forEach(b=>{
-    const L=b.list; if(!L.some(q=>_u3Let(q.ans))) return;
+    const L=b.list; if(!L.some(q=>_u3Let(q.ans)||String(q.ansT||'').trim())) return;
     if(b.labs.length){ if(y+10>BOT) page(true); doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(D[0],D[1],D[2]); doc.text(b.labs.join(' · ').toLocaleUpperCase('tr-TR'),M,y+3); y+=6; }
     const per=10, cw=W/per;
     for(let r0=0;r0<L.length;r0+=per){
@@ -25169,7 +25849,7 @@ function u3Answers(doc,o){
         doc.setFillColor(S[0],S[1],S[2]); doc.rect(x,y,cw,6.5,'F');
         doc.setDrawColor(205,212,208); doc.setLineWidth(0.25); doc.rect(x,y,cw,15,'S'); doc.line(x,y+6.5,x+cw,y+6.5);
         doc.setFont('helvetica','bold'); doc.setFontSize(8.5); doc.setTextColor(95); doc.text(String(r0+i+1),x+cw/2,y+4.6,{align:'center'});
-        const a=String(q.ans||'').trim();
+        const a=String(q.ans||q.ansT||'').trim();
         if(_u3Let(a)){ doc.setFontSize(13); doc.setTextColor(A[0],A[1],A[2]); doc.text(a,x+cw/2,y+12.6,{align:'center'}); }
         else { doc.setFontSize(8); doc.setTextColor(150); doc.text(a?'aşağıda':'—',x+cw/2,y+12,{align:'center'}); }
       });
@@ -25186,7 +25866,7 @@ function u3Answers(doc,o){
     doc.setDrawColor(A[0],A[1],A[2]); doc.setLineWidth(0.5); doc.line(M,y+5.2,M+W,y+5.2); y+=10;
     items.forEach(({q,i})=>{
       const qw=W*0.5, qh=Math.min(64,qw*(q.h||1)/(q.w||1)), sx=M+qw+5, sw=W-qw-5;
-      const ans=String(q.ans||'').trim();
+      const ans=String(q.ans||q.ansT||'').trim();
       doc.setFont('helvetica','normal'); doc.setFontSize(9);
       const lines=q.solText?doc.splitTextToSize(String(q.solText).replace(/\*\*/g,''),sw):[], th2=lines.length*4.2;
       const ansL=(ans && !_u3Let(ans))?doc.splitTextToSize(ans,sw-14):[];
@@ -25464,7 +26144,7 @@ const LK_G={
   optik:{t:'Optik okuma ve karne', s:'Telefonla optik okuma, karne, hata analiz defteri, veliye gönder, dijital optik', ic:'📷'},
   editor:{t:'Soru editörü ve grafik', s:'Formüllü soru yazma, grafik ve şekil, bağlam temelli soru, soru üzerine işaretleme', ic:'∑'},
   yz:{t:'Yapay zekâ ve soru bankası', s:'Yapay zekâya soru yazdırma, çözüm, çözümlü cevap anahtarı, soru bankası, kitaptan sınav (sayfa aralığı), kitaptan otomatik test', ic:'🤖'},
-  sunum:{t:'Sunum ve oyunlar', s:'Akıllı tahta sunumu, kalem, süre, takım yarışması, kutu aç, şans çarkı, Z-kitap, video ders sahneleri', ic:'▶️'},
+  sunum:{t:'Sunum ve oyunlar', s:'Akıllı tahta sunumu, kalem, süre, takım yarışması, kutu aç, şans çarkı, Z-kitap, video ders sahneleri, PowerPoint sunusu', ic:'▶️'},
   sinif:{t:'Sınıf ve sınav araçları', s:'Sınav takvimi, üç belge (sınav, cevap anahtarı, çalışma kâğıdı), sayfaya sığdır, sınıflarım, raporlar, not girişi, senaryolu yazılı, deneme birleştir, öğrenciye özel kâğıt, karekod, öğrenme çıktıları, gerekli bilgiler', ic:'👥'},
   ozel:{t:'Özel ders planlayıcı', s:'Ders takvimi, ödemeler, borç takibi', ic:'📅'}
 };
@@ -25694,12 +26374,12 @@ const LK_FN={
   optik:['omrOpen','dopOpen','veliPanel','omxManual','omxDefter'],
   editor:['mxEdit','ctxOpen','openAnnot','qtAnnot','figOpen','grfOpen','geoOpen','fenOpen'],
   yz:['solOpen','solKeyPdf','saveBank','useBank','otoOpen'],
-  sunum:['classMenu','showStart','gamesOpen','gmBoxes','gmWheel','zkExport','vdsOpen'],
+  sunum:['classMenu','showStart','gamesOpen','gmBoxes','gmWheel','zkExport','vdsOpen','pptOpen'],
   sinif:['clOpen','rpOpen','fasOpen','ngOpen','openOC','openLinkDialog','qtLink','qtOC','senOpen','ocTablePdf','tkOpen','tkEdit','u3Open','sgOpen'],
   ozel:['odOpen']
 };
 const LK_ROWS=[[/formül editörü/i,'editor'],[/^Soru bankasından/,'yz'],[/^Kitaptan otomatik test/,'yz'],[/^Yapay zek[aâ]ya yazdır/,'yz'],[/^Bağlam temelli/,'editor'],
-  [/^▶ Sunum|Takım yarışması|^🎁 Kutu aç|Şans çarkı|Z-kitap|Video ders/,'sunum'],[/Çözümlü cevap anahtarı/,'yz']];
+  [/^▶ Sunum|Takım yarışması|^🎁 Kutu aç|Şans çarkı|Z-kitap|Video ders|PowerPoint/,'sunum'],[/Çözümlü cevap anahtarı/,'yz']];
 function _lkStart(){
   if(_lkStart.done) return; _lkStart.done=1;
   // giriş fonksiyonları kodsuz çalışmaz
@@ -25813,7 +26493,7 @@ function grfDefault(kind){
   if(kind==='per') return {kind:'per',mode:'ana',rows:4,grp:1,gn:'ab',per:1,cells:{'2:1':'X','3:17':'Y','4:2':'Z'},shade:{},cur:'X'};
   if(kind==='akis') return {kind:'akis',num:0,steps:'Başla\nOku: A, B\nT = A + B\nT > 10 ? Evet: 6 Hayır: 5\nYaz: "Küçük"\nYaz: T\nBitir'};
   if(kind==='tab') return {kind:'tab',data:'Madde | Kütle (g) | Hacim (mL)\nX | 20 | 10\nY | 30 | 15\nZ | 18 | 12',head:1,fcol:0,chem:1};
-  return {kind:'pt',pts:'0,0\n2,4\n4,4\n6,0',xl:'Zaman (s)',yl:'Hız (m/s)',xmin:'',xmax:'',ymin:'',ymax:'',xs:'',ys:'',grid:1,nums:1,drop:1,dots:1,lab:'',ratio:'genis',xt:'',yt:''};
+  return {kind:'pt',pts:'0,0\n2,4\n4,4\n6,0',pts2:'',xl:'Zaman (s)',yl:'Hız (m/s)',xmin:'',xmax:'',ymin:'',ymax:'',xs:'',ys:'',grid:1,nums:1,drop:1,dots:1,smooth:0,lab:'',lab2:'',ratio:'genis',xt:'',yt:''};
 }
 /* "1=t, 2=2t" → [[1,'t'],[2,'2t']] */
 function _grfTicks(s){ return String(s||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean).map(x=>{ const m=x.split('='); return m.length>1?[parseFloat(m[0].replace(',','.')),m.slice(1).join('=').trim()]:[parseFloat(x.replace(',','.')),x]; }).filter(x=>isFinite(x[0])); }
@@ -25829,6 +26509,10 @@ function grfPts(txt){
 function _grfNum(v){ const n=parseFloat(String(v==null?'':v).replace(',','.')); return isFinite(n)?n:null; }
 function _grfFmt(v){ const r=Math.round(v*1000)/1000; return String(r).replace('.',',').replace('-','−'); }
 function _grfStep(span){ const raw=span/8, p=Math.pow(10,Math.floor(Math.log10(raw))); const n=raw/p; return (n<1.5?1:n<3?2:n<7?5:10)*p; }
+function _grfMono(P,g){ const n=P.length, d=[], m=[]; for(let i=0;i<n-1;i++) d.push((P[i+1][1]-P[i][1])/((P[i+1][0]-P[i][0])||1));
+  m[0]=d[0]; m[n-1]=d[n-2]; for(let i=1;i<n-1;i++) m[i]=(d[i-1]*d[i]<=0)?0:(d[i-1]+d[i])/2;
+  for(let i=0;i<n-1;i++){ if(d[i]===0){ m[i]=0; m[i+1]=0; continue; } const a=m[i]/d[i], b=m[i+1]/d[i], t=a*a+b*b; if(t>9){ const k=3/Math.sqrt(t); m[i]=k*a*d[i]; m[i+1]=k*b*d[i]; } }
+  g.moveTo(P[0][0],P[0][1]); for(let i=0;i<n-1;i++){ const h=P[i+1][0]-P[i][0]; g.bezierCurveTo(P[i][0]+h/3,P[i][1]+m[i]*h/3,P[i+1][0]-h/3,P[i+1][1]-m[i+1]*h/3,P[i+1][0],P[i+1][1]); } }
 function _grfPlot(spec,c){
   const RAT={kare:[1000,940],genis:[1160,820],dar:[920,1060]};
   const [W,H]=RAT[spec.ratio]||RAT.genis; c.width=W; c.height=H;
@@ -25837,8 +26521,8 @@ function _grfPlot(spec,c){
   const L=124, Rm=78, T=78, B=104, PW=W-L-Rm, PH=H-T-B;
   let xmin,xmax,ymin,ymax,xs,ys, pts=[], bars=[];
   if(spec.kind==='pt'){
-    pts=grfPts(spec.pts);
-    const X=pts.map(p=>p[0]), Y=pts.map(p=>p[1]);
+    pts=grfPts(spec.pts); var pts2=grfPts(spec.pts2);
+    const X=pts.concat(pts2).map(p=>p[0]), Y=pts.concat(pts2).map(p=>p[1]);
     xmin=_grfNum(spec.xmin); if(xmin==null) xmin=Math.min(0,...(X.length?X:[0]));
     xmax=_grfNum(spec.xmax); if(xmax==null) xmax=Math.max(...(X.length?X:[1]))*1.12||1;
     ymin=_grfNum(spec.ymin); if(ymin==null) ymin=Math.min(0,...(Y.length?Y:[0])); if(ymin<0) ymin*=1.15;
@@ -25898,10 +26582,15 @@ function _grfPlot(spec,c){
   } else if(spec.kind==='pt' && pts.length){
     if(+spec.drop){ g.strokeStyle='#4B5563'; g.lineWidth=2.4; g.setLineDash([10,9]); g.beginPath();
       pts.forEach(([x,y])=>{ const X=sx(x), Y=sy(y); if(Math.abs(y)>1e-9 && Math.abs(x-xmin)>1e-9){ g.moveTo(X,Y); g.lineTo(X,ay); g.moveTo(X,Y); g.lineTo(ax,Y); } }); g.stroke(); g.setLineDash([]); }
-    g.strokeStyle='#111'; g.lineWidth=5; g.lineJoin='round'; g.beginPath(); pts.forEach(([x,y],k)=>{ const X=sx(x), Y=sy(y); k?g.lineTo(X,Y):g.moveTo(X,Y); }); g.stroke();
-    if(+spec.dots){ g.fillStyle='#111'; pts.forEach(([x,y])=>{ g.beginPath(); g.arc(sx(x),sy(y),7.5,0,Math.PI*2); g.fill(); }); }
-    const labs=String(spec.lab||'').split(/[,;\s]+/).filter(Boolean);
-    if(labs.length){ g.font='700 36px '+FONT; g.fillStyle='#111'; g.textAlign='left'; g.textBaseline='bottom'; pts.forEach(([x,y],k)=>{ if(labs[k]) g.fillText(labs[k],sx(x)+10,sy(y)-8); }); }
+    const line=(P,dash)=>{ if(!P.length) return; g.strokeStyle='#111'; g.lineWidth=5; g.lineJoin='round'; g.setLineDash(dash?[20,13]:[]); g.beginPath();
+        if(+spec.smooth && P.length>2 && P.every((q,k)=>!k||q[0]>P[k-1][0])) _grfMono(P.map(([x,y])=>[sx(x),sy(y)]),g); else P.forEach(([x,y],k)=>{ const X=sx(x), Y=sy(y); k?g.lineTo(X,Y):g.moveTo(X,Y); });
+        g.stroke(); g.setLineDash([]); if(+spec.dots){ g.fillStyle='#111'; P.forEach(([x,y])=>{ g.beginPath(); g.arc(sx(x),sy(y),7.5,0,Math.PI*2); g.fill(); }); } };
+    line(pts,0); line(pts2,1);
+    const lbs=(t)=>{ t=String(t||''); return t.indexOf('|')>=0?t.split('|').map(x=>x.trim()):t.split(/[,;\s]+/).filter(Boolean); };
+    const names=(P,L,below)=>{ if(!L.length) return; g.font='700 36px '+FONT; g.fillStyle='#111';
+      P.forEach(([x,y],k)=>{ if(!L[k]) return; const X=sx(x), Y=sy(y), last=k===P.length-1&&k>0, first=k===0, dn=below && Y<T+PH-60;
+        g.textBaseline=dn?'top':'bottom'; g.textAlign=last?'right':(first?'left':'center'); g.fillText(L[k],last?X-10:(first?X+10:X),dn?Y+14:Y-12); }); };
+    names(pts,lbs(spec.lab),0); names(pts2,lbs(spec.lab2),1);   // 2. çizginin adları noktanın altında: üst çizgiyle çakışmasın
   } else if(spec.kind==='bar' && bars.length){
     const bw=PW/bars.length, col=(GRF_COL[spec.col]||GRF_COL[1])[0];
     bars.forEach((b,k)=>{ const x0=L+bw*(k+0.2), w=bw*0.6, Y=sy(b[1]); g.fillStyle=col; g.globalAlpha=0.85; g.fillRect(x0,Y,w,ay-Y); g.globalAlpha=1; g.strokeStyle='#111'; g.lineWidth=2.4; g.strokeRect(x0,Y,w,ay-Y);
@@ -26100,8 +26789,20 @@ const GRF_PRESETS=[
   {t:'Sembolik (t, 2t)',v:{kind:'pt',pts:'0,0\n1,2\n2,2\n3,0',xl:'Zaman',yl:'Hız',xt:'1=t, 2=2t, 3=3t',yt:'2=v',lab:'',nums:0}},
   {t:'Hâl değişimi',v:{kind:'pt',pts:'0,-20\n2,0\n5,0\n9,100\n13,100\n15,120',xl:'Zaman (dk)',yl:'Sıcaklık (°C)',xt:'',yt:'',lab:'',ymin:''}},
   {t:'Derişim–zaman',v:{kind:'pt',pts:'0,0.8\n2,0.5\n4,0.35\n6,0.3\n8,0.3',xl:'Zaman (s)',yl:'Derişim (M)',xt:'',yt:'',lab:''}},
-  {t:'Çözünürlük',v:{kind:'pt',pts:'0,20\n20,30\n40,45\n60,65\n80,90',xl:'Sıcaklık (°C)',yl:'Çözünürlük (g/100 g su)',xt:'',yt:'',lab:''}}
+  {t:'Çözünürlük',v:{kind:'pt',pts:'0,20\n20,30\n40,45\n60,65\n80,90',xl:'Sıcaklık (°C)',yl:'Çözünürlük (g/100 g su)',xt:'',yt:'',lab:''}},
+  {t:'Potansiyel enerji (ekzotermik)',v:{kind:'pt',pts:'0,50\n1.2,50\n3,110\n4.8,20\n6,20',xl:'Tepkime koordinatı',yl:'Potansiyel enerji (kJ)',smooth:1,nums:0,drop:0,dots:0,grid:0,lab:'Girenler||||Ürünler'}},
+  {t:'Potansiyel enerji (endotermik)',v:{kind:'pt',pts:'0,20\n1.2,20\n3,100\n4.8,60\n6,60',xl:'Tepkime koordinatı',yl:'Potansiyel enerji (kJ)',smooth:1,nums:0,drop:0,dots:0,grid:0,lab:'Girenler||||Ürünler'}},
+  {t:'Katalizör etkisi',v:{kind:'pt',pts:'0,50\n1.2,50\n3,110\n4.8,20\n6,20',pts2:'0,50\n1.2,50\n3,80\n4.8,20\n6,20',xl:'Tepkime koordinatı',yl:'Potansiyel enerji (kJ)',smooth:1,nums:0,drop:0,dots:0,grid:0,lab:'||Katalizörsüz',lab2:'||Katalizörlü'}},
+  {t:'Derişim–zaman (giren · ürün)',v:{kind:'pt',pts:'0,1\n2,0.62\n4,0.42\n6,0.33\n8,0.3\n10,0.3',pts2:'0,0\n2,0.38\n4,0.58\n6,0.67\n8,0.7\n10,0.7',xl:'Zaman (dk)',yl:'Derişim (M)',smooth:1,drop:0,dots:0,lab:'|||||Giren',lab2:'|||||Ürün'}},
+  {t:'Titrasyon (pH)',v:{kind:'pt',pts:'0,1\n10,1.2\n20,1.6\n24,2.4\n25,7\n26,11.6\n30,12.4\n40,12.8',xl:'Eklenen baz hacmi (mL)',yl:'pH',ymin:'0',ymax:'14',ys:'2',smooth:1,drop:0,dots:0}},
+  {t:'Çözünürlük (iki madde)',v:{kind:'pt',pts:'0,30\n20,34\n40,38\n60,42\n80,46',pts2:'0,12\n20,24\n40,40\n60,62\n80,90',xl:'Sıcaklık (°C)',yl:'Çözünürlük (g/100 g su)',smooth:1,drop:0,dots:0,lab:'||||X',lab2:'||||Y'}},
+  {t:'Basınç–hacim (sabit sıcaklık)',v:{kind:'pt',pts:'1,12\n2,6\n3,4\n4,3\n6,2',xl:'Hacim (L)',yl:'Basınç (atm)',smooth:1,drop:1,dots:1}},
+  {t:'Hız–zaman (iki araç)',v:{kind:'pt',pts:'0,0\n4,20\n8,20',pts2:'0,10\n8,10',xl:'Zaman (s)',yl:'Hız (m/s)',drop:0,dots:0,lab:'||K',lab2:'|L'}},
+  {t:'İvme–zaman',v:{kind:'pt',pts:'0,2\n4,2\n4,0\n8,0\n8,-1\n12,-1',xl:'Zaman (s)',yl:'İvme (m/s²)',drop:0,dots:0}},
+  {t:'Kuvvet–uzama (yay)',v:{kind:'pt',pts:'0,0\n2,10\n4,20\n6,30',xl:'Uzama (cm)',yl:'Kuvvet (N)',drop:1,dots:1}},
+  {t:'Kütle–hacim (iki madde)',v:{kind:'pt',pts:'0,0\n10,27',pts2:'0,0\n20,20',xl:'Hacim (cm³)',yl:'Kütle (g)',drop:0,dots:0,lab:'|X',lab2:'|Y'}}
 ];
+GRF_PRESETS.forEach(p=>{ p.v=Object.assign({pts2:'',lab2:'',lab:'',smooth:0,drop:1,dots:1,nums:1,grid:1,xt:'',yt:'',xmin:'',xmax:'',ymin:'',ymax:'',xs:'',ys:''},p.v); });
 function _grfIn(f,v,lb,ph,w){ return '<label class="grf-f'+(w?' w':'')+'"><span>'+lb+'</span><input data-f="'+f+'" value="'+esc(v==null?'':v)+'" placeholder="'+esc(ph||'')+'"/></label>'; }
 function _grfChk(f,v,lb){ return '<label class="grf-c"><input type="checkbox" data-f="'+f+'"'+(+v?' checked':'')+'/> '+lb+'</label>'; }
 function _grfForm(){
@@ -26113,9 +26814,11 @@ function _grfForm(){
     h='<div class="grf-pre">'+GRF_PRESETS.map((p,i)=>'<button type="button" data-pr="'+i+'">'+p.t+'</button>').join('')+'</div>'+
       '<label class="grf-f w"><span>Noktalar (her satıra x, y · ondalık: 1.5, 2 ya da 1,5; 2)</span><textarea data-f="pts" rows="4">'+esc(sp.pts)+'</textarea></label>'+
       _grfIn('xl',sp.xl,'Yatay eksen','Zaman (s)')+_grfIn('yl',sp.yl,'Dikey eksen','Hız (m/s)')+
-      _grfIn('lab',sp.lab,'Nokta adları','K, L, M',1)+
+      _grfIn('lab',sp.lab,'Nokta adları','K, L, M · boş geçmek için | kullan: K||M',1)+
+      '<label class="grf-f w"><span>2. çizgi (kesikli, isteğe bağlı)</span><textarea data-f="pts2" rows="2" placeholder="boş bırakılabilir">'+esc(sp.pts2||'')+'</textarea></label>'+
+      _grfIn('lab2',sp.lab2||'','2. çizginin nokta adları','boş bırakılabilir',1)+
       _grfIn('xt',sp.xt,'Yatay eksen değerleri','1=t, 2=2t (boşsa sayılar)',1)+_grfIn('yt',sp.yt,'Dikey eksen değerleri','2=v, 4=2v',1)+
-      '<div class="grf-ck">'+_grfChk('drop',sp.drop,'Kesikli izdüşüm')+_grfChk('dots',sp.dots,'Noktalar')+_grfChk('grid',sp.grid,'Kareli zemin')+_grfChk('nums',sp.nums,'Sayılar')+'</div>'+
+      '<div class="grf-ck">'+_grfChk('smooth',sp.smooth,'Yumuşak eğri')+_grfChk('drop',sp.drop,'Kesikli izdüşüm')+_grfChk('dots',sp.dots,'Noktalar')+_grfChk('grid',sp.grid,'Kareli zemin')+_grfChk('nums',sp.nums,'Sayılar')+'</div>'+
       '<details class="grf-adv"><summary>Eksen aralığı</summary>'+_grfIn('xmin',sp.xmin,'x en küçük','oto')+_grfIn('xmax',sp.xmax,'x en büyük','oto')+_grfIn('ymin',sp.ymin,'y en küçük','oto')+_grfIn('ymax',sp.ymax,'y en büyük','oto')+_grfIn('xs',sp.xs,'x adımı','oto')+_grfIn('ys',sp.ys,'y adımı','oto')+'</details>';
   } else if(sp.kind==='fn'){
     h=sp.fns.map((f,i)=>'<div class="grf-fn"><label class="grf-f w"><span>'+(i+1)+'. fonksiyon  y =</span><input data-f="fn.'+i+'.e" value="'+esc(f.e)+'" placeholder="'+(i?'boş bırakılabilir':'x^2-4')+'" autocapitalize="off" autocorrect="off" spellcheck="false"/></label>'+
