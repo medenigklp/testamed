@@ -72,7 +72,8 @@ self.addEventListener('fetch',e=>{
     e.waitUntil(net.then(()=>{},()=>{}));
     return;
   }
-  if(url.hostname==='cdnjs.cloudflare.com' || url.hostname==='fonts.gstatic.com'){ e.respondWith(cacheFirst(req)); return; }
+  // PowerPoint bileşeni (jsDelivr): ilk kullanımda cihaza kaydedilir
+  if(url.hostname==='cdnjs.cloudflare.com' || url.hostname==='fonts.gstatic.com' || (url.hostname==='cdn.jsdelivr.net' && url.pathname.indexOf('/npm/pptxgenjs@')===0)){ e.respondWith(cacheFirst(req)); return; }
   if(url.hostname==='fonts.googleapis.com'){ e.respondWith(staleWhileRevalidate(req,e)); return; }
 });
 
