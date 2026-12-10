@@ -8312,7 +8312,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.10.3';
+const APP_VERSION='2026.12.10.4';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -30388,7 +30388,7 @@ function dpW(w){ const o=w.ed||{}, rows=w.rows, D=_dpData();
   const src=uygAll.join(' ')+' '+rows.map(r=>r.olc+' '+r.sb).join(' ');
   const olc=w.otp||w.sos?'Çalışma süreci ve ürünleri gözlem formu ile dereceli puanlama anahtarı kullanılarak değerlendirilebilir.':[...new Set(rows.map(r=>r.olc).filter(Boolean))].join('\n');
   return {konu,ocsb,uyg,uygShort:o.u!=null?o.u:(w.otp||w.sos?uygDef:w.codes.map(c=>{ const t=dpTheme(c); return _dpCut(((t&&t.uyg[c])||[])[0]||'',520); }).filter(Boolean).join('\n')),
-    yon:o.y!=null?o.y:dpYontem(src),arac:o.a!=null?o.a:dpArac(src),olc,not:o.n||'',zFen,pab:_dpPabFull(rows),pabK:rows.map(_dpPabCodes).filter(Boolean)[0]||'',
+    yon:o.y!=null?o.y:dpYontem(src),arac:o.a!=null?o.a:dpArac(src),olc,not:o.n||'',zFen,pab:w.otp||w.sos?'—':_dpPabFull(rows),pabK:w.otp||w.sos?'':(rows.map(_dpPabCodes).filter(Boolean)[0]||''),
     kap:o.kp!=null?o.kp:null,far:D.S[D.FAR]||'',otpTxt:D.S[D.OTP]||''}; }
 const DP_OTPDEF='Okul temelli planlama: zümre öğretmenler kurulunda kararlaştırılan çalışma (proje, araştırma ve gözlem, okul dışı öğrenme, yerel çalışma, okuma etkinliği vb.)';
 const DP_SOSDEF='Sosyal etkinlik: ders yılı sonu etkinlikleri, ürün sergisi ve ders yılının değerlendirilmesi';
@@ -30425,11 +30425,11 @@ function dpYillik(I){ const W=dpWeeks(), fs=7.5, fen=/^(fen|sbl)$/.test(I.key.sp
     if(DP_ARA[w.no]) R.push({span:'**'+DP_ARA[w.no]+'**',fill:238,fs:fs+.2}); });
   B.push({t:'tb',W:[12,19,11,42,116,38,33],H:['AY','HAFTA','SAAT','KONU (İÇERİK ÇERÇEVESİ)','ÖĞRENME ÇIKTILARI VE SÜREÇ BİLEŞENLERİ','PROGRAMLAR ARASI BİLEŞENLER','BELİRLİ GÜN VE HAFTALAR'],R,fs,hf:222,pad:1.3,lead:1.2});
   const x0=dpW(W[0]||{rows:[],codes:[]});
-  B.push({t:'sp',h:3},{t:'p',s:'**Açıklamalar**',fs:8.6,al:'l',kn:2},
+  B.push({t:'keep',B:[{t:'sp',h:3},{t:'p',s:'**Açıklamalar**',fs:8.6,al:'l',kn:2},
     {t:'ul',fs:7.6,lead:1.25,L:['Bu plan, Millî Eğitim Bakanlığı Türkiye Yüzyılı Maarif Modeli '+I.yil+' taslak çerçeve yıllık planı esas alınarak hazırlanmıştır.'+(I.kaynak?' '+I.kaynak:''),
       'Programlar arası bileşenler sütununda sosyal-duygusal öğrenme becerileri (SDB), değerler (D) ve okuryazarlık becerileri (OB) kodlarıyla verilmiştir.',
-      x0.far,x0.otpTxt,'Ölçme ve değerlendirme çalışmaları ortak sınav takvimi ve zümre öğretmenler kurulu kararları doğrultusunda yürütülür.'].filter(Boolean)});
-  return B.concat(_dpSigs(I,I.onay,_dpTeachers(I))); }
+      x0.far,x0.otpTxt,'Ölçme ve değerlendirme çalışmaları ortak sınav takvimi ve zümre öğretmenler kurulu kararları doğrultusunda yürütülür.'].filter(Boolean)}].concat(_dpSigs(I,I.onay,_dpTeachers(I)))});
+  return B; }
 const _dpUpTh=th=>th.no+'. '+(th.tur==='Ünite'?'ÜNİTE':'TEMA')+': '+_kdUp(th.ad);
 /* ── haftalık plan (tek sayfa) ── */
 function dpHaftalik(I,no,s,cut){ s=s||1; cut=cut||0; const w=dpWeek(no); if(!w) return []; const x=dpW(w), th=w.th;
