@@ -3566,6 +3566,8 @@ body.oto-open #toast{z-index:10060}
 .dp-tt2 tr.dp-lr td{padding:2px 0 4px}
 .dp-tt2 tr.dp-lr span{display:block;padding:4px 6px;border-radius:8px;background:#FFF8E6;border:1px dashed #F4C66B;font:700 11px var(--body);color:#92400E;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dp-odp{margin-top:10px}
+.dp-prgb{margin:4px 0 8px}
+.dp-prgb .dp-tile{background:#EAF5EC;color:var(--or)}
 </style>
 <base target="_blank">
 <style id="ui2-css">
@@ -8685,7 +8687,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.11.3';
+const APP_VERSION='2026.12.11.4';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -23360,7 +23362,7 @@ function _g8Start(){
      s:'Evrak oluşturucu: zümre, kurul ve veli toplantısı tutanaklarını, görüşme formlarını ve dilekçeleri hazırlar. Okul bilgilerini bir kez yazarsın; metinler kendiliğinden oluşur, istediğin yeri değiştirirsin. PDF, Word ya da yazdır.'},
     {t:'🗂 Kulüp dosyası (Araçlar): Türkiye Yüzyılı Maarif Modeli\'ndeki 48 öğrenci kulübü (8 zorunlu kulüp dâhil) ve Kütüphanecilik Kulübü için bütün yılın kulüp dosyası: kapak ve içindekiler, kulüp tüzüğü, tema ve alt hedef kodlu yıllık çalışma planı (37 hafta, belirli gün ve haftalar, ara tatiller), genel kurul izin dilekçesi, toplantı ve karar tutanakları, üye listesi, sosyal sorumluluk planı, 10 aylık faaliyet raporu, I. dönem ve yıl sonu raporları, veli izin belgesi. Kulübünü seçip okul, müdür ve danışman adlarını yazarsın; haftalık etkinlikleri değiştirebilirsin, aylık raporlar bu metinlerden kendiliğinden yazılır. 📅 Bu ayın raporu yalnız o ayın raporunu verir. Listede olmayan kulüp için kendi kulübünü yazabilirsin.',
      s:'Kulüp dosyası: 48 kulübün her biri için tüzük, yıllık plan, genel kurul evrakı, aylık, dönem ve yıl sonu raporlarını tek PDF hazırlar. Kulübünü seç, okul ve danışman bilgilerini yaz, istersen haftalık etkinlikleri değiştir.'},
-    {t:'📘 Ders planı (Araçlar): Kimya, fizik, biyoloji, matematik, tarih, coğrafya ve felsefe için 9, 10 ve 11. sınıf ders planları; MEB Türkiye Yüzyılı Maarif Modeli 2026-2027 taslak çerçeve yıllık planlarından hafta hafta hazır gelir (Anadolu, Fen ve Sosyal Bilimler Lisesi planları; Anadolu İmam Hatip Lisesi için Anadolu Lisesi planı). Ana sayfada arama (konu, öğrenme çıktısı ya da “kimya 11”), sınıf kartları, Bu Hafta kartı ve Planlarım var. Sınıfa dokun, dersini ve okul türünü seç; plan sayfasında hafta şeridinden haftayı seç ya da sağa sola kaydır. Ünite/tema, konu, öğrenme çıktıları, süreç bileşenleri, öğrenme-öğretme uygulamaları, ölçme ve değerlendirme, programlar arası bileşenler, farklılaştırma, yöntem-teknik ve araç-gereç, belirli gün ve haftalar açılır bölümlerdedir. ☆ ile Planlarım’a ekle; Not Ekle ile haftaya not yaz (planın Açıklamalar bölümüne geçer); ⋮ menüsünden haftayı düzenle ya da bütün haftalık veya günlük planları tek PDF olarak al. Haftalık plan tek sayfadır; günlük plan giriş, işleniş, ölçme ve değerlendirme ve kapanışla gelir; yıllık plan yatay A4, zümre imzaları ve müdür onayıyla. Programım’da okul, kurs ve özel ders programın ayrı ayrı durur. Ders ekle ile günü ve kaçıncı ders olduğunu seç; ders tek saatlik eklenir, blok dersse 2, 3 ya da 4 saati seç. Haftanın tamamı sayfası hangi gün hangi dersin olduğunu ve boş saatlerini tablo halinde gösterir; boş kutuya dokunarak o saate ders eklersin. Ders saatlerini girmek zorunlu değil; istersen Ders saatleri’nden ilk dersin başlama saati, ders süresi, teneffüs ve öğle arasıyla tek dokunuşta oluştur, saatler programda da görünür. Özel dersi Programım’daki Özel ders ekle ile ya da Özel ders planlayıcıdan eklersin; başlama saatini dakikasıyla sen seçersin, süre kendiliğinden 90 dakika (2 oturum) gelir. Ana sayfada bugünün dersleri ve konuları çıkar; günlük plan o günün tarihi, ders saati sayısı ve şubesiyle hazırlanır. Takvim 2026-2027 çalışma takvimini, belirli gün ve haftaları ve tatilleri gösterir.',
+    {t:'📘 Ders planı (Araçlar): Kimya, fizik, biyoloji, matematik, tarih, coğrafya ve felsefe için 9, 10 ve 11. sınıf ders planları; MEB Türkiye Yüzyılı Maarif Modeli 2026-2027 taslak çerçeve yıllık planlarından hafta hafta hazır gelir (Anadolu, Fen ve Sosyal Bilimler Lisesi planları; Anadolu İmam Hatip Lisesi için Anadolu Lisesi planı). Ana sayfada arama (konu, öğrenme çıktısı ya da “kimya 11”), sınıf kartları, Bu Hafta kartı ve Planlarım var. Sınıfa dokun, dersini ve okul türünü seç; plan sayfasında hafta şeridinden haftayı seç ya da sağa sola kaydır. Ünite/tema, konu, öğrenme çıktıları, süreç bileşenleri, öğrenme-öğretme uygulamaları, ölçme ve değerlendirme, programlar arası bileşenler, farklılaştırma, yöntem-teknik ve araç-gereç, belirli gün ve haftalar açılır bölümlerdedir. ☆ ile Planlarım’a ekle; Not Ekle ile haftaya not yaz (planın Açıklamalar bölümüne geçer); ⋮ menüsünden haftayı düzenle ya da bütün haftalık veya günlük planları tek PDF olarak al. Haftalık plan tek sayfadır; günlük plan giriş, işleniş, ölçme ve değerlendirme ve kapanışla gelir; yıllık plan yatay A4, zümre imzaları ve müdür onayıyla. Programım’da okul, kurs ve özel ders programın ayrı ayrı durur. Ders ekle ile günü ve kaçıncı ders olduğunu seç; ders tek saatlik eklenir, blok dersse 2, 3 ya da 4 saati seç. Haftanın tamamı sayfası hangi gün hangi dersin olduğunu ve boş saatlerini tablo halinde gösterir; boş kutuya dokunarak o saate ders eklersin; aynı sayfadaki PDF olarak indir · yazdır ile programı yatay A4 tek sayfa olarak indirip panoya asabilirsin. Ders saatlerini girmek zorunlu değil; istersen Ders saatleri’nden ilk dersin başlama saati, ders süresi, teneffüs ve öğle arasıyla tek dokunuşta oluştur, saatler programda da görünür. Özel dersi Programım’daki Özel ders ekle ile ya da Özel ders planlayıcıdan eklersin; başlama saatini dakikasıyla sen seçersin, süre kendiliğinden 90 dakika (2 oturum) gelir. Ana sayfada bugünün dersleri ve konuları çıkar; günlük plan o günün tarihi, ders saati sayısı ve şubesiyle hazırlanır. Takvim 2026-2027 çalışma takvimini, belirli gün ve haftaları ve tatilleri gösterir.',
      s:'Ders planı: Yıllık, haftalık (tek sayfa) ve günlük planı MEB 2026-2027 taslak planlarıyla hazırlar. Sınıfını ve dersini seç, hafta şeridinden haftanı aç, PDF’i indir. Programım’da okul, kurs ve özel ders programını tut; haftanın tamamını ve boş saatlerini gör.'},
     {t:'🎲 Sınıf araçları (Araçlar, Sınıflarım kartı ya da Sınıfta göster): Sınıflarım\'daki listeden ya da elle yazdığın isimlerden rastgele öğrenci seçer; “Seçilen öğrenci tekrar seçilmesin” açıkken herkes sırayla gelir, ↺ Sıfırla baştan başlatır. Grup oluştur: grup sayısı ya da gruptaki kişi sayısı; grup adları sayı, element ya da renk. Zamanlayıcı: geri sayım (1–30 dk ya da istediğin süre) ve kronometre; süre bitince ses çıkar. ⛶ Büyük ekran akıllı tahtada tam ekran açar.',
      s:'Sınıf araçları: listeden rastgele öğrenci seçer, gruplar oluşturur ve zamanlayıcı tutar. Büyük ekran düğmesi akıllı tahtada tam ekran açar.'},
@@ -30381,7 +30383,7 @@ function kdLayDoc(D,M){
     const draw=(r,m)=>{ const f=m.f, lh=LH(f,lead);
       if(r.span!=null){ if(r.fill!=null) Fl(X0,S.y,CW,m.h,r.fill); if(!b.nb) Rc(X0,S.y,CW,m.h); const th=m.L[0].length*lh, y0=S.y+(m.h-th)/2;
         m.L[0].forEach((L,j)=>putLine(L,X0+pad,CW-2*pad,f,r.al||'c',y0+j*lh+BL(f,lead),r.cc)); S.y+=m.h; return; }
-      let x=X0; m.L.forEach((lines,i)=>{ const fill=r.fill!=null?r.fill:(b.f0!=null&&i===0?b.f0:(b.fill!=null&&!r.head?b.fill:null)); if(fill!=null) Fl(x,S.y,Wm[i],m.h,fill); if(!b.nb) Rc(x,S.y,Wm[i],m.h);
+      let x=X0; m.L.forEach((lines,i)=>{ const fill=r.cf&&r.cf[i]!=null?r.cf[i]:(r.fill!=null?r.fill:(b.f0!=null&&i===0?b.f0:(b.fill!=null&&!r.head?b.fill:null))); if(fill!=null) Fl(x,S.y,Wm[i],m.h,fill); if(!b.nb) Rc(x,S.y,Wm[i],m.h);
         const th=lines.length*lh, y0=S.y+(m.h-th)/2, a=(r.al&&r.al[i])||(r.head?'c':(b.al&&b.al[i])||'l');
         const ci=(r.ci&&r.ci[i])||0; lines.forEach((L,j)=>putLine(L,x+pad+ci,Wm[i]-2*pad-ci,f,a,y0+j*lh+BL(f,lead),r.cc)); x+=Wm[i]; }); S.y+=m.h; };
     const H=b.H?{c:b.H,b:1,head:1,fill:b.hf!=null?b.hf:230}:null, mH=H?meas(H):null, R=b.R.map(norm), ms=R.map(meas);
@@ -30859,6 +30861,37 @@ function dpBuild(doc,no,M){ const I=dpInfo(); if(!I) return {pages:[],I:null}; _
   return {pages,I}; }
 function dpDocTitle(doc,no,I){ I=I||dpInfo(); if(!I) return 'Ders planı'; const b=I.g+'. Sınıf '+I.ders;
   return doc==='yil'?b+' Yıllık Planı '+I.yil:doc==='hft'?b+' '+no+'. Hafta Haftalık Planı':b+' '+no+'. Hafta Günlük Ders Planı'; }
+
+/* ── haftalık ders programı (yatay A4): okul · kurs · özel ders ── */
+const DP_GUNU=['PAZARTESİ','SALI','ÇARŞAMBA','PERŞEMBE','CUMA','CUMARTESİ','PAZAR'];
+const _dpOtur=m=>m===45?' (1 oturum)':m===90?' (2 oturum)':m===135?' (3 oturum)':'';
+function _dpPrgHead(y,sub){ const O=_kdO(), okul=String(O.okul||'').trim(), ad=String(O.ad||'').trim(), br=String(O.brans||'').trim(), L=[];
+  if(y==='okul'&&okul) L.push(_kdUp(okul)+' MÜDÜRLÜĞÜ'); L.push('2026-2027 EĞİTİM ÖĞRETİM YILI');
+  L.push(y==='kurs'?'KURS HAFTALIK DERS PROGRAMI':y==='ozel'?'ÖZEL DERS PROGRAMI':'ÖĞRETMEN HAFTALIK DERS PROGRAMI');
+  const info=[ad?'Öğretmen: '+ad:'',br?'Branş: '+br:''].concat(sub||[]).filter(Boolean).join('     ·     ');
+  return [{t:'c',L,fs:12.5,lead:1.25}].concat(info?[{t:'c',L:[info],fs:9,b:0,sb:.6}]:[]).concat([{t:'sp',h:3}]); }
+function _dpPrgGrid(y){ const Z=_dpZil(y), P=_dpProg().filter(e=>_dpYe(e)===y&&_dpOkE(e)), days=_dpDays(y), used=P.reduce((a,e)=>Math.max(a,+e.s+(+e.n||1)-1),0), N=Math.max(Z.length,used,y==='okul'?8:6), cell={};
+  P.forEach(e=>{ for(let k=0;k<(+e.n||1);k++) cell[e.g+'|'+(+e.s+k)]=e; });
+  const sb=e=>String(e.sb||'').trim(), lab=e=>{ if(_dpYe(e)==='kurs') return '**'+String(e.t||'').trim()+'**'+(sb(e)?'\n'+sb(e):''); const f=_dpFavParse(e.f); return '**'+(f?f.dd.ad:'')+'**\n'+(sb(e)||(f?f.g+'. Sınıf':'')); };
+  const G=[]; for(let s=1;s<N;s++){ const g=_dpZgap(Z,s-1); if(g) G[s]=g; }
+  const nl=G.filter(Boolean).length, top=y==='okul'&&String(_kdO().okul||'').trim()?27:22, fs=N>10?9:10;
+  const mh=Math.max(8,Math.min(17,(KD_GL.h-KD_GL.mt-KD_GL.mb-top-nl*7-15)/N)), al=['c'].concat(days.map(()=>'c')), R=[];
+  for(let s=1;s<=N;s++){ const z=Z[s-1];
+    R.push({c:['**'+s+'. Ders**'+(z&&z[0]&&z[1]?'\n'+z[0]+'–'+z[1]:'')].concat(days.map(d=>{ const e=cell[d+'|'+s]; return e?lab(e):''; })),al,cf:[244].concat(days.map(d=>cell[d+'|'+s]?232:null)),mh});
+    if(G[s]) R.push({span:'**ÖĞLE ARASI**   '+G[s],fill:222,fs:fs-.5,mh:6}); }
+  R.push({c:['**Toplam**'].concat(days.map(d=>{ const b=P.filter(e=>+e.g===d).reduce((a,e)=>a+(+e.n||1),0); return b?b+' ders · '+Math.max(0,N-b)+' boş':'Ders yok'; })),al,fill:247,fs:fs-1});
+  return {B:[{t:'tb',W:[26].concat(days.map(()=>50)),H:['DERS'].concat(days.map(d=>DP_GUNU[d-1])),R,fs,hf:212,pad:1.2,lead:1.18}],tot:P.reduce((a,e)=>a+(+e.n||1),0),n:P.length}; }
+function _dpPrgOzel(){ const mon=_dpMonIso(DP.odw||0), R=[]; let n=0, mins=0;
+  for(let i=1;i<=7;i++){ const iso=_kdAdd(mon,i-1); _dpOdDay(iso).forEach((l,j)=>{ n++; mins+=l.dur;
+    R.push({c:[j?'':'**'+DP_GUN[i-1]+'**\n'+_kdLong(iso,false),(l.time||'—')+(l.end?'–'+l.end:''),l.name,l.topic||'',l.dur+' dk'+_dpOtur(l.dur)],al:['c','c','l','l','c'],mh:9}); }); }
+  if(!R.length) R.push({span:'Bu hafta özel ders yok.',mh:12});
+  return {B:[{t:'tb',W:[36,30,62,84,34],H:['GÜN','SAAT','ÖĞRENCİ','KONU','SÜRE'],R,fs:10,hf:212,pad:1.6,lead:1.2}],sub:[_kdRange(mon,_kdAdd(mon,6)),n+' ders'+(mins?' · '+(Math.round(mins/6)/10)+' saat':'')],n}; }
+function dpProgPages(y,M){ const one=yy=>{ if(yy==='ozel'){ const o=_dpPrgOzel(); return kdLayDoc({land:true,B:_dpPrgHead('ozel',o.sub).concat(o.B)},M); }
+    const g=_dpPrgGrid(yy); return kdLayDoc({land:true,B:_dpPrgHead(yy,['Haftalık ders saati: '+g.tot]).concat(g.B)},M); };
+  if(y!=='tum') return one(y||'okul');
+  const has=yy=>_dpProg().some(e=>_dpYe(e)===yy&&_dpOkE(e)), L=['okul','kurs'].filter(has); if(_dpPrgOzel().n) L.push('ozel'); if(!L.length) L.push('okul');
+  return L.reduce((a,yy)=>a.concat(one(yy)),[]); }
+function dpProgTitle(y){ return y==='kurs'?'Kurs Haftalık Ders Programı':y==='ozel'?'Özel Ders Programı':y==='tum'?'Haftalık Ders Programı (Okul, Kurs, Özel Ders)':'Haftalık Ders Programı'; }
 /* ═════════ DERS PLANI — pencere (uygulama düzeni) ═════════
    Ana sayfa (arama · sınıflar · bu hafta · planlarım) → sınıf (dersler ve okul türleri) → plan (hafta şeridi, açılır bölümler, not, PDF)
    Alt menü: Ana sayfa · Favoriler · Takvim · Bilgiler */
@@ -30961,6 +30994,7 @@ function _dpHdr(c){ const S=DP.st, root=DP_ROOT.indexOf(c.s)>=0, btn=(k,ic,cl,la
   if(c.s==='plan'){ if(!I) return L+T('Plan','')+R(); const used=I.key.split('|')[2], v=I.key.split('|')[3];
     return L+T(I.g+'. Sınıf <i>•</i> '+esc(I.ders),esc(I.tur)+(v?' · '+I.H+' saat':'')+(used!==_dpOk()?' · Anadolu Lisesi planıyla':''))+R(btn('data-k="fav"','star',_dpIsFav()?'on':'','Planlarıma ekle')+btn('data-k="more"','more','','Diğer')); }
   if(c.s==='grade') return L+T(c.g+'. Sınıf','Maarif Modeli · 2026-2027')+R();
+  if(c.s==='pv'&&c.doc==='prg') return L+T('Haftalık program',{okul:'Okul',kurs:'Kurs',ozel:'Özel ders',tum:'Okul, kurs ve özel ders'}[c.y||'okul']+' · PDF')+R();
   if(c.s==='pv'){ const lab=c.doc==='yil'?'Yıllık plan':c.doc==='gun'?'Günlük plan':c.doc==='hfta'?'Bütün haftalık planlar':c.doc==='guna'?'Bütün günlük planlar':'Haftalık plan'; return L+T(lab,dg)+R(); }
   if(c.s==='edit') return L+T(S.w+'. Hafta · Düzenle',dg)+R();
   if(c.s==='note') return L+T(S.w+'. Hafta · Not',dg)+R();
@@ -31132,8 +31166,8 @@ function _dpProgScr(){ const y=DP.py&&DP.py!=='tum'?DP.py:'okul', td=_dpToday(),
   return h+(P.length?'<p class="dp-hint">'+(y==='kurs'?'Kurs dersleri okul programından ayrı tutulur.':'Derse dokununca o haftanın planı açılır. Programdaki dersler Planlarım’a da eklenir.')+'</p>':''); }
 /* haftalık görünüm */
 function _dpWeekScr(){ const y=DP.pyw||(DP.py||'okul'); let h=_dpYSeg(y,1);
-  if(y==='ozel') return h+_dpOdWeekHTML();
-  if(y==='tum') return h+_dpAllWeekHTML();
+  if(y==='ozel') return h+_dpOdWeekHTML()+_dpPrgBtn('ozel');
+  if(y==='tum') return h+_dpAllWeekHTML()+_dpPrgBtn('tum');
   const P=_dpProg().map((e,i)=>Object.assign({i},e)).filter(e=>_dpYe(e)===y&&_dpOkE(e));
   if(!P.length) return h+'<div class="dp-card dp-empty">'+_dpTile('grid')+'<p>'+(y==='kurs'?'Kurs programında ders yok.':'Ders programında ders yok.')+' Boş bir kutuya dokunarak ders ekleyebilirsin.</p></div>'+_dpGridHTML(y,P);
   return h+_dpGridHTML(y,P); }
@@ -31146,13 +31180,14 @@ function _dpGridHTML(y,P){ const Z=_dpZil(y), used=P.reduce((a,e)=>Math.max(a,e.
       const e=c.e, sh=_dpEShort(e), col=_dpECol(e);
       return '<td class="busy'+(c.first?'':' cont')+(c.last?'':' more')+(d===td?' now':'')+'"><button type="button" data-ge="'+e.i+'" style="--c:'+col[0]+';--cb:'+col[1]+'">'+(c.first?'<b>'+esc(sh[0])+'</b>'+(sh[1]?'<small>'+esc(sh[1])+'</small>':''):'')+'</button></td>'; }).join('')+'</tr>';
     const lg=s<N?_dpZgap(Z,s-1):''; if(lg) h+='<tr class="dp-lr"><td colspan="'+(days.length+1)+'"><span>Öğle arası · '+lg+'</span></td></tr>'; }
-  h+='</tbody></table></div><p class="dp-hint">Dolu kutuya dokununca '+(y==='okul'?'o dersin planı':'ders')+' açılır, boş kutuya dokununca o saate ders eklenir.</p>';
+  h+='</tbody></table></div><p class="dp-hint">Dolu kutuya dokununca '+(y==='okul'?'o dersin planı':'ders')+' açılır, boş kutuya dokununca o saate ders eklenir.</p>'+_dpPrgBtn(y);
   let tb=0, tf=0; const fr=days.map(d=>{ const busy=new Set(); P.filter(e=>+e.g===d).forEach(e=>{ for(let k=0;k<(e.n||1);k++) busy.add(e.s+k); }); const free=[]; for(let s=1;s<=N;s++) if(!busy.has(s)) free.push(s); tb+=busy.size; tf+=free.length; return {d,busy:busy.size,free}; });
   h+='<div class="dp-sec"><h3>Boş saatlerin</h3><span class="dp-sech">'+tb+' ders saati dolu · '+tf+' boş</span></div><div class="dp-card dp-list">'+fr.map(x=>{ const R=_dpRanges(x.free);
     const zt=(a,b)=>Z[a-1]&&Z[b-1]&&Z[a-1][0]&&Z[b-1][1]?'<small>'+Z[a-1][0]+'–'+Z[b-1][1]+'</small>':'';
     const pills=!x.free.length?'<em class="dp-frn">Boş saat yok</em>':!x.busy?'<span class="all"><b>Bütün gün boş</b>'+zt(1,Math.min(N,Z.length))+'</span>':R.map(([a,b])=>'<span><b>'+(a===b?a:a+'–'+b)+'. ders</b>'+zt(a,b)+'</span>').join('');
     return '<div class="dp-fr'+(x.d===td?' now':'')+'"><div class="dp-frd"><b>'+DP_GUN[x.d-1]+'</b><small>'+(x.free.length?x.free.length+' saat boş':'dolu')+'</small></div><div class="dp-frp">'+pills+'</div></div>'; }).join('')+'</div>';
   return h; }
+function _dpPrgBtn(y){ return '<button type="button" class="dp-card dp-wkb dp-prgb" data-prg="'+y+'">'+_dpTile('print')+'<span class="dp-tt"><b>PDF olarak indir · yazdır</b><small>'+(y==='ozel'?'Bu haftanın özel dersleri · yatay A4':y==='tum'?'Okul, kurs ve özel ders ayrı sayfalarda':'Yatay A4, tek sayfa · panoya asmak için')+'</small></span>'+_dpI('chev','dp-chv')+'</button>'; }
 function _dpOdWeekHTML(){ const off=DP.odw||0, mon=_dpMonIso(off), t=_kdISO(new Date()); let n=0, mins=0;
   const D=[1,2,3,4,5,6,7].map(i=>{ const iso=_kdAdd(mon,i-1), L=_dpOdDay(iso); n+=L.length; L.forEach(l=>mins+=l.dur); return {i,iso,L}; });
   let h='<div class="dp-card dp-pvw"><button type="button" class="dp-arw" data-odw="-1" aria-label="Önceki hafta">'+_dpI('chevl')+'</button><span><b>'+(off===0?'Bu hafta':off===1?'Gelecek hafta':off===-1?'Geçen hafta':'Hafta')+'</b><small>'+esc(_kdRange(mon,_kdAdd(mon,6)))+' · '+n+' ders'+(mins?' · '+(Math.round(mins/6)/10)+' saat':'')+'</small></span><button type="button" class="dp-arw" data-odw="1" aria-label="Sonraki hafta">'+_dpI('chev')+'</button></div>';
@@ -31224,12 +31259,12 @@ let _dpPvT=null;
 function _dpPvSoon(ms){ clearTimeout(_dpPvT); _dpPvT=setTimeout(_dpPreview,ms==null?380:ms); }
 function _dpAll(kind,M){ let pages=[]; const S=DP.st, gs=S.gs; if(kind==='guna') S.gs='99';
   try{ dpWeeks().forEach(w=>{ pages=pages.concat(dpBuild(kind==='hfta'?'hft':'gun',w.no,M).pages); }); } finally{ S.gs=gs; } return pages; }
-function _dpPages(doc,no,M){ return doc==='hfta'||doc==='guna'?{pages:_dpAll(doc,M),I:dpInfo()}:dpBuild(doc,no,M); }
-function _dpOutTitle(doc,no,I){ if(doc==='hfta') return I.g+'. Sınıf '+I.ders+' Haftalık Planlar (1-37. Hafta)'; if(doc==='guna') return I.g+'. Sınıf '+I.ders+' Günlük Planlar (1-37. Hafta)'; return dpDocTitle(doc,no,I); }
+function _dpPages(doc,no,M){ if(doc==='prg') return {pages:dpProgPages(_dpCur().y||'okul',M),I:null}; return doc==='hfta'||doc==='guna'?{pages:_dpAll(doc,M),I:dpInfo()}:dpBuild(doc,no,M); }
+function _dpOutTitle(doc,no,I){ if(doc==='prg') return dpProgTitle(_dpCur().y||'okul'); if(doc==='hfta') return I.g+'. Sınıf '+I.ders+' Haftalık Planlar (1-37. Hafta)'; if(doc==='guna') return I.g+'. Sınıf '+I.ders+' Günlük Planlar (1-37. Hafta)'; return dpDocTitle(doc,no,I); }
 async function _dpPreview(){ const host=$('dp-pages'); if(!host||_dpCur().s!=='pv') return; await _evFontReady(); const {doc,no}=_dpDocNo(), n=$('dp-np');
   if(doc==='hfta'||doc==='guna'){ if(n) n.textContent='37 haftanın planı hazırlanıyor…'; await new Promise(r=>setTimeout(r,40)); if(!host.isConnected) return; }
   let R; try{ R=_dpSb(()=>_dpPages(doc,no,_evMeasure())); }catch(err){ console.warn(err); if(n) n.textContent='Önizleme hazırlanamadı'; return; }
-  DP.pages=R.pages; if(n) n.textContent=R.pages.length+' sayfa'+(doc==='hft'?' · A4, tek sayfa':doc==='yil'?' · yatay A4':'')+' · PDF’i indirip dosyana ekleyebilir ya da yazdırabilirsin';
+  DP.pages=R.pages; if(n) n.textContent=R.pages.length+' sayfa'+(doc==='prg'?' · yatay A4 · PDF’i indirip yazdırabilir, panoya asabilirsin':(doc==='hft'?' · A4, tek sayfa':doc==='yil'?' · yatay A4':'')+' · PDF’i indirip dosyana ekleyebilir ya da yazdırabilirsin');
   const W=Math.max(240,Math.min(host.clientWidth||340,760)), dpr=Math.min(2,window.devicePixelRatio||1), tok=++DP.tok, root=$('dp-body');
   if(DP.io) DP.io.disconnect();
   const draw=c=>{ if(c.dataset.tok!==String(tok)) return; const p=DP.pages[+c.dataset.i]; if(!p) return; const w=W, h=w*(p.land?210/297:297/210), k=w/(p.land?297:210);
@@ -31240,7 +31275,7 @@ async function _dpPreview(){ const host=$('dp-pages'); if(!host||_dpCur().s!=='p
     const h=Math.round(W*(p.land?210/297:297/210)); c.style.width=W+'px'; c.style.height=h+'px'; c.dataset.i=i; c.dataset.tok=tok; delete c.dataset.done;
     if(DP.io) DP.io.observe(c); else draw(c); }); }
 /* ── çıktı ── */
-async function _dpOut(kind,b,doc,no){ const I=dpInfo(); if(!I){ toast('Önce bir plan aç',true); return; }
+async function _dpOut(kind,b,doc,no){ const I=dpInfo(); if(!I&&(doc||_dpCur().doc)!=='prg'){ toast('Önce bir plan aç',true); return; }
   const tx=b?b.innerHTML:''; if(b){ b.disabled=true; b.textContent='Hazırlanıyor…'; }
   try{ if(!doc){ const d=_dpDocNo(); doc=d.doc; no=d.no; }
     await _evFontReady(); await _evWaitPdf().catch(()=>{}); _evMz=null; const R=_dpSb(()=>_dpPages(doc,no,_evMeasure())), title=_dpOutTitle(doc,no,R.I), nm=_evSlug(title);
@@ -31286,6 +31321,7 @@ async function _dpClick(e){ const el=e.target.closest('button'); if(!el||el.disa
   if(d.gc){ const [y,g,sl]=d.gc.split('|'); DP.pe=null; return _dpGo('pe',{pre:{y,g:+g,s:+sl}}); }
   if(d.ge){ const e=_dpProg()[+d.ge]; if(!e) return; if(_dpYe(e)==='okul'){ const f=_dpFavParse(e.f); if(f){ _dpSetPlan(f); S.w=dpNowWeek(); _dpSave(); return _dpGo('plan'); } } DP.pe=null; return _dpGo('pe',{i:+d.ge}); }
   if(d.zil){ return _dpGo('zil',{y:d.zil}); }
+  if(d.prg){ return _dpGo('pv',{doc:'prg',y:d.prg}); }
   if(d.ood){ _dpClose(); try{ odOpen(); }catch(_){ } return; }
   if(d.oda){ const iso=d.oda; _dpClose(); try{ odOpen(); odLessonEdit(null,{date:iso}); }catch(_){ } return; }
   if(d.odw){ DP.odw=(DP.odw||0)+(+d.odw); const b=$('dp-body'); b.innerHTML=_dpBody(_dpCur()); return; }
