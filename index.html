@@ -3682,6 +3682,24 @@ body.u2-on #s-home{background:var(--bg)}
 .ghost{border-radius:14px}
 @media (max-width:360px){#rd-home.u2 .rdh-tile small{font-size:11.5px}}
 </style>
+<style id="hw-css">
+#qclean .qc-hwc{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:linear-gradient(180deg,#F0FDF4,#fff);border:1.5px solid #BBF7D0}
+#qclean .qc-hwb{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;text-align:left;padding:11px 12px;border-radius:12px;background:#16A34A;color:#fff;border:none;cursor:pointer}
+#qclean .qc-hwb span{grid-row:1/3;font-size:22px;line-height:1}
+#qclean .qc-hwb b{font-size:14.5px;font-weight:800}
+#qclean .qc-hwb small{font-size:11.5px;font-weight:600;opacity:.92}
+#qclean .qc-hwb.on{background:#fff;color:#166534;box-shadow:inset 0 0 0 1.5px #16A34A}
+#qclean .qc-hws{display:block;margin-top:4px;font-size:11.5px;line-height:1.35;color:var(--soft)}
+#qclean .qc-ocrb{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;background:#fff;color:#3730A3;border:1.5px solid #C7D2FE;cursor:pointer}
+#qclean .qc-ocrb span{grid-row:1/3;font-size:20px;line-height:1}
+#qclean .qc-ocrb b{font-size:14px;font-weight:800}
+#qclean .qc-ocrb small{font-size:11.5px;font-weight:600;color:#4B5563}
+.ocrq-busy{align-items:center}
+.ocrq-busy .om-box{text-align:center;padding:26px 20px;border-radius:20px;width:calc(100% - 32px);max-width:420px}
+.ocrq-busy .om-box b{display:block;font-size:15px;color:var(--ink)}
+.ocrq-spin{width:38px;height:38px;margin:0 auto 12px;border-radius:50%;border:4px solid #E0E7FF;border-top-color:#4F46E5;animation:ocrqs .9s linear infinite}
+@keyframes ocrqs{to{transform:rotate(360deg)}}
+</style>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><img alt=""/><b>testamed</b><small>Hazırlanıyor…</small><i></i></div>
@@ -5213,13 +5231,14 @@ function grab(x,y,w,h){
   c.fillStyle='#fff'; c.fillRect(0,0,t.width,t.height);
   c.drawImage(cv,sx,sy,sw,sh,PAD,PAD,dw,dh);
   // "otomatik temizle" açıksa filigran ayarları kırpılan soruya hemen uygulanır (orijinal saklanır)
-  let _img0=null, _qc=null;
+  let _img0=null, _qc=null, _url=null;
   try{ const s=qcSettings(); if(s.auto && qcActive(s)){ _img0=t.toDataURL('image/jpeg',.90);
-    const id=c.getImageData(0,0,t.width,t.height); if(+s.thr>0||s.pick||s.gray) qcFilter(id,s); if(+s.sharp>0) qcSharpen(id,s.sharp); c.putImageData(id,0,0);
-    _qc={thr:s.thr,pick:s.pick,tol:s.tol,gray:s.gray,sharp:+s.sharp||0,ops:[]}; } }catch(_){}
+    const id=c.getImageData(0,0,t.width,t.height); if(+s.hw>0) qcHw(id,+s.hw); if(+s.thr>0||s.pick||s.gray) qcFilter(id,s); if(+s.sharp>0) qcSharpen(id,s.sharp); c.putImageData(id,0,0);
+    if(s.vec) _url=qcVec(t).toDataURL('image/png');
+    _qc={thr:s.thr,pick:s.pick,tol:s.tol,gray:s.gray,sharp:+s.sharp||0,hw:+s.hw||0,vec:!!s.vec,ops:[]}; } }catch(_){}
 
   pendingCropData = {
-    img: t.toDataURL('image/jpeg',.90),
+    img: _url||t.toDataURL('image/jpeg',.90),
     img0: _img0, qc: _qc,
     w: t.width,
     h: t.height,
@@ -5483,11 +5502,11 @@ function drawTray(){
 const QC_KEY='testamed_qclean';
 let QC=null;
 function qcSettings(){
-  const d={auto:false,thr:0,pick:null,tol:30,gray:false,sharp:0};
+  const d={auto:false,thr:0,pick:null,tol:30,gray:false,sharp:0,hw:0,vec:false};
   try{ return Object.assign(d, JSON.parse(localStorage.getItem(QC_KEY)||'{}')); }catch(_){ return d; }
 }
 function qcSaveSettings(s){ try{ localStorage.setItem(QC_KEY, JSON.stringify(s)); }catch(_){} }
-function qcActive(p){ return !!(p && ((+p.thr>0) || p.pick || p.gray || (+p.sharp>0))); }
+function qcActive(p){ return !!(p && ((+p.thr>0) || p.pick || p.gray || (+p.sharp>0) || (+p.hw>0) || p.vec)); }
 /* piksel filtresi: açık renkleri beyazlat · seçilen filigran rengini sil · isteğe bağlı siyah-beyaz */
 function qcFilter(id,p){
   const d=id.data, on=+p.thr>0, T=250-(+p.thr)*1.1, SOFT=22;
@@ -5600,14 +5619,16 @@ function qcDrawOps(ctx,ops){
   });
 }
 /* orijinal görsel + ayarlar → temizlenmiş tuval (filtre → silgiler/dokun-sil → netleştir) */
-function qcCompose(im,p,ops,cv){
+function qcCompose(im,p,ops,cv,out){
   cv=cv||document.createElement('canvas');
   cv.width=im.naturalWidth||im.width; cv.height=im.naturalHeight||im.height;
   const ctx=cv.getContext('2d',{willReadFrequently:true});
   ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height); ctx.drawImage(im,0,0);
+  if(+p.hw>0){ const id=ctx.getImageData(0,0,cv.width,cv.height); qcHw(id,+p.hw,(typeof QC!=='undefined'&&QC&&QC.base===im)?QC:null); ctx.putImageData(id,0,0); }
   if(+p.thr>0 || p.pick || p.gray){ const id=ctx.getImageData(0,0,cv.width,cv.height); qcFilter(id,p); ctx.putImageData(id,0,0); }
   qcDrawOps(ctx,ops);
   if(+p.sharp>0){ const id=ctx.getImageData(0,0,cv.width,cv.height); qcSharpen(id,p.sharp); ctx.putImageData(id,0,0); }
+  if(p.vec){ const v=qcVec(cv); if(out) return v; ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(v,0,0,cv.width,cv.height); }
   return cv;
 }
 function qcLoad(url){ return new Promise(res=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=url; }); }
@@ -5619,6 +5640,7 @@ function openQClean(id){
   const s=qcSettings(), own=q.qc||null;
   QC={q, ops:own&&own.ops?own.ops.map(o=>JSON.parse(JSON.stringify(o))):[],
       thr:own?own.thr:0, pick:own?own.pick:null, tol:own?own.tol:(s.tol||30), gray:own?!!own.gray:false, sharp:own?(+own.sharp||0):0,
+      hw:own?(+own.hw||0):0, hwLast:(own&&+own.hw)||(+s.hw)||65, vec:own?!!own.vec:false,
       mode:'wand', wt:60, zoom:1, bs:18, base:null, bdata:null, cur:null, peek:false};
   let ov=$('qclean');
   if(!ov){ ov=document.createElement('div'); ov.id='qclean'; ov.innerHTML=QC_HTML; document.body.appendChild(ov); qcBind(); }
@@ -5640,6 +5662,11 @@ const QC_HTML=
  '<div class="qc-stagew"><div class="qc-stage" id="qc-stage"><div class="qc-wrap" id="qc-wrap"><canvas id="qc-cv"></canvas><div class="qc-rect" id="qc-rect"></div></div></div>'+
   '<div class="qc-zbox"><button type="button" onclick="qcZoom(1)" aria-label="Yakınlaştır">+</button><b id="qc-z">%100</b><button type="button" onclick="qcZoom(-1)" aria-label="Uzaklaştır">−</button><button type="button" class="fit" onclick="qcZoomSet(1)" aria-label="Ekrana sığdır">⤢</button></div></div>'+
  '<div class="qc-tools">'+
+  '<div class="qc-hwc" id="qc-hwc"><button type="button" class="qc-hwb" id="qc-hwb"><span>✨</span><b>Yalnız soruyu bırak</b><small>Kalem izleri, çözümler, tik ve daireler silinir</small></button>'+
+   '<div class="qc-sec" id="qc-hwrow"><label>Silme gücü <b id="qc-hw-v">%65</b></label><input type="range" id="qc-hw" min="1" max="100" step="1" value="65"/>'+
+   '<small class="qc-hws">Basılı yazı da silinirse gücü azalt; kalan küçük izi 🖌 Silgi ile sil.</small></div>'+
+   '<label class="qc-chk"><input type="checkbox" id="qc-vec"/> Vektörel yap: keskin, pürüzsüz harfler (2 kat çözünürlük)</label>'+
+   '<button type="button" class="qc-ocrb" id="qc-ocr"><span>📝</span><b>Yazıya çevir · yeniden yaz</b><small>Soru gerçek yazı ve formülle baştan dizilir, düzenlenebilir</small></button></div>'+
   '<div class="qc-seg" id="qc-mode"><button type="button" data-m="wand">🪄 Dokun-sil</button><button type="button" data-m="brush">🖌 Silgi</button><button type="button" data-m="rect">▭ Alan</button><button type="button" data-m="pan">✋ Kaydır</button></div>'+
   '<div class="qc-hint" id="qc-hint"></div>'+
   '<div class="qc-sec qc-inline" id="qc-wrow"><label>Dokun-sil gücü</label><input type="range" id="qc-wt" min="25" max="120" step="1" value="60"/></div>'+
@@ -5655,7 +5682,7 @@ const QC_HTML=
   '<label class="qc-chk"><input type="checkbox" id="qc-auto"/> Bundan sonra kırptığım sorulara otomatik uygula</label>'+
   '<button type="button" class="qc-all" id="qc-all" onclick="qcApplyAll()">Bu ayarları bütün sorulara uygula</button>'+
  '</div>';
-function qcParams(){ return {thr:+QC.thr||0, pick:QC.pick||null, tol:+QC.tol||30, gray:!!QC.gray, sharp:+QC.sharp||0}; }
+function qcParams(){ return {thr:+QC.thr||0, pick:QC.pick||null, tol:+QC.tol||30, gray:!!QC.gray, sharp:+QC.sharp||0, hw:+QC.hw||0, vec:!!QC.vec}; }
 function qcSyncUI(){
   if(!QC) return;
   $('qc-thr').value=QC.thr; $('qc-thr-v').textContent=QC.thr>0?('%'+QC.thr):'Kapalı';
@@ -5673,6 +5700,9 @@ function qcSyncUI(){
   $('qc-pick').textContent=QC.mode==='pick'?'Şimdi resimde filigrana dokun…':(QC.pick?'🎯 Başka renk seç':'🎯 Filigranın rengine dokun');
   document.querySelectorAll('#qc-mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===QC.mode));
   $('qc-stage').classList.toggle('pan',QC.mode==='pan');
+  const hb=$('qc-hwb'); if(hb){ const on=+QC.hw>0, v=on?+QC.hw:(+QC.hwLast||65); hb.classList.toggle('on',on);
+    hb.querySelector('b').textContent=on?'Yalnız soru kaldı':'Yalnız soruyu bırak'; hb.querySelector('small').textContent=on?'Kalem izleri silindi · geri almak için dokun':'Kalem izleri, çözümler, tik ve daireler silinir';
+    $('qc-hwrow').style.display=on?'':'none'; $('qc-hw').value=v; $('qc-hw-v').textContent='%'+v; $('qc-vec').checked=!!QC.vec; }
 }
 function qcRender(){
   if(!QC||!QC.base) return;
@@ -5787,6 +5817,11 @@ function qcBind(){
   $('qc-bs').addEventListener('input',e=>{ QC.bs=+e.target.value; });
   $('qc-wt').addEventListener('input',e=>{ QC.wt=+e.target.value; });
   $('qc-gray').addEventListener('change',e=>{ QC.gray=e.target.checked; qcRender(); });
+  $('qc-hwb').addEventListener('click',()=>{ if(+QC.hw>0){ QC.hwLast=QC.hw; QC.hw=0; } else { QC.hw=+QC.hwLast||65; QC.vec=true; } qcSyncUI(); qcRender(); });
+  $('qc-hw').addEventListener('input',e=>{ QC.hw=+e.target.value; QC.hwLast=QC.hw; qcSyncUI(); clearTimeout(QC._t); QC._t=setTimeout(qcRender,120); });
+  $('qc-vec').addEventListener('change',e=>{ QC.vec=e.target.checked; qcRender(); });
+  $('qc-ocr').addEventListener('click',()=>{ if(!QC||!QC.base) return; const q=QC.q; let url=null; try{ url=qcCompose(QC.base,qcParams(),QC.ops,null,false).toDataURL('image/jpeg',0.92); }catch(_){}
+    closeQClean(); _ocrqGate(ocrqQuestion)(q,url||q.img); });
   $('qc-pick').addEventListener('click',()=>{ QC.mode=QC.mode==='pick'?'wand':'pick'; qcSyncUI(); });
   $('qc-unpick').addEventListener('click',()=>{ QC.pick=null; qcSyncUI(); qcRender(); });
   $('qc-mode').addEventListener('click',e=>{ const b=e.target.closest('button[data-m]'); if(!b) return; QC.mode=b.dataset.m; qcSyncUI(); });
@@ -5797,7 +5832,7 @@ function qcBind(){
   pk.addEventListener('mousedown',on); pk.addEventListener('mouseup',off); pk.addEventListener('mouseleave',off);
 }
 function qcUndo(){ if(!QC) return; if(QC.ops.length){ QC.ops.pop(); qcRender(); } else toast('Geri alınacak silgi işlemi yok'); }
-function qcOriginal(){ if(!QC) return; QC.ops=[]; QC.thr=0; QC.pick=null; QC.gray=false; QC.sharp=0; qcSyncUI(); qcRender(); toast('Orijinal görsel — kaydedersen temizlik kaldırılır'); }
+function qcOriginal(){ if(!QC) return; QC.ops=[]; QC.thr=0; QC.pick=null; QC.gray=false; QC.sharp=0; if(+QC.hw>0) QC.hwLast=QC.hw; QC.hw=0; QC.vec=false; qcSyncUI(); qcRender(); toast('Orijinal görsel — kaydedersen temizlik kaldırılır'); }
 function closeQClean(){ const ov=$('qclean'); if(ov) ov.classList.remove('on'); document.body.classList.remove('showing'); QC=null; }
 function qcRefreshViews(){
   try{ drawTray(); }catch(_){}
@@ -5807,17 +5842,17 @@ function qcStore(q,url,p,ops){
   const clean=!qcActive(p) && !(ops&&ops.length);
   if(clean){ const b=q.img0||q.annBase||q.img; delete q.img0; delete q.qc; annRebase(q,b); return; }
   if(!q.img0) q.img0=q.annBase||q.img;
-  q.qc={thr:p.thr,pick:p.pick,tol:p.tol,gray:p.gray,sharp:+p.sharp||0,ops:(ops||[]).map(o=>{ const c=Object.assign({},o); delete c._n; return c; })};
+  q.qc={thr:p.thr,pick:p.pick,tol:p.tol,gray:p.gray,sharp:+p.sharp||0,hw:+p.hw||0,vec:!!p.vec,ops:(ops||[]).map(o=>{ const c=Object.assign({},o); delete c._n; return c; })};
   annRebase(q,url);
 }
 function qcRemember(p){
-  const s=qcSettings(); s.thr=p.thr; s.pick=p.pick; s.tol=p.tol; s.gray=p.gray; s.sharp=+p.sharp||0; s.auto=$('qc-auto').checked; qcSaveSettings(s);
+  const s=qcSettings(); s.thr=p.thr; s.pick=p.pick; s.tol=p.tol; s.gray=p.gray; s.sharp=+p.sharp||0; s.hw=+p.hw||0; s.vec=!!p.vec; s.auto=$('qc-auto').checked; qcSaveSettings(s);
 }
 function qcSave(){
   if(!QC||!QC.base) return closeQClean();
   QC.peek=false; qcRender();
   const p=qcParams(), q=QC.q;
-  qcStore(q, $('qc-cv').toDataURL(qcFmt(q.img0||q.img),0.92), p, QC.ops);
+  qcStore(q, p.vec?qcCompose(QC.base,p,QC.ops,null,true).toDataURL('image/png'):$('qc-cv').toDataURL(qcFmt(q.img0||q.img),0.92), p, QC.ops);
   qcRemember(p);
   closeQClean(); qcRefreshViews();
   toast(q.qc?'Görsel temizlendi':'Görsel orijinal hâline döndü');
@@ -5832,8 +5867,8 @@ async function qcApplyAll(){
   for(const x of list){
     const im=await qcLoad(x.img0||x.annBase||x.img); if(!im) continue;
     const ops=x===cur?curOps:((x.qc&&x.qc.ops)||[]);
-    const cv=qcCompose(im,p,ops);
-    qcStore(x, cv.toDataURL(qcFmt(x.img0||x.img),0.92), p, ops);
+    const cv=qcCompose(im,p,ops,null,true);
+    qcStore(x, p.vec?cv.toDataURL('image/png'):cv.toDataURL(qcFmt(x.img0||x.img),0.92), p, ops);
     n++;
     await new Promise(r=>setTimeout(r,0));
   }
@@ -8687,7 +8722,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.11.4';
+const APP_VERSION='2026.12.12.1';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -8733,7 +8768,7 @@ const GUIDE=[
   li:['Ana ekranda Test hazırla\'ya dokun. PDF aç ile kitap, föy ya da deneme PDF\'ini; Fotoğraf aç ile tahtanın, defterin ya da kitabın fotoğrafını seç.',
       'Sayfayı iki parmakla büyüt, sonra parmağınla sorunun etrafına kutu çiz.',
       {t:'Açılan küçük çubuktan doğru şıkkı (A–E) seç ve ✓ işaretine dokun; soru teste eklenir. ✕ kutuyu iptal eder.', s:'Açılan küçük çubuktan doğru şıkkı seç ve onay işaretine dokun; soru teste eklenir. Çarpı, kutuyu iptal eder.'},
-      'Yazıya çevir, kutudaki soruyu metne dönüştürür; soru kökünü ve şıkları düzeltip yazı ya da resim olarak ekleyebilirsin.',
+      'Yazıya çevir, kutudaki soruyu metne dönüştürür: PDF’te yazı katmanından, fotoğrafta ve taranmış PDF’te yapay zekâyla (kendi anahtarınla ya da yapay zekâ uygulamasıyla) okunur; kalem izleri yok sayılır. Soru kökünü ve şıkları düzeltip yazı ya da resim olarak ekleyebilirsin.',
       'Döndür yan duran sayfayı çevirir; Düzelt eğik çekilmiş sayfayı doğrultur; Temizle kirli görüntüyü açar (normal ve güçlü).',
       'Sayfalar arasında oklarla geçer, artı ve eksi ile yaklaşırsın.',
       'Birden çok dosya açtıysan sol üstteki dosya adına dokun; açık dosyalar arasında geçer ya da yeni PDF ve fotoğraf eklersin.',
@@ -8752,8 +8787,8 @@ const GUIDE=[
       {t:'Bağlam ve soruları sayfada birlikte başlar; kitapçıklar karıştırılırken de grup bir arada kalır. Listede bağlam B harfiyle, bağlı sorular içeriden görünür; oklar grubu tek parça taşır. ＋ Soru ekle → Bağlam temelli soru da aynı pencereyi açar.', s:'Bağlam ve soruları sayfada birlikte başlar; kitapçıklar karıştırılırken de grup bir arada kalır. Listede bağlam B harfiyle, bağlı sorular içeriden görünür; oklar grubu tek parça taşır.'},
       'Listenin altındaki Soruları bankaya kaydet, soruları sonraki testlerde kullanmak üzere saklar.']},
  {id:'temizle', ic:'🧽', t:'Görseli temizleme', s:'Görseli temizleme',
-  p:'Soruda kalan filigran, logo artığı ya da leke için. Sorunun ⋯ menüsünden Filigran / leke temizle\'yi ya da önizlemede Temizle\'yi seç.',
-  sp:'Soruda kalan filigran, logo artığı ya da leke için. Sorunun üç nokta menüsünden filigran, leke temizle seçeneğini ya da önizlemede Temizle düğmesini seç.',
+  p:'Soruda kalan filigran, logo artığı ya da leke için. Sorunun ⋯ menüsünden Filigran / leke temizle\'yi ya da önizlemede Temizle\'yi seç. Fotoğrafını çektiğin soruda kurşun kalem ya da tükenmez izi, çözüm, tik, daire varsa en üstteki Yalnız soruyu bırak\'a dokun: basılı soru kalır, gerisi silinir. Basılı yazı da silinirse Silme gücü\'nü azalt; kalan küçük izi Silgi ile sil. Vektörel yap harfleri keskin ve pürüzsüz yeniden çizer. Yazıya çevir · yeniden yaz ise soruyu yapay zekâya okutur (kendi anahtarınla ya da yapay zekâ uygulamasıyla) ve soru editöründe gerçek yazı ve formülle baştan dizer; soru elle yazılmış gibi olur, düzenleyebilirsin.',
+  sp:'Soruda kalan filigran, logo artığı ya da leke için. Sorunun üç nokta menüsünden filigran, leke temizle seçeneğini ya da önizlemede Temizle düğmesini seç. Fotoğrafını çektiğin soruda kalem izi, çözüm, tik ya da daire varsa en üstteki Yalnız soruyu bırak düğmesine dokun; basılı soru kalır, gerisi silinir. Yazıya çevir, yeniden yaz düğmesi soruyu gerçek yazı ve formülle baştan dizer.',
   li:['Dokun-sil: renkli lekenin ya da logo parçasının üstüne bir kez dokun; o iz silinir, yazıya dokunulmaz. Kalan parça olursa üstüne yine dokun.',
       'Dokun-sil gücü kaydırıcısıyla az ya da fazla silmesini ayarlarsın.',
       'Silgi ile parmağınla boyayarak, Alan ile kutu içine alarak silersin; Kaydır ile resmi kaydırırsın.',
@@ -32037,7 +32072,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 const LK_KEY='testamed_kod';
 const LK_G={
   tasarim:{t:'Bütün antetler ve tasarımlar', s:'60 antet daha (20 yeni), kapak ve arka kapak, 24 test tasarımı, bütün föy tasarımları, soru numarası stilleri, vurgu kutularının 16 yeni tasarımı, renkli, emoji ve logo ikonları, filigran ikon', ic:'🎨'},
-  logo:{t:'Logo, filigran ve temizleme', s:'Logo, filigran, kitaptaki filigranı ve lekeyi silme', ic:'🖼️'},
+  logo:{t:'Logo, filigran ve temizleme', s:'Logo, filigran, kitaptaki filigranı ve lekeyi silme, sorudaki kalem izlerini silme, vektörel soru', ic:'🖼️'},
   optik:{t:'Optik okuma ve karne', s:'Telefonla optik okuma, karne, hata analiz defteri, veliye gönder, dijital optik', ic:'📷'},
   editor:{t:'Soru editörü ve grafik', s:'Formüllü soru yazma, grafik ve şekil, bağlam temelli soru, soru üzerine işaretleme', ic:'∑'},
   yz:{t:'Yapay zekâ ve soru bankası', s:'Yapay zekâya soru yazdırma, çözüm, çözümlü cevap anahtarı, soru bankası, kitaptan sınav (sayfa aralığı), kitaptan otomatik test', ic:'🤖'},
@@ -33264,6 +33299,286 @@ window.addEventListener('load',()=>{ setTimeout(()=>{ u2Home(); },50); });
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') try{ u2Fill(); }catch(_){} });
 (function(){ const wrap=()=>{ if(typeof window.go!=='function' || window.go._u2) return false; const og=window.go; const ng=function(s){ const r=og.apply(this,arguments); if(s==='home') setTimeout(()=>{ try{ u2Fill(); }catch(_){} },30); return r; }; ng._u2=1; window.go=ng; return true; };
   if(!wrap()) document.addEventListener('DOMContentLoaded',wrap); })();
+
+</script>
+<script id="hw-js">
+/* ═════════ KALEM İZLERİNİ SİL · VEKTÖREL ═════════
+   Fotoğrafı çekilmiş, üstüne kurşun kalem ya da tükenmezle yazılmış (çözüm, tik, daire, alt çizgi) sorudan
+   yalnız basılı soruyu bırakır; isteğe bağlı olarak harfleri keskin ve pürüzsüz (vektörel görünümlü) yeniden çizer.
+   1) Kâğıdın rengi blok blok bulunur, görsel kâğıda göre normalleşir → s: mürekkep koyuluğu (0 kâğıt, 1 siyah)
+   2) Her bölgenin basılı yazı koyuluğu (F) çevre bloklardan çıkarılır; t = s / F (bulanık ya da gölgeli yerde de doğru)
+   3) t ≥ α olan koyu çekirdekler tohum olur (kalemin seyrek koyu kırıntıları elenir), harfin kenarına doğru büyütülür
+   4) Yazıya benzemeyen soluk parçalar ve alt çizgi artıkları atılır; geri kalan her şey beyaz olur */
+function _hwAlpha(v){ return 0.70+0.25*Math.max(1,Math.min(100,+v||65))/100; }
+function _hwLabel(mask,W,H,lab){
+  // 8 komşulu bağlantılı bileşenler (union-find); lab: Int32Array(N) → kök numarası, -1 boş
+  const N=W*H, par=new Int32Array(N);
+  const find=i=>{ while(par[i]!==i){ par[i]=par[par[i]]; i=par[i]; } return i; };
+  for(let y=0;y<H;y++){ const r=y*W;
+    for(let x=0;x<W;x++){ const i=r+x; if(!mask[i]){ lab[i]=-1; continue; } par[i]=i; lab[i]=i;
+      const nb=[]; if(x>0&&mask[i-1]) nb.push(i-1);
+      if(y>0){ const u=i-W; if(mask[u]) nb.push(u); if(x>0&&mask[u-1]) nb.push(u-1); if(x<W-1&&mask[u+1]) nb.push(u+1); }
+      for(const j of nb){ const a=find(i), b=find(j); if(a!==b){ if(a<b) par[b]=a; else par[a]=b; } } } }
+  for(let i=0;i<N;i++) if(lab[i]>=0) lab[i]=find(i);
+  return lab;
+}
+function qcHwPrep(id){
+  const W=id.width, H=id.height, d=id.data, N=W*H;
+  // 1) kâğıt rengi
+  const B=Math.max(16,Math.round(Math.max(W,H)/45)), gw=Math.ceil(W/B), gh=Math.ceil(H/B), G=gw*gh;
+  const pb=[new Float32Array(G),new Float32Array(G),new Float32Array(G)], hist=new Uint32Array(768);
+  for(let by=0;by<gh;by++) for(let bx=0;bx<gw;bx++){
+    hist.fill(0); let n=0; const x1=Math.min(W,(bx+1)*B), y1=Math.min(H,(by+1)*B);
+    for(let y=by*B;y<y1;y++) for(let x=bx*B,i=(y*W+x)*4;x<x1;x++,i+=4){ hist[d[i]]++; hist[256+d[i+1]]++; hist[512+d[i+2]]++; n++; }
+    const k=n*0.08; for(let c=0;c<3;c++){ let a=0, v=255; for(;v>0;v--){ a+=hist[c*256+v]; if(a>=k) break; } pb[c][by*gw+bx]=Math.max(40,v); } }
+  const bg=pb.map(src=>{ const mx=new Float32Array(G), sm=new Float32Array(G);
+    for(let by=0;by<gh;by++) for(let bx=0;bx<gw;bx++){ let m=0;
+      for(let yy=Math.max(0,by-1);yy<=Math.min(gh-1,by+1);yy++) for(let xx=Math.max(0,bx-1);xx<=Math.min(gw-1,bx+1);xx++) m=Math.max(m,src[yy*gw+xx]); mx[by*gw+bx]=m; }
+    for(let by=0;by<gh;by++) for(let bx=0;bx<gw;bx++){ let s=0, c=0;
+      for(let yy=Math.max(0,by-1);yy<=Math.min(gh-1,by+1);yy++) for(let xx=Math.max(0,bx-1);xx<=Math.min(gw-1,bx+1);xx++){ s+=mx[yy*gw+xx]; c++; } sm[by*gw+bx]=s/c; }
+    return sm; });
+  const blin=(arr,gw_,gh_,Bs,x,y)=>{ const fx=Math.max(0,Math.min(gw_-1,(x+.5)/Bs-.5)), fy=Math.max(0,Math.min(gh_-1,(y+.5)/Bs-.5)), x0=Math.floor(fx), y0=Math.floor(fy),
+      x1=Math.min(gw_-1,x0+1), y1=Math.min(gh_-1,y0+1), ax=fx-x0, ay=fy-y0;
+    return (arr[y0*gw_+x0]*(1-ax)+arr[y0*gw_+x1]*ax)*(1-ay)+(arr[y1*gw_+x0]*(1-ax)+arr[y1*gw_+x1]*ax)*ay; };
+  const s=new Float32Array(N), nc=new Uint8ClampedArray(N*3);
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const p=y*W+x, i=p*4;
+    const r=Math.min(1,d[i]/blin(bg[0],gw,gh,B,x,y)), g=Math.min(1,d[i+1]/blin(bg[1],gw,gh,B,x,y)), b=Math.min(1,d[i+2]/blin(bg[2],gw,gh,B,x,y));
+    s[p]=1-(r+g+b)/3; nc[p*3]=r*255; nc[p*3+1]=g*255; nc[p*3+2]=b*255; }
+  // 2) basılı yazı koyuluğu
+  const BF=B*2, fw=Math.ceil(W/BF), fh=Math.ceil(H/BF), FG=fw*fh, blk=new Float32Array(FG), h2=new Uint32Array(256);
+  for(let by=0;by<fh;by++) for(let bx=0;bx<fw;bx++){ h2.fill(0); let n=0; const x1=Math.min(W,(bx+1)*BF), y1=Math.min(H,(by+1)*BF);
+    for(let y=by*BF;y<y1;y++) for(let x=bx*BF;x<x1;x++){ h2[Math.max(0,Math.min(255,Math.round(s[y*W+x]*255)))]++; n++; }
+    const k=n*0.005; let a=0, v=255; for(;v>0;v--){ a+=h2[v]; if(a>=k) break; } blk[by*fw+bx]=v/255; }
+  const F=new Float32Array(FG);
+  for(let by=0;by<fh;by++) for(let bx=0;bx<fw;bx++){ const L=[];
+    for(let yy=Math.max(0,by-2);yy<=Math.min(fh-1,by+2);yy++) for(let xx=Math.max(0,bx-2);xx<=Math.min(fw-1,bx+2);xx++) L.push(blk[yy*fw+xx]);
+    L.sort((a,b)=>b-a); const top=L.slice(0,Math.max(3,Math.floor(L.length/3))); F[by*fw+bx]=top[Math.floor(top.length/2)]; }
+  const all=Array.from(F).sort((a,b)=>b-a), gl=all[Math.floor(Math.max(1,all.length/3)/2)]||0.9;
+  for(let i=0;i<FG;i++) F[i]=Math.max(F[i],0.6,0.82*gl);
+  const t=new Float32Array(N);
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const p=y*W+x; t[p]=s[p]/blin(F,fw,fh,BF,x,y); }
+  return {W,H,s,t,nc};
+}
+function qcHw(id,strength,holder,dbg){
+  const W=id.width, H=id.height, N=W*H, d=id.data;
+  let P=holder&&holder._hw; if(!P||P.W!==W||P.H!==H){ P=qcHwPrep(id); if(holder) holder._hw=P; }
+  const A0=_hwAlpha(strength);
+  // ince yazıda (uzaktan, sıkıştırılmış fotoğraf) basılı çizgiler de soluk görünür: eşik bir kez daha, yazının kendi koyuluğuna göre
+  let R=_hwRun(P,A0,null);
+  if(R.sh>=0.04) R=_hwRun(P,Math.max(0.72,A0-R.sh),dbg); else if(dbg) R=_hwRun(P,A0,dbg);
+  const keep=R.keep, nc=P.nc;
+  for(let i=0,p=0;p<N;p++,i+=4){
+    if(keep[p]){ d[i]=nc[p*3]; d[i+1]=nc[p*3+1]; d[i+2]=nc[p*3+2]; }
+    else { d[i]=255; d[i+1]=255; d[i+2]=255; } }
+  return id;
+}
+function _hwRun(P,A,dbg){
+  const {W,H,s,t}=P, N=W*H;
+  // 3) tohumlar
+  const hi=new Uint8Array(N); for(let i=0;i<N;i++) hi[i]=t[i]>=A?1:0;
+  const lab=_hwLabel(hi,W,H,new Int32Array(N));
+  const area=new Int32Array(N), mx=new Float32Array(N), ya=new Int32Array(N).fill(H), yb=new Int32Array(N).fill(-1);
+  for(let i=0;i<N;i++){ const r=lab[i]; if(r<0) continue; area[r]++; if(t[i]>mx[r]) mx[r]=t[i]; const y=(i/W)|0; if(y<ya[r]) ya[r]=y; if(y>yb[r]) yb[r]=y; }
+  const hs=[]; for(let r=0;r<N;r++) if(area[r]>=10) hs.push(yb[r]-ya[r]+1); hs.sort((a,b)=>a-b);
+  const u=Math.max(0.5,Math.min(4,(hs.length?hs[hs.length>>1]:20)/20)), A1=10*u*u, A0=Math.max(2,3*u*u);
+  // büyük tohumların yanındaki küçük koyu parçalar (i noktası, ü/ö/ş/ç/ğ işaretleri) korunur
+  const cs8=Math.max(4,Math.round(6*u)), gx=Math.ceil(W/cs8), gy=Math.ceil(H/cs8), occ=new Uint8Array(gx*gy);
+  for(let i=0;i<N;i++){ const r=lab[i]; if(r>=0&&area[r]>=A1) occ[(((i/W)|0)/cs8|0)*gx+((i%W)/cs8|0)]=1; }
+  const near=new Uint8Array(N), rr=Math.ceil(14*u/cs8);
+  for(let r=0;r<N;r++){ if(!area[r]||area[r]>=A1||area[r]<A0) continue; const cy=((r/W)|0)/cs8|0, cx=((r%W)/cs8)|0; let ok=0;
+    for(let yy=Math.max(0,cy-rr);yy<=Math.min(gy-1,cy+rr)&&!ok;yy++) for(let xx=Math.max(0,cx-rr);xx<=Math.min(gx-1,cx+rr);xx++) if(occ[yy*gx+xx]){ ok=1; break; }
+    near[r]=ok; }
+  const seed=new Uint8Array(N);
+  for(let i=0;i<N;i++){ const r=lab[i]; if(r<0) continue; const a=area[r]; if(a>=A1||(a>=A0&&(mx[r]>=A+0.06||near[r]))) seed[i]=1; }
+  // harfin kenarına doğru büyüt
+  const dil=(m,ok)=>{ const o=new Uint8Array(N);
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(!ok(i)) continue;
+      let on=m[i]; for(let dy=-1;dy<=1&&!on;dy++){ const yy=y+dy; if(yy<0||yy>=H) continue; for(let dx=-1;dx<=1;dx++){ const xx=x+dx; if(xx>=0&&xx<W&&m[yy*W+xx]){ on=1; break; } } }
+      o[i]=on; } return o; };
+  // harfin soluk kalmış yerleri (t≥0.72) birkaç piksel boyunca, kenarları (t≥0.55) iki piksel boyunca eklenir
+  let g=seed; const it=Math.max(1,Math.round(2*u));
+  for(let k=0;k<Math.round(4*u);k++) g=dil(g,i=>t[i]>=0.77);
+  for(let k=0;k<it;k++) g=dil(g,i=>t[i]>=0.55);
+  for(let k=0;k<Math.max(1,Math.round(u));k++) g=dil(g,i=>s[i]>=0.22);
+  // 4) soluk parçalar ve alt çizgi artıkları
+  const lab2=_hwLabel(g,W,H,new Int32Array(N)), ix=new Int32Array(N).fill(-1); let K=0;
+  for(let i=0;i<N;i++){ const r=lab2[i]; if(r>=0&&ix[r]<0) ix[r]=K++; }
+  const cs=new Int32Array(K), ca=new Int32Array(K), cx0=new Int32Array(K).fill(W), cx1=new Int32Array(K).fill(-1), cy0=new Int32Array(K).fill(H), cy1=new Int32Array(K).fill(-1), ch=new Uint32Array(K*32);
+  for(let i=0;i<N;i++){ const r=lab2[i]; if(r<0) continue; const c=ix[r], x=i%W, y=(i/W)|0;
+    ca[c]++; if(seed[i]) cs[c]++; if(x<cx0[c]) cx0[c]=x; if(x>cx1[c]) cx1[c]=x; if(y<cy0[c]) cy0[c]=y; if(y>cy1[c]) cy1[c]=y; ch[c*32+Math.max(0,Math.min(31,Math.floor(t[i]*25)))]++; }
+  const drop=new Uint8Array(K), T50=new Float32Array(K);
+  for(let c=0;c<K;c++){ const k=ca[c]/2; let acc=0, b=0; for(;b<32;b++){ acc+=ch[c*32+b]; if(acc>=k) break; } T50[c]=(b+0.5)/25; }
+  // ince yazı (uzaktan ya da sıkıştırılmış fotoğraf): harflerin kenar pikselleri çok olduğundan ortanca koyulukları düşer.
+  // Eşik, harf boyundaki parçaların en soluk %10'una göre gerekirse aşağı çekilir (net fotoğrafta değişmez).
+  const L50=[]; for(let c=0;c<K;c++){ const w=cx1[c]-cx0[c]+1, h=cy1[c]-cy0[c]+1; if(ca[c]>=20*u*u && h>=12*u && h<=50*u && w<=50*u && cs[c]>=0.2*ca[c]) L50.push(T50[c]); }
+  L50.sort((a,b)=>a-b); const thr=L50.length>=12?Math.max(0.6,Math.min(0.72,Math.round((L50[Math.floor(L50.length*0.1)]-0.08)*100)/100)):0.72, sh=Math.round((0.72-thr)*100)/100;
+  for(let c=0;c<K;c++){ if(ca[c]<20*u*u) continue;
+    const t50=T50[c], w=cx1[c]-cx0[c]+1, h=cy1[c]-cy0[c]+1;
+    const dot=w<=8*u&&h<=8*u&&ca[c]<48*u*u, sf=cs[c]/ca[c];
+    if((t50<thr&&!dot) || (h<=7*u && w>=12*u && (t50<0.77-sh||(t50<0.8-sh&&sf<0.3)))) drop[c]=1;
+    if(dbg) dbg.push({x:cx0[c],y:cy0[c],w,h,a:ca[c],t50:Math.round(t50*100)/100,sf:Math.round(sf*100)/100,drop:drop[c],thr:Math.round(thr*100)/100}); }
+  // kalemle üstü çizilmiş işaretler (=, −, kesir çizgisi): atılan parçanın içindeki çok koyu yatay çubuk,
+  // yanındaki harflerin satır bandının ortasındaysa geri alınır (alt çizgi artıkları satırın altında kaldığı için alınmaz)
+  const gH=20*u, keep=new Uint8Array(N), salv=new Uint8Array(N);
+  // ince dik harfler (ı, l, i, 1): kenar pikseli çok olduğundan soluk sayılabilir; çekirdeği koyuysa ve
+  // aynı satırda iki yanında (ya da hemen yanında) basılı harf varsa geri alınır
+  { const LT=[]; for(let c=0;c<K;c++){ if(drop[c]) continue; const h=cy1[c]-cy0[c]+1; if(h>=0.6*gH&&h<=2.5*gH) LT.push(c); }
+    for(let c=0;c<K;c++){ if(!drop[c]) continue; const w=cx1[c]-cx0[c]+1, h=cy1[c]-cy0[c]+1; if(w>0.8*gH||h>1.6*gH) continue;
+      let a=0, b=31; for(;b>=0;b--){ a+=ch[c*32+b]; if(a>=ca[c]*0.1) break; } if((b+0.5)/25<A) continue;
+      if(h<0.5*gH){ if(h>0.45*gH) continue;
+        for(const g of LT){
+          // nokta, virgül: soldaki harfin tabanında
+          const gl=cx0[c]-cx1[g]; if(w<=0.4*gH&&gl>=-1&&gl<=0.5*gH&&cy1[c]>=cy1[g]-0.2*gH&&cy1[c]<=cy1[g]+0.35*gH&&cy0[c]>=cy0[g]+0.3*(cy1[g]-cy0[g])){ drop[c]=0; break; }
+          // ğ, ü, ö şapkası/noktaları: harfin hemen üstünde, onunla hizalı
+          const ox=Math.min(cx1[c],cx1[g])-Math.max(cx0[c],cx0[g]); if(ox>=0.5*w&&cy1[c]<=cy0[g]+0.15*gH&&cy1[c]>=cy0[g]-0.5*gH){ drop[c]=0; break; } }
+        continue; }
+      if(w>0.4*gH) continue;
+      let L=0, R=0, near=0;
+      for(const g of LT){ const ov=Math.min(cy1[c],cy1[g])-Math.max(cy0[c],cy0[g]); if(ov<0.7*h) continue;
+        const gl=cx0[c]-cx1[g], gr=cx0[g]-cx1[c];
+        if(gl>=-1&&gl<=1.2*gH){ L=1; if(gl<=0.6*gH) near=1; } if(gr>=-1&&gr<=1.2*gH){ R=1; if(gr<=0.6*gH) near=1; } }
+      if((L&&R)||near) drop[c]=0; } }
+  for(let p=0;p<N;p++){ const r=lab2[p]; if(r>=0&&!drop[ix[r]]) keep[p]=1; }
+  const bm=new Uint8Array(N); let anyDrop=0;
+  const bmT=A+0.04-sh; for(let p=0;p<N;p++){ const r=lab2[p]; if(r>=0&&drop[ix[r]]&&t[p]>=bmT){ bm[p]=1; anyDrop=1; } }
+  if(anyDrop){
+    const gl=[]; for(let c=0;c<K;c++){ if(drop[c]) continue; const h=cy1[c]-cy0[c]+1; if(h>=0.6*gH&&h<=2.5*gH) gl.push([cx0[c],cy0[c],cx1[c],cy1[c]]); }
+    const lb=_hwLabel(bm,W,H,new Int32Array(N)), sa=new Map();
+    for(let p=0;p<N;p++){ const r=lb[p]; if(r<0) continue; const x=p%W, y=(p/W)|0; let o=sa.get(r); if(!o){ o=[x,y,x,y,0]; sa.set(r,o); }
+      if(x<o[0]) o[0]=x; if(y<o[1]) o[1]=y; if(x>o[2]) o[2]=x; if(y>o[3]) o[3]=y; o[4]++; }
+    const ok=new Set();
+    sa.forEach((o,r)=>{ const w=o[2]-o[0]+1, h=o[3]-o[1]+1, cy=(o[1]+o[3])/2;
+      if(o[4]<5*u*u || w<2*h || h>0.35*gH || w>2.2*gH) return;
+      for(const g of gl){ const gh=g[3]-g[1]+1; if(g[0]>o[2]+2.5*gH||g[2]<o[0]-2.5*gH) continue;
+        if(cy>=g[1]+0.2*gh&&cy<=g[3]-0.2*gh){ ok.add(r); return; } } });
+    if(ok.size){ for(let p=0;p<N;p++){ const r=lb[p]; if(r>=0&&ok.has(r)) salv[p]=1; }
+      for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const p=y*W+x; if(salv[p]||keep[p]||s[p]<0.22) continue;
+        let on=0; for(let dy=-1;dy<=1&&!on;dy++){ const yy=y+dy; if(yy<0||yy>=H) continue; for(let dx=-1;dx<=1;dx++){ const xx=x+dx; if(xx>=0&&xx<W&&salv[yy*W+xx]===1){ on=1; break; } } }
+        if(on) keep[p]=1; }
+      for(let p=0;p<N;p++) if(salv[p]) keep[p]=1; }
+  }
+  return {keep,sh};
+}
+/* vektörel görünüm: 2 kat büyüt, harf kenarlarını keskinleştir (siyah yazı, pürüzsüz kenar; 4 gri tonu → küçük PNG) */
+function qcVec(src,k){
+  k=k||2; const W=src.width, H=src.height, c=document.createElement('canvas'); c.width=Math.round(W*k); c.height=Math.round(H*k);
+  const x=c.getContext('2d',{willReadFrequently:true}); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high'; x.drawImage(src,0,0,c.width,c.height);
+  const id=x.getImageData(0,0,c.width,c.height), d=id.data, L=qcVec.L||(qcVec.L=(()=>{ const f=v=>1/(1+Math.exp(-(v-0.55)*14)), a=f(0), b=f(1), o=new Uint8ClampedArray(256);
+    for(let i=0;i<256;i++) o[i]=Math.round(Math.round((f(i/255)-a)/(b-a)*3)*85); return o; })());
+  for(let i=0;i<d.length;i+=4){ const v=L[(d[i]*77+d[i+1]*150+d[i+2]*29)>>8]; d[i]=d[i+1]=d[i+2]=v; d[i+3]=255; }
+  x.putImageData(id,0,0); return c;
+}
+
+/* ═════════ FOTOĞRAFTAKİ SORUYU YENİDEN YAZ ═════════
+   Fotoğrafı çekilen soru yapay zekâya (kendi anahtarınla; anahtar yoksa ChatGPT/Gemini/Claude uygulamasıyla) okutulur.
+   Yalnız basılı soru alınır, kalem izleri yok sayılır. Metin ve formüller soru editöründe gerçek yazı tipiyle,
+   formüller formül olarak baştan dizilir: soru artık fotoğraf değil, elle yazılmış gibi düzenlenebilir yazıdır. */
+const OCRQ_PROMPT='Fotoğraftaki BASILI soruyu aynen yazıya geçir. Kurşun kalem ya da tükenmezle eklenmiş her şeyi yok say: el yazısı çözüm ve notlar, işaretlenmiş şık, daire, tik, alt çizgi.\n'+
+ 'Kurallar:\n- Soru numarasını ve şık harflerini metne katma.\n'+
+ '- Matematik ve fizik ifadelerini LaTeX olarak $…$ içinde yaz. Örnek: $f(x)=x^{2}-6x+5$, $y=2x+9$, $\\dfrac{a}{b}$, $\\sqrt{3}$, $v_0$, $\\Delta H$. Tek harfli değişkenleri de $a$, $b$, $x$ gibi $…$ içine al.\n'+
+ '- Kimyasal formülleri düz yaz: H2SO4, Fe3+, CO32-, NaCl(suda). Uygulama alt ve üst indisleri kendisi yapar.\n'+
+ '- Kalın yazılmış cümleyi **…** içine al. Paragrafları boş satırla ayır; I, II, III öncüllerini ayrı satırlara yaz.\n'+
+ '- Türkçe karakterleri (ç, ğ, ı, İ, ö, ş, ü) doğru yaz; hiçbir kelimeyi değiştirme, ekleme, çıkarma.\n'+
+ 'Cevabı yalnızca şu biçimde ver, başka açıklama ekleme:\nSORU:\n(soru metni)\nŞIKLAR:\nA) …\nB) …\nC) …\nD) …\nE) …\nŞEKİL: yok\n'+
+ '(Soruda grafik, tablo ya da şekil varsa son satıra “ŞEKİL: var - kısa açıklama” yaz. Şık yoksa ŞIKLAR bölümünü boş bırak.)';
+function _ocrqParse(raw){
+  let t=String(raw||'').replace(/\r/g,'').replace(/^\s*```[a-zA-Z]*\s*$/mg,'').trim();
+  const find=(re)=>{ const m=t.match(re); return m?{at:m.index,end:m.index+m[0].length}:null; };
+  const mS=find(/^[ \t*#]*SORU[ \t*]*:[ \t*]*/im), mO=find(/^[ \t*#]*[ŞS][Iıi]KLAR[ \t*]*:[ \t*]*/im), mF=find(/^[ \t*#]*[ŞS]EK[İIıi]L[ \t*]*:[ \t]*/im);
+  let stem, optsTxt='', figTxt='';
+  if(mS){ stem=t.slice(mS.end, mO?mO.at:(mF?mF.at:t.length)); } else stem=t.slice(0, mO?mO.at:(mF?mF.at:t.length));
+  if(mO) optsTxt=t.slice(mO.end, mF&&mF.at>mO.at?mF.at:t.length);
+  if(mF) figTxt=t.slice(mF.end).split('\n')[0].trim();
+  // işaretsiz cevap: şıkları sondan bul
+  const OPT=/^[ \t]*\(?([A-Ea-e])[\)\.][ \t]*(.*)$/;
+  if(!mO){ const L=stem.split('\n'); let k=L.length; while(k>0 && (OPT.test(L[k-1])||!L[k-1].trim())) k--; const tail=L.slice(k).filter(x=>x.trim());
+    if(tail.length>=2 && tail.every(x=>OPT.test(x))){ optsTxt=tail.join('\n'); stem=L.slice(0,k).join('\n'); } }
+  const options=[]; optsTxt.split('\n').forEach(line=>{ if(!line.trim()) return; const m=line.match(OPT);
+    if(m) options.push(m[2].trim()); else if(options.length) options[options.length-1]+=' '+line.trim(); });
+  stem=stem.replace(/^\s*(?:soru\s*)?\d{1,3}\s*[\.\)]\s+/i,'').replace(/\n{3,}/g,'\n\n').trim();
+  const fig=/^var/i.test(figTxt.replace(/^[^A-Za-zÇĞİÖŞÜçğıöşü]+/,'')) || /^evet/i.test(figTxt);
+  return {text:stem, options:options.slice(0,5).map(o=>o.replace(/\s+/g,' ').trim()), fig, figNote:fig?figTxt.replace(/^var\s*[-–—:]?\s*/i,'').trim():''};
+}
+function _ocrqBusy(msg){ const ov=document.createElement('div'); ov.className='om-ov on ocrq-busy'; ov.id='ocrq-busy';
+  ov.innerHTML='<div class="om-box"><div class="ocrq-spin" aria-hidden="true"></div><b>'+esc(msg)+'</b><p class="om-p">Basılı soru okunuyor; kalem izleri yok sayılıyor. Birkaç saniye sürer.</p></div>';
+  document.body.appendChild(ov); return ov; }
+function _ocrqNoKey(dataUrl,done){
+  document.querySelectorAll('#ocrq-ov').forEach(x=>x.remove());
+  const ov=document.createElement('div'); ov.className='om-ov'; ov.id='ocrq-ov';
+  ov.innerHTML='<div class="om-box"><div class="om-h"><b>📝 Soruyu yeniden yaz</b><button type="button" class="om-x" aria-label="Kapat">✕</button></div>'+
+    '<div class="sol-q"><img alt="Soru" src="'+dataUrl+'"/></div>'+
+    '<p class="om-p">Soruyu okuyacak yapay zekâ anahtarı girilmemiş. Anahtarı bir kez girersen bundan sonra tek dokunuşla olur:</p>'+
+    '<div class="dop-bt"><button type="button" id="ocrq-key" class="pri">🔑 Anahtar gir (Gemini ücretsiz)</button></div>'+
+    '<p class="om-p">Ya da soru görselini ChatGPT, Gemini veya Claude uygulamasına gönder, gelen cevabı buraya yapıştır:</p>'+
+    '<div class="dop-bt"><button type="button" id="ocrq-share">📤 Görseli ve istemi gönder</button></div>'+
+    '<label class="om-f"><span>Gelen cevap</span><textarea id="ocrq-t" rows="7" placeholder="SORU: …&#10;ŞIKLAR:&#10;A) …"></textarea></label>'+
+    '<div class="om-bt"><button type="button" class="om-cancel">Vazgeç</button><button type="button" class="om-save">Yazıya çevir</button></div></div>';
+  document.body.appendChild(ov); requestAnimationFrame(()=>ov.classList.add('on'));
+  ov.addEventListener('click',async e=>{
+    if(e.target===ov || e.target.closest('.om-x') || e.target.closest('.om-cancel')){ ov.remove(); return; }
+    if(e.target.closest('#ocrq-key')){ ov.remove(); try{ go('ai'); if(typeof aiMode==='function') aiMode('api'); }catch(_){} toast('Anahtarı gir, sonra soruda Yeniden yaz’a tekrar dokun'); return; }
+    if(e.target.closest('#ocrq-share')){
+      try{ const bl=await (await fetch(dataUrl)).blob(); const f=new File([bl],'soru.'+(/png/.test(bl.type)?'png':'jpg'),{type:bl.type||'image/jpeg'});
+        if(navigator.canShare && navigator.canShare({files:[f],text:OCRQ_PROMPT})){ await navigator.share({files:[f],text:OCRQ_PROMPT}); return; }
+        try{ await navigator.clipboard.writeText(OCRQ_PROMPT); }catch(_){} toast('İstem kopyalandı; soru görselini yapay zekâ uygulamasına ekle',true); }
+      catch(er){ if(er && er.name!=='AbortError') toast('Paylaşılamadı',true); }
+      return; }
+    if(e.target.closest('.om-save')){ const r=_ocrqParse($('ocrq-t').value); if(!r.text && !r.options.length) return toast('Önce gelen cevabı yapıştır',true); ov.remove(); done(r); }
+  });
+}
+async function ocrqRun(dataUrl,done){
+  const k=_aiKey(); if(!k) return _ocrqNoKey(dataUrl,done);
+  const ov=_ocrqBusy('Soru yeniden yazılıyor · '+PROV[k.p].name);
+  try{ const t=await askAIImg(k.p,k.model,k.key,OCRQ_PROMPT,dataUrl); ov.remove(); const r=_ocrqParse(t);
+    if(!r.text && !r.options.length) throw new Error('soru okunamadı'); done(r); }
+  catch(e){ ov.remove(); toast('Yazıya çevrilemedi: '+e.message,true); }
+}
+function _ocrqInit(r,ans){ const o=r.options.slice(0,5), c=LET.indexOf(String(ans||'').trim().toUpperCase());
+  return {text:mxChemify(r.text||''), options:o.length?o.map(x=>mxChemify(x)):[], correct:c<0?0:Math.min(c,Math.max(0,o.length-1))}; }
+function _ocrqFigToast(r){ if(r.fig) setTimeout(()=>toast('Soruda şekil var'+(r.figNote?' ('+r.figNote+')':'')+': editörde Görsel ekle ile şeklin kırpılmış hâlini ekle'),700); }
+/* var olan (fotoğraf) soruyu yazıya çevir: editörde Kaydet'e basınca soru yazı olarak değişir */
+function ocrqQuestion(q,dataUrl){
+  if(!q) return;
+  ocrqRun(dataUrl||q.img, r=>{
+    const init=_ocrqInit(r,q.ans);
+    mxEdit({q, init, onSave:o=>{
+      const cfg=CFG||cfgNow(), cw=colWidthMm(cfg);
+      Object.assign(q,{img:o.img,w:o.w,h:o.h,src:o.src,cw:cw+'|'+(o.src.image?'p':'-')+'|'+(cfg.qfont||'sans')+'|'+(cfg.qsize||'normal')});
+      q.ans=o.src.options.length?(o.ans||q.ans||''):''; if(o.oc) q.oc=o.oc; if(o.ansT) q.ansT=o.ansT;
+      ['img0','qc','annBase','ann','crop','zoom','offX','offY'].forEach(k=>{ delete q[k]; });
+      q.tags=(q.tags||[]).filter(x=>x!=='editör').concat(['editör']);
+      qcRefreshViews(); try{ drawRows(); }catch(_){} try{ if(typeof draftSave==='function') draftSave(); }catch(_){}
+      try{ if(screen==='prev') build(); }catch(_){}
+      toast('Soru yeniden yazıldı');
+    }});
+    _ocrqFigToast(r);
+  });
+}
+/* kırpma çubuğundaki Yazıya çevir: fotoğraf ve taranmış PDF de olur (metin katmanı olan PDF'te eski yol sürer) */
+function ocrqFromCrop(){
+  if(typeof pendingCropData==='undefined' || !pendingCropData) return;
+  const url=pendingCropData.img;
+  ocrqRun(url, r=>{ const ans=((($('floatingCustomText')||{}).value||'').trim())||(typeof pendingCropOpt!=='undefined'&&pendingCropOpt)||'';
+    mxEdit({fromOcr:true, init:_ocrqInit(r,ans)}); _ocrqFigToast(r); });
+}
+/* yapay zekâ okur, sonuç soru editöründe açılır: iki kod da gerekir; eksik olan okumadan ÖNCE sorulur (boşuna okuma yapılmaz) */
+function _ocrqGate(fn){ return function(){ const a=arguments, self=this;
+  if(typeof lkCan!=='function') return fn.apply(self,a);
+  const next=()=>{ const g=['yz','editor'].find(x=>!lkCan(x)); if(!g) return fn.apply(self,a); lkAsk(g,next); };
+  return next(); }; }
+function _ocrqStart(){
+  if(_ocrqStart.done) return; _ocrqStart.done=1;
+  if(typeof ocrFromCrop==='function'){ const o0=ocrFromCrop;
+    ocrFromCrop=async function(){
+      const a=arguments, self=this;
+      if(typeof pendingCropData==='undefined' || !pendingCropData) return o0.apply(self,a);
+      if(typeof active==='undefined' || !active || active.kind!=='pdf') return _ocrqGate(ocrqFromCrop)();
+      // PDF: bu bölgede metin katmanı yoksa (taranmış sayfa) yapay zekâ okur
+      let r=null; try{ if(typeof extractCropText==='function') r=await extractCropText(pendingCropData.rect); }catch(_){ r=null; }
+      if(r && r.err==='bos') return _ocrqGate(ocrqFromCrop)();
+      return o0.apply(self,a); }; }
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_ocrqStart); else _ocrqStart();
 
 </script>
 </body>
