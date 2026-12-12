@@ -2033,6 +2033,16 @@ body:not(.rd-flow) #top{padding-bottom:11px}
 .mxe-pic{margin-top:10px}
 .mxe-picb{display:flex;gap:8px}
 .mxe-picb button{flex:1;padding:11px;border-radius:12px;border:1.5px dashed #B7C3BD;background:var(--bg);font:700 14px var(--body);color:var(--ink2)}
+.mxe-cols{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.mxe-cols[hidden]{display:none}
+.mxe-cols .mxe-k{flex:0 0 auto}
+.mxe-cols button{width:40px;height:34px;border-radius:10px;border:1.5px solid rgba(0,0,0,.14);font:800 14px var(--body);color:#222}
+.mxe-cols small{font:600 12px var(--body);color:var(--soft)}
+.mxe-hlb{background:#FFEE66;padding:1px 4px;border-radius:3px}
+.mxe-colb{color:#C62828;font-weight:900;border-bottom:3px solid #C62828;line-height:1}
+.mxe-pico{margin-top:4px}
+.mxe-pico .mxe-row{margin-top:8px}
+.mxe-pico .mxe-hint{margin:8px 2px 0}
 .mxe-picv{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border:1px solid var(--line);border-radius:12px}
 .mxe-picv img{max-width:100%;max-height:200px}
 .mxe-picv>button[data-a="picx"]{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;border:none;background:rgba(0,0,0,.6);color:#fff}
@@ -8722,7 +8732,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.12.2';
+const APP_VERSION='2026.12.12.3';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -20550,13 +20560,21 @@ function mxTex(tex,display){
   try{ return katex.renderToString(t,{displayMode:!!display,throwOnError:false,output:'html',strict:'ignore',trust:false,macros:Object.assign({},MX_MACROS)}); }
   catch(e){ return '<span class="mx-err">'+esc(tex)+'</span>'; }
 }
+/* yazı rengi ve vurgu: [[k:metin]] kırmızı, [[m:…]] mavi, [[y:…]] yeşil, [[t:…]] turuncu, [[mr:…]] mor; [[vs:…]] sarı, [[vy:…]] yeşil, [[vp:…]] pembe, [[vm:…]] mavi vurgu */
+const MX_COL={k:['Kırmızı','color:#C62828'],m:['Mavi','color:#1E5BB8'],y:['Yeşil','color:#1B7F3B'],t:['Turuncu','color:#D9600F'],mr:['Mor','color:#6A3BAF'],
+  vs:['Sarı','background:#FFEE66'],vy:['Yeşil','background:#BDF0C8'],vp:['Pembe','background:#FFCFE3'],vm:['Mavi','background:#C9E4FF']};
+const MX_CRE=/\[\[(k|m|y|t|mr|vs|vy|vp|vm):((?:(?!\[\[)[\s\S])*?)\]\]/g;
+const MX_PICRE=/\[(?:görsel|şekil)\]/i;
 function _mxInline(s){
-  // metin bölümleri: önce kaçış, sonra **kalın**, __altı çizili__, *italik*
+  // metin bölümleri: önce kaçış, sonra **kalın**, __altı çizili__, *italik*, sonra renk ve vurgu
   let h=esc(s);
   h=h.replace(/\*\*([^*]+?)\*\*/g,'<b>$1</b>').replace(/__([^_]+?)__/g,'<u>$1</u>').replace(/(^|[^*])\*([^*\s][^*]*?)\*/g,'$1<i>$2</i>');
+  for(let i=0;i<4;i++){ const h2=h.replace(MX_CRE,(m,c,t)=>'<span class="mx-c" style="'+MX_COL[c][1]+(c[0]==='v'?';padding:0 .06em':'')+'">'+t+'</span>'); if(h2===h) break; h=h2; }
   return h.replace(/\n/g,'<br>');
 }
-function mxHtml(src){
+/* düz metin (formül motoru yokken, sunum ve dışa aktarma için): renk işaretleri ve görsel yeri çıkar */
+function mxPlainText(t){ let s=String(t==null?'':t); for(let i=0;i<4;i++){ const s2=s.replace(MX_CRE,'$2'); if(s2===s) break; s=s2; } return s.replace(/[ \t]*\[(?:görsel|şekil)\][ \t]*\n?/gi,'').replace(/\n{3,}/g,'\n\n'); }
+function mxHtml(src,noOnc){
   let S=String(src==null?'':src).replace(/\\\$/g,'\u0001');
   const parts=[], ph=(k,t)=>{ parts.push([k,t]); return '\u0002'+(parts.length-1)+'\u0003'; };
   if(window.katex){
@@ -20564,7 +20582,8 @@ function mxHtml(src){
        .replace(/\\ce\{((?:[^{}]|\{[^{}]*\})*)\}/g,(m,t)=>ph('i','\\ce{'+t+'}'));
   }
   let h=_mxInline(S.replace(/\u0001/g,'$'));
-  h=h.split('<br>').map(l=>{ const m=l.match(/^\s*((?:I{1,3}|IV|V|VI{0,3})\.)\s+(.*)$/); return m?'<span class="mx-onc"><b>'+m[1]+'</b> '+m[2]+'</span>':l; }).join('<br>').replace(/<\/span><br>(?=<span class="mx-onc">)/g,'</span>').replace(/<br>(<span class="mx-onc">)/g,'$1').replace(/(mx-onc">[\s\S]*?<\/span>)<br>/g,'$1');
+  // öncül satırları (I. II. III.) yalnız soru metninde; şıkta "I. kaptaki basınç" düz yazıdır
+  if(!noOnc) h=h.split('<br>').map(l=>{ const m=l.match(/^\s*((?:I{1,3}|IV|V|VI{0,3})\.)\s+(.*)$/); return m?'<span class="mx-onc"><b>'+m[1]+'</b> '+m[2]+'</span>':l; }).join('<br>').replace(/<\/span><br>(?=<span class="mx-onc">)/g,'</span>').replace(/<br>(<span class="mx-onc">)/g,'$1').replace(/(mx-onc">[\s\S]*?<\/span>)<br>/g,'$1');
   return h.replace(/\u0002(\d+)\u0003/g,(m,i)=>{ const p=parts[+i], tex=p[1].replace(/\u0001/g,'\\$');
     return p[0]==='d'?'<span class="mx-disp">'+mxTex(tex,true)+'</span>':mxTex(tex,false); });
 }
@@ -20659,14 +20678,30 @@ function mxBuildEl(src,colWmm,picUrl,host,picObj){
   const M=_mxMetrics(colWmm), opts=(src.options||[]);
   const el=document.createElement('div'); el.className='mxq';
   el.style.cssText='width:'+M.W+'px;padding:'+M.PADY+'px '+M.PADX+'px;font-family:'+M.FAM+';color:#111;background:#fff;box-sizing:border-box;line-height:'+M.LH;
-  el.innerHTML='<div class="mxq-stem" style="font-size:'+M.f1+'px">'+mxHtml(src.text||'')+'</div>'+
-    (picUrl?'<div class="mxq-pic" style="margin-top:'+Math.round(M.f1*0.45)+'px"><img alt="" data-k="pic" src="'+picUrl+'"/></div>':'')+
-    (opts.length?'<div class="mxq-opts" style="margin-top:'+M.GAP+'px;font-size:'+M.f2+'px;column-gap:'+Math.round(M.f2*1.2)+'px;row-gap:'+M.OGAP+'px">'+
-      opts.map((o,k)=>'<div class="mxq-o"><b style="min-width:'+M.IND+'px">'+LET[k]+')</b><span>'+mxHtml(o)+'</span></div>').join('')+'</div>':'');
+  const txt=String(src.text||''), pos=src.imgPos==='yan'?'yan':'alt', al=src.imgAl==='l'||src.imgAl==='r'?src.imgAl:'c', gp=Math.round(M.f1*0.45);
+  const stemD=(h,extra)=>'<div class="mxq-stem" style="font-size:'+M.f1+'px'+(extra||'')+'">'+h+'</div>';
+  // fl: yanında (yazı akar) · mid: metnin içinde (üstte ve altta boşluk) · ikisi de değilse eskisi gibi metnin altında
+  const picD=(fl,mid)=>'<div class="mxq-pic" data-al="'+al+'" style="'+(fl?'float:'+(al==='l'?'left':'right')+';margin:'+Math.round(gp*0.3)+'px '+(al==='l'?gp*2+'px 0 0':'0 0 '+gp*2+'px')+';'+'text-align:center'
+      :(mid?'margin:'+gp+'px 0':'margin-top:'+gp+'px')+(al==='c'?'':';text-align:'+(al==='l'?'left':'right')))+'"><img alt="" data-k="pic" src="'+picUrl+'"/></div>';
+  let body;
+  const mk=picUrl?txt.match(/\n?[ \t]*\[(?:görsel|şekil)\][ \t]*\n?/i):null;
+  if(mk){ // görsel metnin içinde: önceki metin · görsel · sonraki metin
+    const a=txt.slice(0,mk.index), b=txt.slice(mk.index+mk[0].length).replace(/[ \t]*\[(?:görsel|şekil)\][ \t]*\n?/gi,'');
+    body=(a.trim()?stemD(mxHtml(a.replace(/\s+$/,''))):'')+(pos==='yan'?stemD(picD(true)+mxHtml(b.replace(/^\s+/,'')),';margin-top:'+gp+'px'):picD(false,!!a.trim())+(b.trim()?stemD(mxHtml(b.replace(/^\s+/,''))):''));
+  } else {
+    const t2=txt.replace(/[ \t]*\[(?:görsel|şekil)\][ \t]*\n?/gi,'');
+    body=!picUrl?stemD(mxHtml(t2)):(pos==='yan'?stemD(picD(true)+mxHtml(t2)):stemD(mxHtml(t2))+picD(false));
+  }
+  el.innerHTML=body+'<div style="clear:both"></div>'+
+    (opts.length?'<div class="mxq-opts" style="clear:both;margin-top:'+M.GAP+'px;font-size:'+M.f2+'px;column-gap:'+Math.round(M.f2*1.2)+'px;row-gap:'+M.OGAP+'px">'+
+      opts.map((o,k)=>'<div class="mxq-o"><b style="min-width:'+M.IND+'px">'+LET[k]+')</b><span>'+mxHtml(o,1)+'</span></div>').join('')+'</div>':'');
   (host||_mxHost()).appendChild(el);
   // resim boyutu: sütun genişliğinin %92'si, en fazla 70 mm yükseklik
   const im=el.querySelector('.mxq-pic img'), nw=(picObj&&picObj.naturalWidth)||(im&&im.naturalWidth), nh=(picObj&&picObj.naturalHeight)||(im&&im.naturalHeight);
-  if(im && nw && nh){ let w=Math.round((M.W-M.PADX*2)*0.92); if(src.imgMm) w=Math.min(w,Math.round(src.imgMm*PPM)); let h=Math.round(w*nh/nw); const cap=Math.round(70*PPM); if(h>cap){ h=cap; w=Math.round(h*nw/nh); } im.style.width=w+'px'; im.style.height=h+'px'; }
+  if(im && nw && nh){ const inner=M.W-M.PADX*2, pw=+src.imgW||0, yan=src.imgPos==='yan';
+    let w=pw?Math.round(inner*pw/100):Math.round(inner*(yan?0.42:0.92)); if(src.imgMm && !pw) w=Math.min(w,Math.round(src.imgMm*PPM));
+    let h=Math.round(w*nh/nw); const cap=Math.round((pw?120:(yan?55:70))*PPM); if(h>cap){ h=cap; w=Math.round(h*nw/nh); }
+    im.style.width=w+'px'; im.style.height=h+'px'; const pd=im.parentNode; if(pd && yan) pd.style.width=w+'px'; }
   // şık dizilimi
   const box=el.querySelector('.mxq-opts');
   if(box){
@@ -20816,7 +20851,7 @@ function mxEdit(opt){
   const q=opt.q||null, s0=(q&&q.src)||opt.init||{};
   const nOpt=s0.options?s0.options.length:5;
   MXE={q,fromOcr:!!opt.fromOcr,onSave:opt.onSave||null,text:s0.text||'',opts:(s0.options||['','','','','']).slice(0,5),n:(s0.options?nOpt:5),
-    correct:(s0.correct!=null?s0.correct:(q&&q.ans?LET.indexOf(String(q.ans).toUpperCase()):0)),lay:s0.lay||'oto',image:s0.image||'',graph:s0.graph||null,imgMm:s0.imgMm||0,oc:(q&&q.oc)||'',ansT:(q&&q.ansT)||s0.ansT||'',focus:'stem',cat:'temel'};
+    correct:(s0.correct!=null?s0.correct:(q&&q.ans?LET.indexOf(String(q.ans).toUpperCase()):0)),lay:s0.lay||'oto',image:s0.image||'',graph:s0.graph||null,imgMm:s0.imgMm||0,imgW:+s0.imgW||0,imgAl:s0.imgAl||'c',imgPos:s0.imgPos||'alt',oc:(q&&q.oc)||'',ansT:(q&&q.ansT)||s0.ansT||'',focus:'stem',cat:'temel'};
   while(MXE.opts.length<5) MXE.opts.push('');
   if(MXE.correct<0) MXE.correct=0;
   document.querySelectorAll('.mxe-ov').forEach(x=>x.remove());
@@ -20828,10 +20863,12 @@ function mxEdit(opt){
       '<label class="mxe-lb">Soru metni <small>formül için $…$ · **kalın** · *italik* · __altı çizili__</small></label>'+
       '<div class="mxe-tb" id="mxe-tb">'+
         '<button type="button" data-t="b" title="Kalın"><b>B</b></button><button type="button" data-t="i" title="İtalik"><i>I</i></button><button type="button" data-t="u" title="Altı çizili"><u>U</u></button>'+
+        '<button type="button" data-t="hl" title="Vurgu"><span class="mxe-hlb">Vurgu</span></button><button type="button" data-t="col" title="Yazı rengi"><span class="mxe-colb">A</span> Renk</button>'+
         '<button type="button" data-t="sup" title="Üst simge">x²</button><button type="button" data-t="sub" title="Alt simge">x₂</button>'+
         '<button type="button" data-t="pal" class="mxe-f">∑ Formül</button><button type="button" data-t="chem" title="H2O → H₂O">H₂O</button>'+
         '<button type="button" data-t="el" title="Atom kütleleri">⚛ Atom</button><button type="button" data-t="onc" title="I, II, III öncülleri">I · II · III</button><button type="button" data-t="q" title="Son cümleyi kalın yap">Soru cümlesi</button>'+
       '</div>'+
+      '<div class="mxe-cols" id="mxe-cols" hidden></div>'+
       '<div class="mxe-quick" id="mxe-quick">'+MX_QUICK.map(c=>'<button type="button" data-c="'+c+'">'+c+'</button>').join('')+'</div>'+
       '<textarea id="mxe-stem" class="mxe-ta" rows="5" placeholder="Örn: $x^2-5x+6=0$ denkleminin kökler toplamı kaçtır?"></textarea>'+
       '<div class="mxe-pic" id="mxe-pic"></div>'+
@@ -20861,6 +20898,37 @@ function mxEdit(opt){
     else if(t.id==='mxe-lx'){ _mxeLxPrev(); }
   });
   ov.addEventListener('focusin',e=>{ const t=e.target; if(t.id==='mxe-stem') MXE.focus='stem'; else if(t.classList.contains('mxe-oin')) MXE.focus='o'+t.dataset.i; });
+  ov.addEventListener('paste',_mxePaste);
+}
+/* panodan görsel yapıştır: metnin ortasına yapıştırılırsa oraya yerleşir */
+function _mxePaste(e){
+  if(!MXE) return; const cd=e.clipboardData; if(!cd) return;
+  let f=null; for(const it of (cd.items||[])){ if(it.kind==='file' && /^image\//.test(it.type)){ f=it.getAsFile(); if(f) break; } }
+  if(!f && cd.files && cd.files.length && /^image\//.test(cd.files[0].type)) f=cd.files[0];
+  if(!f) return;
+  e.preventDefault();
+  const el=$('mxe-stem'), inStem=e.target===el;
+  if(inStem){ const a=el.selectionStart!=null?el.selectionStart:el.value.length, v=el.value; if(a>0 && v.slice(a).trim()) _mxeMark(a); }
+  _mxeSetPicFile(f,()=>toast('Görsel yapıştırıldı'));
+}
+/* [görsel] yer imi: metinde tek ve kendi satırında */
+function _mxeMark(at){
+  const el=$('mxe-stem'); if(!el) return; let v=el.value.replace(/[ \t]*\[(?:görsel|şekil)\][ \t]*\n?/gi,(m,o)=>{ if(o<at) at-=m.length; return ''; });
+  at=Math.max(0,Math.min(at,v.length)); const pre=v.slice(0,at).replace(/[ \t]+$/,''), post=v.slice(at).replace(/^[ \t]+/,'');
+  const ins=(pre&&!/\n$/.test(pre)?'\n':'')+'[görsel]'+(post&&!/^\n/.test(post)?'\n':'');
+  el.value=pre+ins+post; const p=pre.length+ins.length; MXE.focus='stem'; try{ el.focus({preventScroll:true}); el.setSelectionRange(p,p); }catch(_){}
+  MXE.imgPos='alt'; _mxeSync(el);
+}
+function _mxeHasMark(){ return !!(MXE && MX_PICRE.test(MXE.text||'')); }
+function _mxeUnmark(){ const el=$('mxe-stem'); if(!el || !_mxeHasMark()) return; el.value=el.value.replace(/[ \t]*\[(?:görsel|şekil)\][ \t]*\n?/gi,''); _mxeSync(el); }
+/* renk / vurgu satırı */
+function _mxeCols(mode){
+  const b=$('mxe-cols'); if(!b) return;
+  if(!mode || (b.dataset.m===mode && !b.hidden)){ b.hidden=true; b.dataset.m=''; return; }
+  const ks=mode==='hl'?['vs','vy','vp','vm']:['k','m','y','t','mr'];
+  b.dataset.m=mode; b.hidden=false;
+  b.innerHTML='<span class="mxe-k">'+(mode==='hl'?'Vurgu':'Yazı rengi')+'</span>'+ks.map(k=>'<button type="button" data-col="'+k+'" title="'+MX_COL[k][0]+'" style="'+(mode==='hl'?MX_COL[k][1]:'background:'+MX_COL[k][1].split(':')[1])+'">'+(mode==='hl'?'ab':'')+'</button>').join('')+
+    '<small>Önce yazıyı seç</small>';
 }
 function _mxeField(){ if(!MXE) return null; if(MXE.focus&&MXE.focus[0]==='o'){ const e=document.querySelector('.mxe-oin[data-i="'+MXE.focus.slice(1)+'"]'); if(e) return e; } return $('mxe-stem'); }
 function _mxeSync(el){ if(!el) return; if(el.id==='mxe-stem') MXE.text=el.value; else if(el.classList.contains('mxe-oin')) MXE.opts[+el.dataset.i]=el.value; _mxePrevSoon(); }
@@ -20910,6 +20978,7 @@ function _mxeClick(e){
     if(k==='b') return _mxeWrap('**','**');
     if(k==='i') return _mxeWrap('*','*');
     if(k==='u') return _mxeWrap('__','__');
+    if(k==='hl'||k==='col') return _mxeCols(k);
     if(k==='sup'||k==='sub') return _mxeScript(k);
     if(k==='pal') return _mxePal(MXE.cat||'temel');
     if(k==='el') return _mxePal('atom');
@@ -20924,6 +20993,13 @@ function _mxeClick(e){
       if(tail && !/^\*\*/.test(tail)){ el.value=head+'**'+tail+'**'; MXE.focus='stem'; _mxeSync(el); } return; }
     return; }
   const qc=t.closest('[data-c]'); if(qc && qc.closest('#mxe-quick')){ return _mxeInsert(qc.dataset.c,true); }
+  const cb=t.closest('[data-col]'); if(cb){ _mxeWrap('[['+cb.dataset.col+':',']]'); _mxeCols(null); return; }
+  const pv=t.closest('[data-v]'); if(pv){ const g=pv.parentNode&&pv.parentNode.id, v=pv.dataset.v;
+    if(g==='mxe-pw'){ MXE.imgW=+v||0; }
+    else if(g==='mxe-pa'){ MXE.imgAl=v; }
+    else if(g==='mxe-pp'){ if(v==='ic'){ const el=$('mxe-stem'); const at=(MXE.focus==='stem'&&el.selectionStart!=null)?el.selectionStart:el.value.replace(/\s+$/,'').length; _mxeMark(at); toast('Görsel metnin içine yerleşti; [görsel] satırını istediğin yere taşıyabilirsin'); }
+      else { _mxeUnmark(); MXE.imgPos=v; if(v==='yan' && MXE.imgAl==='c') MXE.imgAl='r'; } }
+    _mxePic(); _mxePrev(); return; }
   const nb=t.closest('[data-n]'); if(nb && nb.closest('#mxe-n')){ MXE.n=+nb.dataset.n; _mxeOpts(); _mxeSeg(); _mxePrev(); return; }
   const lb=t.closest('[data-l]'); if(lb && lb.closest('#mxe-lay')){ MXE.lay=lb.dataset.l; _mxeSeg(); _mxePrev(); return; }
   const ok=t.closest('.mxe-ok1'); if(ok){ MXE.correct=+ok.dataset.i; _mxeOpts(true); return; }
@@ -20948,20 +21024,34 @@ function _mxeOpts(keep){
 }
 function _mxePic(){
   const b=$('mxe-pic'); if(!b) return;
-  b.innerHTML=MXE.image?'<div class="mxe-picv"><img alt="Sorudaki görsel" src="'+MXE.image+'"/><button type="button" data-a="picx" aria-label="Görseli kaldır">✕</button>'+(MXE.graph?'<button type="button" class="mxe-gedit" data-a="graf">'+(MXE.graph.kind==='geo'?'📐 Şekli düzenle':(MXE.graph.kind==='fen'?'🧪 Şekli düzenle':'📈 Grafiği düzenle'))+'</button>':'')+'</div>':
-    '<div class="mxe-picb"><button type="button" data-a="pic">🖼 Görsel ekle</button><button type="button" data-a="graf">📈 Grafik</button><button type="button" data-a="geo">📐 Geometri</button><button type="button" data-a="fen">🧪 Fen şekli</button></div>';
+  const seg=(id,arr,cur)=>'<div class="mxe-seg" id="'+id+'">'+arr.map(x=>'<button type="button" data-v="'+x[0]+'" class="'+(String(x[0])===String(cur)?'on':'')+'">'+x[1]+'</button>').join('')+'</div>';
+  const where=_mxeHasMark()?'ic':(MXE.imgPos==='yan'?'yan':'alt');
+  b.innerHTML=MXE.image?'<div class="mxe-picv"><img alt="Sorudaki görsel" src="'+MXE.image+'"/><button type="button" data-a="picx" aria-label="Görseli kaldır">✕</button>'+(MXE.graph?'<button type="button" class="mxe-gedit" data-a="graf">'+(MXE.graph.kind==='geo'?'📐 Şekli düzenle':(MXE.graph.kind==='fen'?'🧪 Şekli düzenle':'📈 Grafiği düzenle'))+'</button>':'')+'</div>'+
+      '<div class="mxe-pico">'+
+        '<div class="mxe-row"><span class="mxe-k">Yeri</span>'+seg('mxe-pp',[['alt','Altta'],['ic','Metnin içinde'],['yan','Yanında']],where)+'</div>'+
+        '<div class="mxe-row"><span class="mxe-k">Boyut</span>'+seg('mxe-pw',[[0,'Oto'],[30,'%30'],[50,'%50'],[75,'%75'],[100,'%100']],MXE.imgW||0)+'</div>'+
+        '<div class="mxe-row"><span class="mxe-k">'+(where==='yan'?'Taraf':'Hiza')+'</span>'+seg('mxe-pa',where==='yan'?[['l','Solda'],['r','Sağda']]:[['l','Sol'],['c','Orta'],['r','Sağ']],where==='yan'?(MXE.imgAl==='l'?'l':'r'):(MXE.imgAl||'c'))+'</div>'+
+        '<p class="mxe-hint">'+(where==='ic'?'Görsel, metinde <b>[görsel]</b> yazan satıra yerleşir; o satırı istediğin yere taşıyabilirsin.':(where==='yan'?'Yazı görselin yanından akar; şıklar görselin altından başlar.':'Metnin ortasına koymak için imleci oraya getirip <b>Metnin içinde</b>\'ye dokun.'))+'</p>'+
+      '</div>':
+    '<div class="mxe-picb"><button type="button" data-a="pic">🖼 Görsel ekle</button><button type="button" data-a="graf">📈 Grafik</button><button type="button" data-a="geo">📐 Geometri</button><button type="button" data-a="fen">🧪 Fen şekli</button></div>'+
+    '<p class="mxe-hint">Kopyaladığın bir görseli metnin içine yapıştırırsan imlecin olduğu yere yerleşir.</p>';
 }
 function _mxePickPic(){
   const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*';
-  inp.onchange=()=>{ const f=inp.files&&inp.files[0]; if(!f) return; const r=new FileReader();
-    r.onload=()=>{ const im=new Image(); im.onload=()=>{ const mx=1400, k=Math.min(1,mx/Math.max(im.width,im.height)); const c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
-      const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); if(!MXE) return; MXE.image=c.toDataURL('image/jpeg',0.9); MXE.graph=null; MXE.imgMm=0; _mxePic(); _mxePrev(); }; im.src=r.result; };
-    r.readAsDataURL(f); };
+  inp.onchange=()=>{ const f=inp.files&&inp.files[0]; if(f) _mxeSetPicFile(f); };
   inp.click();
+}
+function _mxeSetPicFile(f,done){
+  const r=new FileReader();
+  r.onload=()=>{ const im=new Image(); im.onload=()=>{ const mx=1400, k=Math.min(1,mx/Math.max(im.width,im.height)); const c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
+    const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); if(!MXE) return; MXE.image=c.toDataURL('image/jpeg',0.9); MXE.graph=null; MXE.imgMm=0; _mxePic(); _mxePrev(); if(done) done(); };
+    im.onerror=()=>toast('Görsel açılamadı',true); im.src=r.result; };
+  r.readAsDataURL(f);
 }
 let _mxePT=0;
 function _mxePrevSoon(){ clearTimeout(_mxePT); _mxePT=setTimeout(_mxePrev,160); }
-function _mxeSrc(){ const n=MXE.n, o={text:MXE.text,options:MXE.opts.slice(0,n),correct:Math.min(MXE.correct,Math.max(0,n-1)),lay:MXE.lay,image:MXE.image||'',fmt:'mx'}; if(MXE.image && MXE.graph){ o.graph=MXE.graph; if(MXE.imgMm) o.imgMm=MXE.imgMm; } return o; }
+function _mxeSrc(){ const n=MXE.n, o={text:MXE.text,options:MXE.opts.slice(0,n),correct:Math.min(MXE.correct,Math.max(0,n-1)),lay:MXE.lay,image:MXE.image||'',fmt:'mx'}; if(MXE.image && MXE.graph){ o.graph=MXE.graph; if(MXE.imgMm) o.imgMm=MXE.imgMm; }
+  if(MXE.image){ if(MXE.imgW) o.imgW=MXE.imgW; if(MXE.imgAl==='l'||MXE.imgAl==='r') o.imgAl=MXE.imgAl; if(MXE.imgPos==='yan' && !MX_PICRE.test(MXE.text||'')) o.imgPos='yan'; } return o; }
 function _mxePrev(){
   const pv=$('mxe-pv'); if(!pv||!MXE) return;
   const prevC=CFG; if(!CFG) CFG=cfgNow();
@@ -21036,7 +21126,9 @@ async function mxeSave(){
 function _mxStart(){
   // metin soruları: formül varsa yeni dizgi
   const rq0=renderQuestion;
-  renderQuestion=function(q,colWmm,pic){ if(q && mxIsRich(q) && window.katex && window._mxFonts){ try{ return mxRender(q,colWmm,pic); }catch(e){ console.warn('mx',e); } } return rq0.apply(this,arguments); };
+  renderQuestion=function(q,colWmm,pic){ if(q && mxIsRich(q) && window.katex && window._mxFonts){ try{ return mxRender(q,colWmm,pic); }catch(e){ console.warn('mx',e); } }
+    if(q && q.fmt==='mx' && typeof q.text==='string' && (MX_PICRE.test(q.text)||/\[\[/.test(q.text)||(q.options||[]).some(o=>/\[\[/.test(o||'')))){ const q2=Object.assign({},q,{text:mxPlainText(q.text),options:(q.options||[]).map(mxPlainText)}); return rq0.call(this,q2,colWmm,pic); }
+    return rq0.apply(this,arguments); };
   const rf0=reflowText;
   reflowText=async function(cfg){ try{ if(qs.some(q=>q && q.src && mxIsRich(q.src))) await mxReady(); }catch(_){} return rf0.apply(this,arguments); };
   // yazıya çevirme → editör
@@ -23392,6 +23484,8 @@ function _g8Start(){
     s:'Açık uçlu soruya cevap: soru editöründe şıksız seçince cevap kutusu çıkar; yazdığın cevap cevap anahtarında, sunumda ve PowerPointte görünür.'}]);
   add('optik',[{t:'📊 Analiz ve raporlar: bütün sınavların sonuçlarını sınıfa göre birleştirir; ortalama başarı, öğretmen için öneriler, öğrenme çıktısı analizi, öğrenci sıralaması, öğrenci gelişim raporu (resim) ve sınıf raporu (PDF). 👥 Sınıflarım\'daki listeyle süzülür.',
     s:'Analiz ve raporlar: bütün sınavların sonuçlarını sınıfa göre birleştirir; öneriler, öğrenme çıktısı analizi, öğrenci sıralaması ve öğrenci raporları verir.'}]);
+  add('ekle',[{t:'🖍 Soru editöründe renk ve görsel: yazıyı seçip Vurgu (sarı, yeşil, pembe, mavi) ya da A Renk (kırmızı, mavi, yeşil, turuncu, mor) ile renklendirirsin. Görsel ekleyince Yeri: Altta, Metnin içinde (imlecin olduğu satıra; önce metin, sonra şekil, sonra soru cümlesi) ya da Yanında (yazı görselin yanından akar); Boyut %30–%100 ve Hiza sol, orta, sağ. Kopyaladığın görseli metnin içine yapıştırınca imlecin olduğu yere yerleşir.',
+    s:'Soru editöründe renk ve görsel: yazıyı vurgulayıp renklendirirsin; görseli metnin altına, içine ya da yanına koyar, boyutunu ve hizasını seçersin; kopyaladığın görseli yapıştırabilirsin.'}]);
   add('genel',[
     {t:'📄 Evrak oluşturucu (Araçlar): zümre tutanakları (sene başı, 2. dönem başı, sene sonu), şube öğretmenler kurulu ve veli toplantısı tutanakları, veli ve öğrenci görüşme formları, genel tutanak, mazeret izni ve genel dilekçe. Okul ve öğretmen bilgilerini bir kez yazarsın; gündem, görüşmeler ve kararlar kendiliğinden yazılır, istediğin yeri değiştirir ya da ↺ Şablona dön dersin. PDF indir, Word indir ya da Yazdır.',
      s:'Evrak oluşturucu: zümre, kurul ve veli toplantısı tutanaklarını, görüşme formlarını ve dilekçeleri hazırlar. Okul bilgilerini bir kez yazarsın; metinler kendiliğinden oluşur, istediğin yeri değiştirirsin. PDF, Word ya da yazdır.'},
@@ -33493,7 +33587,7 @@ const OCRQ_PROMPT='Fotoğraftaki BASILI soruyu aynen yazıya geçir. Kurşun kal
  '- Kalın yazılmış cümleyi **…** içine al. Paragrafları boş satırla ayır; I, II, III öncüllerini ayrı satırlara yaz.\n'+
  '- Türkçe karakterleri (ç, ğ, ı, İ, ö, ş, ü) doğru yaz; hiçbir kelimeyi değiştirme, ekleme, çıkarma.\n'+
  'Cevabı yalnızca şu biçimde ver, başka açıklama ekleme:\nSORU:\n(soru metni)\nŞIKLAR:\nA) …\nB) …\nC) …\nD) …\nE) …\nŞEKİL: yok\n'+
- '(Soruda grafik, tablo ya da şekil varsa son satıra “ŞEKİL: var - kısa açıklama” yaz. Şık yoksa ŞIKLAR bölümünü boş bırak.)';
+ '(Soruda grafik, tablo ya da şekil varsa son satıra “ŞEKİL: var - kısa açıklama” yaz ve soru metninde şeklin durduğu yere tek başına bir satır olarak [görsel] yaz. Şık yoksa ŞIKLAR bölümünü boş bırak.)';
 function _ocrqParse(raw){
   let t=String(raw||'').replace(/\r/g,'').replace(/^\s*```[a-zA-Z]*\s*$/mg,'').trim();
   const find=(re)=>{ const m=t.match(re); return m?{at:m.index,end:m.index+m[0].length}:null; };
@@ -33548,7 +33642,7 @@ async function ocrqRun(dataUrl,done){
 }
 function _ocrqInit(r,ans){ const o=r.options.slice(0,5), c=LET.indexOf(String(ans||'').trim().toUpperCase());
   return {text:mxChemify(r.text||''), options:o.length?o.map(x=>mxChemify(x)):[], correct:c<0?0:Math.min(c,Math.max(0,o.length-1))}; }
-function _ocrqFigToast(r){ if(r.fig) setTimeout(()=>toast('Soruda şekil var'+(r.figNote?' ('+r.figNote+')':'')+': editörde Görsel ekle ile şeklin kırpılmış hâlini ekle'),700); }
+function _ocrqFigToast(r){ if(r.fig) setTimeout(()=>toast('Soruda şekil var'+(r.figNote?' ('+r.figNote+')':'')+': editörde Görsel ekle ile şeklin kırpılmış hâlini ekle'+(/\[(?:görsel|şekil)\]/i.test(r.text||'')?'; [görsel] yazan yere yerleşir':'')),700); }
 /* var olan (fotoğraf) soruyu yazıya çevir: editörde Kaydet'e basınca soru yazı olarak değişir */
 function ocrqQuestion(q,dataUrl){
   if(!q) return;
