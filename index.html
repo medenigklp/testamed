@@ -5662,7 +5662,7 @@ const QC_HTML=
  '<div class="qc-stagew"><div class="qc-stage" id="qc-stage"><div class="qc-wrap" id="qc-wrap"><canvas id="qc-cv"></canvas><div class="qc-rect" id="qc-rect"></div></div></div>'+
   '<div class="qc-zbox"><button type="button" onclick="qcZoom(1)" aria-label="Yakınlaştır">+</button><b id="qc-z">%100</b><button type="button" onclick="qcZoom(-1)" aria-label="Uzaklaştır">−</button><button type="button" class="fit" onclick="qcZoomSet(1)" aria-label="Ekrana sığdır">⤢</button></div></div>'+
  '<div class="qc-tools">'+
-  '<div class="qc-hwc" id="qc-hwc"><button type="button" class="qc-hwb" id="qc-hwb"><span>✨</span><b>Yalnız soruyu bırak</b><small>Kalem izleri, çözümler, tik ve daireler silinir</small></button>'+
+  '<div class="qc-hwc" id="qc-hwc"><button type="button" class="qc-hwb" id="qc-hwb"><span>✨</span><b>Yalnız soruyu bırak</b><small>El yazısı, karalama, çözüm, tik ve daireler silinir</small></button>'+
    '<div class="qc-sec" id="qc-hwrow"><label>Silme gücü <b id="qc-hw-v">%65</b></label><input type="range" id="qc-hw" min="1" max="100" step="1" value="65"/>'+
    '<small class="qc-hws">Basılı yazı da silinirse gücü azalt; kalan küçük izi 🖌 Silgi ile sil.</small></div>'+
    '<label class="qc-chk"><input type="checkbox" id="qc-vec"/> Vektörel yap: keskin, pürüzsüz harfler (2 kat çözünürlük)</label>'+
@@ -5701,7 +5701,7 @@ function qcSyncUI(){
   document.querySelectorAll('#qc-mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===QC.mode));
   $('qc-stage').classList.toggle('pan',QC.mode==='pan');
   const hb=$('qc-hwb'); if(hb){ const on=+QC.hw>0, v=on?+QC.hw:(+QC.hwLast||65); hb.classList.toggle('on',on);
-    hb.querySelector('b').textContent=on?'Yalnız soru kaldı':'Yalnız soruyu bırak'; hb.querySelector('small').textContent=on?'Kalem izleri silindi · geri almak için dokun':'Kalem izleri, çözümler, tik ve daireler silinir';
+    hb.querySelector('b').textContent=on?'Yalnız soru kaldı':'Yalnız soruyu bırak'; hb.querySelector('small').textContent=on?'Kalem izleri silindi · geri almak için dokun':'El yazısı, karalama, çözüm, tik ve daireler silinir';
     $('qc-hwrow').style.display=on?'':'none'; $('qc-hw').value=v; $('qc-hw-v').textContent='%'+v; $('qc-vec').checked=!!QC.vec; }
 }
 function qcRender(){
@@ -8722,7 +8722,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.12.1';
+const APP_VERSION='2026.12.12.2';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -8787,8 +8787,8 @@ const GUIDE=[
       {t:'Bağlam ve soruları sayfada birlikte başlar; kitapçıklar karıştırılırken de grup bir arada kalır. Listede bağlam B harfiyle, bağlı sorular içeriden görünür; oklar grubu tek parça taşır. ＋ Soru ekle → Bağlam temelli soru da aynı pencereyi açar.', s:'Bağlam ve soruları sayfada birlikte başlar; kitapçıklar karıştırılırken de grup bir arada kalır. Listede bağlam B harfiyle, bağlı sorular içeriden görünür; oklar grubu tek parça taşır.'},
       'Listenin altındaki Soruları bankaya kaydet, soruları sonraki testlerde kullanmak üzere saklar.']},
  {id:'temizle', ic:'🧽', t:'Görseli temizleme', s:'Görseli temizleme',
-  p:'Soruda kalan filigran, logo artığı ya da leke için. Sorunun ⋯ menüsünden Filigran / leke temizle\'yi ya da önizlemede Temizle\'yi seç. Fotoğrafını çektiğin soruda kurşun kalem ya da tükenmez izi, çözüm, tik, daire varsa en üstteki Yalnız soruyu bırak\'a dokun: basılı soru kalır, gerisi silinir. Basılı yazı da silinirse Silme gücü\'nü azalt; kalan küçük izi Silgi ile sil. Vektörel yap harfleri keskin ve pürüzsüz yeniden çizer. Yazıya çevir · yeniden yaz ise soruyu yapay zekâya okutur (kendi anahtarınla ya da yapay zekâ uygulamasıyla) ve soru editöründe gerçek yazı ve formülle baştan dizer; soru elle yazılmış gibi olur, düzenleyebilirsin.',
-  sp:'Soruda kalan filigran, logo artığı ya da leke için. Sorunun üç nokta menüsünden filigran, leke temizle seçeneğini ya da önizlemede Temizle düğmesini seç. Fotoğrafını çektiğin soruda kalem izi, çözüm, tik ya da daire varsa en üstteki Yalnız soruyu bırak düğmesine dokun; basılı soru kalır, gerisi silinir. Yazıya çevir, yeniden yaz düğmesi soruyu gerçek yazı ve formülle baştan dizer.',
+  p:'Soruda kalan filigran, logo artığı ya da leke için. Sorunun ⋯ menüsünden Filigran / leke temizle\'yi ya da önizlemede Temizle\'yi seç. Fotoğrafını çektiğin soruda kurşun kalem ya da tükenmezle yazılmış yazı, karalama, çözüm, tik, daire varsa en üstteki Yalnız soruyu bırak\'a dokun: basılı soru kalır, gerisi silinir; sorunun altındaki çözüm alanı da temizlenir. Basılı yazı da silinirse Silme gücü\'nü azalt; kalan küçük izi Silgi ile sil. Vektörel yap harfleri keskin ve pürüzsüz yeniden çizer. Yazıya çevir · yeniden yaz ise soruyu yapay zekâya okutur (kendi anahtarınla ya da yapay zekâ uygulamasıyla) ve soru editöründe gerçek yazı ve formülle baştan dizer; soru elle yazılmış gibi olur, düzenleyebilirsin.',
+  sp:'Soruda kalan filigran, logo artığı ya da leke için. Sorunun üç nokta menüsünden filigran, leke temizle seçeneğini ya da önizlemede Temizle düğmesini seç. Fotoğrafını çektiğin soruda el yazısı, karalama, çözüm, tik ya da daire varsa en üstteki Yalnız soruyu bırak düğmesine dokun; basılı soru kalır, gerisi silinir, sorunun altındaki çözüm alanı da temizlenir. Yazıya çevir, yeniden yaz düğmesi soruyu gerçek yazı ve formülle baştan dizer.',
   li:['Dokun-sil: renkli lekenin ya da logo parçasının üstüne bir kez dokun; o iz silinir, yazıya dokunulmaz. Kalan parça olursa üstüne yine dokun.',
       'Dokun-sil gücü kaydırıcısıyla az ya da fazla silmesini ayarlarsın.',
       'Silgi ile parmağınla boyayarak, Alan ile kutu içine alarak silersin; Kaydır ile resmi kaydırırsın.',
@@ -33354,25 +33354,33 @@ function qcHwPrep(id){
     for(let yy=Math.max(0,by-2);yy<=Math.min(fh-1,by+2);yy++) for(let xx=Math.max(0,bx-2);xx<=Math.min(fw-1,bx+2);xx++) L.push(blk[yy*fw+xx]);
     L.sort((a,b)=>b-a); const top=L.slice(0,Math.max(3,Math.floor(L.length/3))); F[by*fw+bx]=top[Math.floor(top.length/2)]; }
   const all=Array.from(F).sort((a,b)=>b-a), gl=all[Math.floor(Math.max(1,all.length/3)/2)]||0.9;
-  for(let i=0;i<FG;i++) F[i]=Math.max(F[i],0.6,0.82*gl);
+  // Basılı yazıdan uzak yerlerde (sorunun altındaki çözüm alanı, kenar boşlukları) en koyu iz çoğu zaman kalemin kendisidir:
+  // orada çıta, sayfanın basılı yazı koyuluğudur. Yakınında basılı yazı olan yerde (bulanık, gölgeli bölge) yerel değer geçerli.
+  const conf=new Uint8Array(FG), far=new Uint8Array(FG); for(let i=0;i<FG;i++) conf[i]=blk[i]>=0.92*gl?1:0;
+  for(let by=0;by<fh;by++) for(let bx=0;bx<fw;bx++){ let near=0;
+    for(let yy=Math.max(0,by-2);yy<=Math.min(fh-1,by+2)&&!near;yy++) for(let xx=Math.max(0,bx-2);xx<=Math.min(fw-1,bx+2);xx++) if(conf[yy*fw+xx]){ near=1; break; }
+    const i=by*fw+bx; F[i]=Math.max(F[i],0.6,(near?0.82:1)*gl); far[i]=near?0:1; }
   const t=new Float32Array(N);
   for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const p=y*W+x; t[p]=s[p]/blin(F,fw,fh,BF,x,y); }
-  return {W,H,s,t,nc};
+  return {W,H,s,t,nc,far,fw,fh,BF};
 }
 function qcHw(id,strength,holder,dbg){
   const W=id.width, H=id.height, N=W*H, d=id.data;
   let P=holder&&holder._hw; if(!P||P.W!==W||P.H!==H){ P=qcHwPrep(id); if(holder) holder._hw=P; }
   const A0=_hwAlpha(strength);
   // ince yazıda (uzaktan, sıkıştırılmış fotoğraf) basılı çizgiler de soluk görünür: eşik bir kez daha, yazının kendi koyuluğuna göre
-  let R=_hwRun(P,A0,null);
-  if(R.sh>=0.04) R=_hwRun(P,Math.max(0.72,A0-R.sh),dbg); else if(dbg) R=_hwRun(P,A0,dbg);
+  // Silme gücü 60'ın altındaysa atma eşikleri gevşer: soluk basılı yazı daha çok kalır (kalem izi de biraz daha kalabilir)
+  const rl=Math.max(0,Math.min(1,(60-Math.max(1,Math.min(100,+strength||65)))/40));
+  let R=_hwRun(P,A0,null,rl);
+  if(R.sh>=0.04) R=_hwRun(P,Math.max(0.72-0.12*rl,A0-R.sh),dbg,rl); else if(dbg) R=_hwRun(P,A0,dbg,rl);
   const keep=R.keep, nc=P.nc;
   for(let i=0,p=0;p<N;p++,i+=4){
     if(keep[p]){ d[i]=nc[p*3]; d[i+1]=nc[p*3+1]; d[i+2]=nc[p*3+2]; }
     else { d[i]=255; d[i+1]=255; d[i+2]=255; } }
   return id;
 }
-function _hwRun(P,A,dbg){
+function _hwRun(P,A,dbg,rl){
+  rl=rl||0;
   const {W,H,s,t}=P, N=W*H;
   // 3) tohumlar
   const hi=new Uint8Array(N); for(let i=0;i<N;i++) hi[i]=t[i]>=A?1:0;
@@ -33415,7 +33423,12 @@ function _hwRun(P,A,dbg){
   for(let c=0;c<K;c++){ if(ca[c]<20*u*u) continue;
     const t50=T50[c], w=cx1[c]-cx0[c]+1, h=cy1[c]-cy0[c]+1;
     const dot=w<=8*u&&h<=8*u&&ca[c]<48*u*u, sf=cs[c]/ca[c];
-    if((t50<thr&&!dot) || (h<=7*u && w>=12*u && (t50<0.77-sh||(t50<0.8-sh&&sf<0.3)))) drop[c]=1;
+    const thrE=thr-0.2*rl, shE=sh+0.2*rl;
+    if((t50<thrE&&!dot) || (h<=7*u && w>=12*u && (t50<0.77-shE||(t50<0.8-shE&&sf<0.3)))) drop[c]=1;
+    // basılı yazıdan uzak alandaki harf boyu parçalar (çözüm alanındaki el yazısı): basılı harf kadar dolgun değilse atılır;
+    // uzun çizgiler (basılı şeklin kenarı, ekseni) bu kurala girmez
+    if(!drop[c] && P.far){ const fb=Math.min(P.fh-1,Math.floor((cy0[c]+cy1[c])/2/P.BF))*P.fw+Math.min(P.fw-1,Math.floor((cx0[c]+cx1[c])/2/P.BF));
+      if(P.far[fb] && w<=50*u && h<=50*u && t50<Math.max(thrE,0.8-shE) && ca[c]<8*u*Math.max(w,h)) drop[c]=1; }  // kalın (koyu basılı) harf korunur
     if(dbg) dbg.push({x:cx0[c],y:cy0[c],w,h,a:ca[c],t50:Math.round(t50*100)/100,sf:Math.round(sf*100)/100,drop:drop[c],thr:Math.round(thr*100)/100}); }
   // kalemle üstü çizilmiş işaretler (=, −, kesir çizgisi): atılan parçanın içindeki çok koyu yatay çubuk,
   // yanındaki harflerin satır bandının ortasındaysa geri alınır (alt çizgi artıkları satırın altında kaldığı için alınmaz)
