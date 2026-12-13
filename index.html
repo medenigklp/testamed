@@ -2557,6 +2557,43 @@ body.dop-on>*:not(.dop-st):not(#toast){display:none!important}
 .od-telw[hidden]{display:none}
 .od-chk.dis{opacity:.45}
 .od-ls.tl{border-style:dashed;border-color:var(--c)}
+/* saat değiştirme ve sade ders penceresi */
+.od-tmb{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin:0 0 10px;padding:13px 10px;border-radius:14px;border:2px solid var(--or);background:#F0F8F3;font:800 16px var(--body);color:var(--or)}
+.od-tmb small{font:600 12px var(--body);color:var(--ink2)}
+.od-la.od-la2c{grid-template-columns:1fr 1fr}
+.od-la3{display:grid!important;grid-template-columns:1fr 1fr 1fr}
+.od-ipb{color:#B45309!important}
+.od-ipt{margin:0 0 10px;padding:9px 12px;border-radius:11px;background:#FFF7ED;font:700 13px var(--body);color:#9A3412}
+.od-tsub{margin:-4px 0 12px;font:600 13.5px var(--body);color:var(--ink2)}.od-tsub b{color:var(--ink)}
+.od-scope{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.od-scope button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:13px 10px;border-radius:13px;font:800 15px var(--body)}
+.od-scope small{font:600 12px var(--body);opacity:.85}
+.od-sc1{border:none;background:var(--or);color:#fff}
+.od-sc2{border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.od-f.od-scoped .od-fo{display:none}
+.od-st .od-wk{color:var(--or)!important;font-weight:800!important}
+.od-wkc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px 12px}
+.od-wkr{display:flex;align-items:center;gap:10px;padding:10px 0}
+.od-wkr+.od-wkr{border-top:1px solid #EEF1ED}
+.od-wkr span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.od-wkr b{font:800 14.5px var(--body);color:var(--ink)}
+.od-wkr small{font:600 12px var(--body);color:var(--soft)}
+.od-wkr button{flex:0 0 auto;padding:9px 12px;border-radius:11px;border:1.5px solid var(--or);background:#F0F8F3;font:800 13px var(--body);color:var(--or)}
+.od-yka{display:block;width:100%;margin:2px 0 6px;padding:8px;border:0;background:none;font:800 12.5px var(--body);color:var(--or);text-decoration:underline;text-underline-offset:2px}
+/* öğrenci sayfası */
+.od-sdh{display:flex;align-items:center;gap:10px}.od-sdh b{flex:1;font:800 19px var(--disp);color:var(--ink)}
+.od-sdh button{padding:8px 12px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font:800 13px var(--body);color:var(--ink)}
+.od-sd>small{display:block;font:600 12.5px var(--body);color:var(--soft);margin:4px 0 0}
+.od-sd2{border-left:1px solid var(--line)!important}
+.od-wkd{padding:9px 11px!important;border-color:#FCA5A5!important;background:#FEF2F2!important;color:#B91C1C!important}
+.od-wkd.ok{font-size:12px!important}
+.od-wkx{align-self:flex-start;margin-top:4px;padding:5px 9px;border-radius:9px;border:1.5px dashed var(--or);background:#F0F8F3;font:800 12px var(--body);color:var(--or)}
+.od-wka{display:block;width:100%;margin:4px 0 8px;padding:11px;border-radius:12px;border:1.5px dashed #BFD8C7;background:#FBFDFB;font:800 14px var(--body);color:var(--or)}
+.od-wkn{margin:10px 2px 4px!important}
+.od-sdel{display:block;width:100%;margin-top:22px;padding:13px;border-radius:13px;border:1.5px solid #FCA5A5;background:#FEF2F2;font:800 14.5px var(--body);color:#B91C1C}
+.od-sdelh{text-align:center}
+.od-reph{margin:-2px 2px 8px 30px;font:700 12.5px var(--body);color:var(--or)}
+.od-dtw[hidden],.od-wdw[hidden]{display:none}
 /* ═══ Sınıflarım + raporlar ═══ */
 .cl-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
 .cl-h{display:flex;align-items:baseline;gap:10px}
@@ -2695,6 +2732,12 @@ html.lk-sahip #lk-home{color:#15803D}
 .shx-ag button.on{border-color:#2563EB;box-shadow:0 0 0 3px #DBEAFE}
 .shx-ag img{max-width:100%;max-height:100%;object-fit:contain}
 .shx-ag b{position:absolute;left:6px;top:6px;background:#2563EB;color:#fff;border-radius:8px;padding:3px 7px;font:800 12px var(--body)}
+
+/* eski kısa seriler: hepsini sene sonuna kadar uzat */
+.od-extb{display:flex;flex-direction:column;gap:4px;margin:10px 0 4px;padding:12px 14px;border-radius:14px;background:#F0F8F3;border:1.5px solid #BFD8C7}
+.od-extb b{font:800 14px/1.3 var(--body);color:var(--ink,#0f172a)}
+.od-extb small{font:600 12.5px/1.35 var(--body);color:#475569}
+.od-extb button{align-self:flex-start;margin-top:6px;padding:9px 14px;border-radius:11px;border:none;background:var(--or);color:#fff;font:800 13.5px var(--body)}
 
 /* ═══ Geometri ve fen şekilleri (kalemle çizim) ═══ */
 .geo-ov{position:fixed;inset:0;z-index:10006;background:rgba(14,26,23,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .18s}
@@ -3726,6 +3769,21 @@ body.oto-open #toast{z-index:10060}
 .dp-ogm.ok{background:#16A34A}.dp-ogm.no{background:#DC2626}.dp-ogm.half{background:#B45309;font-size:8.5px}
 /* telafi dersi: kesik çizgili kutu */
 .dp-ogl.tl{border:1.5px dashed var(--c)}
+/* sade alt düğmeler (özel ders haftası) */
+.dp-ohint{font-size:12.5px}.dp-ohint b{color:var(--ink);font-weight:800}
+.dp-otl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.dp-ov .dp-otb{display:flex;align-items:center;gap:10px;margin:0;padding:12px;border:1px solid #E8ECE7;text-align:left;cursor:pointer;min-width:0}
+.dp-ov .dp-otb .dp-tile{width:38px;height:38px;border-radius:12px}
+.dp-otb span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dp-otb b{font:800 14px/1.15 var(--body);color:var(--ink)}
+.dp-otb small{font:600 11.5px/1.25 var(--body);color:var(--soft)}
+.dp-otb:active{background:#F6FBF7}
+.dp-ov .od-yka{display:block;width:100%;margin:2px 0 6px;padding:8px;border:0;background:none;font:800 12.5px var(--body);color:var(--or);text-decoration:underline;text-underline-offset:2px}
+/* Programım → Özel ders: öğrencilerim */
+.dp-osd{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font:800 17px var(--body)}
+.dp-ost .dp-tt small{color:var(--or);font-weight:700}
+.dp-osa .dp-tt b{color:var(--or)}
+.dp-ost+.dp-ost,.dp-ost+.dp-osa{border-top:1px solid var(--dpb)}
 /* Instagram'da paylaş */
 .ig-ov .cov-top .ig-st{font:700 12.5px var(--body);opacity:.7;white-space:nowrap}
 .ig-prog{display:flex;gap:6px;padding:2px 14px 6px}
@@ -9369,7 +9427,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.13.4';
+const APP_VERSION='2026.12.13.5';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -24077,7 +24135,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 /* ═════════ ÖZEL DERS PLANLAYICI — takvim (hafta/ay/liste) · öğrenciler · dersler · ödemeler · borç · aylık özet ═════════
    Veriler bu cihazda (localStorage 'testamed_od') saklanır ve yedeğe girer. */
 const OD_K='testamed_od';
-let OD=null, ODV={tab:'takvim',view:'hafta',d:null,sid:null};
+let OD=null, ODV={tab:'ogr',view:'hafta',d:null,sid:null};
 function odLoad(){ try{ OD=JSON.parse(localStorage.getItem(OD_K)||'null'); }catch(_){ OD=null; } if(!OD||typeof OD!=='object') OD={}; OD.students=OD.students||[]; OD.lessons=OD.lessons||[]; OD.pays=OD.pays||[]; return OD; }
 function odSave(){ try{ localStorage.setItem(OD_K,JSON.stringify(OD)); }catch(_){ toast('Kaydedilemedi (depolama dolu)',true); } }
 const _odId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -24132,12 +24190,14 @@ function odResolve(aId,bId,how){ odLoad(); const a=OD.lessons.find(x=>x.id===aId
 function odResolveMsg(how,n){ return !n?'Boş saat bulunamadı · saati kendin değiştir':how==='grp'?(n>1?n+' haftada beraber derse alındı':'Beraber derse alındı'):how==='del'?(n>1?n+' fazla ders silindi':'Fazla ders silindi'):(n>1?n+' haftada ayrı saate alındı':'Ayrı saate alındı'); }
 /* ── yoklama: geçmiş derslerde tek dokunuşla Geldi / Gelmedi ── */
 function _odDue(l){ const t=_odDs(new Date()); if(l.date<t) return true; if(l.date>t) return false; const m=_odM(l.time), n=new Date(); return m==null||m+(+l.dur||60)<=n.getHours()*60+n.getMinutes(); }
-function odYoklamaHTML(d0,d1,open){ if(!OD) odLoad(); const L=OD.lessons.filter(l=>l.date>=d0&&l.date<=d1&&(l.status||'plan')!=='iptal'&&_odDue(l)&&(!open||(l.status||'plan')==='plan')).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
-  if(!L.length) return ''; const un=L.filter(l=>(l.status||'plan')==='plan').length;
-  return '<div class="od-yk"><div class="od-ykh"><b>'+(open?'İşaretlenmemiş dersler':'Yoklama')+'</b><small>'+(un?un+' ders işaretlenmedi':'Hepsi işaretlendi')+'</small></div>'+L.map(l=>{ const s=_odStu(l.sid), st=l.status||'plan', d=_odD(l.date), tf=st==='yok'?_odTelOf(l.id):null, of=l.tel?_odL(l.tel):null;
+function odYoklamaHTML(d0,d1,open,all){ if(!OD) odLoad(); const A=OD.lessons.filter(l=>l.date>=d0&&l.date<=d1&&(l.status||'plan')!=='iptal'&&_odDue(l)&&(!open||(l.status||'plan')==='plan')).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+  if(!A.length) return ''; const un=A.filter(l=>(l.status||'plan')==='plan').length, todo=l=>(l.status||'plan')==='plan'||(l.status==='yok'&&!_odTelOf(l.id));
+  const L=open||all?A:A.filter(todo), hid=A.length-L.length;
+  return '<div class="od-yk"><div class="od-ykh"><b>'+(open?'İşaretlenmemiş dersler':un?'Yoklama':'✓ Yoklama tamam')+'</b><small>'+(un?un+' ders işaretlenmedi':A.length+' ders işaretlendi')+'</small></div>'+L.map(l=>{ const s=_odStu(l.sid), st=l.status||'plan', d=_odD(l.date), tf=st==='yok'?_odTelOf(l.id):null, of=l.tel?_odL(l.tel):null;
     return '<div class="od-ykr st-'+st+(l.tel?' tl':'')+'" style="--c:'+(s.color||'#2563EB')+'"><i></i><span><b>'+esc(s.name)+'</b><small>'+OD_GUN[(d.getDay()+6)%7]+' '+d.getDate()+' '+OD_AY[d.getMonth()].slice(0,3)+(l.time?' · '+esc(l.time):'')+(l.tel?' · ↺ telafi'+(of?' ('+of.date.slice(8).replace(/^0/,'')+' '+OD_AY[_odD(of.date).getMonth()].slice(0,3)+' yerine)':''):(l.topic?' · '+esc(l.topic):''))+'</small></span>'+
       '<button type="button" class="g'+(st==='done'?' on':'')+'" data-yk="'+l.id+'|done" aria-pressed="'+(st==='done')+'">✓ Geldi</button><button type="button" class="n'+(st==='yok'?' on':'')+'" data-yk="'+l.id+'|yok" aria-pressed="'+(st==='yok')+'">✗ Gelmedi</button>'+
-      (st==='yok'?'<div class="od-ykt">'+(tf?'↺ Telafisi: '+esc(_odDayTxt(tf)):'<button type="button" data-tf="'+l.id+'">↺ Telafi dersi ekle</button>')+'</div>':'')+'</div>'; }).join('')+'</div>'; }
+      (st==='yok'?'<div class="od-ykt">'+(tf?'↺ Telafisi: '+esc(_odDayTxt(tf)):'<button type="button" data-tf="'+l.id+'">↺ Telafi dersi ekle</button>')+'</div>':'')+'</div>'; }).join('')+
+    (open?'':hid?'<button type="button" class="od-yka" data-yka="1">İşaretlenenleri de göster ('+hid+')</button>':all&&A.some(l=>!todo(l))?'<button type="button" class="od-yka" data-yka="0">Yalnız işaretlenmemişler</button>':'')+'</div>'; }
 /* ── telafi: gelmediği (ya da iptal) dersin yerine tek seferlik ders; tel = yerine geçtiği dersin kimliği ── */
 const _odL=id=>OD.lessons.find(x=>x.id===id);
 function _odTelOf(mid){ return OD.lessons.find(x=>x.tel===mid&&(x.status||'plan')!=='iptal')||null; }
@@ -24149,6 +24209,73 @@ function _odTelBox(sid,sel,on){ const M=_odTelOpts(sid,sel); if(!M.length) retur
 /* gelmediği dersten: öğrenci, konu ve süre hazır; gün ertesi gün (değiştirilir), saat aynı */
 function odTelafi(mid){ odLoad(); const m=_odL(mid); if(!m) return null; const t=new Date(); t.setHours(0,0,0,0); t.setDate(t.getDate()+1); const d=_odD(m.date); d.setDate(d.getDate()+1);
   return odLessonEdit(null,{sid:m.sid,date:_odDs(d>t?d:t),time:m.time,dur:+m.dur||60,topic:m.topic||'',tel:m.id}); }
+/* ── düzenli dersler: her hafta aynı gün ve saatte, sene sonuna (30 Haziran) kadar ── */
+function _odYearEnd(){ const n=new Date(); return (n.getMonth()>=6?n.getFullYear()+1:n.getFullYear())+'-06-30'; }
+const _odAddD=(ds,k)=>{ const d=_odD(ds); d.setDate(d.getDate()+k); return _odDs(d); };
+/* ds’den (dahil) sonraki ilk “wd” günü (0=Pzt … 6=Paz) */
+function _odNextWd(ds,wd){ const d=_odD(ds), k=((wd-((d.getDay()+6)%7))+7)%7; d.setDate(d.getDate()+k); return _odDs(d); }
+function _odWeeks(ds){ const ye=_odYearEnd(); let n=0, d=ds; while(d<=ye&&n<60){ n++; d=_odAddD(d,7); } return Math.max(1,n); }
+/* ── saat değiştirme: “sadece bu ders” ya da “bundan sonra her hafta” ── */
+function _odSeries(l){ if(l.tel) return [l]; const wd=_odD(l.date).getDay(), dl=+l.dur||60;
+  return OD.lessons.filter(x=>x===l||(x.sid===l.sid&&!x.tel&&x.time===l.time&&(+x.dur||60)===dl&&x.date>l.date&&(x.status||'plan')==='plan'&&_odD(x.date).getDay()===wd)).sort((a,b)=>a.date.localeCompare(b.date)); }
+const OD_GUNL=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+/* öğrencinin bundan sonraki haftalık dersleri: gün + saat kalıpları (Pzt 17:00 · 8 ders) */
+function odWeekly(sid){ const t=_odDs(new Date()), M={};
+  OD.lessons.filter(l=>l.sid===sid&&!l.tel&&l.date>=t&&(l.status||'plan')==='plan'&&_odM(l.time)!=null).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(l=>{ const k=((_odD(l.date).getDay()+6)%7)+'|'+l.time+'|'+(+l.dur||60); (M[k]=M[k]||[]).push(l); });
+  return Object.keys(M).map(k=>{ const L=M[k], wd=+k.split('|')[0], f=L[0], dl=+f.dur||60, p7=_odAddD(f.date,-7);
+    /* her hafta mı? birden çok ders ya da geçen hafta aynı saatte ders (eski serinin son dersi) */
+    const wk=L.length>1||OD.lessons.some(x=>x!==f&&x.sid===sid&&!x.tel&&x.time===f.time&&(+x.dur||60)===dl&&x.date===p7);
+    return {wd,time:f.time,dur:dl,first:f,n:L.length,wk,last:L[L.length-1].date}; }).sort((a,b)=>a.wd-b.wd||a.time.localeCompare(b.time)); }
+/* sene sonuna kadar uzat: ders saatinin son dersinden sonra her hafta 30 Haziran’a kadar.
+   Beraber aldığı arkadaşının o haftada aynı saatte dersi varsa ikisi aynı derse alınır. */
+function odExtend(ids){ if(!OD) odLoad(); const ye=_odYearEnd(), N=[]; let k=0;
+  (ids||[]).forEach(id=>{ const f=_odL(id); if(!f) return; const S=_odSeries(f), last=S[S.length-1], st=_odStu(f.sid);
+    const ms=last.grp?OD.lessons.filter(x=>x!==last&&x.grp===last.grp&&x.date===last.date).map(x=>x.sid):[];
+    let c=0;
+    for(let d=_odAddD(last.date,7);d<=ye;d=_odAddD(d,7)){ const dd=d;
+      if(OD.lessons.some(x=>x.sid===f.sid&&x.date===dd&&x.time===f.time)) continue;
+      const o={id:_odId(),sid:f.sid,date:dd,time:f.time,dur:+f.dur||60,topic:'',status:'plan',fee:last.fee!=null&&last.fee!==''?+last.fee:(+st.fee||0)};
+      const z=ms.length?OD.lessons.find(x=>ms.indexOf(x.sid)>=0&&x.date===dd&&x.time===o.time&&_odLive(x)):null;
+      if(z){ const g=z.grp||_odId(); _odUnit(z).forEach(u=>u.grp=g); z.grp=g; o.grp=g; }
+      OD.lessons.push(o); N.push(o); c++; }
+    if(c) k++; });
+  const cx=N.filter(o=>OD.lessons.some(x=>_odHit(o,x))).length;
+  if(N.length) odSave(); return {k,n:N.length,cx}; }
+function odExtMsg(r){ return r.n?(r.k>1?r.k+' ders saati':'Ders saati')+' 30 Haziran’a kadar uzatıldı · '+r.n+' ders eklendi'+(r.cx?' · ⚠ '+r.cx+' derste çakışma var, Takvim’de çöz':''):'Eklenecek ders yok, zaten sene sonuna kadar'; }
+/* her hafta süren ama 30 Haziran’dan önce biten ders saatleri (eski 4/8/12 haftalık seriler) */
+function odShortSlots(){ const ye=_odAddD(_odYearEnd(),-7), R=[]; OD.students.forEach(s=>odWeekly(s.id).forEach(x=>{ if(x.wk&&x.last<ye) R.push({s,x}); })); return R; }
+function odTimeEdit(id){ if(!OD) odLoad(); const l=_odL(id); if(!l) return null; const S=_odSeries(l), n=S.length, s=_odStu(l.sid);
+  const mates=l.grp?OD.lessons.filter(x=>x!==l&&x.grp===l.grp&&x.date===l.date&&_odLive(x)):[], D=[30,40,45,50,60,75,90,120,135], dl=+l.dur||60;
+  const w=_odForm('🕒 Saatini değiştir',
+    '<p class="od-tsub"><b>'+esc(s.name)+'</b> · şu an '+esc(_odDayTxt(l,true))+(_odM(l.time)!=null?'–'+_odEnd(l):'')+'</p>'+
+    '<div class="od-r2"><label class="od-in"><span>Yeni gün</span><input data-k="date" type="date" value="'+l.date+'"/></label><label class="od-in"><span>Yeni saat</span><input data-k="time" type="time" value="'+esc(l.time||'')+'"/></label></div>'+
+    '<label class="od-in"><span>Süre</span><select data-k="dur">'+D.concat(D.indexOf(dl)<0?[dl]:[]).map(m=>'<option value="'+m+'"'+(dl===m?' selected':'')+'>'+m+' dk'+(m===45?' · 1 oturum':m===90?' · 2 oturum':m===135?' · 3 oturum':'')+'</option>').join('')+'</select></label>'+
+    (mates.length?'<label class="od-chk"><input type="checkbox" data-k="mv" checked/> Beraber aldığı '+esc(mates.map(x=>_odStu(x.sid).name).join(', '))+' de taşınsın</label>':'')+
+    '<div class="od-cx" hidden></div>'+
+    (n>1?'<div class="od-scope"><button type="button" class="od-sc1" data-scope="all">Bundan sonra her hafta<small>'+n+' ders · '+OD_GUNL[(_odD(l.date).getDay()+6)%7]+' günleri</small></button><button type="button" class="od-sc2" data-scope="one">Sadece bu ders<small>'+esc(_odDayTxt(l,true))+'</small></button></div>':''),
+    w=>{ const g=k=>{ const e=w.querySelector('[data-k="'+k+'"]'); return e?(e.type==='checkbox'?e.checked:e.value):''; };
+      const scope=n>1?(w._scope||'all'):'one', date=g('date')||l.date, time=g('time'), dur=+g('dur')||dl;
+      if(_odM(time)==null){ toast('Saati seç',true); return false; }
+      const dd=Math.round((_odD(date)-_odD(l.date))/864e5), L=scope==='all'?S:[l], together=mates.length>0&&!!g('mv');
+      const matesOf=x=>x.grp?OD.lessons.filter(z=>z!==x&&z.grp===x.grp&&z.date===x.date&&_odLive(z)):[];
+      const skip=[]; L.forEach(x=>{ skip.push(x); if(together) matesOf(x).forEach(z=>skip.push(z)); });
+      const C=L.map(x=>{ const d=_odD(x.date); d.setDate(d.getDate()+dd); return {id:x.id,sid:x.sid,date:_odDs(d),time,dur,grp:together&&x.grp?x.grp:''}; });
+      const H=C.map(c=>OD.lessons.filter(z=>skip.indexOf(z)<0&&_odHit(c,z))), bad=[]; H.forEach((h,i)=>{ if(h.length) bad.push(i); });
+      const mode=w._cx||''; w._cx='';
+      if(bad.length&&mode!=='grp'){ w._scope=scope; _odAsk(w,C,H,bad,skip,l.sid); return false; }
+      bad.forEach(i=>{ const x=H[i].find(z=>z.sid!==l.sid); if(!x) return; const g2=x.grp||_odId(); _odUnit(x).forEach(z=>z.grp=g2); Object.assign(C[i],{time:x.time,dur:+x.dur||60,grp:g2}); });
+      L.forEach((x,i)=>{ const c=C[i], ms=together?matesOf(x):[]; x.date=c.date; x.time=c.time; x.dur=c.dur; if(c.grp) x.grp=c.grp; else delete x.grp;
+        ms.forEach(z=>{ z.date=c.date; z.time=c.time; z.dur=c.dur; if(c.grp) z.grp=c.grp; }); });
+      toast(L.length>1?L.length+' dersin saati değişti':'Dersin saati değişti'); },
+    'Kaydet');
+  if(n>1) w.querySelector('.od-f').classList.add('od-scoped');
+  w.addEventListener('click',e=>{ const sc=e.target.closest('[data-scope]'); if(sc){ w._scope=sc.dataset.scope; w.querySelector('.od-fo').click(); return; }
+    const b=e.target.closest('[data-cx]'); if(!b) return; const k=b.dataset.cx, p=w.querySelector('.od-cx'), ti=w.querySelector('[data-k="time"]');
+    if(k==='grp'){ w._cx='grp'; w.querySelector('.od-fo').click(); return; }
+    p.hidden=true; if(k==='mv'){ ti.value=b.dataset.t; w.querySelector('.od-fo').click(); return; }
+    try{ ti.focus(); if(ti.showPicker) ti.showPicker(); }catch(_){ } });
+  w.addEventListener('input',e=>{ if(e.target.dataset&&e.target.dataset.k){ const p=w.querySelector('.od-cx'); if(p) p.hidden=true; } });
+  return w; }
 /* aynı düğmeye yeniden dokunmak işareti kaldırır (planlı) */
 function odSetSt(id,st){ odLoad(); const l=OD.lessons.find(x=>x.id===id); if(!l) return null; l.status=(l.status||'plan')===st?'plan':st; odSave(); return l.status; }
 /* veliye aylık bilgi (WhatsApp): kaç derse geldi, gelmediği günler, konular, bu ayın tutarı, kalan borç */
@@ -24173,7 +24300,7 @@ function odOpen(){
   document.querySelectorAll('.od-ov').forEach(x=>x.remove());
   const ov=document.createElement('div'); ov.className='od-ov'; ov.id='od-ov';
   ov.innerHTML='<div class="od-top"><button type="button" class="od-x" data-a="x" aria-label="Kapat">✕</button><b>📅 Özel ders planlayıcı</b><button type="button" class="od-add" data-a="ders">＋ Ders</button></div>'+
-    '<div class="od-tabs">'+[['takvim','Takvim'],['ogr','Öğrenciler'],['odeme','Ödemeler'],['ozet','Özet']].map(t=>'<button type="button" data-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><div class="od-body" id="od-body"></div>';
+    '<div class="od-tabs">'+[['ogr','Öğrenciler'],['takvim','Takvim'],['odeme','Ödemeler'],['ozet','Özet']].map(t=>'<button type="button" data-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><div class="od-body" id="od-body"></div>';
   document.body.appendChild(ov); document.body.classList.add('showing'); requestAnimationFrame(()=>ov.classList.add('on'));
   ov.addEventListener('click',_odClick); odDraw();
 }
@@ -24215,18 +24342,33 @@ function _odCal(){
 function _odStuList(){
   let h='<button type="button" class="od-pri od-wide" data-a="ogr">＋ Öğrenci ekle</button>';
   if(!OD.students.length) return h+'<p class="od-none">Henüz öğrenci yok.</p>';
+  const SS=odShortSlots();
+  if(SS.length){ const nm=SS.map(r=>r.s.name).filter((x,i,a)=>a.indexOf(x)===i);
+    h+='<div class="od-extb"><b>🔁 '+(SS.length>1?SS.length+' ders saati':'Bir ders saati')+' 30 Haziran’dan önce bitiyor</b><small>'+esc(nm.join(', '))+'</small><button type="button" data-a="extall">'+(SS.length>1?'Hepsini sene sonuna kadar uzat':'Sene sonuna kadar uzat')+'</button></div>'; }
   return h+OD.students.map(s=>{ const b=odBalance(s.id), n=OD.lessons.filter(l=>l.sid===s.id && l.status==='done').length;
-    return '<button type="button" class="od-st" data-s="'+s.id+'" style="--c:'+s.color+'"><i>'+esc((s.name||'?').trim().charAt(0).toLocaleUpperCase('tr-TR'))+'</i><span><b>'+esc(s.name)+'</b><small>'+esc([s.lesson,_odTL(s.fee)+' / ders',n+' ders yapıldı'].filter(Boolean).join(' · '))+'</small></span><em class="'+(b.debt>0?'debt':'ok')+'">'+(b.debt>0?_odTL(b.debt)+' borç':(b.debt<0?_odTL(-b.debt)+' fazla':'Borç yok'))+'</em></button>'; }).join('');
+    const wk=odWeekly(s.id).map(x=>OD_GUN[x.wd]+' '+x.time).join(' · ');
+    return '<button type="button" class="od-st" data-s="'+s.id+'" style="--c:'+s.color+'"><i>'+esc((s.name||'?').trim().charAt(0).toLocaleUpperCase('tr-TR'))+'</i><span><b>'+esc(s.name)+'</b>'+(wk?'<small class="od-wk">🕒 '+esc(wk)+'</small>':'')+'<small>'+esc([s.lesson,_odTL(s.fee)+' / ders',n+' ders yapıldı'].filter(Boolean).join(' · '))+'</small></span><em class="'+(b.debt>0?'debt':'ok')+'">'+(b.debt>0?_odTL(b.debt)+' borç':(b.debt<0?_odTL(-b.debt)+' fazla':'Borç yok'))+'</em></button>'; }).join('');
 }
 function _odStuDetail(id){
   const s=OD.students.find(x=>x.id===id); if(!s){ ODV.sid=null; return _odStuList(); }
-  const b=odBalance(id), L=OD.lessons.filter(l=>l.sid===id).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)), P=OD.pays.filter(p=>p.sid===id).sort((a,b)=>b.date.localeCompare(a.date));
-  return '<button type="button" class="od-back" data-a="geri">‹ Öğrenciler</button><div class="od-sd" style="--c:'+s.color+'"><b>'+esc(s.name)+'</b><small>'+esc([s.lesson,s.phone].filter(Boolean).join(' · '))+'</small>'+
-    '<div class="od-tiles"><div><b>'+_odTL(b.done)+'</b>Ders tutarı</div><div><b>'+_odTL(b.paid)+'</b>Ödenen</div><div class="'+(b.debt>0?'debt':'')+'"><b>'+_odTL(Math.max(0,b.debt))+'</b>Kalan borç</div></div>'+
-    '<div class="od-acts"><button type="button" data-a="pay" data-s="'+id+'">💵 Ödeme al</button><button type="button" data-a="ders" data-s="'+id+'">＋ Ders</button><button type="button" data-a="wa" data-s="'+id+'">💬 Hatırlat</button><button type="button" data-a="sedit" data-s="'+id+'">✎ Düzenle</button><button type="button" class="od-vbt" data-a="veli" data-s="'+id+'">📩 Veliye aylık bilgi · '+OD_AY[(ODV.d||new Date()).getMonth()]+'</button></div></div>'+
-    '<div class="od-sec">Dersler ('+L.length+')</div>'+(L.length?L.map(l=>_odLessonRow(l,true)).join(''):'<p class="od-none">Ders yok</p>')+
-    '<div class="od-sec">Ödemeler ('+P.length+')</div>'+(P.length?P.map(p=>'<div class="od-py"><span>'+_odD(p.date).toLocaleDateString('tr-TR')+(p.note?' · '+esc(p.note):'')+'</span><b>'+_odTL(p.amount)+'</b><button type="button" data-pd="'+p.id+'" aria-label="Ödemeyi sil">✕</button></div>').join(''):'<p class="od-none">Ödeme yok</p>');
+  const b=odBalance(id), t=_odDs(new Date()), A=OD.lessons.filter(l=>l.sid===id), P=OD.pays.filter(p=>p.sid===id).sort((a,b)=>b.date.localeCompare(a.date));
+  const up=A.filter(l=>l.date>=t&&(l.status||'plan')==='plan').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)), past=A.filter(l=>l.date<t||(l.status||'plan')!=='plan').filter(l=>up.indexOf(l)<0).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  const npast=ODV.allL?past.length:5;
+  return '<button type="button" class="od-back" data-a="geri">‹ Öğrenciler</button><div class="od-sd" style="--c:'+s.color+'"><div class="od-sdh"><b>'+esc(s.name)+'</b><button type="button" data-a="sedit" data-s="'+id+'">✎ Düzenle</button></div><small>'+esc([s.lesson,s.phone,_odTL(s.fee)+' / ders'].filter(Boolean).join(' · '))+'</small></div>'+
+    _odWeeklyCard(id)+
+    '<div class="od-sec">Ödeme</div><div class="od-sd od-sd2"><div class="od-tiles"><div><b>'+_odTL(b.done)+'</b>Ders tutarı</div><div><b>'+_odTL(b.paid)+'</b>Ödenen</div><div class="'+(b.debt>0?'debt':'')+'"><b>'+_odTL(Math.max(0,b.debt))+'</b>Kalan borç</div></div>'+
+    '<div class="od-acts"><button type="button" data-a="pay" data-s="'+id+'">💵 Ödeme al</button><button type="button" data-a="wa" data-s="'+id+'">💬 Hatırlat</button><button type="button" class="od-vbt" data-a="veli" data-s="'+id+'">📩 Veliye aylık bilgi · '+OD_AY[(ODV.d||new Date()).getMonth()]+'</button></div></div>'+
+    '<div class="od-sec">Yaklaşan dersler</div>'+(up.length?up.slice(0,4).map(l=>_odLessonRow(l,true)).join('')+(up.length>4?'<p class="od-pp">… ve '+(up.length-4)+' ders daha (30 Haziran’a kadar)</p>':''):'<p class="od-none">Planlı ders yok.</p>')+
+    (past.length?'<div class="od-sec">Geçmiş dersler ('+past.length+')</div>'+past.slice(0,npast).map(l=>_odLessonRow(l,true)).join('')+(past.length>npast?'<button type="button" class="od-yka" data-a="allL">Tümünü göster</button>':''):'')+
+    '<div class="od-sec">Ödemeler ('+P.length+')</div>'+(P.length?P.map(p=>'<div class="od-py"><span>'+_odD(p.date).toLocaleDateString('tr-TR')+(p.note?' · '+esc(p.note):'')+'</span><b>'+_odTL(p.amount)+'</b><button type="button" data-pd="'+p.id+'" aria-label="Ödemeyi sil">✕</button></div>').join(''):'<p class="od-none">Ödeme yok</p>')+
+    '<button type="button" class="od-sdel" data-sdel2="'+id+'">🗑 Öğrenciyi sil</button><p class="od-pp od-sdelh">Dersler bittiyse: öğrenci, bütün dersleri ve ödemeleriyle silinir.</p>';
 }
+/* öğrenci sayfası: ders saatleri (her hafta aynı gün ve saat); değiştir · kaldır · sene sonuna kadar uzat · ekle */
+function _odWeeklyCard(sid){ const W=odWeekly(sid), ye=_odYearEnd(), fm=ds=>_odD(ds).toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
+  return '<div class="od-sec">Ders saatleri</div><div class="od-wkc">'+(W.length?W.map(x=>{ const short=x.last<_odAddD(ye,-7);
+      return '<div class="od-wkr"><span><b>'+OD_GUNL[x.wd]+' · '+esc(x.time)+'</b><small>'+x.dur+' dk · '+(x.wk?'her hafta':'tek ders')+' · '+(short?'son: '+fm(x.last):'30 Haziran’a kadar')+'</small>'+(short?'<button type="button" class="od-wkx" data-wkext="'+x.first.id+'">Sene sonuna kadar uzat</button>':'')+'</span>'+
+        '<button type="button" data-tmx="'+x.first.id+'">🕒 Değiştir</button><button type="button" class="od-wkd" data-wkdel="'+x.first.id+'" aria-label="Bu ders saatini kaldır">✕</button></div>'; }).join(''):'<p class="od-none od-wkn">Düzenli ders saati yok.</p>')+
+    '<button type="button" class="od-wka" data-a="ders" data-s="'+sid+'">＋ Ders saati ekle</button></div>'; }
 function _odPays(){
   const P=OD.pays.slice().sort((a,b)=>b.date.localeCompare(a.date));
   return '<button type="button" class="od-pri od-wide" data-a="pay">💵 Ödeme ekle</button>'+(P.length?P.map(p=>'<div class="od-py"><span><b>'+esc(_odStu(p.sid).name)+'</b> · '+_odD(p.date).toLocaleDateString('tr-TR')+(p.note?' · '+esc(p.note):'')+'</span><b>'+_odTL(p.amount)+'</b><button type="button" data-pd="'+p.id+'" aria-label="Ödemeyi sil">✕</button></div>').join(''):'<p class="od-none">Henüz ödeme yok.</p>');
@@ -24266,25 +24408,28 @@ function odStuEdit(id){
     '<div class="od-cols">'+OD_COL.map(c=>'<button type="button" data-col="'+c+'" class="'+(s.color===c?'on':'')+'" style="background:'+c+'"></button>').join('')+'</div>'+
     '<label class="od-in"><span>Not</span><input data-k="note" value="'+esc(s.note||'')+'"/></label>',
     w=>{ const v=k=>w.querySelector('[data-k="'+k+'"]').value.trim(); if(!v('name')){ toast('Adını yaz',true); return false; }
-      const o=id?s:{id:_odId()}; Object.assign(o,{name:v('name'),lesson:v('lesson'),fee:+v('fee')||0,phone:v('phone'),note:v('note'),color:w._col||s.color}); if(!id) OD.students.push(o); },
+      const o=id?s:{id:_odId()}; Object.assign(o,{name:v('name'),lesson:v('lesson'),fee:+v('fee')||0,phone:v('phone'),note:v('note'),color:w._col||s.color});
+      if(!id){ OD.students.push(o); ODV.tab='ogr'; ODV.sid=o.id; setTimeout(()=>{ odLessonEdit(null,{sid:o.id,title:'🕒 Ders saati · '+o.name}); },60); toast('Öğrenci eklendi · şimdi ders saatini seç'); } },
     id?'Kaydet':'Ekle', id?'<button type="button" class="od-del" data-sdel="'+id+'">Sil</button>':'');
   w.addEventListener('click',e=>{ const c=e.target.closest('[data-col]'); if(c){ w._col=c.dataset.col; w.querySelectorAll('[data-col]').forEach(x=>x.classList.toggle('on',x===c)); }
-    const d=e.target.closest('[data-sdel]'); if(d){ if(d.dataset.ok){ OD.students=OD.students.filter(x=>x.id!==id); OD.lessons=OD.lessons.filter(l=>l.sid!==id); OD.pays=OD.pays.filter(p=>p.sid!==id); ODV.sid=null; odSave(); w.remove(); odDraw(); toast('Öğrenci silindi'); } else { d.dataset.ok='1'; d.textContent='Emin misin? Sil'; } } });
+    const d=e.target.closest('[data-sdel]'); if(d){ if(d.dataset.ok){ w.remove(); odStuDel(id); } else { d.dataset.ok='1'; d.textContent='Emin misin? Sil'; } } });
 }
+/* öğrenciyi bütün dersleri ve ödemeleriyle sil */
+function odStuDel(id){ OD.students=OD.students.filter(x=>x.id!==id); OD.lessons=OD.lessons.filter(l=>l.sid!==id); OD.pays=OD.pays.filter(p=>p.sid!==id); ODV.sid=null; odSave(); odDraw(); toast('Öğrenci silindi'); }
 function odLessonEdit(id,pre){
   if(!OD.students.length){ toast('Önce öğrenci ekle',true); ODV.tab='ogr'; odDraw(); odStuEdit(); return; }
   pre=pre||{}; const LS=OD.last||{}, l=id?OD.lessons.find(x=>x.id===id):{sid:pre.sid||OD.students[0].id,date:pre.date||_odDs(new Date()),time:pre.time||LS.time||'17:00',dur:pre.dur||LS.dur||90,topic:pre.topic||'',status:'plan',fee:null};
   if(!l) return null;
   const mates=id&&l.grp?OD.lessons.filter(x=>x!==l&&x.grp===l.grp&&x.date===l.date&&_odLive(x)):[];
-  const tel0=(id?l.tel:pre.tel)||'';
-  const w=_odForm(id?'Dersi düzenle':(pre.tel?'↺ Telafi dersi':'Yeni ders'),
+  const tel0=(id?l.tel:pre.tel)||'', wk0=!id&&!tel0&&!pre.once, wd0=(_odD(l.date).getDay()+6)%7;
+  const w=_odForm(id?'Dersi düzenle':(pre.tel?'↺ Telafi dersi':pre.title||'Yeni ders'),
     '<label class="od-in"><span>Öğrenci</span><select data-k="sid">'+OD.students.map(s=>'<option value="'+s.id+'"'+(s.id===l.sid?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select></label>'+
-    '<div class="od-r2"><label class="od-in"><span>Tarih</span><input data-k="date" type="date" value="'+l.date+'"/></label><label class="od-in"><span>Saat</span><input data-k="time" type="time" value="'+esc(l.time||'')+'"/></label></div>'+
+    '<div class="od-r2"><label class="od-in od-dtw"'+(wk0?' hidden':'')+'><span>Tarih</span><input data-k="date" type="date" value="'+l.date+'"/></label>'+(id?'':'<label class="od-in od-wdw"'+(wk0?'':' hidden')+'><span>Gün</span><select data-k="wd">'+OD_GUNL.map((g,i)=>'<option value="'+i+'"'+(i===wd0?' selected':'')+'>'+g+'</option>').join('')+'</select></label>')+'<label class="od-in"><span>Saat</span><input data-k="time" type="time" value="'+esc(l.time||'')+'"/></label></div>'+
     '<div class="od-r2"><label class="od-in"><span>Süre</span><select data-k="dur">'+[30,40,45,50,60,75,90,120,135].concat([30,40,45,50,60,75,90,120,135].indexOf(+l.dur)<0&&+l.dur>0?[+l.dur]:[]).map(m=>'<option value="'+m+'"'+(+l.dur===m?' selected':'')+'>'+m+' dk'+(m===45?' · 1 oturum':m===90?' · 2 oturum':m===135?' · 3 oturum':'')+'</option>').join('')+'</select></label><label class="od-in"><span>Ücret (₺)</span><input data-k="fee" type="number" inputmode="decimal" value="'+(l.fee!=null?esc(l.fee):'')+'" placeholder="öğrencinin ücreti"/></label></div>'+
     '<label class="od-in"><span>Konu</span><input data-k="topic" value="'+esc(l.topic||'')+'" placeholder="Örn. Mol kavramı"/></label>'+
     (mates.length?'<label class="od-chk"><input type="checkbox" data-k="mv" checked/> Beraber aldığı '+esc(mates.map(x=>_odStu(x.sid).name).join(', '))+' de aynı saate taşınsın</label>':'')+
     '<div class="od-telbox">'+_odTelBox(l.sid,tel0,!!tel0)+'</div>'+
-    (id?'':'<label class="od-chk od-rep'+(tel0?' dis':'')+'"><input type="checkbox" data-k="rep"'+(tel0?' disabled':'')+'/> Her hafta aynı saatte tekrarla <select data-k="repn">'+[4,8,12,16].map(n=>'<option value="'+n+'"'+(n===8?' selected':'')+'>'+n+' hafta</option>').join('')+'</select></label>')+
+    (id?'':'<label class="od-chk od-rep'+(tel0?' dis':'')+'"><input type="checkbox" data-k="rep"'+(wk0?' checked':'')+(tel0?' disabled':'')+'/> 🔁 Her hafta bu gün ve saatte · sene sonuna kadar</label><p class="od-reph"></p>')+
     '<div class="od-cx" hidden></div>',
     w=>{ const g=k=>{ const e=w.querySelector('[data-k="'+k+'"]'); return e?(e.type==='checkbox'?e.checked:e.value):''; };
       const sid=g('sid'), st=_odStu(sid), fee=g('fee')!==''?(+g('fee')||0):(+st.fee||0);
@@ -24293,7 +24438,8 @@ function odLessonEdit(id,pre){
       const mode=w._cx||''; w._cx='';
       const moved=!!id&&(base.date!==l.date||base.time!==l.time||base.dur!==(+l.dur||60)), together=moved&&mates.length>0&&!!g('mv');
       const grp=id&&l.grp&&(!moved||together)?l.grp:'';
-      const n=id||tel?1:(g('rep')?(+g('repn')||8):1), d0=_odD(base.date), C=[];
+      const wk=!id&&!tel&&!!g('rep'); if(wk) base.date=_odNextWd(base.date,+g('wd'));
+      const n=wk?_odWeeks(base.date):1, d0=_odD(base.date), C=[];
       for(let k=0;k<n;k++){ const d=new Date(d0); d.setDate(d0.getDate()+7*k); C.push(Object.assign({},base,{grp,date:_odDs(d)})); }
       const skip=id?[l].concat(together?mates:[]):[], H=C.map(c=>OD.lessons.filter(x=>skip.indexOf(x)<0&&_odHit(c,x))), bad=[];
       H.forEach((h,i)=>{ if(h.length) bad.push(i); });
@@ -24302,7 +24448,7 @@ function odLessonEdit(id,pre){
       if(id){ Object.assign(l,C[0]); if(!l.grp) delete l.grp; if(!tel) delete l.tel; if(together) mates.forEach(x=>{ x.date=l.date; x.time=l.time; x.dur=l.dur; if(l.grp) x.grp=l.grp; }); toast(bad.length?'Ders güncellendi · beraber':'Ders güncellendi'); return; }
       OD.last={time:base.time,dur:base.dur};
       C.forEach(c=>{ const o=Object.assign({id:_odId(),status:'plan'},c); if(!o.grp) delete o.grp; OD.lessons.push(o); });
-      toast((tel?'Telafi dersi eklendi':n>1?n+' ders eklendi':'Ders eklendi')+(bad.length?' · beraber':'')); },
+      toast((tel?'Telafi dersi eklendi':wk?'Her hafta '+OD_GUNL[(_odD(base.date).getDay()+6)%7]+' '+base.time+' · 30 Haziran’a kadar '+n+' ders':'Ders eklendi')+(bad.length?' · beraber':'')); },
     id?'Kaydet':'Ekle');
   w.addEventListener('click',e=>{ const b=e.target.closest('[data-cx]'); if(!b) return; const k=b.dataset.cx, p=w.querySelector('.od-cx'), ti=w.querySelector('[data-k="time"]');
     if(k==='grp'){ w._cx='grp'; w.querySelector('.od-fo').click(); return; }
@@ -24310,9 +24456,16 @@ function odLessonEdit(id,pre){
     try{ ti.focus(); if(ti.showPicker) ti.showPicker(); }catch(_){ } });
   w.addEventListener('input',e=>{ if(e.target.dataset&&e.target.dataset.k){ const p=w.querySelector('.od-cx'); if(p) p.hidden=true; } });
   /* telafi: öğrenci değişince seçenekler yenilenir; telafi işaretliyken tekrar kapalı */
+  /* her hafta: gün seçimi ve “Her Pazartesi 17:00 · 30 Haziran’a kadar 29 ders”; tek ders: tarih */
+  const repSync=()=>{ const r=w.querySelector('[data-k="rep"]'), h=w.querySelector('.od-reph'); if(!r||!h) return; const on=r.checked&&!r.disabled, dw=w.querySelector('.od-dtw'), ww=w.querySelector('.od-wdw');
+    if(dw) dw.hidden=on; if(ww) ww.hidden=!on; const tm=(w.querySelector('[data-k="time"]')||{}).value||'';
+    if(on){ const dv=w.querySelector('[data-k="date"]').value||_odDs(new Date()), f=_odNextWd(dv,+w.querySelector('[data-k="wd"]').value);
+      h.textContent='Her '+OD_GUNL[(_odD(f).getDay()+6)%7]+(tm?' '+tm:'')+' · ilk ders '+_odD(f).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+' · 30 Haziran’a kadar '+_odWeeks(f)+' ders'; }
+    else { const dv=w.querySelector('[data-k="date"]').value; h.textContent=dv?'Tek ders: '+_odD(dv).toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})+(tm?' '+tm:''):''; } };
   const telSync=()=>{ const t=w.querySelector('[data-k="tel"]'), on=!!(t&&t.checked), r=w.querySelector('[data-k="rep"]'), tw=w.querySelector('.od-telw');
-    if(tw) tw.hidden=!on; if(r){ r.disabled=on; if(on) r.checked=false; r.closest('label').classList.toggle('dis',on); } };
-  w.addEventListener('change',e=>{ const k=e.target.dataset&&e.target.dataset.k; if(k==='sid'){ const b=w.querySelector('.od-telbox'); if(b) b.innerHTML=_odTelBox(e.target.value,'',false); telSync(); } else if(k==='tel') telSync(); });
+    if(tw) tw.hidden=!on; if(r){ r.disabled=on; if(on) r.checked=false; r.closest('label').classList.toggle('dis',on); } repSync(); };
+  w.addEventListener('change',e=>{ const k=e.target.dataset&&e.target.dataset.k; if(k==='sid'){ const b=w.querySelector('.od-telbox'); if(b) b.innerHTML=_odTelBox(e.target.value,'',false); telSync(); } else if(k==='tel') telSync(); else repSync(); });
+  w.addEventListener('input',repSync); repSync();
   return w;
 }
 /* kaydederken çakışma: formun içinde sor — Evet (beraber) · Hayır (ilk boş saat) · saati kendim seçeyim */
@@ -24329,22 +24482,26 @@ function _odAsk(w,C,H,bad,skip,sid){ const p=w.querySelector('.od-cx'); if(!p) r
 /* Programım → haftalık tablodan: planlayıcıyı açmadan ders ekle ya da dersi aç; pencere kapanınca done() */
 function odQuick(o,done){ odLoad(); o=o||{};
   if(!OD.students.length){ if(typeof _dpClose==='function'&&$('dp-ov')) _dpClose(); odOpen(); odLessonEdit(null,o); return null; }
-  const w=o.id?odLessonActs(o.id):o.edit?odLessonEdit(o.edit):o.tf?odTelafi(o.tf):odLessonEdit(null,o); if(w) w._done=done||null; return w; }
+  const w=o.id?odLessonActs(o.id):o.edit?odLessonEdit(o.edit):o.tf?odTelafi(o.tf):o.tm?odTimeEdit(o.tm):odLessonEdit(null,o); if(w) w._done=done||null; return w; }
 function odLessonActs(id){
   const l=OD.lessons.find(x=>x.id===id); if(!l) return null; const s=_odStu(l.sid);
   const mates=l.grp?OD.lessons.filter(x=>x!==l&&x.grp===l.grp&&x.date===l.date&&(x.status||'plan')!=='iptal'):[];
+  const ip=l.status==='iptal', sr=_odSeries(l).length;
   const w=_odForm(esc(s.name)+' · '+_odD(l.date).toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})+(l.time?' · '+esc(l.time)+(_odM(l.time)!=null?'–'+_odEnd(l):''):''),
-    '<div class="od-la od-la4"><button type="button" data-st="done" class="g'+(l.status==='done'?' on':'')+'">✓ Geldi</button><button type="button" data-st="yok" class="n'+(l.status==='yok'?' on':'')+'">✗ Gelmedi</button><button type="button" data-st="plan" class="'+((l.status||'plan')==='plan'?'on':'')+'">Planlı</button><button type="button" data-st="iptal" class="'+(l.status==='iptal'?'on':'')+'">İptal</button></div>'+
+    (ip?'<p class="od-ipt">Bu ders iptal edildi.</p>':'')+
+    '<button type="button" class="od-tmb" data-tm="1">🕒 Saatini değiştir<small>'+(sr>1?'sadece bu ders ya da bundan sonra her hafta':'gün, saat ve süre')+'</small></button>'+
+    '<div class="od-la od-la2c"><button type="button" data-st="done" class="g'+(l.status==='done'?' on':'')+'">✓ Geldi</button><button type="button" data-st="yok" class="n'+(l.status==='yok'?' on':'')+'">✗ Gelmedi</button></div>'+
     (mates.length?'<label class="od-chk"><input type="checkbox" data-k="all" checked/> Beraber aldığı '+esc(mates.map(x=>_odStu(x.sid).name).join(', '))+' için de</label>':'')+
     '<p class="od-pp">'+esc([l.topic,(l.dur||60)+' dk',_odTL(l.fee)].filter(Boolean).join(' · '))+'</p>'+
     (l.tel?'<p class="od-pp od-tfi">↺ Telafi dersi'+(_odL(l.tel)?' · '+esc(_odDayTxt(_odL(l.tel),true))+' dersinin yerine':'')+'</p>':'')+
     ((l.status==='yok'||l.status==='iptal')?(_odTelOf(l.id)?'<p class="od-pp od-tfi">↺ Telafisi: '+esc(_odDayTxt(_odTelOf(l.id),true))+'</p>':'<button type="button" class="od-tfb" data-tfa="1">↺ Telafi dersi ekle<small>Başka bir güne, tek sefer</small></button>'):'')+
-    '<div class="od-la2"><button type="button" data-le="1">✎ Düzenle</button><button type="button" data-ld="1" class="od-del">Sil</button></div>', ()=>{}, 'Kapat');
+    '<div class="od-la2 od-la3"><button type="button" data-le="1">✎ Düzenle</button><button type="button" data-st="'+(ip?'plan':'iptal')+'" class="od-ipb">'+(ip?'İptali kaldır':'İptal et')+'</button><button type="button" data-ld="1" class="od-del">Sil</button></div>', ()=>{}, 'Kapat');
   w.querySelector('.od-fc').remove();
-  w.addEventListener('click',e=>{ const b=e.target.closest('[data-st]'); if(b){ const all=w.querySelector('[data-k="all"]'), st=b.dataset.st; l.status=st; if(all&&all.checked) mates.forEach(x=>x.status=st); odSave();
+  w.addEventListener('click',e=>{ const b=e.target.closest('[data-st]'); if(b){ const all=w.querySelector('[data-k="all"]'), st=(b.dataset.st==='done'||b.dataset.st==='yok')&&l.status===b.dataset.st?'plan':b.dataset.st; l.status=st; if(all&&all.checked) mates.forEach(x=>x.status=st); odSave();
       toast({done:'Geldi olarak işaretlendi',yok:'Gelmedi olarak işaretlendi',iptal:'Ders iptal edildi'}[st]||'Ders planlı');
       if((st==='yok'||st==='iptal')&&!_odTelOf(id)){ const dn=w._done; w._done=null; w.remove(); odDraw(); const w2=odLessonActs(id); if(w2) w2._done=dn; else if(dn) dn(); return; }
       w.remove(); odDraw(); return; }
+    if(e.target.closest('[data-tm]')){ const dn=w._done; w._done=null; w.remove(); const w2=odTimeEdit(id); if(w2) w2._done=dn; else if(dn) dn(); return; }
     if(e.target.closest('[data-tfa]')){ const dn=w._done; w._done=null; w.remove(); const w2=odTelafi(id); if(w2) w2._done=dn; else if(dn) dn(); return; }
     if(e.target.closest('[data-le]')){ const dn=w._done; w._done=null; w.remove(); const w2=odLessonEdit(id); if(w2) w2._done=dn; else if(dn) dn(); return; }
     const d=e.target.closest('[data-ld]'); if(d){ if(d.dataset.ok){ OD.lessons=OD.lessons.filter(x=>x.id!==id); odSave(); w.remove(); odDraw(); toast('Ders silindi'); } else { d.dataset.ok='1'; d.textContent='Emin misin? Sil'; } } });
@@ -24371,13 +24528,19 @@ function odCsv(){ const d=ODV.d, y=d.getFullYear(), m=d.getMonth(); const inM=s=
 function _odClick(e){
   const t=e.target; const a=t.closest('[data-a]');
   if(a){ const k=a.dataset.a; if(k==='x') return odClose(); if(k==='ders') return odLessonEdit(null,{date:a.dataset.date,sid:a.dataset.s}); if(k==='ogr') return odStuEdit(); if(k==='pay') return odPayEdit(a.dataset.s);
-    if(k==='geri'){ ODV.sid=null; return odDraw(); } if(k==='wa') return odRemind(a.dataset.s); if(k==='sedit') return odStuEdit(a.dataset.s); if(k==='csv') return odCsv(); if(k==='veli') return odVeli(a.dataset.s); return; }
+    if(k==='geri'){ ODV.sid=null; ODV.allL=false; return odDraw(); } if(k==='allL'){ ODV.allL=true; return odDraw(); } if(k==='wa') return odRemind(a.dataset.s); if(k==='sedit') return odStuEdit(a.dataset.s); if(k==='extall'){ const r=odExtend(odShortSlots().map(z=>z.x.first.id)); odDraw(); toast(odExtMsg(r)); return; } if(k==='csv') return odCsv(); if(k==='veli') return odVeli(a.dataset.s); return; }
   const tb=t.closest('[data-tab]'); if(tb){ ODV.tab=tb.dataset.tab; ODV.sid=null; return odDraw(); }
   const v=t.closest('[data-v]'); if(v){ ODV.view=v.dataset.v; return odDraw(); }
   const n=t.closest('[data-n]'); if(n){ const k=+n.dataset.n; if(!k) ODV.d=new Date(); else { const d=new Date(ODV.d); d.setDate(d.getDate()+k); ODV.d=d; } return odDraw(); }
   const nm=t.closest('[data-nm]'); if(nm){ const d=new Date(ODV.d); d.setDate(1); d.setMonth(d.getMonth()+(+nm.dataset.nm)); ODV.d=d; return odDraw(); }
   const dy=t.closest('[data-day]'); if(dy){ ODV.d=_odD(dy.dataset.day); ODV.view='hafta'; return odDraw(); }
   const tfb=t.closest('[data-tf]'); if(tfb) return odTelafi(tfb.dataset.tf);
+  const tmx=t.closest('[data-tmx]'); if(tmx) return odTimeEdit(tmx.dataset.tmx);
+  const wkd=t.closest('[data-wkdel]'); if(wkd){ const f=_odL(wkd.dataset.wkdel); if(!f) return; const S=_odSeries(f).filter(x=>x.date>=_odDs(new Date()));
+    if(!wkd.dataset.ok){ wkd.dataset.ok='1'; wkd.textContent='Sil?'; wkd.classList.add('ok'); toast(OD_GUNL[(_odD(f.date).getDay()+6)%7]+' '+f.time+' dersleri bundan sonra silinecek ('+S.length+' ders). Onay için yeniden dokun.'); return; }
+    OD.lessons=OD.lessons.filter(x=>S.indexOf(x)<0); odSave(); odDraw(); toast(S.length+' ders silindi'); return; }
+  const wke=t.closest('[data-wkext]'); if(wke){ const r=odExtend([wke.dataset.wkext]); odDraw(); toast(odExtMsg(r)); return; }
+  const sd2=t.closest('[data-sdel2]'); if(sd2){ if(!sd2.dataset.ok){ sd2.dataset.ok='1'; sd2.textContent='Emin misin? Öğrenciyi sil'; return; } return odStuDel(sd2.dataset.sdel2); }
   const yk=t.closest('[data-yk]'); if(yk){ const p=yk.dataset.yk.split('|'), st=odSetSt(p[0],p[1]); odDraw(); toast(st==='done'?'Geldi':st==='yok'?'Gelmedi':'İşaret kaldırıldı'); return; }
   const cx=t.closest('[data-cg],[data-cm],[data-cd]'); if(cx){ const how=cx.dataset.cg?'grp':cx.dataset.cd?'del':'mv', p=(cx.dataset.cg||cx.dataset.cm||cx.dataset.cd).split('|'), n=odResolve(p[0],p[1],how); odDraw(); toast(odResolveMsg(how,n),!n); return; }
   const l=t.closest('[data-l]'); if(l) return odLessonActs(l.dataset.l);
@@ -24401,7 +24564,7 @@ function figOpen(){
 }
 function _odStart(){
   try{ const tools=document.querySelector('#rd-home .rdh-tools'); if(tools && !tools.querySelector('[data-a="od"]')){
-    const t=document.createElement('div'); t.innerHTML=rdRowHTML('panel','Özel ders','Takvim, ödeme, borç','data-a="od"',''); const r=t.firstChild; r.onclick=e=>{ e.stopPropagation(); odOpen(); }; tools.appendChild(r);
+    const t=document.createElement('div'); t.innerHTML=rdRowHTML('panel','Özel ders','Öğrenciler, ders saatleri, ödeme','data-a="od"',''); const r=t.firstChild; r.onclick=e=>{ e.stopPropagation(); ODV.tab='ogr'; ODV.sid=null; ODV.allL=false; odOpen(); }; tools.appendChild(r);
     const t2=document.createElement('div'); t2.innerHTML=rdRowHTML('test','Grafik · şekil','Grafik, geometri, deney düzeneği','data-a="fig"',''); const r2=t2.firstChild; r2.onclick=e=>{ e.stopPropagation(); figOpen(); }; tools.appendChild(r2); } }catch(e){ console.warn(e); }
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_odStart); else _odStart();
@@ -25079,10 +25242,14 @@ function _g8Start(){
      s:'Evrak oluşturucu: zümre, kurul ve veli toplantısı tutanaklarını, görüşme formlarını ve dilekçeleri hazırlar. Okul bilgilerini bir kez yazarsın; metinler kendiliğinden oluşur, istediğin yeri değiştirirsin. PDF, Word ya da yazdır.'},
     {t:'🗂 Kulüp dosyası (Araçlar): Türkiye Yüzyılı Maarif Modeli\'ndeki 48 öğrenci kulübü (8 zorunlu kulüp dâhil) ve Kütüphanecilik Kulübü için bütün yılın kulüp dosyası: kapak ve içindekiler, kulüp tüzüğü, tema ve alt hedef kodlu yıllık çalışma planı (37 hafta, belirli gün ve haftalar, ara tatiller), genel kurul izin dilekçesi, toplantı ve karar tutanakları, üye listesi, sosyal sorumluluk planı, 10 aylık faaliyet raporu, I. dönem ve yıl sonu raporları, veli izin belgesi. Kulübünü seçip okul, müdür ve danışman adlarını yazarsın; haftalık etkinlikleri değiştirebilirsin, aylık raporlar bu metinlerden kendiliğinden yazılır. 📅 Bu ayın raporu yalnız o ayın raporunu verir. Listede olmayan kulüp için kendi kulübünü yazabilirsin.',
      s:'Kulüp dosyası: 48 kulübün her biri için tüzük, yıllık plan, genel kurul evrakı, aylık, dönem ve yıl sonu raporlarını tek PDF hazırlar. Kulübünü seç, okul ve danışman bilgilerini yaz, istersen haftalık etkinlikleri değiştir.'},
-    {t:'📘 Ders planı (Araçlar): Kimya, fizik, biyoloji, matematik, tarih, coğrafya ve felsefe için 9, 10 ve 11. sınıf ders planları; MEB Türkiye Yüzyılı Maarif Modeli 2026-2027 taslak çerçeve yıllık planlarından hafta hafta hazır gelir (Anadolu, Fen ve Sosyal Bilimler Lisesi planları; Anadolu İmam Hatip Lisesi için Anadolu Lisesi planı). Ana sayfada arama (konu, öğrenme çıktısı ya da “kimya 11”), sınıf kartları, Bu Hafta kartı ve Planlarım var. Sınıfa dokun, dersini ve okul türünü seç; plan sayfasında hafta şeridinden haftayı seç ya da sağa sola kaydır. Ünite/tema, konu, öğrenme çıktıları, süreç bileşenleri, öğrenme-öğretme uygulamaları, ölçme ve değerlendirme, programlar arası bileşenler, farklılaştırma, yöntem-teknik ve araç-gereç, belirli gün ve haftalar açılır bölümlerdedir. ☆ ile Planlarım’a ekle; Not Ekle ile haftaya not yaz (planın Açıklamalar bölümüne geçer); ⋮ menüsünden haftayı düzenle ya da bütün haftalık veya günlük planları tek PDF olarak al. Haftalık plan tek sayfadır; günlük plan giriş, işleniş, ölçme ve değerlendirme ve kapanışla gelir; yıllık plan yatay A4, zümre imzaları ve müdür onayıyla. Programım’da okul, kurs ve özel ders programın ayrı ayrı durur. Ders ekle ile günü ve kaçıncı ders olduğunu seç; ders tek saatlik eklenir, blok dersse 2, 3 ya da 4 saati seç. Haftanın tamamı sayfası hangi gün hangi dersin olduğunu ve boş saatlerini tablo halinde gösterir; boş kutuya dokunarak o saate ders eklersin; aynı sayfadaki PDF olarak indir · yazdır ile programı yatay A4 tek sayfa olarak indirip panoya asabilirsin. Ders saatlerini girmek zorunlu değil; istersen Ders saatleri’nden ilk dersin başlama saati, ders süresi, teneffüs ve öğle arasıyla tek dokunuşta oluştur, saatler programda da görünür. Özel dersi Programım’daki Özel ders ekle ile ya da Özel ders planlayıcıdan eklersin; başlama saatini dakikasıyla sen seçersin, süre kendiliğinden 90 dakika (2 oturum) gelir. Ana sayfada bugünün dersleri ve konuları çıkar; günlük plan o günün tarihi, ders saati sayısı ve şubesiyle hazırlanır. Takvim 2026-2027 çalışma takvimini, belirli gün ve haftaları ve tatilleri gösterir.',
+    {t:'📘 Ders planı (Araçlar): Kimya, fizik, biyoloji, matematik, tarih, coğrafya ve felsefe için 9, 10 ve 11. sınıf ders planları; MEB Türkiye Yüzyılı Maarif Modeli 2026-2027 taslak çerçeve yıllık planlarından hafta hafta hazır gelir (Anadolu, Fen ve Sosyal Bilimler Lisesi planları; Anadolu İmam Hatip Lisesi için Anadolu Lisesi planı). Ana sayfada arama (konu, öğrenme çıktısı ya da “kimya 11”), sınıf kartları, Bu Hafta kartı ve Planlarım var. Sınıfa dokun, dersini ve okul türünü seç; plan sayfasında hafta şeridinden haftayı seç ya da sağa sola kaydır. Ünite/tema, konu, öğrenme çıktıları, süreç bileşenleri, öğrenme-öğretme uygulamaları, ölçme ve değerlendirme, programlar arası bileşenler, farklılaştırma, yöntem-teknik ve araç-gereç, belirli gün ve haftalar açılır bölümlerdedir. ☆ ile Planlarım’a ekle; Not Ekle ile haftaya not yaz (planın Açıklamalar bölümüne geçer); ⋮ menüsünden haftayı düzenle ya da bütün haftalık veya günlük planları tek PDF olarak al. Haftalık plan tek sayfadır; günlük plan giriş, işleniş, ölçme ve değerlendirme ve kapanışla gelir; yıllık plan yatay A4, zümre imzaları ve müdür onayıyla. Programım’da okul, kurs ve özel ders programın ayrı ayrı durur. Ders ekle ile günü ve kaçıncı ders olduğunu seç; ders tek saatlik eklenir, blok dersse 2, 3 ya da 4 saati seç. Haftanın tamamı sayfası hangi gün hangi dersin olduğunu ve boş saatlerini tablo halinde gösterir; boş kutuya dokunarak o saate ders eklersin; aynı sayfadaki PDF olarak indir · yazdır ile programı yatay A4 tek sayfa olarak indirip panoya asabilirsin. Ders saatlerini girmek zorunlu değil; istersen Ders saatleri’nden ilk dersin başlama saati, ders süresi, teneffüs ve öğle arasıyla tek dokunuşta oluştur, saatler programda da görünür. Özel dersi Programım’daki Özel ders ekle ile ya da Özel ders planlayıcıdan eklersin; günü ve başlama saatini dakikasıyla sen seçersin, süre kendiliğinden 90 dakika (2 oturum) gelir. Ders her hafta aynı gün ve saatte sene sonuna kadar (30 Haziran) yazılır; tek seferlik ders için “her hafta” işaretini kaldır. Ana sayfada bugünün dersleri ve konuları çıkar; günlük plan o günün tarihi, ders saati sayısı ve şubesiyle hazırlanır. Takvim 2026-2027 çalışma takvimini, belirli gün ve haftaları ve tatilleri gösterir.',
      s:'Ders planı: Yıllık, haftalık (tek sayfa) ve günlük planı MEB 2026-2027 taslak planlarıyla hazırlar. Sınıfını ve dersini seç, hafta şeridinden haftanı aç, PDF’i indir. Programım’da okul, kurs ve özel ders programını tut; haftanın tamamını ve boş saatlerini gör.'},
-    {t:'📅 Özel ders haftalık tablosu (Ders planı → Programım → Özel ders → Haftanın tamamı): okuldaki gibi bütün hafta tek tabloda; satırlar saatler, sütunlar günler. Her öğrencinin dersi kendi renginde, saatine ve süresine göre durur. Boş kutuya dokununca o gün ve saate ders eklenir; derse dokununca Yapıldı, İptal, Düzenle açılır (planlayıcıya geçmeden). PDF olarak indir yatay A4 tablo verir.',
+    {t:'📅 Özel ders haftalık tablosu (Ders planı → Programım → Özel ders → Haftanın tamamı): okuldaki gibi bütün hafta tek tabloda; satırlar saatler, sütunlar günler. Her öğrencinin dersi kendi renginde, saatine ve süresine göre durur. Boş kutuya dokununca o gün ve saate ders eklenir; derse dokununca 🕒 Saatini değiştir, ✓ Geldi, ✗ Gelmedi, Düzenle, İptal ve Sil açılır (planlayıcıya geçmeden). Altta Ders ekle, Veliye bilgi, PDF · yazdır ve Öğrenciler kutuları var. PDF olarak indir yatay A4 tablo verir.',
      s:'Özel ders haftalık tablosu: Programım’da özel derslerin bütün haftası okul programı gibi tek tabloda görünür. Boş kutuya dokunarak ders eklersin, derse dokunarak işaretler ya da düzenlersin; PDF olarak da indirirsin.'},
+    {t:'👥 Özel ders öğrencilerim: Özel ders planlayıcı açılınca önce Öğrenciler gelir; her öğrencinin altında haftalık ders saatleri yazar (🕒 Pzt 17:00 · Cmt 10:00). Öğrenciye dokun: Ders saatleri (🕒 Değiştir, ✕ kaldır, ＋ Ders saati ekle), ✎ Düzenle (ad, ders, ücret, veli telefonu, not), ödeme ve borç, Veliye aylık bilgi, yaklaşan ve geçmiş dersler. Yeni öğrenci eklerken hemen gün ve saat sorulur; dersler her hafta aynı gün ve saatte 30 Haziran’a kadar yazılır, hafta sayısı seçmezsin. Önceden 4, 8 ya da 12 hafta diye eklediğin dersler 30 Haziran’dan önce bitiyorsa listenin üstünde “Sene sonuna kadar uzat” kartı çıkar; tek dokunuşla hepsi her hafta aynı saatte sürer, beraber alanlar yine beraber kalır. Öğrenciyle ders bitince en altta 🗑 Öğrenciyi sil (iki kez dokun): öğrenci bütün dersleri ve ödemeleriyle silinir. Programım → Özel ders’te de Öğrencilerim listesi var; isme dokununca öğrencinin sayfası açılır.',
+     s:'Özel ders öğrencilerim: bütün öğrencilerin ve haftalık ders saatleri tek listede. İsme dokunup ders saatini değiştirir, bilgilerini düzenler ya da öğrenciyi silersin. Dersler her hafta sene sonuna kadar kendiliğinden yazılır.'},
+    {t:'🕒 Özel ders saatini değiştir: öğrencinin sayfasında ders saatinin yanındaki 🕒 Değiştir’e ya da tablodaki derse dokunup 🕒 Saatini değiştir’e bas. Yeni günü, saati ve süreyi seç; “Bundan sonra her hafta” o dersten sonraki bütün haftaları taşır, “Sadece bu ders” yalnız o haftayı. Geçmiş dersler ve yoklama olduğu gibi kalır. Yeni saatte başka öğrenci varsa “Beraber mi alıyorlar?” diye sorar. Beraber ders alanların ikisini birden taşıyabilirsin. Ders saatini bırakmak için ✕ (iki kez dokun): o saatin bundan sonraki dersleri silinir. Sonu görünen ders saatinde “Sene sonuna kadar uzat” düğmesi o saati tek dokunuşla 30 Haziran’a kadar uzatır.',
+     s:'Özel ders saatini değiştir: öğrencinin sayfasından ya da tablodaki dersten yeni gün ve saati seçersin; bundan sonraki her hafta ya da yalnız o ders değişir.'},
     {t:'⚠ Özel ders çakışması: aynı saate iki ayrı öğrenci yazılırsa tabloda kutu kırmızı olur ve üstte uyarı çıkar: “Beraber mi alıyorlar?” Evet dersen ikisi aynı derse alınır (tek kutu: Ali + Ayşe). Hayır dersen sonradan yazılan öğrenci ilk boş saate taşınır. Ders eklerken de sorulur; her hafta tekrarlanan derslerde bütün haftalar birlikte düzelir. Beraber alınan dersi taşıyınca arkadaşı da taşınır; Yapıldı işareti ikisine birden konur.',
      s:'Özel ders çakışması: aynı saate iki öğrenci yazılırsa uyarır ve beraber mi aldıklarını sorar. Evet ise aynı derse alır, hayır ise birini ilk boş saate taşır.'},
     {t:'✓ Özel ders yoklaması: Programım → Özel ders → Haftanın tamamı’nda tablonun altında haftanın geçen dersleri öğrenci öğrenci listelenir; ✓ Geldi ya da ✗ Gelmedi’ye dokun (yeniden dokununca işaret kalkar). Beraber ders alanlar ayrı ayrı işaretlenir. Tabloda kutunun köşesinde ✓, ✗ ya da 1/2 görünür; işaretlenmemiş geçmiş derste turuncu nokta. Ücrete yalnız gelinen ders yazılır. Planlayıcının Hafta görünümünde işaretlenmemiş dersler ayrıca listelenir.',
@@ -32912,8 +33079,8 @@ function _dpProgScr(){ const y=DP.py&&DP.py!=='tum'?DP.py:'okul', td=_dpToday(),
   h+='<div class="dp-seg dp-dseg" style="grid-template-columns:repeat('+days.length+',1fr)">'+days.map(i=>{ const O=y==='ozel'?_dpOdDay(_dpDayIso(i)):null, n=O?O.length:_dpProgDay(i,y).length, x=O&&O.some(l=>l.clash); return '<button type="button" data-pd="'+i+'"'+(i===d?' class="on"':'')+'>'+DP_GUNK[i-1]+(n?'<i'+(x?' class="x"':'')+'></i>':'')+'</button>'; }).join('')+'</div>';
   if(y==='ozel'){ const iso=_dpDayIso(d), L=_dpOdDay(iso);
     h+='<div class="dp-sec"><h3>'+DP_GUN[d-1]+(d===td?' <em class="dp-pill">bugün</em>':'')+'</h3><span class="dp-sech">'+esc(_kdLong(iso,false))+'</span></div>';
-    h+=L.length?'<div class="dp-card dp-list">'+L.map(l=>_dpItemRow({y:'ozel',l,time:l.time&&l.end?l.time+'–'+l.end:l.time},now)).join('')+'</div>':'<div class="dp-card dp-empty">'+_dpTile('user')+'<p>'+(_dpOdAll().L.length?DP_GUN[d-1]+' günü özel dersin yok.':'<b>Özel ders ekle</b> ile öğrenciyi, başlama saatini (dakikasıyla) ve süresini seç; süre kendiliğinden 90 dk (2 oturum) gelir. “Her hafta tekrarla” ile her hafta aynı saate eklenir.')+'</p></div>';
-    return h+'<button type="button" class="dp-card dp-add" data-oda="'+iso+'">'+_dpI('plus')+'Özel ders ekle</button><button type="button" class="dp-card dp-wkb dp-odp" data-ood="1">'+_dpTile('user')+'<span class="dp-tt"><b>Özel ders planlayıcı</b><small>Öğrenciler, ödemeler ve borç takibi</small></span>'+_dpI('chev','dp-chv')+'</button>'; }
+    h+=L.length?'<div class="dp-card dp-list">'+L.map(l=>_dpItemRow({y:'ozel',l,time:l.time&&l.end?l.time+'–'+l.end:l.time},now)).join('')+'</div>':'<div class="dp-card dp-empty">'+_dpTile('user')+'<p>'+(_dpOdAll().L.length?DP_GUN[d-1]+' günü özel dersin yok.':'<b>Özel ders ekle</b> ile öğrenciyi, günü ve başlama saatini (dakikasıyla) seç; süre kendiliğinden 90 dk (2 oturum) gelir. Ders her hafta aynı gün ve saatte sene sonuna kadar yazılır.')+'</p></div>';
+    return h+'<button type="button" class="dp-card dp-add" data-oda="'+iso+'">'+_dpI('plus')+'Özel ders ekle</button>'+_dpOdStuHTML()+'<button type="button" class="dp-card dp-wkb dp-odp" data-ood="1">'+_dpTile('user')+'<span class="dp-tt"><b>Özel ders planlayıcı</b><small>Takvim, ödemeler ve borç takibi</small></span>'+_dpI('chev','dp-chv')+'</button>'; }
   const L=_dpProgDay(d,y), P=_dpProg().filter(e=>_dpYe(e)===y&&_dpOkE(e));
   h+='<div class="dp-sec"><h3>'+DP_GUN[d-1]+(d===td?' <em class="dp-pill">bugün</em>':'')+'</h3><span class="dp-sech">'+(L.length?L.reduce((a,e)=>a+(+e.n||1),0)+' ders saati':'')+'</span></div>';
   if(L.length) h+='<div class="dp-card dp-list">'+L.map(e=>_dpItemRow({y,e,time:_dpZilT(y,e.s,e.n)},now,1)).join('')+'</div>';
@@ -32946,21 +33113,24 @@ function _dpGridHTML(y,P){ const Z=_dpZil(y), used=P.reduce((a,e)=>Math.max(a,e.
     return '<div class="dp-fr'+(x.d===td?' now':'')+'"><div class="dp-frd"><b>'+DP_GUN[x.d-1]+'</b><small>'+(x.free.length?x.free.length+' saat boş':'dolu')+'</small></div><div class="dp-frp">'+pills+'</div></div>'; }).join('')+'</div>';
   return h; }
 function _dpPrgBtn(y){ return '<button type="button" class="dp-card dp-wkb dp-prgb" data-prg="'+y+'">'+_dpTile('print')+'<span class="dp-tt"><b>PDF olarak indir · yazdır</b><small>'+(y==='ozel'?'Bu haftanın özel dersleri · yatay A4':y==='tum'?'Okul, kurs ve özel ders ayrı sayfalarda':'Yatay A4, tek sayfa · panoya asmak için')+'</small></span>'+_dpI('chev','dp-chv')+'</button>'; }
+/* Programım → Özel ders: öğrencilerim (düzenli ders saatleriyle); isme dokununca öğrencinin sayfası */
+function _dpOdStuHTML(){ if(typeof odLoad!=='function') return ''; odLoad(); const St=OD.students||[];
+  return '<div class="dp-sec"><h3>Öğrencilerim</h3><span class="dp-sech">'+(St.length?St.length+' öğrenci':'')+'</span></div><div class="dp-card dp-list">'+St.map(s=>{ const W=typeof odWeekly==='function'?odWeekly(s.id):[];
+      return '<button type="button" class="dp-li dp-ost" data-ost="'+s.id+'"><span class="dp-osd" style="--c:'+(s.color||DP_YCOL.ozel)+'">'+esc((s.name||'?').trim().charAt(0).toLocaleUpperCase('tr-TR'))+'</span><span class="dp-tt"><b>'+esc(s.name)+'</b><small>'+(W.length?'🕒 '+esc(W.map(x=>DP_GUNK[x.wd]+' '+x.time).join(' · ')):'Düzenli ders saati yok')+'</small></span>'+_dpI('chev','dp-chv')+'</button>'; }).join('')+
+    '<button type="button" class="dp-li dp-osa" data-ost="new">'+_dpTile('plus')+'<span class="dp-tt"><b>Öğrenci ekle</b><small>Adını yaz, sonra ders gününü ve saatini seç</small></span></button></div>'; }
 /* özel ders · haftanın tamamı: okuldaki gibi tek tablo (saat × gün); boş kutu → ders ekle; aynı saate iki ayrı öğrenci → kırmızı */
 function _dpOdWeekHTML(){ const off=DP.odw||0, mon=_dpMonIso(off), t=_kdISO(new Date()); let n=0, mins=0;
   const D=[1,2,3,4,5,6,7].map(i=>{ const iso=_kdAdd(mon,i-1), L=_dpOdDay(iso); n+=L.length; L.forEach(l=>mins+=l.dur); return {i,iso,L}; });
   const [lo,hi]=_dpOdRange(mon), sn=_dpOdShort(), nt=[].concat(...D.map(x=>x.L.filter(l=>l.m==null).map(l=>({x,l}))));
   let h='<div class="dp-card dp-pvw"><button type="button" class="dp-arw" data-odw="-1" aria-label="Önceki hafta">'+_dpI('chevl')+'</button><span><b>'+(off===0?'Bu hafta':off===1?'Gelecek hafta':off===-1?'Geçen hafta':'Hafta')+'</b><small>'+esc(_kdRange(mon,_kdAdd(mon,6)))+' · '+n+' ders'+(mins?' · '+(Math.round(mins/6)/10).toLocaleString('tr-TR')+' saat':'')+'</small></span><button type="button" class="dp-arw" data-odw="1" aria-label="Sonraki hafta">'+_dpI('chev')+'</button></div>';
   h+=_dpOdClashHTML(D,sn);
-  if(!_dpOdAll().L.length) h+='<div class="dp-card dp-empty">'+_dpTile('user')+'<p><b>Boş bir kutuya dokun</b>, o gün ve saate özel ders ekle. Öğrenciyi, süresini ve “her hafta tekrarla”yı seçersin.</p></div>';
+  if(!_dpOdAll().L.length) h+='<div class="dp-card dp-empty">'+_dpTile('user')+'<p><b>Boş bir kutuya dokun</b>, o gün ve saate özel ders ekle. Öğrenciyi ve süresini seçersin; ders her hafta aynı saatte sene sonuna kadar yazılır.</p></div>';
   h+=_dpOdGrid(D,lo,hi,sn);
+  h+='<p class="dp-hint dp-ohint">Derse dokun: <b>saatini değiştir</b>, yoklama, telafi. Boş kutuya dokun: <b>ders ekle</b>.</p>';
   if(nt.length) h+='<div class="dp-card dp-list">'+nt.map(({x,l})=>'<button type="button" class="dp-li" data-odl="'+l.id+'">'+_dpTile('clock')+'<span class="dp-tt"><b>'+esc(l.name)+'</b><small>'+DP_GUN[x.i-1]+' · saati yazılmamış, tabloda görünmüyor</small></span>'+_dpI('chev','dp-chv')+'</button>').join('')+'</div>';
-  h+='<p class="dp-hint">Boş kutuya dokununca o saate ders eklenir, derse dokununca ders açılır. Kırmızı kutu: aynı saatte iki ayrı öğrenci. Köşede ✓ geldi, ✗ gelmedi; turuncu nokta: yoklama bekliyor; kesik çizgi: telafi dersi.</p>';
-  if(typeof odYoklamaHTML==='function'){ try{ h+=odYoklamaHTML(mon,_kdAdd(mon,6),false); }catch(err){ console.warn(err); } }
-  const S={}; D.forEach(x=>x.L.forEach(l=>l.sids.forEach((s,j)=>{ const o=S[s]=S[s]||{n:0,mn:0,c:l.cols[j],nm:l.names[j]}; o.n++; o.mn+=l.dur; })));
-  const K=Object.keys(S); if(K.length) h+='<div class="dp-oglg">'+K.sort((a,b)=>S[b].n-S[a].n).map(s=>'<span style="--c:'+S[s].c+'"><i></i><b>'+esc(S[s].nm)+'</b><small>'+S[s].n+' ders</small></span>').join('')+'</div>';
-  const add=D.some(x=>x.iso===t)?t:mon;
-  return h+'<button type="button" class="dp-card dp-wkb dp-ovb" data-ovb="1">'+_dpTile('chat')+'<span class="dp-tt"><b>Veliye aylık bilgi</b><small>Ay sonunda yoklamaya göre WhatsApp mesajı</small></span>'+_dpI('chev','dp-chv')+'</button>'+_dpPrgBtn('ozel')+'<button type="button" class="dp-card dp-add" data-oda="'+add+'">'+_dpI('plus')+'Özel ders ekle</button><button type="button" class="dp-card dp-wkb dp-odp" data-ood="1">'+_dpTile('user')+'<span class="dp-tt"><b>Özel ders planlayıcı</b><small>Öğrenciler, ödemeler ve borç takibi</small></span>'+_dpI('chev','dp-chv')+'</button>'; }
+  if(typeof odYoklamaHTML==='function'){ try{ h+=odYoklamaHTML(mon,_kdAdd(mon,6),false,!!DP.ykAll); }catch(err){ console.warn(err); } }
+  const add=D.some(x=>x.iso===t)?t:mon, tl=(a,ic,b,sm)=>'<button type="button" class="dp-card dp-otb" '+a+'>'+_dpTile(ic)+'<span><b>'+b+'</b><small>'+sm+'</small></span></button>';
+  return h+'<div class="dp-otl">'+tl('data-oda="'+add+'"','plus','Ders ekle','Yeni ders, her hafta')+tl('data-ovb="1"','chat','Veliye bilgi','Aylık WhatsApp mesajı')+tl('data-prg="ozel"','print','PDF · yazdır','Bu haftanın tablosu')+tl('data-ood="ogr"','user','Öğrenciler','Saatler, ödeme, borç')+'</div>'; }
 function _dpOdGrid(D,lo,hi,sn){ const HH=46, N=hi-lo, y0=lo*60, td=_kdISO(new Date()), px=m=>Math.round((m-y0)/60*HH*10)/10;
   let h='<div class="dp-card dp-og"><div class="dp-ogw"><span></span>'+D.map(x=>'<span class="dp-ogh'+(x.iso===td?' now':'')+'">'+DP_GUNK[x.i-1]+'<small>'+(+x.iso.slice(8))+'</small></span>').join('');
   h+='<div class="dp-ogt" style="height:'+N*HH+'px">'+Array.from({length:N},(_,k)=>'<span style="top:'+k*HH+'px;height:'+HH+'px"><b>'+String(lo+k).padStart(2,'0')+'</b><small>:00</small></span>').join('')+'</div>';
@@ -33131,13 +33301,15 @@ async function _dpClick(e){ const el=e.target.closest('button'); if(!el||el.disa
   if(d.ge){ const e=_dpProg()[+d.ge]; if(!e) return; if(_dpYe(e)==='okul'){ const f=_dpFavParse(e.f); if(f){ _dpSetPlan(f); S.w=dpNowWeek(); _dpSave(); return _dpGo('plan'); } } DP.pe=null; return _dpGo('pe',{i:+d.ge}); }
   if(d.zil){ return _dpGo('zil',{y:d.zil}); }
   if(d.prg){ return _dpGo('pv',{doc:'prg',y:d.prg}); }
-  if(d.ood){ _dpClose(); try{ odOpen(); }catch(_){ } return; }
+  if(d.ood){ _dpClose(); try{ if(d.ood==='ogr'){ ODV.tab='ogr'; ODV.sid=null; } odOpen(); }catch(_){ } return; }
   if(d.oda) return _dpOdQuick({date:d.oda});
   if(d.odn){ const p=d.odn.split('|'); return _dpOdQuick({date:p[0],time:p[1]}); }
   if(d.odl) return _dpOdQuick({id:d.odl});
   if(d.ode) return _dpOdQuick({edit:d.ode});
   if(d.odc) return _dpOdClashSheet(d.odc);
   if(d.tf) return _dpOdQuick({tf:d.tf});
+  if(d.yka){ DP.ykAll=d.yka==='1'; return _dpOdRefresh(); }
+  if(d.ost){ const id=d.ost; _dpClose(); try{ ODV.tab='ogr'; ODV.sid=id==='new'?null:id; ODV.allL=false; odOpen(); if(id==='new') odStuEdit(); }catch(_){ } return; }
   if(d.yk){ if(typeof odSetSt!=='function') return; const p=d.yk.split('|'), st=odSetSt(p[0],p[1]); toast(st==='done'?'Geldi':st==='yok'?'Gelmedi':'İşaret kaldırıldı'); return _dpOdRefresh(); }
   if(d.ovb){ const n=new Date(); _dpClose(); try{ ODV.tab='ozet'; ODV.sid=null; ODV.d=n.getDate()<=7?new Date(n.getFullYear(),n.getMonth()-1,15):n; odOpen(); }catch(_){ } return; }
   if(d.ocg||d.ocm||d.ocd){ const how=d.ocg?'grp':d.ocd?'del':'mv', p=(d.ocg||d.ocm||d.ocd).split('|'); return _dpOdDo(how,p[0],p[1]); }
@@ -35309,7 +35481,7 @@ const LK_G={
   yz:{t:'Yapay zekâ ve soru bankası', s:'Yapay zekâya soru yazdırma, çözüm, çözümlü cevap anahtarı, soru bankası, kitaptan sınav (sayfa aralığı), kitaptan otomatik test', ic:'🤖'},
   sunum:{t:'Sunum ve oyunlar', s:'Akıllı tahta sunumu ve araçları (kalem, şekiller, perde, spot, kamera), süre, takım yarışması, kutu aç, şans çarkı, Z-kitap, video ders sahneleri, PowerPoint sunusu, Instagram gönderi, hikâye ve Reels', ic:'▶️'},
   sinif:{t:'Sınıf ve sınav araçları', s:'Sınav takvimi, üç belge (sınav, cevap anahtarı, çalışma kâğıdı), sayfaya sığdır, sınıflarım, raporlar, not girişi, senaryolu yazılı, deneme birleştir, öğrenciye özel kâğıt, karekod, öğrenme çıktıları, gerekli bilgiler, evrak oluşturucu (zümre, kurul ve veli tutanakları, görüşme formları, dilekçeler), kulüp dosyası (48 kulüp: tüzük, yıllık plan, genel kurul evrakı, aylık ve dönem raporları), ders planı (MEB 2026-2027 taslak planlarıyla yıllık, haftalık ve günlük plan), sınıf araçları (rastgele öğrenci, grup, zamanlayıcı), oturma planı', ic:'👥'},
-  ozel:{t:'Özel ders planlayıcı', s:'Ders takvimi, ödemeler, borç takibi', ic:'📅'}
+  ozel:{t:'Özel ders planlayıcı', s:'Öğrenciler, haftalık ders saatleri, ödeme ve borç', ic:'📅'}
 };
 const LK_H={"632affef408d81fcc18bdb2f8c7560a6866f90aed2e9c0fc51cae3564d8642a5":"*","80bf873834637d0678af33cdf45dbebfc8f09c7a4903e4c720239ec5ebee3670":"tasarim","aa7cce966e7351a709b7880ea23bc80e0e1e337b8de5ccb60b794df28963fd28":"logo","ae4b2c8ef7cd27e4855a19879f39a344ca1de0d6e4da3a4386b400a51bab8d47":"optik","323ba4e5d9a695d76543b7f95e5394ec96cf2e82ab56abba9314feca7dfa5fc6":"editor","80540116150808f27f6dff63607ff1ab19de8d181f9b37025ba88813dcef734e":"yz","4400e5a7667b9a8b6b066db36ab8ed8ef8bc0fa93d0391178407b602c8d64d2f":"sunum","5c351936b4680282f0f86fe3a566ec4742272abe47b7be9ea82e275d76624880":"sinif","3fc9837845162bf2b6db706b461ddfe81cb8edc852175b975f04d0b61e88a2d1":"ozel"};
 const LK_FREE_TPL=['periodic','maarif','resmi','minimal'];          // test antetleri
@@ -36479,7 +36651,7 @@ function _u2RecHTML(){ const T=document.querySelector('#rd-home .rdh-tools'); if
 function _u2TodayHTML(){ try{ if(typeof dpOpen!=='function' || typeof dpTodayItems!=='function') return ''; const X=dpTodayItems(); if(!X.length) return '';
     const now=dpNowWeek(), C={okul:'#1E7A3C',kurs:'#B45309',ozel:'#7C3AED'}, Y={okul:'',kurs:' · Kurs',ozel:' · Özel ders'};
     return '<div class="u2-sec"><h3>Bugünün dersleri</h3><button type="button" class="u2-lnk" data-u2="dp">Programım'+_u2I('chev',16)+'</button></div><div class="u2-card u2-today">'+X.slice(0,6).map(x=>{
-      if(x.y==='ozel') return '<div class="u2-tl"><button type="button" class="u2-tb" data-u2="od"><span class="u2-slot" style="background:'+C.ozel+'"><b>'+esc(x.l.time||'—')+'</b><small>'+(x.l.dur||60)+' dk</small></span><span class="u2-tt"><b>'+esc(x.l.name)+Y.ozel+'</b><small>'+esc(x.l.topic||x.time||'')+'</small></span></button></div>';
+      if(x.y==='ozel') return '<div class="u2-tl"><button type="button" class="u2-tb" data-u2="od" data-s="'+esc(x.l.sids&&x.l.sids.length===1?x.l.sids[0]:'')+'"><span class="u2-slot" style="background:'+C.ozel+'"><b>'+esc(x.l.time||'—')+'</b><small>'+(x.l.dur||60)+' dk</small></span><span class="u2-tt"><b>'+esc(x.l.name)+Y.ozel+'</b><small>'+esc(x.l.topic||x.time||'')+'</small></span></button></div>';
       const e=x.e, sl=e.s+(e.n>1?'–'+(e.s+e.n-1):'');
       if(x.y==='kurs') return '<div class="u2-tl"><button type="button" class="u2-tb" data-u2="dp"><span class="u2-slot" style="background:'+C.kurs+'"><b>'+sl+'</b><small>ders</small></span><span class="u2-tt"><b>'+esc(x.lab)+Y.kurs+'</b><small>'+esc(x.time||'Kurs dersi')+'</small></span></button></div>';
       const f=_dpFavParse(e.f), k=_dpKonuNow(f,now);
@@ -36519,7 +36691,7 @@ function u2Click(e){ const b=e.target.closest('button'); if(!b) return; const d=
   if(b.classList.contains('u2-qx')){ e.preventDefault(); const i=document.getElementById('u2-q'); i.value=''; u2Filter(''); i.blur(); return; }
   if(d.ra){ const r=document.querySelector('#rd-home .rdh-tools .rd-row[data-a="'+d.ra+'"]'); if(r) r.click(); return; }
   if(d.u2==='dp') return _u2Dp('#dp-ov .dp-nav [data-tab="prog"]');
-  if(d.u2==='od'){ try{ odOpen(); }catch(_){} return; }
+  if(d.u2==='od'){ try{ ODV.tab='ogr'; ODV.sid=d.s||null; ODV.allL=false; odOpen(); }catch(_){} return; }
   if(d.u2==='help'){ const q=(document.getElementById('u2-q')||{}).value||''; try{ openGuide(); setTimeout(()=>{ const gi=document.querySelector('#gd-q, .gd-srch input, input[placeholder^="Ara"]'); if(gi&&q){ gi.value=q; gi.dispatchEvent(new Event('input',{bubbles:true})); } },120); }catch(_){} return; }
   if(d.u2l) return _u2Dp('#dp-ov .dp-wlt [data-fo="'+d.u2l+'"]');
   if(d.u2g!=null) return _u2Dp('#dp-ov [data-tg="'+d.u2g+'"]'); }
