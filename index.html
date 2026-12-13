@@ -2545,6 +2545,18 @@ body.dop-on>*:not(.dop-st):not(#toast){display:none!important}
 .od-vb>span b{font:800 14px var(--body);color:var(--ink)}
 .od-vb>span small{font:600 12px var(--body);color:var(--soft)}
 .od-vb button{flex:0 0 auto;padding:9px 11px;border-radius:11px;border:none;background:#25D366;color:#fff;font:800 13px var(--body);white-space:nowrap}
+/* telafi dersi */
+.od-ykr{flex-wrap:wrap}
+.od-ykt{flex-basis:100%;margin:0 0 0 12px;font:700 12px var(--body);color:#0E7490}
+.od-ykr .od-ykt button{min-height:0;height:auto;padding:2px 0;border:0;background:none;font:800 12.5px var(--body);color:#0E7490;text-decoration:underline;text-underline-offset:2px}
+.od-ykr.tl>span small{color:#0E7490}
+.od-tfb{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:10px;padding:11px;border-radius:12px;border:1.5px dashed #67C1D3;background:#ECFEFF;font:800 14.5px var(--body);color:#0E7490}
+.od-tfb small{font:600 12px var(--body);color:#155E75}
+.od-tfi{color:#0E7490!important;font-weight:700!important}
+.od-telc{color:#0E7490;font-weight:800}
+.od-telw[hidden]{display:none}
+.od-chk.dis{opacity:.45}
+.od-ls.tl{border-style:dashed;border-color:var(--c)}
 /* ═══ Sınıflarım + raporlar ═══ */
 .cl-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
 .cl-h{display:flex;align-items:baseline;gap:10px}
@@ -3712,6 +3724,8 @@ body.oto-open #toast{z-index:10060}
 .dp-ov .od-ykr button{min-height:40px}
 .dp-ogm{position:absolute;right:-4px;z-index:3;min-width:15px;height:15px;padding:0 3px;box-sizing:border-box;border-radius:8px;font:800 9.5px/15px var(--body);font-style:normal;color:#fff;text-align:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
 .dp-ogm.ok{background:#16A34A}.dp-ogm.no{background:#DC2626}.dp-ogm.half{background:#B45309;font-size:8.5px}
+/* telafi dersi: kesik çizgili kutu */
+.dp-ogl.tl{border:1.5px dashed var(--c)}
 /* Instagram'da paylaş */
 .ig-ov .cov-top .ig-st{font:700 12.5px var(--body);opacity:.7;white-space:nowrap}
 .ig-prog{display:flex;gap:6px;padding:2px 14px 6px}
@@ -9355,7 +9369,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.13.3';
+const APP_VERSION='2026.12.13.4';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -24098,8 +24112,8 @@ function odClashSets(L,d0,d1){ const D=[...new Set(L.filter(l=>l.date>=d0&&l.dat
 function odClashAB(c){ const U=c.U.slice().sort((p,q)=>p.ix-q.ix); return [U[0].L[0],U[1].L[0]]; }
 function _odUnit(l){ return l.grp?OD.lessons.filter(x=>x.grp===l.grp&&x.date===l.date&&_odLive(x)):[l]; }
 /* her hafta tekrarlanan derslerde aynı çakışma sonraki haftalarda da var: hepsini birlikte çöz */
-function _odPairs(a,b){ const P=[[a,b]], wd=_odD(b.date).getDay(), bd=+b.dur||60;
-  OD.lessons.forEach(y=>{ if(y===b||y.sid!==b.sid||y.time!==b.time||(+y.dur||60)!==bd||y.date<=b.date||!_odLive(y)||_odD(y.date).getDay()!==wd) return;
+function _odPairs(a,b){ const P=[[a,b]], wd=_odD(b.date).getDay(), bd=+b.dur||60; if(b.tel) return P;
+  OD.lessons.forEach(y=>{ if(y===b||y.tel||y.sid!==b.sid||y.time!==b.time||(+y.dur||60)!==bd||y.date<=b.date||!_odLive(y)||_odD(y.date).getDay()!==wd) return;
     const x=OD.lessons.find(z=>z.date===y.date&&z.sid===a.sid&&z.time===a.time&&_odHit(z,y)); if(x) P.push([x,y]); });
   return P.sort((p,q)=>p[1].date.localeCompare(q[1].date)); }
 /* verilen günlerin hepsinde boş olan ilk saat (önce sonrası, yoksa öncesi); 07:00–23:00 arası */
@@ -24120,17 +24134,31 @@ function odResolveMsg(how,n){ return !n?'Boş saat bulunamadı · saati kendin d
 function _odDue(l){ const t=_odDs(new Date()); if(l.date<t) return true; if(l.date>t) return false; const m=_odM(l.time), n=new Date(); return m==null||m+(+l.dur||60)<=n.getHours()*60+n.getMinutes(); }
 function odYoklamaHTML(d0,d1,open){ if(!OD) odLoad(); const L=OD.lessons.filter(l=>l.date>=d0&&l.date<=d1&&(l.status||'plan')!=='iptal'&&_odDue(l)&&(!open||(l.status||'plan')==='plan')).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
   if(!L.length) return ''; const un=L.filter(l=>(l.status||'plan')==='plan').length;
-  return '<div class="od-yk"><div class="od-ykh"><b>'+(open?'İşaretlenmemiş dersler':'Yoklama')+'</b><small>'+(un?un+' ders işaretlenmedi':'Hepsi işaretlendi')+'</small></div>'+L.map(l=>{ const s=_odStu(l.sid), st=l.status||'plan', d=_odD(l.date);
-    return '<div class="od-ykr st-'+st+'" style="--c:'+(s.color||'#2563EB')+'"><i></i><span><b>'+esc(s.name)+'</b><small>'+OD_GUN[(d.getDay()+6)%7]+' '+d.getDate()+' '+OD_AY[d.getMonth()].slice(0,3)+(l.time?' · '+esc(l.time):'')+(l.topic?' · '+esc(l.topic):'')+'</small></span>'+
-      '<button type="button" class="g'+(st==='done'?' on':'')+'" data-yk="'+l.id+'|done" aria-pressed="'+(st==='done')+'">✓ Geldi</button><button type="button" class="n'+(st==='yok'?' on':'')+'" data-yk="'+l.id+'|yok" aria-pressed="'+(st==='yok')+'">✗ Gelmedi</button></div>'; }).join('')+'</div>'; }
+  return '<div class="od-yk"><div class="od-ykh"><b>'+(open?'İşaretlenmemiş dersler':'Yoklama')+'</b><small>'+(un?un+' ders işaretlenmedi':'Hepsi işaretlendi')+'</small></div>'+L.map(l=>{ const s=_odStu(l.sid), st=l.status||'plan', d=_odD(l.date), tf=st==='yok'?_odTelOf(l.id):null, of=l.tel?_odL(l.tel):null;
+    return '<div class="od-ykr st-'+st+(l.tel?' tl':'')+'" style="--c:'+(s.color||'#2563EB')+'"><i></i><span><b>'+esc(s.name)+'</b><small>'+OD_GUN[(d.getDay()+6)%7]+' '+d.getDate()+' '+OD_AY[d.getMonth()].slice(0,3)+(l.time?' · '+esc(l.time):'')+(l.tel?' · ↺ telafi'+(of?' ('+of.date.slice(8).replace(/^0/,'')+' '+OD_AY[_odD(of.date).getMonth()].slice(0,3)+' yerine)':''):(l.topic?' · '+esc(l.topic):''))+'</small></span>'+
+      '<button type="button" class="g'+(st==='done'?' on':'')+'" data-yk="'+l.id+'|done" aria-pressed="'+(st==='done')+'">✓ Geldi</button><button type="button" class="n'+(st==='yok'?' on':'')+'" data-yk="'+l.id+'|yok" aria-pressed="'+(st==='yok')+'">✗ Gelmedi</button>'+
+      (st==='yok'?'<div class="od-ykt">'+(tf?'↺ Telafisi: '+esc(_odDayTxt(tf)):'<button type="button" data-tf="'+l.id+'">↺ Telafi dersi ekle</button>')+'</div>':'')+'</div>'; }).join('')+'</div>'; }
+/* ── telafi: gelmediği (ya da iptal) dersin yerine tek seferlik ders; tel = yerine geçtiği dersin kimliği ── */
+const _odL=id=>OD.lessons.find(x=>x.id===id);
+function _odTelOf(mid){ return OD.lessons.find(x=>x.tel===mid&&(x.status||'plan')!=='iptal')||null; }
+function _odDayTxt(l,long){ const d=_odD(l.date); return d.getDate()+' '+(long?OD_AY[d.getMonth()]:OD_AY[d.getMonth()].slice(0,3))+' '+OD_GUN[(d.getDay()+6)%7]+(l.time?' '+l.time:''); }
+function _odTelOpts(sid,keep){ return OD.lessons.filter(x=>x.sid===sid&&(x.status==='yok'||x.status==='iptal')&&(x.id===keep||!_odTelOf(x.id))).sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||''))).slice(0,12); }
+function _odTelBox(sid,sel,on){ const M=_odTelOpts(sid,sel); if(!M.length) return '';
+  return '<label class="od-chk od-telc"><input type="checkbox" data-k="tel"'+(on?' checked':'')+'/> ↺ Telafi dersi · gelmediği dersin yerine, tek sefer</label>'+
+    '<label class="od-in od-telw"'+(on?'':' hidden')+'><span>Hangi dersin yerine?</span><select data-k="telof">'+M.map(x=>'<option value="'+x.id+'"'+(x.id===sel?' selected':'')+'>'+esc(_odDayTxt(x)+(x.topic?' · '+x.topic:'')+(x.status==='iptal'?' (iptal)':' (gelmedi)'))+'</option>').join('')+'</select></label>'; }
+/* gelmediği dersten: öğrenci, konu ve süre hazır; gün ertesi gün (değiştirilir), saat aynı */
+function odTelafi(mid){ odLoad(); const m=_odL(mid); if(!m) return null; const t=new Date(); t.setHours(0,0,0,0); t.setDate(t.getDate()+1); const d=_odD(m.date); d.setDate(d.getDate()+1);
+  return odLessonEdit(null,{sid:m.sid,date:_odDs(d>t?d:t),time:m.time,dur:+m.dur||60,topic:m.topic||'',tel:m.id}); }
 /* aynı düğmeye yeniden dokunmak işareti kaldırır (planlı) */
 function odSetSt(id,st){ odLoad(); const l=OD.lessons.find(x=>x.id===id); if(!l) return null; l.status=(l.status||'plan')===st?'plan':st; odSave(); return l.status; }
 /* veliye aylık bilgi (WhatsApp): kaç derse geldi, gelmediği günler, konular, bu ayın tutarı, kalan borç */
 function odVeliMsg(sid,y,m){ const s=OD.students.find(x=>x.id===sid); if(!s) return '';
   const L=OD.lessons.filter(l=>{ if(l.sid!==sid) return false; const x=_odD(l.date); return x.getFullYear()===y&&x.getMonth()===m; }).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
-  const g=L.filter(l=>l.status==='done'), n=L.filter(l=>l.status==='yok'), dd=A=>A.map(l=>_odD(l.date).getDate()).join(', ')+' '+OD_AY[m];
+  const g=L.filter(l=>l.status==='done'), n=L.filter(l=>l.status==='yok'), dd=A=>A.map(l=>_odD(l.date).getDate()).join(', ')+' '+OD_AY[m], dm=ds=>{ const x=_odD(ds); return x.getDate()+' '+OD_AY[x.getMonth()]; };
+  const nt=n.map(l=>_odTelOf(l.id)), nd=nt.some(Boolean)?n.map((l,i)=>dm(l.date)+(nt[i]?' → telafi '+dm(nt[i].date):'')).join(', '):dd(n);
+  const xt=g.filter(l=>{ if(!l.tel) return false; const o=_odL(l.tel); return o&&L.indexOf(o)<0; }).map(l=>dm(l.date)+' ('+dm(_odL(l.tel).date)+' dersinin yerine)');
   const tp=[...new Set(g.map(l=>String(l.topic||'').trim()).filter(Boolean))], fee=g.reduce((a,l)=>a+(+l.fee||0),0), b=odBalance(sid), pr=(typeof getProfile==='function'?getProfile():{})||{};
-  return ['Merhaba, '+OD_AY[m]+' '+y+' özel ders bilgisi ('+s.name+'):','✓ Geldiği ders: '+g.length+(g.length?' ('+dd(g)+')':''),n.length?'✗ Gelmediği ders: '+n.length+' ('+dd(n)+')':'',
+  return ['Merhaba, '+OD_AY[m]+' '+y+' özel ders bilgisi ('+s.name+'):','✓ Geldiği ders: '+g.length+(g.length?' ('+dd(g)+')':''),n.length?'✗ Gelmediği ders: '+n.length+' ('+nd+')':'',xt.length?'↺ Telafi dersi: '+xt.join(', '):'',
     tp.length?'İşlenen konular: '+tp.join(', '):'',g.length?'Bu ayın ders tutarı: '+_odTL(fee):'',b.debt>0?'Ödenmemiş toplam: '+_odTL(b.debt):'Ödemeler tamam, teşekkürler.','İyi günler dilerim.'+(pr.name?'\n'+pr.name:'')].filter(Boolean).join('\n'); }
 function _odWa(phone,msg){ const t=String(phone||'').replace(/\D/g,''); const num=t?(t.startsWith('0')?'90'+t.slice(1):(t.length===10?'90'+t:t)):''; window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank'); }
 function odVeli(sid){ const s=OD.students.find(x=>x.id===sid); if(!s) return; const d=ODV.d||new Date(); _odWa(s.phone,odVeliMsg(sid,d.getFullYear(),d.getMonth())); }
@@ -24157,7 +24185,8 @@ function odDraw(){
 }
 function _odLessonRow(l,showDate,clash){ const s=_odStu(l.sid); const st=OD_ST[l.status||'plan']||'';
   const mates=l.grp&&_odLive(l)?OD.lessons.filter(x=>x!==l&&x.grp===l.grp&&x.date===l.date&&_odLive(x)).map(x=>_odStu(x.sid).name):[];
-  return '<button type="button" class="od-ls st-'+(l.status||'plan')+(clash?' clash':'')+'" data-l="'+l.id+'" style="--c:'+(s.color||'#2563EB')+'"><i></i><span class="od-lt">'+(showDate?_odD(l.date).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' · ':'')+esc(l.time||'')+'</span><b>'+esc(s.name)+'</b><small>'+esc([clash?'⚠ Çakışıyor':'',mates.length?'👥 '+mates.join(', ')+' ile beraber':'',l.topic,(l.dur||60)+' dk'].filter(Boolean).join(' · '))+'</small>'+(st?'<em>'+st+'</em>':'')+'</button>'; }
+  const of=l.tel?_odL(l.tel):null, tf=(l.status==='yok'||l.status==='iptal')?_odTelOf(l.id):null;
+  return '<button type="button" class="od-ls st-'+(l.status||'plan')+(clash?' clash':'')+(l.tel?' tl':'')+'" data-l="'+l.id+'" style="--c:'+(s.color||'#2563EB')+'"><i></i><span class="od-lt">'+(showDate?_odD(l.date).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' · ':'')+esc(l.time||'')+'</span><b>'+esc(s.name)+'</b><small>'+esc([clash?'⚠ Çakışıyor':'',l.tel?'↺ Telafi'+(of?' ('+_odDayTxt(of)+' yerine)':''):'',tf?'↺ Telafisi: '+_odDayTxt(tf):'',mates.length?'👥 '+mates.join(', ')+' ile beraber':'',l.topic,(l.dur||60)+' dk'].filter(Boolean).join(' · '))+'</small>'+(st?'<em>'+st+'</em>':'')+'</button>'; }
 function _odCal(){
   const d=ODV.d, v=ODV.view; let h='<div class="od-vseg">'+[['hafta','Hafta'],['ay','Ay'],['liste','Liste']].map(x=>'<button type="button" data-v="'+x[0]+'" class="'+(v===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>';
   if(!OD.students.length) h+='<div class="od-empty"><b>Önce öğrenci ekle</b><p>Öğrenciler sekmesinden öğrencinin adını, ders ücretini ve telefonunu yaz; sonra takvime ders eklersin.</p><button type="button" class="od-pri" data-a="ogr">＋ Öğrenci ekle</button></div>';
@@ -24217,8 +24246,8 @@ function _odSummary(){
     '<button type="button" class="od-sec2" data-a="csv">📤 Bu ayın dökümünü paylaş (CSV)</button>';
 }
 /* ay sonunda veliye: öğrenci öğrenci kaç derse geldi; “Veliye gönder” WhatsApp’ı hazır mesajla açar */
-function _odVeliList(L,m){ const R=OD.students.map(s=>{ const A=L.filter(l=>l.sid===s.id); return {s,g:A.filter(l=>l.status==='done').length,y:A.filter(l=>l.status==='yok').length,o:A.filter(l=>(l.status||'plan')==='plan'&&_odDue(l)).length}; }).filter(x=>x.g||x.y||x.o);
-  return '<div class="od-sec">Veliye aylık bilgi ('+OD_AY[m]+')</div>'+(R.length?'<p class="od-pp od-vbh">Yoklamaya göre kaç derse geldiği, gelmediği günler, işlenen konular ve ücret WhatsApp mesajı olarak hazırlanır.</p>'+R.map(x=>'<div class="od-vb" style="--c:'+x.s.color+'"><i></i><span><b>'+esc(x.s.name)+'</b><small>'+[x.g+' geldi',x.y?x.y+' gelmedi':'',x.o?'⚠ '+x.o+' işaretlenmedi':''].filter(Boolean).join(' · ')+'</small></span><button type="button" data-a="veli" data-s="'+x.s.id+'">💬 Veliye gönder</button></div>').join(''):'<p class="od-none">Bu ay ders yok.</p>'); }
+function _odVeliList(L,m){ const R=OD.students.map(s=>{ const A=L.filter(l=>l.sid===s.id); return {s,g:A.filter(l=>l.status==='done').length,y:A.filter(l=>l.status==='yok').length,t:A.filter(l=>l.tel&&l.status==='done').length,o:A.filter(l=>(l.status||'plan')==='plan'&&_odDue(l)).length}; }).filter(x=>x.g||x.y||x.o);
+  return '<div class="od-sec">Veliye aylık bilgi ('+OD_AY[m]+')</div>'+(R.length?'<p class="od-pp od-vbh">Yoklamaya göre kaç derse geldiği, gelmediği günler, işlenen konular ve ücret WhatsApp mesajı olarak hazırlanır.</p>'+R.map(x=>'<div class="od-vb" style="--c:'+x.s.color+'"><i></i><span><b>'+esc(x.s.name)+'</b><small>'+[x.g+' geldi',x.y?x.y+' gelmedi':'',x.t?x.t+' telafi':'',x.o?'⚠ '+x.o+' işaretlenmedi':''].filter(Boolean).join(' · ')+'</small></span><button type="button" data-a="veli" data-s="'+x.s.id+'">💬 Veliye gönder</button></div>').join(''):'<p class="od-none">Bu ay ders yok.</p>'); }
 /* ── pencereler ── */
 function _odForm(title,body,onOk,okTxt,extraBtn){
   const w=document.createElement('div'); w.className='od-fw';
@@ -24244,40 +24273,46 @@ function odStuEdit(id){
 }
 function odLessonEdit(id,pre){
   if(!OD.students.length){ toast('Önce öğrenci ekle',true); ODV.tab='ogr'; odDraw(); odStuEdit(); return; }
-  pre=pre||{}; const LS=OD.last||{}, l=id?OD.lessons.find(x=>x.id===id):{sid:pre.sid||OD.students[0].id,date:pre.date||_odDs(new Date()),time:pre.time||LS.time||'17:00',dur:LS.dur||90,topic:'',status:'plan',fee:null};
+  pre=pre||{}; const LS=OD.last||{}, l=id?OD.lessons.find(x=>x.id===id):{sid:pre.sid||OD.students[0].id,date:pre.date||_odDs(new Date()),time:pre.time||LS.time||'17:00',dur:pre.dur||LS.dur||90,topic:pre.topic||'',status:'plan',fee:null};
   if(!l) return null;
   const mates=id&&l.grp?OD.lessons.filter(x=>x!==l&&x.grp===l.grp&&x.date===l.date&&_odLive(x)):[];
-  const w=_odForm(id?'Dersi düzenle':'Yeni ders',
+  const tel0=(id?l.tel:pre.tel)||'';
+  const w=_odForm(id?'Dersi düzenle':(pre.tel?'↺ Telafi dersi':'Yeni ders'),
     '<label class="od-in"><span>Öğrenci</span><select data-k="sid">'+OD.students.map(s=>'<option value="'+s.id+'"'+(s.id===l.sid?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select></label>'+
     '<div class="od-r2"><label class="od-in"><span>Tarih</span><input data-k="date" type="date" value="'+l.date+'"/></label><label class="od-in"><span>Saat</span><input data-k="time" type="time" value="'+esc(l.time||'')+'"/></label></div>'+
     '<div class="od-r2"><label class="od-in"><span>Süre</span><select data-k="dur">'+[30,40,45,50,60,75,90,120,135].concat([30,40,45,50,60,75,90,120,135].indexOf(+l.dur)<0&&+l.dur>0?[+l.dur]:[]).map(m=>'<option value="'+m+'"'+(+l.dur===m?' selected':'')+'>'+m+' dk'+(m===45?' · 1 oturum':m===90?' · 2 oturum':m===135?' · 3 oturum':'')+'</option>').join('')+'</select></label><label class="od-in"><span>Ücret (₺)</span><input data-k="fee" type="number" inputmode="decimal" value="'+(l.fee!=null?esc(l.fee):'')+'" placeholder="öğrencinin ücreti"/></label></div>'+
     '<label class="od-in"><span>Konu</span><input data-k="topic" value="'+esc(l.topic||'')+'" placeholder="Örn. Mol kavramı"/></label>'+
     (mates.length?'<label class="od-chk"><input type="checkbox" data-k="mv" checked/> Beraber aldığı '+esc(mates.map(x=>_odStu(x.sid).name).join(', '))+' de aynı saate taşınsın</label>':'')+
-    (id?'':'<label class="od-chk"><input type="checkbox" data-k="rep"/> Her hafta aynı saatte tekrarla <select data-k="repn">'+[4,8,12,16].map(n=>'<option value="'+n+'"'+(n===8?' selected':'')+'>'+n+' hafta</option>').join('')+'</select></label>')+
+    '<div class="od-telbox">'+_odTelBox(l.sid,tel0,!!tel0)+'</div>'+
+    (id?'':'<label class="od-chk od-rep'+(tel0?' dis':'')+'"><input type="checkbox" data-k="rep"'+(tel0?' disabled':'')+'/> Her hafta aynı saatte tekrarla <select data-k="repn">'+[4,8,12,16].map(n=>'<option value="'+n+'"'+(n===8?' selected':'')+'>'+n+' hafta</option>').join('')+'</select></label>')+
     '<div class="od-cx" hidden></div>',
     w=>{ const g=k=>{ const e=w.querySelector('[data-k="'+k+'"]'); return e?(e.type==='checkbox'?e.checked:e.value):''; };
       const sid=g('sid'), st=_odStu(sid), fee=g('fee')!==''?(+g('fee')||0):(+st.fee||0);
-      const base={sid,date:g('date')||_odDs(new Date()),time:g('time'),dur:+g('dur')||90,topic:g('topic').trim(),fee};
+      const tel=g('tel')?g('telof'):'', base={sid,date:g('date')||_odDs(new Date()),time:g('time'),dur:+g('dur')||90,topic:g('topic').trim(),fee}; if(tel) base.tel=tel;
       /* çakışma denetimi: aynı saatte başka öğrenci varsa sor (beraber mi?) */
       const mode=w._cx||''; w._cx='';
       const moved=!!id&&(base.date!==l.date||base.time!==l.time||base.dur!==(+l.dur||60)), together=moved&&mates.length>0&&!!g('mv');
       const grp=id&&l.grp&&(!moved||together)?l.grp:'';
-      const n=id?1:(g('rep')?(+g('repn')||8):1), d0=_odD(base.date), C=[];
+      const n=id||tel?1:(g('rep')?(+g('repn')||8):1), d0=_odD(base.date), C=[];
       for(let k=0;k<n;k++){ const d=new Date(d0); d.setDate(d0.getDate()+7*k); C.push(Object.assign({},base,{grp,date:_odDs(d)})); }
       const skip=id?[l].concat(together?mates:[]):[], H=C.map(c=>OD.lessons.filter(x=>skip.indexOf(x)<0&&_odHit(c,x))), bad=[];
       H.forEach((h,i)=>{ if(h.length) bad.push(i); });
       if(bad.length&&mode!=='grp'){ _odAsk(w,C,H,bad,skip,sid); return false; }
       bad.forEach(i=>{ const x=H[i].find(z=>z.sid!==sid); if(!x) return; const g2=x.grp||_odId(); _odUnit(x).forEach(z=>z.grp=g2); Object.assign(C[i],{time:x.time,dur:+x.dur||60,grp:g2}); });
-      if(id){ Object.assign(l,C[0]); if(!l.grp) delete l.grp; if(together) mates.forEach(x=>{ x.date=l.date; x.time=l.time; x.dur=l.dur; if(l.grp) x.grp=l.grp; }); toast(bad.length?'Ders güncellendi · beraber':'Ders güncellendi'); return; }
+      if(id){ Object.assign(l,C[0]); if(!l.grp) delete l.grp; if(!tel) delete l.tel; if(together) mates.forEach(x=>{ x.date=l.date; x.time=l.time; x.dur=l.dur; if(l.grp) x.grp=l.grp; }); toast(bad.length?'Ders güncellendi · beraber':'Ders güncellendi'); return; }
       OD.last={time:base.time,dur:base.dur};
       C.forEach(c=>{ const o=Object.assign({id:_odId(),status:'plan'},c); if(!o.grp) delete o.grp; OD.lessons.push(o); });
-      toast((n>1?n+' ders eklendi':'Ders eklendi')+(bad.length?' · beraber':'')); },
+      toast((tel?'Telafi dersi eklendi':n>1?n+' ders eklendi':'Ders eklendi')+(bad.length?' · beraber':'')); },
     id?'Kaydet':'Ekle');
   w.addEventListener('click',e=>{ const b=e.target.closest('[data-cx]'); if(!b) return; const k=b.dataset.cx, p=w.querySelector('.od-cx'), ti=w.querySelector('[data-k="time"]');
     if(k==='grp'){ w._cx='grp'; w.querySelector('.od-fo').click(); return; }
     p.hidden=true; if(k==='mv'){ ti.value=b.dataset.t; w.querySelector('.od-fo').click(); return; }
     try{ ti.focus(); if(ti.showPicker) ti.showPicker(); }catch(_){ } });
   w.addEventListener('input',e=>{ if(e.target.dataset&&e.target.dataset.k){ const p=w.querySelector('.od-cx'); if(p) p.hidden=true; } });
+  /* telafi: öğrenci değişince seçenekler yenilenir; telafi işaretliyken tekrar kapalı */
+  const telSync=()=>{ const t=w.querySelector('[data-k="tel"]'), on=!!(t&&t.checked), r=w.querySelector('[data-k="rep"]'), tw=w.querySelector('.od-telw');
+    if(tw) tw.hidden=!on; if(r){ r.disabled=on; if(on) r.checked=false; r.closest('label').classList.toggle('dis',on); } };
+  w.addEventListener('change',e=>{ const k=e.target.dataset&&e.target.dataset.k; if(k==='sid'){ const b=w.querySelector('.od-telbox'); if(b) b.innerHTML=_odTelBox(e.target.value,'',false); telSync(); } else if(k==='tel') telSync(); });
   return w;
 }
 /* kaydederken çakışma: formun içinde sor — Evet (beraber) · Hayır (ilk boş saat) · saati kendim seçeyim */
@@ -24294,7 +24329,7 @@ function _odAsk(w,C,H,bad,skip,sid){ const p=w.querySelector('.od-cx'); if(!p) r
 /* Programım → haftalık tablodan: planlayıcıyı açmadan ders ekle ya da dersi aç; pencere kapanınca done() */
 function odQuick(o,done){ odLoad(); o=o||{};
   if(!OD.students.length){ if(typeof _dpClose==='function'&&$('dp-ov')) _dpClose(); odOpen(); odLessonEdit(null,o); return null; }
-  const w=o.id?odLessonActs(o.id):o.edit?odLessonEdit(o.edit):odLessonEdit(null,o); if(w) w._done=done||null; return w; }
+  const w=o.id?odLessonActs(o.id):o.edit?odLessonEdit(o.edit):o.tf?odTelafi(o.tf):odLessonEdit(null,o); if(w) w._done=done||null; return w; }
 function odLessonActs(id){
   const l=OD.lessons.find(x=>x.id===id); if(!l) return null; const s=_odStu(l.sid);
   const mates=l.grp?OD.lessons.filter(x=>x!==l&&x.grp===l.grp&&x.date===l.date&&(x.status||'plan')!=='iptal'):[];
@@ -24302,9 +24337,15 @@ function odLessonActs(id){
     '<div class="od-la od-la4"><button type="button" data-st="done" class="g'+(l.status==='done'?' on':'')+'">✓ Geldi</button><button type="button" data-st="yok" class="n'+(l.status==='yok'?' on':'')+'">✗ Gelmedi</button><button type="button" data-st="plan" class="'+((l.status||'plan')==='plan'?'on':'')+'">Planlı</button><button type="button" data-st="iptal" class="'+(l.status==='iptal'?'on':'')+'">İptal</button></div>'+
     (mates.length?'<label class="od-chk"><input type="checkbox" data-k="all" checked/> Beraber aldığı '+esc(mates.map(x=>_odStu(x.sid).name).join(', '))+' için de</label>':'')+
     '<p class="od-pp">'+esc([l.topic,(l.dur||60)+' dk',_odTL(l.fee)].filter(Boolean).join(' · '))+'</p>'+
+    (l.tel?'<p class="od-pp od-tfi">↺ Telafi dersi'+(_odL(l.tel)?' · '+esc(_odDayTxt(_odL(l.tel),true))+' dersinin yerine':'')+'</p>':'')+
+    ((l.status==='yok'||l.status==='iptal')?(_odTelOf(l.id)?'<p class="od-pp od-tfi">↺ Telafisi: '+esc(_odDayTxt(_odTelOf(l.id),true))+'</p>':'<button type="button" class="od-tfb" data-tfa="1">↺ Telafi dersi ekle<small>Başka bir güne, tek sefer</small></button>'):'')+
     '<div class="od-la2"><button type="button" data-le="1">✎ Düzenle</button><button type="button" data-ld="1" class="od-del">Sil</button></div>', ()=>{}, 'Kapat');
   w.querySelector('.od-fc').remove();
-  w.addEventListener('click',e=>{ const b=e.target.closest('[data-st]'); if(b){ const all=w.querySelector('[data-k="all"]'); l.status=b.dataset.st; if(all&&all.checked) mates.forEach(x=>x.status=b.dataset.st); odSave(); w.remove(); odDraw(); toast({done:'Geldi olarak işaretlendi',yok:'Gelmedi olarak işaretlendi',iptal:'Ders iptal edildi'}[b.dataset.st]||'Ders planlı'); return; }
+  w.addEventListener('click',e=>{ const b=e.target.closest('[data-st]'); if(b){ const all=w.querySelector('[data-k="all"]'), st=b.dataset.st; l.status=st; if(all&&all.checked) mates.forEach(x=>x.status=st); odSave();
+      toast({done:'Geldi olarak işaretlendi',yok:'Gelmedi olarak işaretlendi',iptal:'Ders iptal edildi'}[st]||'Ders planlı');
+      if((st==='yok'||st==='iptal')&&!_odTelOf(id)){ const dn=w._done; w._done=null; w.remove(); odDraw(); const w2=odLessonActs(id); if(w2) w2._done=dn; else if(dn) dn(); return; }
+      w.remove(); odDraw(); return; }
+    if(e.target.closest('[data-tfa]')){ const dn=w._done; w._done=null; w.remove(); const w2=odTelafi(id); if(w2) w2._done=dn; else if(dn) dn(); return; }
     if(e.target.closest('[data-le]')){ const dn=w._done; w._done=null; w.remove(); const w2=odLessonEdit(id); if(w2) w2._done=dn; else if(dn) dn(); return; }
     const d=e.target.closest('[data-ld]'); if(d){ if(d.dataset.ok){ OD.lessons=OD.lessons.filter(x=>x.id!==id); odSave(); w.remove(); odDraw(); toast('Ders silindi'); } else { d.dataset.ok='1'; d.textContent='Emin misin? Sil'; } } });
   return w;
@@ -24336,6 +24377,7 @@ function _odClick(e){
   const n=t.closest('[data-n]'); if(n){ const k=+n.dataset.n; if(!k) ODV.d=new Date(); else { const d=new Date(ODV.d); d.setDate(d.getDate()+k); ODV.d=d; } return odDraw(); }
   const nm=t.closest('[data-nm]'); if(nm){ const d=new Date(ODV.d); d.setDate(1); d.setMonth(d.getMonth()+(+nm.dataset.nm)); ODV.d=d; return odDraw(); }
   const dy=t.closest('[data-day]'); if(dy){ ODV.d=_odD(dy.dataset.day); ODV.view='hafta'; return odDraw(); }
+  const tfb=t.closest('[data-tf]'); if(tfb) return odTelafi(tfb.dataset.tf);
   const yk=t.closest('[data-yk]'); if(yk){ const p=yk.dataset.yk.split('|'), st=odSetSt(p[0],p[1]); odDraw(); toast(st==='done'?'Geldi':st==='yok'?'Gelmedi':'İşaret kaldırıldı'); return; }
   const cx=t.closest('[data-cg],[data-cm],[data-cd]'); if(cx){ const how=cx.dataset.cg?'grp':cx.dataset.cd?'del':'mv', p=(cx.dataset.cg||cx.dataset.cm||cx.dataset.cd).split('|'), n=odResolve(p[0],p[1],how); odDraw(); toast(odResolveMsg(how,n),!n); return; }
   const l=t.closest('[data-l]'); if(l) return odLessonActs(l.dataset.l);
@@ -25045,6 +25087,8 @@ function _g8Start(){
      s:'Özel ders çakışması: aynı saate iki öğrenci yazılırsa uyarır ve beraber mi aldıklarını sorar. Evet ise aynı derse alır, hayır ise birini ilk boş saate taşır.'},
     {t:'✓ Özel ders yoklaması: Programım → Özel ders → Haftanın tamamı’nda tablonun altında haftanın geçen dersleri öğrenci öğrenci listelenir; ✓ Geldi ya da ✗ Gelmedi’ye dokun (yeniden dokununca işaret kalkar). Beraber ders alanlar ayrı ayrı işaretlenir. Tabloda kutunun köşesinde ✓, ✗ ya da 1/2 görünür; işaretlenmemiş geçmiş derste turuncu nokta. Ücrete yalnız gelinen ders yazılır. Planlayıcının Hafta görünümünde işaretlenmemiş dersler ayrıca listelenir.',
      s:'Özel ders yoklaması: haftanın geçen derslerinde her öğrenci için Geldi ya da Gelmedi’ye dokunursun; tabloda işareti görünür, ücrete yalnız gelinen dersler yazılır.'},
+    {t:'↺ Telafi dersi: öğrenci gelmediyse (ya da ders iptal olduysa) yoklamada “Telafi dersi ekle”ye ya da derse dokunup açılan penceredeki “Telafi dersi ekle”ye bas. Öğrenci, konu ve süre hazır gelir; günü ve saati seçersin. Telafi dersi tek seferlik eklenir, sonraki haftalarda görünmez. Tablodan boş kutuya dokunarak ders eklerken de öğrencinin gelmediği dersi varsa “Telafi dersi” seçeneği çıkar. Tabloda kesik çizgili kutudur. Gelmediği ders ücrete yazılmaz, telafi dersi yapılınca yazılır; veliye aylık mesajda “3 Aralık → telafi 9 Aralık” diye görünür.',
+     s:'Telafi dersi: gelmediği dersin yerine başka bir güne tek seferlik ders eklersin; tabloda kesik çizgili görünür, veliye mesajda yazar.'},
     {t:'💬 Veliye aylık bilgi: Özel ders planlayıcı → Özet’te ayı seç (Programım’daki “Veliye aylık bilgi” ayın ilk haftasında biten ayı açar). Her öğrencinin yanında kaç derse geldiği ve gelmediği yazar; 💬 Veliye gönder WhatsApp’ı velinin numarasıyla açar. Mesajda geldiği ve gelmediği günler, işlenen konular, bu ayın ders tutarı ve ödenmemiş borç vardır; göndermeden önce düzenleyebilirsin. Öğrencinin sayfasında da “Veliye aylık bilgi” düğmesi var.',
      s:'Veliye aylık bilgi: ay sonunda her öğrenci için yoklamaya göre hazırlanan WhatsApp mesajını veliye gönderirsin: geldiği ve gelmediği günler, konular, ücret ve kalan borç.'},
     {t:'🎲 Sınıf araçları (Araçlar, Sınıflarım kartı ya da Sınıfta göster): Sınıflarım\'daki listeden ya da elle yazdığın isimlerden rastgele öğrenci seçer; “Seçilen öğrenci tekrar seçilmesin” açıkken herkes sırayla gelir, ↺ Sıfırla baştan başlatır. Grup oluştur: grup sayısı ya da gruptaki kişi sayısı; grup adları sayı, element ya da renk. Zamanlayıcı: geri sayım (1–30 dk ya da istediğin süre) ve kronometre; süre bitince ses çıkar. ⛶ Büyük ekran akıllı tahtada tam ekran açar.',
@@ -32571,7 +32615,7 @@ function _dpPrgOzel(){ const mon=_dpMonIso(DP.odw||0), D=[1,2,3,4,5,6,7].map(i=>
   D.forEach(x=>x.L.forEach(l=>{ n++; mins+=l.dur; }));
   const tk=t=>t||'—', so=t=>t==='—'?'99':t, T=[...new Set([].concat(...D.map(x=>x.L.map(l=>tk(l.time)))))].sort((a,b)=>so(a).localeCompare(so(b)));
   const al=['c'].concat(D.map(()=>'c')), fs=T.length>9?8.6:9.6, mh=Math.max(9,Math.min(17,150/Math.max(1,T.length+2))), sa=h=>(Math.round(h/6)/10).toLocaleString('tr-TR');
-  const cell=l=>'**'+l.name+'**'+(l.clash?' (çakışıyor)':'')+(l.end?'\n'+l.time+'–'+l.end:'')+'\n'+[l.topic,l.dur+' dk'+_dpOtur(l.dur)].filter(Boolean).join(' · ');
+  const cell=l=>'**'+l.name+'**'+(l.tel?' (telafi)':'')+(l.clash?' (çakışıyor)':'')+(l.end?'\n'+l.time+'–'+l.end:'')+'\n'+[l.topic,l.dur+' dk'+_dpOtur(l.dur)].filter(Boolean).join(' · ');
   const R=T.map(tm=>({c:['**'+tm+'**'].concat(D.map(x=>x.L.filter(l=>tk(l.time)===tm).map(cell).join('\n'))),al,cf:[244].concat(D.map(x=>x.L.some(l=>tk(l.time)===tm)?232:null)),mh}));
   if(!R.length) R.push({span:'Bu hafta özel ders yok.',mh:12});
   else R.push({c:['**Toplam**'].concat(D.map(x=>x.L.length?x.L.length+' ders · '+sa(x.L.reduce((a,l)=>a+l.dur,0))+' sa':'—')),al,fill:247,fs:fs-1});
@@ -32826,9 +32870,9 @@ function _dpOdAll(){ let O={}; try{ O=JSON.parse(localStorage.getItem('testamed_
 function _dpOdDay(iso){ const {L,St}=_dpOdAll(), out=[], td=_kdISO(new Date()), nw=new Date(), nm0=nw.getHours()*60+nw.getMinutes();
   L.forEach((l,ix)=>{ if(l.date!==iso||l.status==='iptal') return; const st=St.find(x=>x.id===l.sid)||{name:'Öğrenci'}, nm=st.name||'Öğrenci', col=st.color||DP_YCOL.ozel;
     const g=l.grp&&out.find(o=>o.grp===l.grp&&o.time===(l.time||''));
-    if(g){ g.ids.push(l.id); g.sids.push(l.sid); g.names.push(nm); g.cols.push(col); g.sts.push(l.status||'plan'); g.name=g.names.join(' + '); if(l.topic&&g.tops.indexOf(l.topic)<0){ g.tops.push(l.topic); g.topic=g.tops.join(' / '); } g.done=g.done&&l.status==='done'; return; }
+    if(g){ g.ids.push(l.id); g.sids.push(l.sid); g.names.push(nm); g.cols.push(col); g.sts.push(l.status||'plan'); g.tel=g.tel&&!!l.tel; g.name=g.names.join(' + '); if(l.topic&&g.tops.indexOf(l.topic)<0){ g.tops.push(l.topic); g.topic=g.tops.join(' / '); } g.done=g.done&&l.status==='done'; return; }
     const m=_dpMin(l.time), d=+l.dur||60, due=iso<td||(iso===td&&(m==null||m+d<=nm0));
-    out.push({id:l.id,ids:[l.id],sid:l.sid,sids:[l.sid],sts:[l.status||'plan'],due,grp:l.grp||'',ix,name:nm,names:[nm],cols:[col],time:l.time||'',end:m!=null?_dpHM(m+d):'',m,topic:l.topic||'',tops:l.topic?[l.topic]:[],dur:d,done:l.status==='done'}); });
+    out.push({id:l.id,ids:[l.id],sid:l.sid,sids:[l.sid],sts:[l.status||'plan'],due,tel:!!l.tel,grp:l.grp||'',ix,name:nm,names:[nm],cols:[col],time:l.time||'',end:m!=null?_dpHM(m+d):'',m,topic:l.topic||'',tops:l.topic?[l.topic]:[],dur:d,done:l.status==='done'}); });
   out.forEach(x=>{ x.clash=x.m!=null&&out.some(y=>y!==x&&y.m!=null&&!(x.grp&&x.grp===y.grp)&&x.m<y.m+y.dur&&y.m<x.m+x.dur); });
   return out.sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')); }
 /* üst üste binen dersleri kümele (tek ders → normal kutu, birden çok → çakışma) */
@@ -32860,7 +32904,7 @@ const DP_YER=[['okul','Okul'],['kurs','Kurs'],['ozel','Özel ders']];
 function _dpYSeg(cur,all){ return '<div class="dp-seg dp-yseg" style="grid-template-columns:repeat('+(all?4:3)+',1fr)">'+DP_YER.concat(all?[['tum','Tümü']]:[]).map(([k,t])=>'<button type="button" data-py="'+k+'"'+(k===cur?' class="on"':'')+'>'+t+'</button>').join('')+'</div>'; }
 function _dpDays(y){ return y==='okul'?[1,2,3,4,5].concat([6,7].filter(d=>_dpProgDay(d,'okul').length)):[1,2,3,4,5,6,7]; }
 function _dpItemRow(x,now,act){ const c=DP_YCOL[x.y];
-  if(x.y==='ozel') return '<div class="dp-pr"><button type="button" class="dp-li'+(x.l.clash?' dp-clx':'')+'" '+(x.l.id?'data-odl="'+x.l.id+'"':'data-ood="1"')+'><span class="dp-slot dp-slt" style="background:'+(x.l.clash?'#DC2626':c)+'"><b>'+esc(x.l.time||'—')+'</b><small>'+(x.l.dur||60)+' dk</small></span><span class="dp-tt"><b>'+esc(x.l.name)+'</b><small>'+esc([x.l.clash?'⚠ Çakışıyor':'',x.l.ids&&x.l.ids.length>1?'👥 beraber':'',x.l.topic,x.time?x.time:'',x.l.sts?({'✓':'geldi','✗':'gelmedi'}[_dpOdMk(x.l).t]||(_dpOdMk(x.l).t?_dpOdMk(x.l).t+' geldi':(_dpOdMk(x.l).q?'yoklama bekliyor':''))):''].filter(Boolean).join(' · ')||'Özel ders')+'</small></span>'+_dpI('chev','dp-chv')+'</button></div>';
+  if(x.y==='ozel') return '<div class="dp-pr"><button type="button" class="dp-li'+(x.l.clash?' dp-clx':'')+'" '+(x.l.id?'data-odl="'+x.l.id+'"':'data-ood="1"')+'><span class="dp-slot dp-slt" style="background:'+(x.l.clash?'#DC2626':c)+'"><b>'+esc(x.l.time||'—')+'</b><small>'+(x.l.dur||60)+' dk</small></span><span class="dp-tt"><b>'+esc(x.l.name)+'</b><small>'+esc([x.l.clash?'⚠ Çakışıyor':'',x.l.tel?'↺ telafi':'',x.l.ids&&x.l.ids.length>1?'👥 beraber':'',x.l.topic,x.time?x.time:'',x.l.sts?({'✓':'geldi','✗':'gelmedi'}[_dpOdMk(x.l).t]||(_dpOdMk(x.l).t?_dpOdMk(x.l).t+' geldi':(_dpOdMk(x.l).q?'yoklama bekliyor':''))):''].filter(Boolean).join(' · ')||'Özel ders')+'</small></span>'+_dpI('chev','dp-chv')+'</button></div>';
   const e=x.e, kurs=x.y==='kurs', f=kurs?null:_dpFavParse(e.f);
   return '<div class="dp-pr"><button type="button" class="dp-li" '+(kurs?'data-pe="'+e.i+'"':'data-fo="'+esc(e.f)+'"')+'><span class="dp-slot" style="background:'+c+'"><b>'+_dpSlotN(e)+'</b><small>ders</small></span><span class="dp-tt"><b>'+esc(_dpELab(e))+'</b><small>'+esc([x.time,kurs?'Kurs':_dpCut(_dpKonuNow(f,now),80)].filter(Boolean).join(' · ')||'—')+'</small></span></button>'+(act?'<button type="button" class="dp-pe" data-pe="'+e.i+'" aria-label="Düzenle">'+_dpI('pen')+'</button>':'')+'</div>'; }
 function _dpProgScr(){ const y=DP.py&&DP.py!=='tum'?DP.py:'okul', td=_dpToday(), now=dpNowWeek(), days=_dpDays(y); let d=DP.pd||td; if(days.indexOf(d)<0) d=days[0]; DP.pd=d;
@@ -32911,7 +32955,7 @@ function _dpOdWeekHTML(){ const off=DP.odw||0, mon=_dpMonIso(off), t=_kdISO(new 
   if(!_dpOdAll().L.length) h+='<div class="dp-card dp-empty">'+_dpTile('user')+'<p><b>Boş bir kutuya dokun</b>, o gün ve saate özel ders ekle. Öğrenciyi, süresini ve “her hafta tekrarla”yı seçersin.</p></div>';
   h+=_dpOdGrid(D,lo,hi,sn);
   if(nt.length) h+='<div class="dp-card dp-list">'+nt.map(({x,l})=>'<button type="button" class="dp-li" data-odl="'+l.id+'">'+_dpTile('clock')+'<span class="dp-tt"><b>'+esc(l.name)+'</b><small>'+DP_GUN[x.i-1]+' · saati yazılmamış, tabloda görünmüyor</small></span>'+_dpI('chev','dp-chv')+'</button>').join('')+'</div>';
-  h+='<p class="dp-hint">Boş kutuya dokununca o saate ders eklenir, derse dokununca ders açılır. Kırmızı kutu: aynı saatte iki ayrı öğrenci. Köşede ✓ geldi, ✗ gelmedi; turuncu nokta: yoklama bekliyor.</p>';
+  h+='<p class="dp-hint">Boş kutuya dokununca o saate ders eklenir, derse dokununca ders açılır. Kırmızı kutu: aynı saatte iki ayrı öğrenci. Köşede ✓ geldi, ✗ gelmedi; turuncu nokta: yoklama bekliyor; kesik çizgi: telafi dersi.</p>';
   if(typeof odYoklamaHTML==='function'){ try{ h+=odYoklamaHTML(mon,_kdAdd(mon,6),false); }catch(err){ console.warn(err); } }
   const S={}; D.forEach(x=>x.L.forEach(l=>l.sids.forEach((s,j)=>{ const o=S[s]=S[s]||{n:0,mn:0,c:l.cols[j],nm:l.names[j]}; o.n++; o.mn+=l.dur; })));
   const K=Object.keys(S); if(K.length) h+='<div class="dp-oglg">'+K.sort((a,b)=>S[b].n-S[a].n).map(s=>'<span style="--c:'+S[s].c+'"><i></i><b>'+esc(S[s].nm)+'</b><small>'+S[s].n+' ders</small></span>').join('')+'</div>';
@@ -32926,7 +32970,7 @@ function _dpOdGrid(D,lo,hi,sn){ const HH=46, N=hi-lo, y0=lo*60, td=_kdISO(new Da
       h+='<button type="button" class="dp-ogf" style="top:'+(px(s)+2)+'px;height:'+(px(e)-px(s)-4)+'px" data-odn="'+x.iso+'|'+_dpHM(s)+'" aria-label="'+DP_GUN[x.i-1]+' '+_dpHM(s)+' boş, özel ders ekle"></button>'; }); }
     _dpOdClus(it).forEach(c=>{ const ht=Math.max(15,px(c.e)-px(c.s)-4), st='top:'+(px(c.s)+2)+'px;height:'+ht+'px';
       if(c.it.length===1){ const l=c.it[0], g=l.ids.length>1, nm=l.sids.map(sn).join(g?' + ':''), wl=Math.max(3,...nm.split(/\s+/).map(w=>w.length)), mk=_dpOdMk(l);
-        h+='<button type="button" class="dp-ogl'+(g?' g':'')+(l.done?' ok':'')+(mk.yk?' yk':'')+(mk.q?' q':'')+(ht<40?' sm':'')+'" style="'+st+';--c:'+l.cols[0]+';--c2:'+(l.cols[1]||l.cols[0])+';--n:'+wl+'" data-odl="'+l.id+'" aria-label="'+esc(l.name+' · '+DP_GUN[x.i-1]+' '+l.time+'–'+l.end+(mk.yk?' · gelmedi':l.done?' · geldi':mk.q?' · yoklama bekliyor':''))+'"><b>'+esc(nm)+'</b>'+(ht>=27?'<small>'+esc(l.time)+'</small>':'')+(ht>=62&&l.topic?'<small class="tp">'+esc(l.topic)+'</small>':'')+'</button>'+(mk.t?'<i class="dp-ogm '+(mk.t==='✓'?'ok':mk.t==='✗'?'no':'half')+'" style="top:'+(px(c.s)-2)+'px" aria-hidden="true">'+mk.t+'</i>':''); }
+        h+='<button type="button" class="dp-ogl'+(g?' g':'')+(l.done?' ok':'')+(mk.yk?' yk':'')+(mk.q?' q':'')+(l.tel?' tl':'')+(ht<40?' sm':'')+'" style="'+st+';--c:'+l.cols[0]+';--c2:'+(l.cols[1]||l.cols[0])+';--n:'+wl+'" data-odl="'+l.id+'" aria-label="'+esc(l.name+' · '+DP_GUN[x.i-1]+' '+l.time+'–'+l.end+(l.tel?' · telafi dersi':'')+(mk.yk?' · gelmedi':l.done?' · geldi':mk.q?' · yoklama bekliyor':''))+'"><b>'+esc(nm)+'</b>'+(ht>=27?'<small>'+esc(l.time)+'</small>':'')+(ht>=62&&(l.tel||l.topic)?'<small class="tp">'+(l.tel?'telafi':esc(l.topic))+'</small>':'')+'</button>'+(mk.t?'<i class="dp-ogm '+(mk.t==='✓'?'ok':mk.t==='✗'?'no':'half')+'" style="top:'+(px(c.s)-2)+'px" aria-hidden="true">'+mk.t+'</i>':''); }
       else { const S=c.it.slice().sort((p,q)=>p.ix-q.ix), nm=S.map(l=>l.sids.map(sn).join('+')), wl=Math.max(3,...nm.map(w=>w.length)), mx=Math.max(1,Math.floor((ht-16)/12));
         h+='<button type="button" class="dp-ogl x'+(ht<40?' sm':'')+'" style="'+st+';--n:'+wl+'" data-odc="'+S[0].id+'|'+S[1].id+'" aria-label="Çakışma: '+esc(S.map(l=>l.name+' '+l.time).join(', '))+'"><b>⚠</b>'+nm.slice(0,mx).map(w=>'<small>'+esc(w)+'</small>').join('')+(nm.length>mx?'<small>+'+(nm.length-mx)+'</small>':'')+'</button>'; } });
     if(now){ const d=new Date(), m=d.getHours()*60+d.getMinutes(); if(m>y0&&m<hi*60) h+='<i class="dp-ognow" style="top:'+px(m)+'px"></i>'; }
@@ -33093,6 +33137,7 @@ async function _dpClick(e){ const el=e.target.closest('button'); if(!el||el.disa
   if(d.odl) return _dpOdQuick({id:d.odl});
   if(d.ode) return _dpOdQuick({edit:d.ode});
   if(d.odc) return _dpOdClashSheet(d.odc);
+  if(d.tf) return _dpOdQuick({tf:d.tf});
   if(d.yk){ if(typeof odSetSt!=='function') return; const p=d.yk.split('|'), st=odSetSt(p[0],p[1]); toast(st==='done'?'Geldi':st==='yok'?'Gelmedi':'İşaret kaldırıldı'); return _dpOdRefresh(); }
   if(d.ovb){ const n=new Date(); _dpClose(); try{ ODV.tab='ozet'; ODV.sid=null; ODV.d=n.getDate()<=7?new Date(n.getFullYear(),n.getMonth()-1,15):n; odOpen(); }catch(_){ } return; }
   if(d.ocg||d.ocm||d.ocd){ const how=d.ocg?'grp':d.ocd?'del':'mv', p=(d.ocg||d.ocm||d.ocd).split('|'); return _dpOdDo(how,p[0],p[1]); }
