@@ -1,1 +1,1 @@
-{"v": "2026.12.16.6", "notes": "Optik → Elle gir: Hızlı yazım kutusuna yazılan cevaplar artık alınıyor (kutu boş açılır, araya yazılan tire korunur); Optik okumadaki alttaki düğmeler iki sütunda, Sonuçları paylaş (CSV) ve Sonuçları sil artık ekranda"}
+{"v": "2026.12.16.7", "notes": "Çözüm QR'ları: kodunu sonradan giren kullanıcıda 'Sorulara eklenen çözüm linklerini QR olarak bas' kutusu kapalı kalıyordu, artık açık gelir; kutu kapalıysa Çözüm linki penceresi bunu söyler ve QR'ları aç düğmesiyle tek dokunuşta açılır"}
