@@ -1,1 +1,1 @@
-{"v": "2026.12.16.2", "notes": "Kitaptaki soru numarası artık kırpımda kalmıyor: Soruları bul ile alınan ve PDF'ten elle kırpılan sorularda kitap numarası silinir, testte çift numara olmaz (keskin PDF dahil); Kitaptan otomatik testte numarası yazıyla aynı satırda olan soruların ilk satırı silinmiyor"}
+{"v": "2026.12.16.4", "notes": "Görsel temizlenince (Filigran / leke temizle) Düzen ekranındaki soru resmi hemen yenileniyor; Sayfaya sığdır, iki sütuna yayılan geniş soru varken de söylediği sayfa sayısına sığdırıyor"}
