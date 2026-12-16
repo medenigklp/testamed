@@ -4364,6 +4364,13 @@ body:has(.foy-choice-ov) #urfab{display:none!important}
 body:has(#qtool.on.more) #urfab{display:none!important}
 
 </style>
+<style>
+/* 2026.12.16.6 · Optik okuma: alttaki düğmeler (raporlar, karneler, hata defterleri, velilere gönder, CSV, sil) iki sütuna dizilsin;
+   tek satırda ekrana sığmıyor, CSV ve Sonuçları sil ekranın dışında kalıyor, bütün ekran yana kayıyordu */
+#omr .omr-acts{flex-wrap:wrap}
+#omr .omr-acts button{flex:1 1 calc(50% - 4px);min-width:0}
+
+</style>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><img alt=""/><b>testamed</b><small>Hazırlanıyor…</small><i></i></div>
@@ -9567,7 +9574,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.16.5';
+const APP_VERSION='2026.12.16.6';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -23099,12 +23106,12 @@ function omxManual(editId){
   document.querySelectorAll('.om-ov').forEach(x=>x.remove());
   const ov=document.createElement('div'); ov.className='om-ov';
   const keyOf=b=>{ const bk=(BOOKS&&BOOKS[b])||{list:qs}; return bk.list.filter(q=>q && !_noQ(q)); };
-  const draw=()=>{
+  const draw=(fromStr)=>{
     const QL=keyOf(S.book), key=QL.map(q=>String(q.ans||'').trim().slice(0,1).toUpperCase());
     const r={answers:S.ans,key,pts:QL.map(q=>+q.pt||0)}, s=omrScore(r);
     ov.querySelector('.om-sc').innerHTML='<span>'+s.d+' D</span><span>'+s.y+' Y</span><span>'+s.b+' B</span><span>Net '+String(s.net).replace('.',',')+'</span><span class="pu">'+String(s.puan).replace('.',',')+' puan</span>';
     ov.querySelector('.om-gr').innerHTML=S.ans.map((a,i)=>'<div class="om-q"><i>'+(i+1)+'</i>'+'ABCDE'.split('').map(L=>'<button type="button" data-q="'+i+'" data-l="'+L+'" class="'+(a===L?(key[i]===L?'ok':'no'):'')+'">'+L+'</button>').join('')+'</div>').join('');
-    ov.querySelector('.om-str').value=S.ans.map(a=>a||'-').join('');
+    if(!fromStr) ov.querySelector('.om-str').value=S.ans.map(a=>a||'-').join('').replace(/-+$/,'');
   };
   ov.innerHTML='<div class="om-box"><div class="om-h"><b>✍️ Elle sonuç gir</b><button type="button" class="om-x" aria-label="Kapat">✕</button></div>'+
     '<label class="om-f"><span>Öğrenci adı</span><input class="om-name" value="'+esc(S.name)+'" placeholder="Örn. Elif Yıldız"/></label>'+
@@ -23127,7 +23134,8 @@ function omxManual(editId){
   });
   ov.addEventListener('input',e=>{ const t=e.target.closest('.om-str'); if(!t) return;
     const v=t.value.toUpperCase().replace(/[^A-E\-\.0_ ]/g,'').replace(/\s/g,''); const pos=t.selectionStart;
-    S.ans=S.ans.map((_,i)=>{ const ch=v[i]; return ch && /[A-E]/.test(ch)?ch:''; }); draw(); try{ t.setSelectionRange(pos,pos); }catch(_){} });
+    S.ans=S.ans.map((_,i)=>{ const ch=v[i]; return ch && /[A-E]/.test(ch)?ch:''; }); draw(true);
+    if(t.value!==v){ const k=Math.min(v.length,Math.max(0,pos-(t.value.length-v.length))); t.value=v; try{ t.setSelectionRange(k,k); }catch(_){} } });
   draw();
 }
 function _omxStart(){
