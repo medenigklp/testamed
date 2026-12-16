@@ -1,1 +1,1 @@
-{"v": "2026.12.16.4", "notes": "Görsel temizlenince (Filigran / leke temizle) Düzen ekranındaki soru resmi hemen yenileniyor; Sayfaya sığdır, iki sütuna yayılan geniş soru varken de söylediği sayfa sayısına sığdırıyor"}
+{"v": "2026.12.16.5", "notes": "Yazılı sınavda Soru bağla ile bağlanan soru senaryo planındaki puanı alıyor (ör. 2 soruluk 17 puan → 8 ve 9), kalan puan diğer sorulara dağılıyor; MEB senaryosunda 50 puan seçilince Toplam puan 50 oluyor; soru seçme penceresindeki Vazgeç artık bütün plan penceresini kapatmıyor"}

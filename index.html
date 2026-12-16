@@ -9567,7 +9567,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.16.4';
+const APP_VERSION='2026.12.16.5';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -25079,12 +25079,13 @@ function senOpen(){
         '<div class="sen-bb"><button type="button" data-bank="'+i+'">🏦 Bankadan</button><button type="button" data-asg="'+i+'">Soru bağla</button></div></div>'; }).join(''):'<p class="om-p">Henüz plan yok. <b>🏛 MEB senaryosundan doldur</b> ile hazır gelir ya da satırları aşağıya yapıştır.</p>';
     ov.querySelector('#sen-sum').textContent=P.length?('Plan: '+P.reduce((a,p)=>a+p.n,0)+' soru · '+tot+' puan   ·   Testte: '+Q.length+' soru · '+ptQ+' puan'):''; };
   ov.innerHTML='<div class="om-box"><div class="om-h"><b>📋 Senaryo planı</b><button type="button" class="om-x" aria-label="Kapat">✕</button></div>'+
-    '<p class="om-p">MEB ortak yazılı senaryosundaki öğrenme çıktılarını, soru sayılarını ve puanlarını yaz; her çıktının kaç sorusu olduğunu ve puanını takip et. “Soru bağla” ile soruları çıktıya bağlarsın; bağlantılar öğrenme çıktısı tablosuna, karneye ve raporlara da girer.</p>'+
+    '<p class="om-p">MEB ortak yazılı senaryosundaki öğrenme çıktılarını, soru sayılarını ve puanlarını yaz; her çıktının kaç sorusu olduğunu ve puanını takip et. “Soru bağla” ile soruları çıktıya bağlarsın; bağlanan soru o çıktının puanını alır. Bağlantılar öğrenme çıktısı tablosuna, karneye ve raporlara da girer.</p>'+
     '<button type="button" class="sen-meb" data-meb="1">🏛 MEB senaryosundan doldur</button><div id="sen-list"></div><div class="sen-sum" id="sen-sum"></div>'+
     '<label class="om-f"><span>Senaryo satırları (her satıra: kod · öğrenme çıktısı · soru sayısı · puan)</span><textarea id="sen-in" rows="5" placeholder="KİM.10.1.1 Mol kavramını açıklar | 2 soru | 20 puan&#10;KİM.10.1.2 Kimyasal tepkimeleri denkleştirir | 1 soru | 10 puan">'+esc(plan.map(p=>[p.code,p.text].filter(Boolean).join(' ')+' | '+p.n+' soru'+(p.pt?' | '+p.pt+' puan':'')).join('\n'))+'</textarea></label>'+
     '<div class="om-bt"><button type="button" class="om-cancel">Kapat</button><button type="button" class="om-save">Planı kaydet</button></div></div>';
   document.body.appendChild(ov); requestAnimationFrame(()=>ov.classList.add('on')); draw();
   ov.addEventListener('click',e=>{
+    if(e.target.closest('.sen-pick')) return;
     if(e.target===ov || e.target.closest('.om-x') || e.target.closest('.om-cancel')){ ov.remove(); return; }
     if(e.target.closest('[data-meb]')){ ov.remove(); mebOpen(); return; }
     const bk=e.target.closest('[data-bank]'); if(bk){ mebBankPick(+bk.dataset.bank,()=>{ Q.length=0; qs.filter(q=>q && !_noQ(q)).forEach(q=>Q.push(q)); draw(); }); return; }
@@ -25094,7 +25095,7 @@ function senOpen(){
       w.innerHTML='<div class="sen-pw"><b>'+esc(label)+'</b><p>Bu çıktıyı ölçen soruları seç:</p><div class="sen-qs">'+Q.map((q,i)=>'<label class="'+(_senMatch(p,q)?'on':'')+'"><input type="checkbox" data-q="'+i+'"'+(_senMatch(p,q)?' checked':'')+'/><img alt="" src="'+q.img+'"/><span>'+(i+1)+'. soru'+(q.pt?' · '+q.pt+' p':'')+'</span></label>').join('')+'</div><div class="om-bt"><button type="button" class="om-cancel">Vazgeç</button><button type="button" class="om-save">Bağla</button></div></div>';
       ov.appendChild(w);
       w.addEventListener('click',ev=>{ if(ev.target===w || ev.target.closest('.om-cancel')){ w.remove(); return; }
-        if(ev.target.closest('.om-save')){ w.querySelectorAll('[data-q]').forEach(c=>{ const q=Q[+c.dataset.q]; if(c.checked){ q.oc=label; if(!(+q.pt) && p.pt && p.n) q.pt=Math.round(p.pt/p.n*10)/10; } else if(_senMatch(p,q)) delete q.oc; }); w.remove(); draw(); try{ drawRows(); }catch(_){} try{ draftSave&&draftSave(); }catch(_){} toast('Sorular bağlandı'); } });
+        if(ev.target.closest('.om-save')){ w.querySelectorAll('[data-q]').forEach(c=>{ const q=Q[+c.dataset.q]; if(c.checked){ q.oc=label; if(!(+q.pt) && p.pt && p.n) q.pt=Math.round(p.pt/p.n*10)/10; } else if(_senMatch(p,q)) delete q.oc; }); w.remove(); let _sp=false; try{ _sp=typeof _senRepts==='function' && _senRepts(); }catch(_){} draw(); try{ drawRows(); }catch(_){} try{ draftSave&&draftSave(); }catch(_){} toast(_sp?'Sorular bağlandı · puanları senaryodan verildi':'Sorular bağlandı'); } });
       w.addEventListener('change',ev=>{ const c=ev.target.closest('[data-q]'); if(c) c.closest('label').classList.toggle('on',c.checked); }); }
   });
 }
@@ -25361,7 +25362,7 @@ function _g8Start(){
     'Test dosyası aç (.tmt): meslektaşının paylaştığı testamed testini açar; kitaplığına eklenir ve düzenlemeye hazır gelir.']);
   add('sorular',[{t:'🤖 Çözüm: sorunun ⋯ menüsünde yapay zekâyla çözüm alırsın (anahtar girdiysen doğrudan, girmediysen soru ve istem ChatGPT, Gemini ya da Claude uygulamasına gider) ya da ✍️ Elle çiz ile kareli alana kendi çözümünü yazarsın. Paylaş → Çözümlü cevap anahtarı hepsini tek PDF yapar.',
     s:'Çözüm: sorunun üç nokta menüsünden yapay zekâyla çözüm alır ya da elle çizersin. Paylaş menüsündeki çözümlü cevap anahtarı hepsini tek PDF yapar.'}]);
-  add('kitapcik',[{t:'🏛 MEB senaryosundan yazılı: ana ekrandaki satırla ya da Senaryo planı penceresindeki düğmeyle açılır. MEB ÖDSGM 2026-2027 1. dönem ortak yazılı tablolarından ders (Matematik, Fizik, Kimya, Biyoloji), sınıf (9–12), sınav (1. ya da 2. yazılı) ve senaryo seçersin; öğrenme çıktıları, soru sayıları ve puanlar senaryo planına gelir, yazılı modu ve puan tablosu açılır. Her öğrenme çıktısına 🏦 Bankadan ile soru ekler ya da Soru bağla ile var olan soruyu bağlarsın; puanlar sorulara dağıtılır.',
+  add('kitapcik',[{t:'🏛 MEB senaryosundan yazılı: ana ekrandaki satırla ya da Senaryo planı penceresindeki düğmeyle açılır. MEB ÖDSGM 2026-2027 1. dönem ortak yazılı tablolarından ders (Matematik, Fizik, Kimya, Biyoloji), sınıf (9–12), sınav (1. ya da 2. yazılı) ve senaryo seçersin; öğrenme çıktıları, soru sayıları ve puanlar senaryo planına gelir, yazılı modu ve puan tablosu açılır. Her öğrenme çıktısına 🏦 Bankadan ile soru ekler ya da Soru bağla ile var olan soruyu bağlarsın; bağlanan soru çıktının puanını alır (ör. 2 soruluk 17 puan → 8 ve 9), kalan puan diğer sorulara dağılır.',
     s:'MEB senaryosundan yazılı: ders, sınıf, sınav ve senaryoyu seçince öğrenme çıktıları, soru sayıları ve puanlar hazır gelir; sorular bankadan eklenir.'}]);
   add('kitapcik',[{t:'📋 Senaryolu yazılı: Yazılı sınav modunda Puan tablosu kutusu ilk sayfanın üstüne Soru No · Puan Değeri · Alınan Puan tablosunu koyar. Senaryo planı penceresine MEB senaryosundaki öğrenme çıktılarını, soru sayılarını ve puanları yazar, soruları çıktılara bağlarsın; eksik ve tamam olanları görürsün.',
     s:'Senaryolu yazılı: yazılı modunda puan tablosu ilk sayfanın üstüne gelir. Senaryo planında öğrenme çıktılarını, soru sayılarını ve puanları takip edersin.'},
@@ -34832,10 +34833,12 @@ function mebApply(){
   const P=_mebPts(R,MEB.pt), plan=R.map((r,i)=>{ const s=_mebSplit(r.oc); return {code:s.code,text:s.text,n:r.n,pt:P[i]}; });
   senSet(plan);
   const y=$('f-yazili'); if(y && !y.checked){ y.checked=true; try{ onYaziliToggle(); }catch(_){} }
+  try{ const ft=$('f-total'); if(ft) ft.value=MEB.pt; if(typeof _senRepts==='function') _senRepts(); else spread(); }catch(_){}
   const pt=$('f-ptab'); if(pt) pt.checked=true;
   const l=$('f-lesson'); if(l && !l.value.trim()) l.value=MEB.d==='Kimya'?'KİMYA':MEB.d==='Fizik'?'FİZİK':MEB.d==='Biyoloji'?'BİYOLOJİ':'MATEMATİK';
   const c=$('f-class'); if(c && !c.value.trim()) c.value=MEB.s+'. Sınıf';
   const kd=$('f-kind'); if(kd && !kd.value.trim()) kd.value='1. Dönem '+(MEB.y+1)+'. Ortak Yazılı Sınav';
+  try{ saveTmpl(); }catch(_){}
   try{ preview(); }catch(_){}
   mebClose(); toast('Senaryo '+(MEB.k+1)+': '+plan.reduce((a,p)=>a+p.n,0)+' soru · '+MEB.pt+' puan — şimdi her öğrenme çıktısına soru ekle');
   setTimeout(()=>{ try{ senOpen(); }catch(e){ console.warn(e); } },120);
@@ -34857,7 +34860,7 @@ async function mebBankPick(i,after){
   w.addEventListener('click',ev=>{ if(ev.target===w || ev.target.closest('.om-cancel')){ w.remove(); return; }
     if(ev.target.closest('.om-save')){ const per=p.n?Math.round((+p.pt||0)/p.n*10)/10:0; let n=0;
       w.querySelectorAll('[data-r]:checked').forEach(c=>{ const r=list[+c.dataset.r]; if(!r) return; const q=_bankToQ(r); q.oc=label; if(per) q.pt=per; qs.push(q); n++; });
-      w.remove(); try{ drawTray(); }catch(_){} try{ draftSave&&draftSave(); }catch(_){} if(after) after(); toast(n?n+' soru eklendi ve çıktıya bağlandı':'Soru seçilmedi'); } });
+      w.remove(); try{ drawTray(); }catch(_){} try{ if(n && typeof _senRepts==='function') _senRepts(); }catch(_){} try{ draftSave&&draftSave(); }catch(_){} if(after) after(); toast(n?n+' soru eklendi ve çıktıya bağlandı':'Soru seçilmedi'); } });
 }
 function _mebStart(){
   if(_mebStart.done) return; _mebStart.done=1;
@@ -38063,6 +38066,60 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     if(g && Array.isArray(g.li)) g.li.push({t:'🔢 Kitaptaki soru numarası: yazısı olan PDF’ten kırptığın ya da Soruları bul ile aldığın sorulardaki kitap numarası kendiliğinden silinir; testamed soruları kendisi numaralar. Fotoğraftan kırparken kutuyu numaranın sağından başlat.',
       s:'Kitaptaki soru numarası: yazısı olan PDF’ten kırptığın ya da Soruları bul ile aldığın sorulardaki kitap numarası kendiliğinden silinir; testamed soruları kendisi numaralar. Fotoğraftan kırparken kutuyu numaranın sağından başlat.'});
   }catch(_){}
+})();
+
+</script>
+<script>
+/* 2026.12.16.5 · senaryolu yazılı: "Soru bağla" ile bağlanan soru, senaryo planındaki puanı alır */
+(function(){
+  'use strict';
+  if(typeof spread!=='function' || typeof senGet!=='function' || typeof _senMatch!=='function') return;
+  const lab=p=>[p.code,p.text].filter(Boolean).join(' ');
+  /* pt puanı d soruya böl: tam sayıysa tam sayılarla (artan puan sondaki sorulara +1, spread() gibi);
+     değilse 0,1 hassasiyetle, yuvarlama farkı sonuncuya */
+  function shares(pt,d){
+    pt=+pt||0; d=Math.max(0,d|0); if(!d) return [];
+    if(!(pt>0)) return new Array(d).fill(0);
+    if(Math.abs(pt-Math.round(pt))<1e-9){ const P=Math.round(pt), b=Math.floor(P/d), x=P-b*d; return Array.from({length:d},(_,i)=>b+(i>=d-x?1:0)); }
+    const out=[]; let acc=0;
+    for(let i=0;i<d;i++){ const v=i===d-1?Math.round((pt-acc)*10)/10:Math.round(pt/d*10)/10; out.push(v); acc=Math.round((acc+v)*10)/10; }
+    return out;
+  }
+  /* sorunun bağlı olduğu plan satırı: önce etiketi birebir aynı olan, yoksa eşleşen ilk satır */
+  function rowOf(P,q){ const o=String(q.oc||''); if(!o) return -1; let i=P.findIndex(p=>lab(p)===o); if(i<0) i=P.findIndex(p=>_senMatch(p,q)); return i; }
+  /* yazılı modu açık ve senaryo planı varken: plana bağlı her soru → puanı (satırın puanı, satırdaki soru sayısına bölünür) */
+  function ptsMap(real){
+    const M=new Map();
+    const y=$('f-yazili'); if(!(y && y.checked)) return M;
+    const P=senGet(); if(!Array.isArray(P) || !P.length) return M;
+    const G=P.map(()=>[]);
+    real.forEach(q=>{ const i=rowOf(P,q); if(i>=0 && +P[i].pt>0) G[i].push(q); });
+    G.forEach((L,i)=>{ if(!L.length) return; const S=shares(+P[i].pt,Math.max(L.length,+P[i].n||1)); L.forEach((q,k)=>M.set(q,S[k])); });
+    return M;
+  }
+  window._senPtsMap=ptsMap; window._senShares=shares;
+  /* puan dağıtımı: plana bağlı sorular senaryo puanını alır; kalan puan bağlı olmayan sorulara eşit dağılır
+     (Soru başına yazılıysa bağlı olmayanlar onu alır). Plan yoksa ya da bağlı soru yoksa eski dağıtım. */
+  const sp0=spread;
+  spread=function(){
+    const real=qs.filter(q=>q && !_noQ(q));
+    let M=null; try{ M=ptsMap(real); }catch(e){ console.warn('senaryo puanı',e); M=null; }
+    if(!M || !M.size) return sp0.apply(this,arguments);
+    const total=parseInt($('f-total') && $('f-total').value)||100, each=parseInt($('f-each') && $('f-each').value);
+    const rest=real.filter(q=>!M.has(q));
+    let used=0; M.forEach(v=>{ used+=v; });
+    const R=each>0?rest.map(()=>each):shares(Math.max(0,Math.round((total-used)*10)/10),rest.length);
+    M.forEach((v,q)=>{ q.pt=v; });
+    rest.forEach((q,i)=>{ q.pt=R[i]||0; });
+    qs.forEach(q=>{ if(q && _noQ(q)) q.pt=0; });
+    drawRows(); preview(); drawEditBar();
+  };
+  /* bağlama / bankadan ekleme / senaryo kurma sonrası: puanları yeniden dağıt; bağlı soru varsa true */
+  window._senRepts=function(){
+    let n=0;
+    try{ n=ptsMap(qs.filter(q=>q && !_noQ(q))).size; spread(); }catch(e){ console.warn('senaryo puanı',e); }
+    return n>0;
+  };
 })();
 
 </script>
