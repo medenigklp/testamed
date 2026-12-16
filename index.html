@@ -4371,6 +4371,13 @@ body:has(#qtool.on.more) #urfab{display:none!important}
 #omr .omr-acts button{flex:1 1 calc(50% - 4px);min-width:0}
 
 </style>
+<style>
+/* çözüm linki penceresi: QR basma kapalıyken uyarı */
+.lq-off{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;background:#FFF7E6;border:1.5px solid #F2C46D;font-size:12.5px;line-height:1.4;color:#7A4B00}
+.lq-off span{flex:1;min-width:0}
+.lq-off button{flex:0 0 auto;padding:9px 12px;border-radius:9px;border:0;background:var(--or);color:#fff;font:700 13px var(--body)}
+
+</style>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><img alt=""/><b>testamed</b><small>Hazırlanıyor…</small><i></i></div>
@@ -8792,6 +8799,7 @@ function openLinkDialog(q){
     '<p class="tm-p">Çözüm videosunun ya da sayfasının adresini yapıştır. Sorunun çözüm alanının köşesine küçük bir QR basılır; öğrenci telefonuyla okutup çözümü açar.</p>'+
     '<input id="lq-in" type="url" inputmode="url" autocomplete="off" placeholder="https://youtu.be/..." value="'+esc(q.link||'')+'"/>'+
     '<div class="tm-qr" id="lq-prev"></div>'+
+    (($('f-lqr') && !$('f-lqr').checked)?'<div class="lq-off" id="lq-off"><span>QR basma şu an kapalı; eklediğin linklerin QR\'ı PDF\'te görünmez.</span><button type="button" id="lq-on">QR\'ları aç</button></div>':'')+
     '<div class="tm-btns">'+(q.link?'<button class="tm-del" id="lq-del">Kaldır</button>':'')+'<button id="lq-no">Vazgeç</button><button class="tm-pri" id="lq-ok">Kaydet</button></div></div>';
   document.body.appendChild(ov);
   const inp=ov.querySelector('#lq-in'), pv=ov.querySelector('#lq-prev');
@@ -8799,9 +8807,12 @@ function openLinkDialog(q){
   inp.addEventListener('input',upd); upd();
   ov.addEventListener('click',e=>{ if(e.target===ov) closeTmDlg(); });
   ov.querySelector('#lq-no').onclick=closeTmDlg;
-  const done=v=>{ _sync(q,'link',v||null); if(!v) delete q.link; closeTmDlg(); try{ drawRows(); }catch(_){} if(BOOKS.length) recalcAndRedrawPages(); try{ updateQTool(); }catch(_){} toast(v?'Çözüm QR\'ı eklendi':'Çözüm linki kaldırıldı'); };
+  const done=v=>{ _sync(q,'link',v||null); if(!v) delete q.link; closeTmDlg(); try{ drawRows(); }catch(_){} if(BOOKS.length) recalcAndRedrawPages(); try{ updateQTool(); }catch(_){} toast(v?(($('f-lqr') && !$('f-lqr').checked)?'Çözüm linki kaydedildi · QR basma kapalı':'Çözüm QR\'ı eklendi'):'Çözüm linki kaldırıldı'); };
   ov.querySelector('#lq-ok').onclick=()=>{ const u=lqrNorm(inp.value); if(u){ try{ QR.make(u); }catch(e){ toast('Link çok uzun — kısaltılmış bir link dene',true); return; } } done(u); };
   const del=ov.querySelector('#lq-del'); if(del) del.onclick=()=>done('');
+  const on=ov.querySelector('#lq-on'); if(on) on.onclick=()=>{ const c=$('f-lqr'); if(c) c.checked=true; try{ if(CFG) CFG.lqr=true; }catch(_){}
+    try{ saveTmpl(); }catch(_){} try{ rdSetSums(); }catch(_){} const n=ov.querySelector('#lq-off'); if(n) n.remove();
+    try{ if(BOOKS.length) recalcAndRedrawPages(); }catch(_){} toast('Çözüm QR\'ları açıldı · PDF\'te basılacak'); };
   setTimeout(()=>{ try{ inp.focus(); }catch(_){} },60);
 }
 function closeTmDlg(){ const o=document.getElementById('tm-dlg'); if(o) o.remove(); }
@@ -9574,7 +9585,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.16.6';
+const APP_VERSION='2026.12.16.7';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -35740,9 +35751,10 @@ function lkCount(){ return Object.keys(LK_G).filter(lkCan).length; }
 function lkTry(code){
   const n=lkNorm(code); if(!n) return null;
   const tok=lkTok(n), g=LK_H[lkSha(tok)]; if(!g) return null;
+  const was=Object.keys(LK_G).filter(lkCan);
   const a=lkStored(); if(!a.includes(tok)){ a.push(tok); try{ localStorage.setItem(LK_KEY,JSON.stringify(a)); }catch(_){} }
   lkLoad();
-  let back=false; try{ back=lkRestore(g); }catch(_){}
+  let back=false; try{ back=lkRestore(g,was); }catch(_){}
   if(back){ try{ sessionStorage.setItem('testamed_lkmsg', g==='*'?'🔓 Bütün özellikler açıldı · önceki ayarların geri geldi':'🔓 '+LK_G[g].t+' açıldı · önceki ayarların geri geldi'); }catch(_){}
     setTimeout(()=>location.reload(),350); return g; }
   try{ lkAfter(); }catch(e){ console.warn(e); }
@@ -35756,7 +35768,7 @@ const LK_SNAPF={tasarim:['f-template','f-cover','f-cover-time','f-cover-note','f
   logo:['f-watermark','f-logo-wm'], sinif:['f-stu-on','f-qr','f-lqr','f-chem-on','f-ptab','f-octable']};
 try{ if(!LK_ON.has('*') && !localStorage.getItem(LK_SNAP)) localStorage.setItem(LK_SNAP,JSON.stringify({tmpl:localStorage.getItem(TMPL_KEY)||'',at:Date.now()})); }catch(_){}
 try{ if(typeof BK_SKIP!=='undefined'){ [LK_KEY,LK_SNAP].forEach(k=>{ if(BK_SKIP.indexOf(k)<0) BK_SKIP.push(k); }); } }catch(_){}
-function lkRestore(g){
+function lkRestore(g,was){
   let sn=null; try{ sn=JSON.parse(localStorage.getItem(LK_SNAP)||'null'); }catch(_){}
   if(!sn) return false;
   const groups=g==='*'?Object.keys(LK_SNAPF):(LK_SNAPF[g]?[g]:[]);
@@ -35765,7 +35777,13 @@ function lkRestore(g){
   groups.forEach(k=>LK_SNAPF[k].forEach(f=>{ if(!(f in snapT)) return;
     const e=document.getElementById(f), dv=e?(e.type==='checkbox'?e.checked:e.value):undefined;
     if(JSON.stringify(snapT[f])!==JSON.stringify(cur[f]) || (e && JSON.stringify(snapT[f])!==JSON.stringify(dv))){ cur[f]=snapT[f]; ch=true; } }));
-  if(ch){ try{ localStorage.setItem(TMPL_KEY,JSON.stringify(cur)); }catch(_){} }
+  // kilitliyken hiç seçilemeyen kutular eski ayarlarda yoksa varsayılanına döner (ör. çözüm linklerini QR olarak bas: açık)
+  const W=was||[], hasT=Object.keys(cur).length>0; let df=false;
+  groups.forEach(k=>{ if(W.indexOf(k)>=0) return; LK_SNAPF[k].forEach(f=>{ if(f in snapT) return;
+    const e=document.getElementById(f); if(!e || e.type!=='checkbox' || !e.defaultChecked) return;
+    if(!e.checked){ e.checked=true; df=true; }
+    if(hasT && cur[f]!==true){ cur[f]=true; df=true; } }); });
+  if(ch || (df && hasT)){ try{ localStorage.setItem(TMPL_KEY,JSON.stringify(cur)); }catch(_){} }
   if(lkAll()){ try{ localStorage.removeItem(LK_SNAP); }catch(_){} }
   return ch;
 }
