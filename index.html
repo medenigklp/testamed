@@ -9561,7 +9561,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.16.1';
+const APP_VERSION='2026.12.16.2';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -37887,6 +37887,164 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       return r;
     };
   }
+})();
+
+</script>
+<script>
+/* 2026.12.16.2 · kitaptaki soru numarası kırpımda kalmasın (çift numara olmasın) */
+(function(){
+  'use strict';
+  const NUMRE=/^(\s*)(\d{1,3})([.)])(\s*)(\S?)/;
+  /* numaranın genişliği: yazıyla aynı parçadaysa (ör. "2. Proton sayısı…") yalnız numara kadar maskele.
+     Önceden bütün ilk satır siliniyordu (Kitaptan otomatik test). */
+  function numRight(it){
+    const s=it.s, m=s.match(NUMRE); if(!m) return it.x+it.w;
+    if(!m[5]) return it.x+it.w;                                  // parça yalnız numara
+    const k=s.indexOf(m[5], m[1].length+m[2].length+1); if(k<=0) return it.x+it.w;
+    const prop=it.x+it.w*(k/s.length)-0.6;                       // yazının başladığı yer (oransal)
+    const glyph=it.x+it.h*(m[2].length*0.62+0.36)+0.4;           // rakam + nokta genişliği
+    return Math.max(it.x+it.h*0.5, Math.min(prop,glyph));
+  }
+  window._tmNumRight=numRight;
+
+  /* 0) PDF'ten yüksek çözünürlüklü yeniden kırpım (elle kırpma, Soruları bul) numara maskesini de uygulasın */
+  if(typeof _vecRender==='function'){
+    _vecRender=async function(d,c){
+      const p=await d.pdf.getPage(c.p), vr=c.vr||0, v1=p.getViewport({scale:1,rotation:vr});
+      const X0=c.x*v1.width, Y0=c.y*v1.height, bw=Math.max(4,c.w*v1.width), bh=Math.max(4,c.h*v1.height);
+      const s=Math.min(4.2,MAXW/bw), W=Math.max(1,Math.round(bw*s)), H=Math.max(1,Math.round(bh*s));
+      if(W*H>12e6) return null;
+      const vp=p.getViewport({scale:s,rotation:vr,offsetX:-X0*s,offsetY:-Y0*s});
+      const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,W,H);
+      await p.render({canvasContext:g,viewport:vp}).promise;
+      try{ p.cleanup(); }catch(_){}
+      if(Array.isArray(c.m) && c.m.length===4){ g.fillStyle='#fff'; g.fillRect((c.m[0]*v1.width-X0)*s,(c.m[1]*v1.height-Y0)*s,c.m[2]*v1.width*s,c.m[3]*v1.height*s); }
+      const t=document.createElement('canvas'); t.width=W+PAD*2; t.height=H+PAD*2; const tg=t.getContext('2d'); tg.fillStyle='#fff'; tg.fillRect(0,0,t.width,t.height); tg.drawImage(cv,PAD,PAD);
+      return {img:t.toDataURL('image/jpeg',0.9), w:t.width, h:t.height};
+    };
+  }
+
+  /* 1) Sayfa taraması: numara maskesi yalnız numarayı kapsasın */
+  if(typeof otoScanPage==='function' && typeof otoItems==='function'){
+    const _osp=otoScanPage;
+    otoScanPage=async function(doc,pn,F){
+      const R=await _osp.apply(this,arguments);
+      try{
+        const P=await otoItems(doc,pn);
+        (R.qs||[]).forEach(q=>{ const b=q.box; if(!b || b.nx0==null) return;
+          const it=P.its.find(i=>!i.r && Math.abs(i.x-(b.nx0+1.6))<0.7 && i.y>=b.ny0-0.5 && i.y<=b.ny1+0.5 && (i.s.trim().match(NUMRE)||[])[2]===String(q.n));
+          if(!it) return;
+          const r=numRight(it)+1.6; if(r<b.nx1) b.nx1=r; });
+      }catch(_){}
+      return R;
+    };
+  }
+
+  /* 2) Soruları bul (PDF metni): kutudaki kitap numarası silinir, soru numaranın sağından başlar; keskin PDF'te de maskelenir */
+  if(typeof _aqPdf==='function'){
+    _aqPdf=async function(){
+      const d=active, pn=pageNo, ex=[]; for(let k=-3;k<=3;k++){ const p=pn+k; if(p>=1 && p<=d.pages) ex.push(p); }
+      const F=await otoFurn(d,ex), R=await otoScanPage(d,pn,F), W=R.W, H=R.H, out=[];
+      R.qs.forEach(q=>{ const b=q.box; out.push({x:b.x0/W, y:b.y0/H, w:(b.x1-b.x0)/W, h:(b.y1-b.y0)/H, n:q.n, ans:(q.opt && R.key && R.key[q.n])||'', on:true,
+        nm:(b.nx0!=null && b.nx1>b.nx0)?[b.nx0/W, b.ny0/H, (b.nx1-b.nx0)/W, (b.ny1-b.ny0)/H]:null}); });
+      (R.ctx||[]).forEach(z=>{ const b=z.box; out.push({x:b.x0/W, y:b.y0/H, w:(b.x1-b.x0)/W, h:(b.y1-b.y0)/H, n:null, ans:'', on:true, ctx:[z.a,z.b], dir:z.tail||''}); });
+      return _aqOrder(out.map(_aqSnapB).filter(Boolean));
+    };
+  }
+  /* sayfa tuvalinde bölgeyi geçici beyazlatıp kırp; soldaki boşluğu at */
+  function maskCrop(b,nm,run){
+    const cv=$('page'); if(!cv || !nm) return run(b);
+    const W=cv.width, H=cv.height, cx=nm[0]+nm[2]/2, cy=nm[1]+nm[3]/2;
+    if(!(cx>b.x && cx<b.x+b.w && cy>b.y && cy<b.y+b.h)) return run(b);   // kutu bölünmüş/taşınmışsa dokunma
+    let c=null, saved=null; const x=Math.max(0,Math.floor(nm[0]*W)-1), y=Math.max(0,Math.floor(nm[1]*H)-1), w=Math.min(W-x,Math.ceil(nm[2]*W)+2), h=Math.min(H-y,Math.ceil(nm[3]*H)+2);
+    try{ c=cv.getContext('2d'); saved=c.getImageData(x,y,w,h); c.fillStyle='#fff'; c.fillRect(x,y,w,h); }catch(_){ return run(b); }
+    let nb=b;
+    try{
+      const bx0=Math.max(0,Math.round(b.x*W)), by0=Math.max(0,Math.round(b.y*H)), bw=Math.min(W-bx0,Math.round(b.w*W)), bh=Math.min(H-by0,Math.round(b.h*H));
+      if(bw>8 && bh>8){
+        const d=c.getImageData(bx0,by0,bw,bh).data; let minx=bw;
+        for(let yy=0;yy<bh;yy++){ const r=yy*bw*4; for(let xx=0;xx<minx;xx++){ const o=r+xx*4; if(d[o]<190||d[o+1]<190||d[o+2]<190){ minx=xx; break; } } }
+        const m=Math.max(2,Math.round(W*0.006));
+        if(minx<bw && minx>m*2 && minx<bw*0.35){ const dx=(minx-m)/W; nb=Object.assign({},b,{x:b.x+dx,w:b.w-dx}); }
+      }
+    }catch(_){}
+    let pc;
+    try{ pc=run(nb); } finally { try{ c.putImageData(saved,x,y); }catch(_){} }
+    if(pc && pc.crop && !pc.crop.m) pc.crop.m=[nm[0],nm[1],nm[2],nm[3]];
+    return pc;
+  }
+  if(typeof _aqCrop==='function'){
+    const _aqc=_aqCrop;
+    _aqCrop=function(b){ if(!b || b.ctx || !b.nm) return _aqc(b); return maskCrop(b,b.nm,_aqc); };
+  }
+
+  /* 3) Elle kırpılan PDF sorusu: kutunun sol üstündeki kitap numarası silinir (yazısı olan PDF'lerde) */
+  function _imgLoad(src){ return new Promise((ok,no)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=no; i.src=src; }); }
+  async function _paintMask(src,rect,trim){
+    const im=await _imgLoad(src), t=document.createElement('canvas'); t.width=im.naturalWidth; t.height=im.naturalHeight;
+    const g=t.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0); g.fillStyle='#fff'; g.fillRect(rect[0],rect[1],rect[2],rect[3]);
+    let cut=0;
+    if(trim){
+      const W=t.width, H=t.height, d=g.getImageData(0,0,W,H).data; let minx=W-PAD;
+      for(let y=PAD;y<H-PAD;y++){ const r=y*W*4; for(let x=PAD;x<minx;x++){ const o=r+x*4; if(d[o]<190||d[o+1]<190||d[o+2]<190){ minx=x; break; } } }
+      if(minx-PAD>10 && minx<W*0.4) cut=minx-PAD-4;
+    }
+    let out=t;
+    if(cut>0){ out=document.createElement('canvas'); out.width=t.width-cut; out.height=t.height; const o=out.getContext('2d'); o.fillStyle='#fff'; o.fillRect(0,0,out.width,out.height); o.drawImage(t,-cut,0); o.fillRect(0,0,PAD,out.height); }
+    const png=/^data:image\/png/.test(src);
+    return {src:png?out.toDataURL('image/png'):out.toDataURL('image/jpeg',0.9), w:out.width, h:out.height, cut};
+  }
+  async function numMaskQ(q,doc){
+    try{
+      const cr=q.crop; if(!cr || !cr.p || cr.m || !q.img) return;
+      const P=await otoItems(doc,cr.p); if(!P || !P.its || P.its.length<6) return;
+      if(q.crop!==cr || cr.m) return;
+      const W=P.W, H=P.H, cx0=cr.x*W, cy0=cr.y*H, cw=cr.w*W, ch=cr.h*H;
+      const inside=P.its.filter(i=>!i.r && i.x>=cx0-1 && i.x<=cx0+cw && i.y>=cy0 && i.y-i.h<=cy0+ch);
+      if(!inside.length) return;
+      const L=otoLines(inside); if(!L.length) return;
+      const l=L[0], it=l.its[0]; if(!it) return;
+      const s=it.s.trim(), m=s.match(NUMRE); if(!m) return;
+      if(it.x>cx0+cw*0.2 || it.y-it.h>cy0+Math.max(it.h*3,ch*0.25)) return;     // sol üstte değil
+      const line=l.its.map(i=>i.s).join(' ');
+      if(/soru(lar)?[ıiuü]?\b/i.test(line) && /\d\s*(ve|-|–|,)\s*\d/.test(line)) return;   // "1 ve 2. soruları…" yönergesi
+      const nx0=it.x-1.6, nx1=numRight(it)+1.6, ny0=it.y-it.h*1.02, ny1=it.y+it.h*0.32;
+      cr.m=[nx0/W, ny0/H, (nx1-nx0)/W, (ny1-ny0)/H];                  // keskin PDF ve yeniden kırpım da maskeler
+      for(let k=0;k<3;k++){
+        const src0=q.img, qw=q.w, qh=q.h, sx=(qw-2*PAD)/cw, sy=(qh-2*PAD)/ch;
+        const rect=[PAD+(nx0-cx0)*sx, PAD+(ny0-cy0)*sy, (nx1-nx0)*sx, (ny1-ny0)*sy];
+        const r=await _paintMask(src0,rect,true);
+        if(q.img!==src0) continue;                                  // bu arada yüksek çözünürlüklüsü geldiyse onu da maskele
+        q.img=r.src; q.w=r.w; q.h=r.h;
+        if(r.cut>0){ const dx=(r.cut/sx)/W; cr.x=cr.x+dx; cr.w=cr.w-dx; }
+        if(q.img0){ try{ const r0=await _paintMask(q.img0,rect,false); let s0=r0.src;
+            if(r.cut>0){ const im0=await _imgLoad(s0), t0=document.createElement('canvas'); t0.width=im0.naturalWidth-r.cut; t0.height=im0.naturalHeight;
+              const g0=t0.getContext('2d'); g0.fillStyle='#fff'; g0.fillRect(0,0,t0.width,t0.height); g0.drawImage(im0,-r.cut,0); g0.fillRect(0,0,PAD,t0.height); s0=t0.toDataURL('image/jpeg',0.9); }
+            q.img0=s0; }catch(_){} }
+        try{ if(cr.vk && typeof imgKey==='function') cr.vk=imgKey(q.img); }catch(_){}
+        break;
+      }
+      try{ drawTray(); }catch(_){}
+      try{ if(typeof screen!=='undefined' && screen==='set'){ drawRows(); preview(); } }catch(_){}
+    }catch(_){}
+  }
+  window._tmNumMaskQ=numMaskQ;
+  if(typeof confirmFloatingCrop==='function'){
+    const _cfc=confirmFloatingCrop;
+    confirmFloatingCrop=function(){
+      const n0=qs.length, a=active;
+      const r=_cfc.apply(this,arguments);
+      try{ if(qs.length===n0+1 && a && a.kind==='pdf' && !(a.rot||0) && !(a.fine||0)){ const q=qs[qs.length-1]; if(q && q.crop && q.crop.p && !q.crop.m) window._tmNmLast=numMaskQ(q,a); } }catch(_){}
+      return r;
+    };
+  }
+
+  /* kılavuz: Soru ekleme bölümüne not */
+  try{
+    const g=(typeof GUIDE!=='undefined'?GUIDE:[]).find(x=>x.id==='ekle');
+    if(g && Array.isArray(g.li)) g.li.push({t:'🔢 Kitaptaki soru numarası: yazısı olan PDF’ten kırptığın ya da Soruları bul ile aldığın sorulardaki kitap numarası kendiliğinden silinir; testamed soruları kendisi numaralar. Fotoğraftan kırparken kutuyu numaranın sağından başlat.',
+      s:'Kitaptaki soru numarası: yazısı olan PDF’ten kırptığın ya da Soruları bul ile aldığın sorulardaki kitap numarası kendiliğinden silinir; testamed soruları kendisi numaralar. Fotoğraftan kırparken kutuyu numaranın sağından başlat.'});
+  }catch(_){}
 })();
 
 </script>
