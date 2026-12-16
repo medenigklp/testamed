@@ -4349,6 +4349,16 @@ body.fg-drawing #ur-fab,body.fg-drawing .ur-fab{display:none!important}
 .ig3-reels{flex-basis:100%;padding:12px;border-radius:12px;border:none;background:#111827;color:#fff;font:800 14px var(--body)}
 
 </style>
+<style>
+/* 2026.12.16.1 · eğitim videoları çekilirken bulunan küçük görünüm düzeltmeleri */
+/* seçim pencerelerinde (çerçeve, not vb.) düğmeler koyu gri zeminde zor okunuyordu */
+.foy-choice-ov .foy-choice button{background:#F6F8F5}
+.foy-choice-ov .foy-choice button:active{background:var(--tint)}
+.foy-choice-ov .foy-choice button.cx{background:none}
+/* açık bir seçim penceresinin üstünde "Geri al" düğmesi durmasın */
+body:has(.foy-choice-ov) #urfab{display:none!important}
+
+</style>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><img alt=""/><b>testamed</b><small>Hazırlanıyor…</small><i></i></div>
@@ -9551,7 +9561,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.15.1';
+const APP_VERSION='2026.12.16.1';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -37851,6 +37861,33 @@ function _ig3Start(){
         return typeof it==='string'?n:Object.assign({},it,{t:n}); }); });
   }catch(e){ console.warn('ig3',e); } }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_ig3Start); else _ig3Start();
+
+</script>
+<script>
+/* 2026.12.16.1 · eğitim videoları çekilirken bulunan düzeltmeler */
+(function(){
+  'use strict';
+  /* Düzen ekranında soru silinince ya da eklenince puanlar yeniden dağıtılsın:
+     "Toplam puan" yazılıyken toplam her zaman tam tutmalı (önceden 12 sorudan biri silinince toplam 92 kalıyordu). */
+  if(typeof drawRows==='function' && typeof spread==='function'){
+    const _dr=drawRows; let busy=false, lastN=null;
+    drawRows=function(){
+      const r=_dr.apply(this,arguments);
+      if(busy) return r;
+      try{
+        if(typeof screen==='undefined' || screen!=='set'){ lastN=null; return r; }
+        const real=qs.filter(q=>!_noQ(q)), n=real.length;
+        if(lastN!==null && n!==lastN && n>0){
+          const tot=parseInt(($('f-total')||{}).value)||100, each=parseInt(($('f-each')||{}).value);
+          const sum=real.reduce((t,q)=>t+(+q.pt||0),0), want=each>0?each*n:tot;
+          if(Math.abs(sum-want)>0.001){ busy=true; try{ spread(); }finally{ busy=false; } }
+        }
+        lastN=n;
+      }catch(_){}
+      return r;
+    };
+  }
+})();
 
 </script>
 </body>
