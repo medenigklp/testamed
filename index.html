@@ -4359,6 +4359,11 @@ body.fg-drawing #ur-fab,body.fg-drawing .ur-fab{display:none!important}
 body:has(.foy-choice-ov) #urfab{display:none!important}
 
 </style>
+<style>
+/* 2026.12.16.3 · önizlemede soru araç çubuğunun genişletilmiş panelinin üstünde "Geri al" düğmesi durmasın (Önceki sayfa düğmesini kapatıyordu) */
+body:has(#qtool.on.more) #urfab{display:none!important}
+
+</style>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><img alt=""/><b>testamed</b><small>Hazırlanıyor…</small><i></i></div>
@@ -9561,7 +9566,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.16.2';
+const APP_VERSION='2026.12.16.3';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -26929,7 +26934,7 @@ function trimOpen(id){
   let bar=$('qtrim-bar');
   if(!bar){ bar=document.createElement('div'); bar.id='qtrim-bar'; bar.setAttribute('role','dialog'); bar.setAttribute('aria-label','Soruyu kırp');
     bar.innerHTML='<div class="qtb-t"><b>✂ Kenarları kırp</b><span id="qtb-v"></span></div>'+
-      '<p class="qtb-h">Turuncu tutamakları sürükle: üstten, alttan, soldan, sağdan fazlalığı kes.</p>'+
+      '<p class="qtb-h">Kenardaki tutamakları sürükle: üstten, alttan, soldan, sağdan fazlalığı kes.</p>'+
       '<div class="qtb-b"><button type="button" data-tr="all">Tamamını göster</button><button type="button" data-tr="no">Vazgeç</button><button type="button" class="pri" data-tr="ok">Uygula</button></div>';
     document.body.appendChild(bar);
     bar.addEventListener('click',e=>{ const b=e.target.closest('[data-tr]'); if(!b||!TRIM) return; const a=b.dataset.tr;
@@ -27028,7 +27033,7 @@ function _g9Start(){
      s:'Geometri: soru editöründeki geometri ile kabaca çizdiğin şekil düzgün şekle döner. Açıortay, kenarortay, yükseklik, dik açı ve çemberler tek dokunuşla eklenir. Kalemle çizerken avuç dokunuşları yok sayılır.'},
     {t:'🧪 Fen şekli: hazır kimya düzenekleri (beher, erlen, deney tüpü, balon joje, dereceli silindir, büret, huni, ısıtıcı, pistonlu kap, musluklu kaplar, tanecik ve atom modeli, elektroliz, pil), fizik şekilleri (zemin, duvar, eğik düzlem, blok, top, araba, makara, yay, kaldıraç, mıknatıs), devre elemanları, mercek, ayna ve mum. Şekli sürükle, köşeden büyüt, ⟳ ile döndür; ⚙️ Ayarlar ile sıvı seviyesini, tanecik sayısını, musluğu, açıyı değiştir. Blok eğik düzleme bırakılınca yüzeye oturur; çizdiğin ip, tel ve kuvvet okları şekillere yapışır. Yazılarda H2O → H₂O, Cu^2+ → Cu²⁺ olur.',
      s:'Fen şekli: hazır kimya deney düzenekleri, fizik şekilleri, devre elemanları, mercek ve aynalar. Şekli sürükleyip büyütür, döndürür, ayarlarını değiştirirsin. Kimyasal formüller kendiliğinden alt ve üst simgeli yazılır.'}]);
-  add('onizleme',[{t:'✂ Kırp: önizlemede soruya iki kez dokun (ya da seçili sorunun köşesindeki ✂). Turuncu tutamakları sürükleyerek üstten, alttan, soldan, sağdan fazlalığı (ör. “Diğer sayfaya geçiniz” yazısı) kesersin. Yazılar aynı boyda kalır; Tamamını göster ile geri alınır.',
+  add('onizleme',[{t:'✂ Kırp: önizlemede soruya iki kez dokun (ya da seçili sorunun köşesindeki ✂). Kenardaki tutamakları sürükleyerek üstten, alttan, soldan, sağdan fazlalığı (ör. “Diğer sayfaya geçiniz” yazısı) kesersin. Yazılar aynı boyda kalır; Tamamını göster ile geri alınır.',
     s:'Kırp: önizlemede soruya iki kez dokunup kenarlardaki tutamakları sürükleyerek fazlalığı kesersin. Tamamını göster ile geri alınır.'}]);
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_g9Start); else _g9Start();
@@ -28850,6 +28855,12 @@ function _sgCount(z,f){
   let mx=0; _sgLists().forEach(L=>{ mx=Math.max(mx,_layoutBase(_sgCopies(L,z,f),cfg).length); });
   return mx;
 }
+/* doğal akışta sorulardan en çok ne kadar küçüldü (1 = hiçbiri sayfaya sığsın diye küçülmedi) */
+function _sgScale(z,f){
+  const cfg=Object.assign({},CFG,{customPagePlan:null,max:0,fill:'siki'});
+  let s=1; _sgLists().forEach(L=>{ const P=_layoutBase(_sgCopies(L,z,f),cfg); s=Math.min(s,P.scale||1); });
+  return s;
+}
 function _sgBMax(lo,hi,ok){ for(let i=0;i<10;i++){ const m=(lo+hi)/2; if(ok(m)) lo=m; else hi=m; } return Math.floor(lo*1000)/1000; }
 /* sayfa kapasitesine göre sırayı bozmadan dengeli bölme (en dolu sayfa en az dolu olsun) */
 function _sgPart(h,T,caps){
@@ -28880,9 +28891,10 @@ function sgPlan(N){
     else if(_sgCount(0.6,f2)<=N){ f=f2; z=_sgBMax(0.6,1,v=>_sgCount(v,f2)<=N); }
     else { let need=N+1; while(need<40 && _sgCount(0.6,f2)>need) need++; return {ok:false,need,why:'Sorular okunmayacak kadar küçülürdü'}; }
   }
-  const nat=_sgCount(z,f), T=brk?nat:Math.min(N,L0.length);
+  const wideL=(CFG.cols||1)>1 && _sgLists().some(L=>L.some(q=>q && q.wide));
+  let nat=_sgCount(z,f); const T=brk?nat:Math.min(N,L0.length);
   let plan=null;
-  if(!brk && T>=1){
+  if(!brk && !wideL && T>=1){
     const cfg=Object.assign({},CFG); setOrient(cfg); const colW=colWidthMm(cfg), cols=Math.max(1,cfg.cols||1);
     const C=_sgCopies(L0,z,f), h=C.map(q=>qDims(q,cfg,colW,1).bh), caps=[]; for(let p=0;p<T;p++) caps.push(availOf(p,cfg)*cols);
     plan=_sgPart(h,T,caps);
@@ -28890,6 +28902,11 @@ function sgPlan(N){
   }
   let f2b=f;
   if(plan && solMode && SG.fill && bmax>0){ const hi=Math.max(f,150/bmax); if(_sgFits(z,f,plan)) f2b=_sgBMax(f,hi,v=>_sgFits(z,v,plan)); }
+  else if(wideL && !brk && solMode && SG.fill && bmax>0){
+    const hi=Math.max(f,150/bmax), sc0=_sgScale(z,f), ok=v=>_sgCount(z,v)<=N && _sgScale(z,v)>=sc0-0.001;
+    if(ok(f)){ const v=_sgBMax(f,hi,ok); if(ok(v)) f2b=v; }
+    nat=_sgCount(z,f2b);
+  }
   setOrient(CFG);
   const typ=R.map(_sgSolB).sort((a,b)=>a-b)[R.length>>1]||0;
   return {ok:true,N,z,f:f2b,base:typ,sol:Math.round(typ*f2b),plan,pages:plan?plan.length:nat,solMode};
