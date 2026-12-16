@@ -1176,7 +1176,8 @@ body.qfocus #rail,body.qfocus #pbar .pb-br,body.qfocus #pbar .quick-per-page,bod
 .tm-ov{position:fixed;inset:0;z-index:9998;background:rgba(4,20,17,.52);display:flex;align-items:flex-end;justify-content:center;padding:0}
 @media(min-width:560px){.tm-ov{align-items:center;padding:24px}}
 .tm-dlg{background:var(--w);width:100%;max-width:440px;border-radius:18px 18px 0 0;padding:18px 16px calc(16px + var(--safe));
-  display:flex;flex-direction:column;gap:10px;max-height:92vh;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+  display:flex;flex-direction:column;gap:10px;max-height:92vh;box-shadow:0 -10px 40px rgba(0,0,0,.25);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 @media(min-width:560px){.tm-dlg{border-radius:18px}}
 .tm-dlg h3{margin:0;font:700 17px var(--disp);color:var(--ink)}
 .tm-dlg .tm-p{margin:0;font-size:13px;line-height:1.45;color:var(--ink2)}
@@ -9585,7 +9586,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.16.8';
+const APP_VERSION='2026.12.16.9';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
