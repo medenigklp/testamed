@@ -9594,7 +9594,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.17.3';
+const APP_VERSION='2026.12.17.4';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -37891,7 +37891,8 @@ function _ig3Start(){
     IG_STEPS[1]='Adım 1/4 · Renk ve ad'; IG_STEPS[2]='Adım 2/4 · Kapak'; IG_STEPS[3]='Adım 4/4 · Son ayarlar';
     _igComment0=_igComment; _igComment=function(g,W,H,pulse){ return _skDraw(g,W,H,null,pulse); };
     const sv0=_igSave; _igSave=function(){ const r=sv0.apply(this,arguments); _ig3Save(); return r; };
-    const dr0=_igDraw; _igDraw=function(){ const ov=$('ig-ov'); if(!ov) return dr0.apply(this,arguments); _igAnimStop();
+    let igSt0=null; const dr0=_igDraw; _igDraw=function(){ const ov=$('ig-ov'); if(!ov) return dr0.apply(this,arguments); _igAnimStop();
+      try{ const f=$('ig-form'); if(f && igSt0!==IG.step) f.scrollTop=0; igSt0=IG.step; }catch(_){}
       if(IG.step===25) _ig3DrawSK(ov); else dr0.apply(this,arguments);
       try{ const pr=ov.querySelector('.ig-prog'); if(pr){ while(pr.children.length<4) pr.appendChild(document.createElement('i')); const n=IG3_STEPN[IG.step]||1; [...pr.children].forEach((x,i)=>x.classList.toggle('on',i<n)); }
         if(IG.step===1) _ig3Color(); else if(IG.step===2) _ig3Cover2(); else if(IG.step===3) _ig3Step3(); else if(IG.step===4) _ig3Res(); }catch(e){ console.warn('ig3',e); } };
