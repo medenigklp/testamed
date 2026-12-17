@@ -517,7 +517,7 @@ input,select,textarea{font:inherit}
 /* Toast Uyarı */
 #toast{position:fixed;left:14px;right:14px;bottom:calc(16px + var(--safe));z-index:900;
   background:var(--ink);color:#fff;border-radius:13px;padding:13px 16px;font-size:13.5px;
-  font-weight:600;display:none;box-shadow:0 10px 34px rgba(14,26,23,.32);
+  font-weight:600;display:none;box-shadow:0 10px 34px rgba(14,26,23,.32);pointer-events:none;
   animation:rise .26s cubic-bezier(.2,.9,.3,1)}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #toast.err{background:#C0392B}
@@ -9594,7 +9594,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.17.4';
+const APP_VERSION='2026.12.17.5';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -24937,7 +24937,7 @@ async function askAIImg(prov,model,key,prompt,dataUrl){
 }
 function _aiKey(){ const K=getKeys(); for(const p of ['claude','openai','gemini']){ if(K[p] && K[p].key) return {p,key:K[p].key,model:K[p].model||PROV[p].model}; } return null; }
 function solOpen(q){
-  if(!q) return; const k=_aiKey();
+  if(!q) return; const k=_aiKey(), had0=!!(q.solText||q.solImg);
   const ov=document.createElement('div'); ov.className='om-ov'; ov.id='sol-ov';
   ov.innerHTML='<div class="om-box"><div class="om-h"><b>🤖 Çözüm</b><button type="button" class="om-x" aria-label="Kapat">✕</button></div>'+
     '<div class="sol-q"><img alt="Soru" src="'+q.img+'"/></div>'+
@@ -24957,7 +24957,7 @@ function solOpen(q){
       return; }
     if(e.target.closest('#sol-draw')){ ov.remove(); solDraw(q); return; }
     if(e.target.closest('#sol-imgx')){ delete q.solImg; e.target.closest('.sol-img').remove(); try{ draftSave&&draftSave(); }catch(_){} return; }
-    if(e.target.closest('.om-save')){ const t=$('sol-t').value.trim(); if(t) q.solText=t; else delete q.solText; try{ if(typeof draftSave==='function') draftSave(); }catch(_){} ov.remove(); toast(t?'Çözüm kaydedildi':'Çözüm silindi'); try{ drawRows(); }catch(_){} }
+    if(e.target.closest('.om-save')){ const t=$('sol-t').value.trim(); if(t) q.solText=t; else delete q.solText; try{ if(typeof draftSave==='function') draftSave(); }catch(_){} ov.remove(); if(t||q.solImg) toast('Çözüm kaydedildi'); else if(had0) toast('Çözüm silindi'); try{ drawRows(); }catch(_){} }
   });
 }
 /* elle çözüm: kareli tuval, kalem/silgi/renk, geri al */
