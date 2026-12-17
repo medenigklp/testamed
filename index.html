@@ -3899,6 +3899,8 @@ body.qfocus #pbar #b-stp{display:none!important}
 .stp-bar .stp-bb button{padding:9px 14px;border-radius:11px;border:none;background:rgba(255,255,255,.12);color:#fff;font:800 13.5px var(--body)}
 .stp-bar .stp-bb .pri{background:#F59E0B;color:#1C1917}
 body.stp-editing #ur-fab,body.stp-editing .ur-fab{display:none!important}
+body.stp-editing #pv::after,body.fg-drawing #pv::after,body.fg-asking #pv::after{content:'';display:block;height:calc(170px + var(--safe))}
+body.fg-editing #foyprev .fp-body::after,body.fg-drawing #foyprev .fp-body::after,body.fg-asking #foyprev .fp-body::after{content:'';flex:none;height:calc(170px + var(--safe))}
 .stp-h{font:800 14px var(--disp);color:var(--ink);margin:14px 0 8px}
 .stp-acts{display:flex;flex-wrap:wrap;gap:8px}
 .stp-acts button,.stp-acts .stp-pick{display:inline-flex;align-items:center;gap:7px;padding:11px 13px;border-radius:13px;border:1.5px solid var(--line);background:#fff;font:800 13.5px var(--body);color:var(--ink);cursor:pointer}
@@ -9592,7 +9594,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.17.2';
+const APP_VERSION='2026.12.17.3';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -34670,6 +34672,12 @@ function _stpFind(id){ return STP.list.find(s=>s.id===id)||null; }
 function _stpEl(id,pi){ return [...document.querySelectorAll('#pages .stp')].find(e=>e._s && e._s.id===id && (pi==null || e._pi===pi)); }
 function _stpPlace(s){ document.querySelectorAll('#pages .stp').forEach(e=>{ if(e._s!==s) return; const h=s.w*s.ih/s.iw;
   e.style.left=(s.x/PAGE.w*100)+'%'; e.style.top=(s.y/PAGE.h*100)+'%'; e.style.width=(s.w/PAGE.w*100)+'%'; e.style.height=(h/PAGE.h*100)+'%'; const im=e.querySelector('img'); if(im) im.style.opacity=s.op; }); }
+/* seçili görsel alttaki düzenleme çubuğunun altında kalmasın: kaydırıp çubuğun üstüne getir */
+function _barReveal(el,bar,sc){ if(!el||!bar||!sc) return; requestAnimationFrame(()=>{ if(!el.isConnected||!bar.isConnected) return;
+  const r=el.getBoundingClientRect(), lim=bar.getBoundingClientRect().top-14, top=sc.getBoundingClientRect().top+10; let d=0;
+  if(r.bottom>lim) d=Math.min(r.bottom-lim,r.top-top); else if(r.top<top) d=r.top-top;
+  if(Math.abs(d)>2){ try{ sc.scrollBy({top:d,behavior:'smooth'}); }catch(_){ sc.scrollTop+=d; } } }); }
+function _stpReveal(){ if(STP.sel) _barReveal(_stpEl(STP.sel,STP.selPg),$('stp-bar'),$('pv')); }
 function stpSelect(id,pi){ STP.sel=id; STP.selPg=pi; document.querySelectorAll('#pages .stp').forEach(e=>e.classList.toggle('on',!!id && e._s && e._s.id===id && (e._s.pg!=='all' || e._pi===pi))); _stpBar(); }
 function stpDel(id){ const _fs=STP.list.find(s=>s.id===id); STP.list=STP.list.filter(s=>s.id!==id); if(STP.sel===id){ STP.sel=null; STP.selPg=null; } _stpSave(); stpDecorate(); toast(_fs&&_fs.fg?'Görsel silindi':'Damga silindi'); }
 function _stpBar(){
@@ -34707,7 +34715,7 @@ document.addEventListener('pointerdown',e=>{
     if(rs){ s.w=Math.max(5,Math.min(PAGE.w-s.x,w0+dx)); }
     else { const h=s.w*s.ih/s.iw; s.x=Math.max(-s.w*0.4,Math.min(PAGE.w-s.w*0.6,x0+dx)); s.y=Math.max(-h*0.4,Math.min(PAGE.h-h*0.6,y0+dy)); }
     _stpPlace(s); };
-  const up=()=>{ d.removeEventListener('pointermove',mv); d.removeEventListener('pointerup',up); d.removeEventListener('pointercancel',up); if(moved){ s.x=Math.round(s.x*2)/2; s.y=Math.round(s.y*2)/2; s.w=Math.round(s.w*2)/2; _stpPlace(s); _stpSave(); } window._dragEndT=Date.now(); };
+  const up=()=>{ d.removeEventListener('pointermove',mv); d.removeEventListener('pointerup',up); d.removeEventListener('pointercancel',up); if(moved){ s.x=Math.round(s.x*2)/2; s.y=Math.round(s.y*2)/2; s.w=Math.round(s.w*2)/2; _stpPlace(s); _stpSave(); } window._dragEndT=Date.now(); _stpReveal(); };
   d.addEventListener('pointermove',mv); d.addEventListener('pointerup',up); d.addEventListener('pointercancel',up);
 },true);
 document.addEventListener('click',e=>{ if(e.target.closest && e.target.closest('#pages .stp')){ e.stopPropagation(); e.preventDefault(); } },true);
@@ -34722,7 +34730,7 @@ async function stpAdd(url){
   let y=(PAGE.h-h)/2;
   if(pe){ const r=pe.getBoundingClientRect(), pv=$('pv'), pr=pv?pv.getBoundingClientRect():{top:0,bottom:innerHeight}; const vy=((Math.max(pr.top,r.top)+Math.min(pr.bottom,r.bottom))/2-r.top)*PAGE.h/r.height; if(isFinite(vy)) y=Math.max(4,Math.min(PAGE.h-h-4,vy-h/2)); }
   const s={id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), url, iw, ih, x:Math.round((PAGE.w-w)/2), y:Math.round(y), w, pg:pi, op:1};
-  STP.list.push(s); STP.sel=s.id; STP.selPg=pi; _stpSave(); stpClose(); stpDecorate();
+  STP.list.push(s); STP.sel=s.id; STP.selPg=pi; _stpSave(); stpClose(); stpDecorate(); _stpReveal();
   toast('Damgayı sürükleyip yerine koy · köşesinden büyüt');
 }
 function _stpFile(file,then){ if(!file) return; if(!/^image\//.test(file.type||'image/')){ toast('Bir görsel seç',true); return; }
@@ -34765,7 +34773,7 @@ function stpOpen(){
 }
 async function _stpQSet(url){ const [iw,ih]=await _stpSize(url); if(!iw) return; Object.assign(STP.q,{src:'img',url,iw,ih,on:true}); _stpSave(); stpDecorate(); _stpDraw(); toast('Her soruya bu görsel basılacak'); }
 function _stpGoto(s){ const pi=s.pg==='all'?0:s.pg; const pe=_stpPages().find(e=>e._pi===pi); if(pe){ const pv=$('pv'); if(pv){ const r=pe.getBoundingClientRect(), pr=pv.getBoundingClientRect(); pv.scrollTop+=r.top-pr.top+(s.y/PAGE.h)*r.height-pr.height/3; } else pe.scrollIntoView(); }
-  STP.sel=s.id; STP.selPg=pi; stpDecorate(); }
+  STP.sel=s.id; STP.selPg=pi; stpDecorate(); _stpReveal(); }
 function _stpDraw(){
   const ov=document.querySelector('.stp-ov'); if(!ov) return; const L=window._logoData, Q=STP.q;
   ov.querySelector('#stp-acts').innerHTML='<button type="button" data-a="logo"'+(L&&L.url?'':' class="dim"')+'>'+(L&&L.url?'<img alt="" src="'+L.url+'"/>':'')+'Logomu koy</button>'+
@@ -37315,9 +37323,9 @@ function _fgDraw(pages,size,done){
 }
 /* alan çizildi: kesik çizgili yer tutucu + galeri hemen açılır; açılmazsa “Görsel seç” düğmesi */
 let _FGA=null;
-function _fgAskEnd(){ if(!_FGA) return; _FGA.ph.remove(); _FGA.bar.remove(); _FGA=null; }
+function _fgAskEnd(){ document.body.classList.remove('fg-asking'); if(!_FGA) return; _FGA.ph.remove(); _FGA.bar.remove(); _FGA=null; }
 function _fgAsk(pe,r,size,put){
-  _fgAskEnd(); const S=size(pe), ph=document.createElement('div'); ph.className='fg-ph';
+  _fgAskEnd(); document.body.classList.add('fg-asking'); const S=size(pe), ph=document.createElement('div'); ph.className='fg-ph';
   ph.style.cssText='left:'+(r.x/S.W*100)+'%;top:'+(r.y/S.H*100)+'%;width:'+(r.w/S.W*100)+'%;height:'+(r.h/S.H*100)+'%';
   ph.innerHTML='<span>Görsel seç</span>'; pe.appendChild(ph);
   const bar=document.createElement('div'); bar.className='fg-ban fg-ask';
@@ -37325,7 +37333,7 @@ function _fgAsk(pe,r,size,put){
   document.body.appendChild(bar); _FGA={ph,bar};
   const inp=bar.querySelector('input');
   inp.addEventListener('change',async()=>{ const f=inp.files&&inp.files[0]; inp.value=''; if(!f) return;
-    try{ const I=await _fgRead(f); _fgAskEnd(); put(I); }catch(e){ toast(e.message||'Görsel açılamadı',true); } });
+    try{ const I=await _fgRead(f); put(I); _fgAskEnd(); }catch(e){ toast(e.message||'Görsel açılamadı',true); } });
   bar.querySelector('.fg-no').onclick=()=>_fgAskEnd();
   ph.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); }); ph.onclick=e=>{ e.stopPropagation(); inp.click(); };
   try{ inp.click(); }catch(_){}
@@ -37340,7 +37348,7 @@ function fgStart(){
   const sz=()=>({W:PAGE.w,H:PAGE.h});
   _fgDraw(P,sz,(pe,r)=>_fgAsk(pe,r,sz,I=>{
     const f=_fgFit(r,I.iw,I.ih), s={id:_fgId(),url:I.url,iw:I.iw,ih:I.ih,x:_fgR(f.x),y:_fgR(f.y),w:Math.max(5,_fgR(f.w)),pg:pe._pi,op:1,fg:1};
-    STP.list.push(s); STP.sel=s.id; STP.selPg=pe._pi; _stpSave(); stpDecorate();
+    STP.list.push(s); STP.sel=s.id; STP.selPg=pe._pi; _stpSave(); stpDecorate(); _stpReveal();
     toast('Görsel yerleşti · sürükle, köşesinden büyüt'); }));
 }
 /* seçili damganın görselini değiştir: aynı alana sığar */
@@ -37365,7 +37373,8 @@ function _foyFgSel(id){ _FGS=id; document.querySelectorAll('#fp-pages .fgi').for
 function _foyFgDel(id){ window.FOY_FG=(window.FOY_FG||[]).filter(g=>g.id!==id); if(_FGS===id) _FGS=null; _foyFgSave(); _foyFgDrawAll(); toast('Görsel kaldırıldı'); }
 function _foyFgBar(){
   let b=$('fg-bar'); const g=_FGS?_foyFgFind(_FGS):null, ov=$('foyprev');
-  if(!g || !ov || !ov.classList.contains('on')){ if(b) b.remove(); return; }
+  if(!g || !ov || !ov.classList.contains('on')){ if(b) b.remove(); document.body.classList.remove('fg-editing'); return; }
+  document.body.classList.add('fg-editing');
   if(b) return;
   b=document.createElement('div'); b.id='fg-bar'; b.className='stp-bar fg-bar';
   b.innerHTML='<span class="fg-bt"><b>🖼 Görsel</b><small>Sürükle · köşeden büyüt</small></span><div class="stp-bb"><label class="stp-chg">Değiştir<input type="file" accept="image/*" hidden/></label><button type="button" data-a="sil">Kaldır</button><button type="button" data-a="ok" class="pri">Bitti</button></div>';
@@ -37378,6 +37387,7 @@ function _foyFgBar(){
       Object.assign(g,{url:I.url,iw:I.iw,ih:I.ih,x:_fgR(r.x),y:_fgR(r.y),w:_fgR(r.w),h:_fgR(r.h)}); _foyFgSave(); _foyFgDrawAll(); toast('Görsel değişti'); }
     catch(er){ toast(er.message||'Görsel açılamadı',true); } });
 }
+function _foyFgReveal(){ if(!_FGS) return; const el=[...document.querySelectorAll('#fp-pages .fgi')].find(d=>d._g&&d._g.id===_FGS); _barReveal(el,$('fg-bar'),$('fp-pages')); }
 function foyFgStart(){
   if(_fgLock(foyFgStart)) return;
   const P=[...document.querySelectorAll('#fp-pages .fp-page')].filter(w=>w._p); if(!P.length){ toast('Önizleme hazırlanıyor, biraz bekle',true); return; }
@@ -37385,7 +37395,7 @@ function foyFgStart(){
   const sz=()=>({W:_FOYW,H:_FOYH});
   _fgDraw(P,sz,(pe,r)=>_fgAsk(pe,r,sz,I=>{
     const f=_fgFit(r,I.iw,I.ih), g={id:_fgId(),p:pe._p,url:I.url,iw:I.iw,ih:I.ih,x:_fgR(f.x),y:_fgR(f.y),w:Math.max(8,_fgR(f.w)),h:0};
-    g.h=g.w*g.ih/g.iw; window.FOY_FG=(window.FOY_FG||[]).concat([g]); _foyFgSave(); _FGS=g.id; _foyFgDrawAll();
+    g.h=g.w*g.ih/g.iw; window.FOY_FG=(window.FOY_FG||[]).concat([g]); _foyFgSave(); _FGS=g.id; _foyFgDrawAll(); _foyFgReveal();
     toast('Görsel yerleşti · sürükle, köşesinden büyüt'); }));
 }
 /* PDF: sayfaların en üstüne */
@@ -37410,7 +37420,7 @@ document.addEventListener('pointerdown',e=>{
     else { g.x=Math.max(-g.w*0.4,Math.min(_FOYW-g.w*0.6,x0+dx)); g.y=Math.max(-g.h*0.4,Math.min(_FOYH-g.h*0.6,y0+dy)); }
     d.style.cssText=_fgCss(g); };
   const up=()=>{ d.removeEventListener('pointermove',mv); d.removeEventListener('pointerup',up); d.removeEventListener('pointercancel',up);
-    if(moved){ g.x=_fgR(g.x); g.y=_fgR(g.y); g.w=_fgR(g.w); g.h=g.w*g.ih/g.iw; d.style.cssText=_fgCss(g); _foyFgSave(); } };
+    if(moved){ g.x=_fgR(g.x); g.y=_fgR(g.y); g.w=_fgR(g.w); g.h=g.w*g.ih/g.iw; d.style.cssText=_fgCss(g); _foyFgSave(); } _foyFgReveal(); };
   d.addEventListener('pointermove',mv); d.addEventListener('pointerup',up); d.addEventListener('pointercancel',up);
 },true);
 
