@@ -1198,6 +1198,7 @@ body.qfocus #rail,body.qfocus #pbar .pb-br,body.qfocus #pbar .quick-per-page,bod
 .tm-head h3{flex:1}
 .tm-x{width:38px;height:38px;border-radius:11px;background:var(--bg);font-size:16px;color:var(--ink)}
 .tm-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px;display:flex;flex-direction:column;gap:10px;min-height:0;flex:1}
+.tm-body>*{flex-shrink:0}
 .tm-foot{display:flex;align-items:center;gap:10px;padding:10px 16px calc(12px + var(--safe));border-top:1px solid var(--line)}
 .tm-foot .tm-pri{padding:12px 14px;border-radius:11px;font:700 14px var(--body);white-space:nowrap}
 /* ═══ Gerekli bilgiler (atom kütleleri) ═══ */
@@ -7879,11 +7880,13 @@ function libTab(m){
   $('lt-y').classList.toggle('on',m==='yedek');
   $('lt-f').classList.toggle('on',m==='foy');
   drawLib();
+  try{ $('lbody').scrollTop=0; }catch(_){}
 }
 async function enterLib(){
   await refreshLib(); libMode='bank'; libFilter=''; bankSel.clear();
   $('lt-b').classList.add('on'); ['lt-t','lt-y','lt-f'].forEach(id=>{ const e=$(id); if(e) e.classList.remove('on'); });
   drawLib();
+  try{ $('lbody').scrollTop=0; }catch(_){}
 }
 
 /* drawLib, drawLibBody, drawTestBody, selAllBank, useBank → akıllı banka ve not girişi modüllerinde */
@@ -9586,7 +9589,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.16.9';
+const APP_VERSION='2026.12.16.10';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -18077,6 +18080,7 @@ function _uSame(a,b){
 function _uCount(s){ return s.qs.filter(q=>!_noQ(q)).length; }
 function undoSoon(){ if(UNDO.lock) return; clearTimeout(UNDO.t); UNDO.t=setTimeout(undoCommit,350); }
 function undoCommit(){
+  const _m=UNDO.msg; UNDO.msg=null;
   clearTimeout(UNDO.t); UNDO.t=0;
   if(UNDO.lock) return;
   const s=_uSnap();
@@ -18086,7 +18090,8 @@ function undoCommit(){
   UNDO.st.push(prev); if(UNDO.st.length>UNDO.max) UNDO.st.shift();
   UNDO.re.length=0; UNDO.cur=s; undoUI();
   const d=_uCount(prev)-_uCount(s), dn=prev.qs.length-s.qs.length;
-  if(d>0) undoSnack(d===1?'Soru silindi':d+' soru silindi');
+  if(_m!=null){ if(_m) undoSnack(_m); }
+  else if(d>0) undoSnack(d===1?'Soru silindi':d+' soru silindi');
   else if(dn>0) undoSnack('Bilgi kutusu silindi');
 }
 function undoReset(){ clearTimeout(UNDO.t); UNDO.st=[]; UNDO.re=[]; UNDO.cur=null; undoSoon(); undoUI(); }
@@ -18651,7 +18656,7 @@ function bankAuto(){
     if(BA.topics && !BA.topics.length) BA.topics=null;
     const pool=_baPool(), dc={k:0,o:0,z:0,'':0}; pool.forEach(r=>{ dc[bankDiff(r)]++; });
     const used30=pool.filter(r=>{ const u=bankUse(r); return u.t && Date.now()-u.t<30*86400000; }).length;
-    BA.n=Math.max(1,Math.min(BA.n,pool.length||1));
+    if(BA.want==null) BA.want=BA.n; BA.n=Math.max(1,Math.min(BA.want,pool.length||1));
     const chip=(a,v,t,on)=>'<button type="button" class="ba-c'+(on?' on':'')+'" data-a="'+a+'" data-v="'+esc(v)+'">'+t+'</button>';
     $('ba-body').innerHTML=kbBATop()+
       (lessons.length>1?'<div class="bk-l">Ders<div class="ba-cs">'+lessons.map(l=>chip('l',l,esc(l),l===BA.lesson)).join('')+'</div></div>':'')+
@@ -18674,14 +18679,16 @@ function bankAuto(){
     if(a==='l'){ BA.lesson=v; BA.topics=null; }
     else if(a==='ta'){ BA.topics=null; }
     else if(a==='t'){ const T=BA.topics?BA.topics.slice():[]; const i=T.indexOf(v); if(i>=0) T.splice(i,1); else T.push(v); BA.topics=T.length?T:null; }
-    else if(a==='n-'){ BA.n=Math.max(1,BA.n-1); }
-    else if(a==='n+'){ BA.n=BA.n+1; }
+    else if(a==='n-'){ BA.n=Math.max(1,BA.n-1); BA.want=BA.n; }
+    else if(a==='n+'){ BA.n=BA.n+1; BA.want=BA.n; }
     else if(a==='m'){ BA.mix=v; }
     else if(a==='go'){
       const picked=_baPick(_baPool(),BA.n); if(!picked.length) return;
-      if(BA.replace && qs.length){ qs=[]; editingTest=null; try{ drawEditBar(); }catch(_){} }
+      const _rep=!!(BA.replace && qs.length);
+      if(_rep){ qs=[]; editingTest=null; try{ drawEditBar(); }catch(_){} }
       picked.forEach(r=>qs.push(_bankToQ(r)));
       closeTmDlg(); drawTray();
+      if(_rep){ try{ UNDO.msg=''; undoCommit(); }catch(_){} }
       const by={}; picked.forEach(r=>{ const t=r.topic||'Genel'; by[t]=(by[t]||0)+1; });
       toast('Dengeli yeni set hazır · '+picked.length+' soru'+((+BA.p1||+BA.p2)?' · s. '+(BA.p1||'1')+'–'+(BA.p2||'…'):'')+' · '+Object.keys(by).map(t=>t+' '+by[t]).join(', '));
       go('set'); try{ switchSetTab('p7'); }catch(_){}
@@ -27609,7 +27616,7 @@ function kbUnusedHTML(){
   return '<label class="ba-ck"><input type="checkbox" data-a="unused"'+(BA.unused?' checked':'')+'/> Hiç sorulmamış soruları öncele'+(used?' <small>('+used+' soru daha önce soruldu; en sona kalır)</small>':'')+'</label>';
 }
 function _kbBAUpd(){
-  const pool=_baPool(); BA.n=Math.max(1,Math.min(BA.n,pool.length||1));
+  const pool=_baPool(); if(BA.want==null) BA.want=BA.n; BA.n=Math.max(1,Math.min(BA.want,pool.length||1));
   const set=(sel,f)=>{ const e=document.querySelector('#tm-dlg '+sel); if(e) f(e); };
   set('#kb-info',e=>{ e.innerHTML=_kbInfo(); e.classList.toggle('w',!pool.length); });
   set('.ba-n b',e=>{ e.textContent=BA.n; }); set('.ba-n span',e=>{ e.textContent='en fazla '+pool.length; });
