@@ -9594,7 +9594,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.17.6';
+const APP_VERSION='2026.12.18.1';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -24465,12 +24465,16 @@ function odTimeEdit(id){ if(!OD) odLoad(); const l=_odL(id); if(!l) return null;
 /* aynı düğmeye yeniden dokunmak işareti kaldırır (planlı) */
 function odSetSt(id,st){ odLoad(); const l=OD.lessons.find(x=>x.id===id); if(!l) return null; l.status=(l.status||'plan')===st?'plan':st; odSave(); return l.status; }
 /* veliye aylık bilgi (WhatsApp): kaç derse geldi, gelmediği günler, konular, bu ayın tutarı, kalan borç */
+/* mesajın altındaki imza: profildeki ad, yoksa test bilgilerindeki öğretmen adı */
+function _odProf(){ let p={}; try{ p=JSON.parse(localStorage.getItem('testamed_profile')||'{}')||{}; }catch(_){ p={}; }
+  if(!String(p.name||'').trim()){ const t=String(($('f-teacher')||{}).value||'').trim(); if(t) p=Object.assign({},p,{name:t}); }
+  return p; }
 function odVeliMsg(sid,y,m){ const s=OD.students.find(x=>x.id===sid); if(!s) return '';
   const L=OD.lessons.filter(l=>{ if(l.sid!==sid) return false; const x=_odD(l.date); return x.getFullYear()===y&&x.getMonth()===m; }).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
   const g=L.filter(l=>l.status==='done'), n=L.filter(l=>l.status==='yok'), dd=A=>A.map(l=>_odD(l.date).getDate()).join(', ')+' '+OD_AY[m], dm=ds=>{ const x=_odD(ds); return x.getDate()+' '+OD_AY[x.getMonth()]; };
   const nt=n.map(l=>_odTelOf(l.id)), nd=nt.some(Boolean)?n.map((l,i)=>dm(l.date)+(nt[i]?' → telafi '+dm(nt[i].date):'')).join(', '):dd(n);
   const xt=g.filter(l=>{ if(!l.tel) return false; const o=_odL(l.tel); return o&&L.indexOf(o)<0; }).map(l=>dm(l.date)+' ('+dm(_odL(l.tel).date)+' dersinin yerine)');
-  const tp=[...new Set(g.map(l=>String(l.topic||'').trim()).filter(Boolean))], fee=g.reduce((a,l)=>a+(+l.fee||0),0), b=odBalance(sid), pr=(typeof getProfile==='function'?getProfile():{})||{};
+  const tp=[...new Set(g.map(l=>String(l.topic||'').trim()).filter(Boolean))], fee=g.reduce((a,l)=>a+(+l.fee||0),0), b=odBalance(sid), pr=_odProf();
   return ['Merhaba, '+OD_AY[m]+' '+y+' özel ders bilgisi ('+s.name+'):','✓ Geldiği ders: '+g.length+(g.length?' ('+dd(g)+')':''),n.length?'✗ Gelmediği ders: '+n.length+' ('+nd+')':'',xt.length?'↺ Telafi dersi: '+xt.join(', '):'',g.some(l=>l.ek)?'＋ Ek ders: '+g.filter(l=>l.ek).length+' ('+dd(g.filter(l=>l.ek))+')':'',
     tp.length?'İşlenen konular: '+tp.join(', '):'',g.length?'Bu ayın ders tutarı: '+_odTL(fee):'',b.debt>0?'Ödenmemiş toplam: '+_odTL(b.debt):'Ödemeler tamam, teşekkürler.','İyi günler dilerim.'+(pr.name?'\n'+pr.name:'')].filter(Boolean).join('\n'); }
 function _odWa(phone,msg){ const t=String(phone||'').replace(/\D/g,''); const num=t?(t.startsWith('0')?'90'+t.slice(1):(t.length===10?'90'+t:t)):''; window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank'); }
@@ -24707,7 +24711,7 @@ function odPayEdit(sid){
     w=>{ const g=k=>w.querySelector('[data-k="'+k+'"]').value; const a=+g('amount'); if(!(a>0)){ toast('Tutarı yaz',true); return false; }
       OD.pays.push({id:_odId(),sid:g('sid'),amount:a,date:g('date')||_odDs(new Date()),note:g('note').trim()}); toast('Ödeme kaydedildi'); },'Kaydet');
 }
-function odRemind(sid){ const s=OD.students.find(x=>x.id===sid); if(!s) return; const b=odBalance(sid), pr=(typeof getProfile==='function'?getProfile():{})||{};
+function odRemind(sid){ const s=OD.students.find(x=>x.id===sid); if(!s) return; const b=odBalance(sid), pr=_odProf();
   const msg='Merhaba, '+s.name+' için '+(b.debt>0?'ödenmemiş ders tutarı '+_odTL(b.debt)+'.':'bekleyen ödeme yok, teşekkürler.')+' Sonraki dersler: '+(OD.lessons.filter(l=>l.sid===sid && l.date>=_odDs(new Date()) && (l.status||'plan')==='plan').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,3).map(l=>_odD(l.date).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+' '+(l.time||'')).join(', ')||'—')+'.'+(pr.name?'\n'+pr.name:'');
   _odWa(s.phone,msg); }
 function odCsv(){ const d=ODV.d, y=d.getFullYear(), m=d.getMonth(); const inM=s=>{ const x=_odD(s); return x.getFullYear()===y && x.getMonth()===m; };
