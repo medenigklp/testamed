@@ -9602,7 +9602,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.18.6';
+const APP_VERSION='2026.12.18.7';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -32843,7 +32843,9 @@ function _dpDers(id){ return DP_DERS.find(d=>d.id===(id||(DP.st&&DP.st.ders)))||
 function _dpOkulTur(){ const t=String(_kdO().tur||''); return /Fen Lisesi/.test(t)?'fen':/Sosyal Bilimler/.test(t)?'sbl':/İmam Hatip/.test(t)?'aihl':'al'; }
 function _dpOk(){ const S=DP.st||{}; return S.ok||_dpOkulTur(); }
 /* ilk açılışta branştan dersi tahmin et */
-function _dpGuessDers(){ const b=String(_kdO().brans||'').toLocaleLowerCase('tr-TR'); const d=DP_DERS.find(x=>b.indexOf(x.ad.toLocaleLowerCase('tr-TR'))>=0); return d?d.id:null; }
+function _dpGuessDers(){ const f=v=>{ v=String(v||'').toLocaleLowerCase('tr-TR'); const d=v&&DP_DERS.find(x=>v.indexOf(x.ad.toLocaleLowerCase('tr-TR'))>=0); return d?d.id:null; };
+  let p={}; try{ p=JSON.parse(localStorage.getItem('testamed_profile')||'{}')||{}; }catch(_){}
+  return f(_kdO().brans)||f(p.branch); }
 function dpKey(S){ S=S||DP.st||{}; if(!S.ders||!S.g) return null; const D=_dpData(), ok0=S.ok||_dpOkulTur(), ok=ok0==='aihl'?'al':ok0;
   const v=(S.ders==='cografya'&&+S.g===11)?'|'+(S.var==='2'?'2':'4'):'';
   for(const o of [ok,'al']){ const k=S.ders+'|'+S.g+'|'+o+v; if(D.P[k]) return k; } return null; }
@@ -33107,6 +33109,8 @@ const DP_CODE=/^((?:[A-ZÇĞİÖŞÜ]{2,4}\.\s?)?\d{1,2}\.\d+\.\d+\.)/;
 function _dpBook(g){ const c=DP_GC[g][0];
   return '<svg class="dp-book" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 5h22a3 3 0 013 3v27H14.5A4.5 4.5 0 0010 39.5V8a3 3 0 013-3z" fill="'+c+'"/><path d="M14.5 35H38v8H14.5a4 4 0 010-8z" fill="#fff" stroke="'+c+'" stroke-width="2"/><path d="M15 39h20" stroke="'+c+'" stroke-opacity=".35" stroke-width="1.5"/><path d="M26 5h7v12l-3.5-2.4L26 17z" fill="#F4A259"/><path d="M14 9v24" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><text x="24" y="28" text-anchor="middle" font-family="Bricolage Grotesque,Plus Jakarta Sans,sans-serif" font-weight="800" font-size="13" fill="#fff">'+g+'</text></svg>'; }
 const _dpTile=(ic,g)=>'<span class="dp-tile"'+(g&&DP_GC[g]?' style="background:'+DP_GC[g][1]+';color:'+DP_GC[g][0]+';box-shadow:inset 0 0 0 1px '+DP_GC[g][2]+'"':'')+'>'+_dpI(ic)+'</span>';
+/* kelime başında eşleşme (Türkçede ekler sona gelir): “denge” dengesi, dengeye’yi bulur; “tümdengelimsel”i bulmaz */
+function _dpHas(s,t){ for(let i=s.indexOf(t);i>=0;i=s.indexOf(t,i+1)) if(!i||!/[a-z0-9]/.test(s.charAt(i-1))) return true; return false; }
 const _dpFold=s=>String(s||'').toLocaleLowerCase('tr-TR').replace(/[çğıöşüâîû]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u'})[c]);
 const _dpOkAd=ok=>(DP_OKUL.find(x=>x[0]===ok)||DP_OKUL[0])[1];
 /* ── favoriler (Planlarım) ── */
@@ -33213,7 +33217,7 @@ function _dpSearch(q){ const toks=_dpFold(q).split(/\s+/).filter(Boolean), D=_dp
   for(const d of DP_DERS) for(const g of d.g){ const nm=_dpFold(d.ad+' '+g+' '+g+'. sinif'); if(toks.every(t=>nm.indexOf(t)>=0)){ const v=_dpVariants(d.id,g)[0]; if(v) out.push({t:'p',g,id:v.id,lab:d.ad+' · '+g+'. Sınıf',sub:v.name.replace(d.ad+' ','')+(v.note?' · '+v.note:'')}); } }
   for(const d of DP_DERS) for(const g of d.g){ const nm=_dpFold(d.ad+' '+g+' '+g+'. sinif'), ct=toks.filter(t=>nm.indexOf(t)<0); if(!ct.length) continue;
     const v=(d.id==='cografya'&&g===11)?'4':'', key=dpKey({ders:d.id,g,ok:u,var:v}), P=key&&D.P[key]; if(!P) continue; const seen={};
-    P.R.forEach(r=>{ if(seen[r[0]]) return; const txt=_dpFold(D.S[r[2]]+' '+D.S[r[3]]+' '+D.S[r[4]]); if(ct.every(t=>txt.indexOf(t)>=0)){ seen[r[0]]=1;
+    P.R.forEach(r=>{ if(seen[r[0]]) return; const txt=_dpFold(D.S[r[2]]+' '+D.S[r[3]]+' '+D.S[r[4]]); if(ct.every(t=>_dpHas(txt,t))){ seen[r[0]]=1;
       out.push({t:'w',g,id:[d.id,g,u,v].join('|'),w:r[0],lab:d.ad+' · '+g+'. Sınıf · '+r[0]+'. Hafta',sub:_dpK1(D.S[r[3]])+' — '+(_dpL(D.S[r[4]])[0]||'')}); } }); }
   if(!out.length) return '<div class="dp-card dp-empty">'+_dpTile('search')+'<p>“'+esc(q)+'” için sonuç yok. Konu adının bir kısmını ya da “kimya 11” gibi ders ve sınıf yaz.</p></div>';
   return '<p class="dp-hint">'+out.length+' sonuç'+(out.length>60?' · ilk 60 gösteriliyor':'')+'</p><div class="dp-card dp-list">'+out.slice(0,60).map(o=>'<button type="button" class="dp-li" data-fo="'+esc(o.id)+'"'+(o.w?' data-wk="'+o.w+'"':'')+'>'+_dpTile(o.t==='p'?(DP_SIC[o.id.split('|')[0]]||'obook'):'target',o.g)+'<span class="dp-tt"><b>'+esc(o.lab)+'</b><small class="l2">'+esc(_dpCut(o.sub,150))+'</small></span>'+_dpI('chev','dp-chv')+'</button>').join('')+'</div>'; }
