@@ -7532,12 +7532,19 @@ function usePasted(){
   }
 }
 
+/* testin ders adı “KİMYA 11. Sınıf” → {ders:'Kimya', sinif:'11'} */
+function _aiDersSinif(v){ v=String(v||'').trim(); const m=v.match(/(\d{1,2})\s*\.?\s*s[ıiIİ]n[ıiIİ]f/i);
+  let d=v.replace(/\s*\d{1,2}\s*\.?\s*s[ıiIİ]n[ıiIİ]f.*$/i,'').replace(/\s+(dersi|öğretmeni)$/i,'').trim();
+  if(d) d=d.toLocaleLowerCase('tr-TR').replace(/^./,c=>c.toLocaleUpperCase('tr-TR'));
+  return {ders:d, sinif:m?m[1]:''}; }
 function enterAI(){
   provChanged();
-  const L=$('f-lesson').value||'Kimya', T=$('f-topic').value||'';
+  const P=_aiDersSinif($('f-lesson').value), L=P.ders||'Kimya', G=P.sinif, T=$('f-topic').value||'';
   if(!$('a-lesson').value) $('a-lesson').value=L;
+  if(!$('a-grade').value && G) $('a-grade').value=G;
   if(!$('a-topic').value)  $('a-topic').value=T;
   if(!$('p-lesson').value) $('p-lesson').value=L;
+  if(!$('p-grade').value && G) $('p-grade').value=G;
   if(!$('p-topic').value)  $('p-topic').value=T;
 }
 
@@ -7695,8 +7702,9 @@ const FONTS={
   round:'"Verdana","Trebuchet MS",Tahoma,sans-serif',
   mono:'"Courier New",ui-monospace,monospace'
 };
-function qFont(){ return FONTS[(window.CFG&&CFG.qfont)||'sans']||FONTS.sans; }
-function qScale(){ const m={kucuk:0.9,normal:1,buyuk:1.12,cokbuyuk:1.24}; return m[(window.CFG&&CFG.qsize)||'normal']||1; }
+function _qCfg(){ return (typeof CFG!=='undefined'&&CFG)||window.CFG||null; }
+function qFont(){ const C=_qCfg(); return FONTS[(C&&C.qfont)||'sans']||FONTS.sans; }
+function qScale(){ const m={kucuk:0.9,normal:1,buyuk:1.12,cokbuyuk:1.24}, C=_qCfg(); return m[(C&&C.qsize)||'normal']||1; }
 
 function renderQuestion(q,colWmm,pic){
   const colW = colWmm || 88;
@@ -7788,7 +7796,7 @@ async function reflowText(cfg){
       const key=cw+'|'+(q.src.image?'p':'-')+'|'+(cfg.qfont||'sans')+'|'+(cfg.qsize||'normal');
       if(q.cw===key) continue;
       const pic=await ensureImg(q.src.image);
-      const im=renderQuestion(q.src,cw,pic);
+      const keepC=CFG; CFG=cfg; let im; try{ im=renderQuestion(q.src,cw,pic); } finally { CFG=keepC; }   // yazı ayarı bu cfg'den
       q.img=im.img; q.w=im.w; q.h=im.h; q.cw=key;
     }
   } finally { if(prevCFG!==undefined) window.CFG=prevCFG; }
@@ -9602,7 +9610,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.18.10';
+const APP_VERSION='2026.12.18.11';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
