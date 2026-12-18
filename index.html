@@ -9602,7 +9602,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.18.7';
+const APP_VERSION='2026.12.18.8';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -29137,11 +29137,11 @@ const _evYon=O=>_evLise(O)?'Ortaöğretim Kurumları Yönetmeliği':'Okul Önces
 function _evLines(t){ return String(t||'').split('\n').map(x=>x.trim()).filter(Boolean); }
 /* ═════════ EVRAK TANIMLARI ═════════ */
 const _evZF=no=>[{k:'brans',t:'Zümre (branş)',y:'brans'},{k:'yil',t:'Eğitim-öğretim yılı',d:()=>_evYil()},{k:'tarih',t:'Tarih',y:'date',d:()=>_evToday()},{k:'saat',t:'Saat',y:'time'},
-  {k:'yer',t:'Yer',d:'Öğretmenler Odası'},{k:'duzey',t:'Sınıf düzeyi (isteğe bağlı)',ph:'Örn. 9. sınıflar'},{k:'no',t:'Toplantı no',d:String(no)},{k:'baskan',t:'Zümre başkanı',d:O=>O.ad||''},
-  {k:'yazman',t:'Yazman'},{k:'uyeler',t:'Zümre öğretmenleri (her satıra bir kişi)',y:'lines',d:O=>O.ad||'',w:1}];
+  {k:'yer',t:'Yer',d:'Öğretmenler Odası'},{k:'duzey',t:'Sınıf düzeyi (isteğe bağlı)',ph:'Örn. 9. sınıflar'},{k:'no',t:'Toplantı no',d:String(no)},{k:'baskan',t:'Zümre başkanı',d:(F,O)=>O.ad||''},
+  {k:'yazman',t:'Yazman'},{k:'uyeler',t:'Zümre öğretmenleri (her satıra bir kişi)',y:'lines',d:(F,O)=>O.ad||'',w:1}];
 const _evSF=[{k:'sinif',t:'Sınıflarım’dan doldur',y:'class',w:1},{k:'sube',t:'Sınıf / şube',ph:'Örn. 9-A'},{k:'mevcut',t:'Öğrenci sayısı',y:'num'},{k:'yil',t:'Eğitim-öğretim yılı',d:()=>_evYil()},
-  {k:'tarih',t:'Tarih',y:'date',d:()=>_evToday()},{k:'saat',t:'Saat',y:'time'},{k:'yer',t:'Yer',d:'Öğretmenler Odası'},{k:'rehber',t:'Sınıf rehber öğretmeni',d:O=>O.ad||''},
-  {k:'uyeler',t:'Şubede derse giren öğretmenler (her satıra: Ders - Ad Soyad)',y:'lines',d:O=>((O.brans||'Kimya')+' - '+(O.ad||'')),w:1}];
+  {k:'tarih',t:'Tarih',y:'date',d:()=>_evToday()},{k:'saat',t:'Saat',y:'time'},{k:'yer',t:'Yer',d:'Öğretmenler Odası'},{k:'rehber',t:'Sınıf rehber öğretmeni',d:(F,O)=>O.ad||''},
+  {k:'uyeler',t:'Şubede derse giren öğretmenler (her satıra: Ders - Ad Soyad)',y:'lines',d:(F,O)=>((O.brans?O.brans+' - ':'')+(O.ad||'')),w:1}];
 const EV_DOCS=[
   {id:'zsb',g:'zumre',t:'Sene Başı Zümre Toplantı Tutanağı',sub:'SENE BAŞI',f:_evZF(1),ag:1},
   {id:'z2d',g:'zumre',t:'2. Dönem Başı Zümre Toplantı Tutanağı',sub:'2. DÖNEM BAŞI',f:_evZF(2),ag:1},
@@ -29150,7 +29150,7 @@ const EV_DOCS=[
   {id:'sok2',g:'kurul',t:'Şube Öğretmenler Kurulu Tutanağı (2. Dönem)',don:2,f:_evSF,ag:1},
   {id:'veli',g:'veli',t:'Veli Toplantısı Tutanağı',ag:1,f:[{k:'sinif',t:'Sınıflarım’dan doldur',y:'class',w:1},{k:'sube',t:'Sınıf / şube',ph:'Örn. 9-A'},{k:'donem',t:'Dönem',y:'sel',o:['1. Dönem','2. Dönem'],d:()=>new Date().getMonth()>=7||new Date().getMonth()<1?'1. Dönem':'2. Dönem'},
     {k:'yil',t:'Eğitim-öğretim yılı',d:()=>_evYil()},{k:'tarih',t:'Tarih',y:'date',d:()=>_evToday()},{k:'saat',t:'Saat',y:'time'},{k:'yer',t:'Yer',d:F=>F.sube?F.sube+' Sınıfı':'Sınıf'},
-    {k:'rehber',t:'Sınıf rehber öğretmeni',d:O=>O.ad||''},{k:'katilan',t:'Katılan veli sayısı',y:'num'},{k:'liste',t:'Velilerin imzalayacağı liste ekle',y:'chk',d:'1',w:1}]},
+    {k:'rehber',t:'Sınıf rehber öğretmeni',d:(F,O)=>O.ad||''},{k:'katilan',t:'Katılan veli sayısı',y:'num'},{k:'liste',t:'Velilerin imzalayacağı liste ekle',y:'chk',d:'1',w:1}]},
   {id:'vgf',g:'veli',t:'Veli Görüşme Formu',f:[{k:'sinif',t:'Sınıflarım’dan öğrenci seç',y:'stu',w:1},{k:'ogr',t:'Öğrencinin adı soyadı'},{k:'sube',t:'Sınıfı'},{k:'no',t:'Numarası'},
     {k:'veli',t:'Velinin adı soyadı'},{k:'yak',t:'Yakınlık derecesi',y:'sel',o:['Annesi','Babası','Vasisi','Diğer']},{k:'tel',t:'Telefon'},{k:'tarih',t:'Görüşme tarihi',y:'date',d:()=>_evToday()},{k:'saat',t:'Saat',y:'time'},
     {k:'talep',t:'Görüşmeyi isteyen',y:'sel',o:['Öğretmen','Veli','Okul yönetimi','Rehberlik servisi']},{k:'sekil',t:'Görüşme şekli',y:'sel',o:['Yüz yüze','Telefonla','Çevrim içi']},
@@ -29161,7 +29161,7 @@ const EV_DOCS=[
     {k:'ozet',t:'Görüşme özeti (öğrencinin anlattıkları)',y:'area',w:1},{k:'deger',t:'Öğretmenin değerlendirmesi',y:'area',w:1},{k:'oneri',t:'Öneriler ve yapılacaklar',y:'area',w:1},{k:'takip',t:'Takip tarihi',y:'date'}]},
   {id:'tut',g:'dil',t:'Genel Tutanak (Olay Tutanağı)',f:[{k:'konu',t:'Tutanağın konusu',ph:'Örn. Sınıfta yaşanan kavga'},{k:'tarih',t:'Tarih',y:'date',d:()=>_evToday()},{k:'saat',t:'Saat',y:'time'},
     {k:'yer',t:'Yer',ph:'Örn. 9-A Sınıfı'},{k:'olay',t:'Olayın anlatımı',y:'area',w:1,ph:'Olayı kimin, ne zaman, nerede, ne yaptığıyla açıkça yazın.'},
-    {k:'kisi',t:'Tutanağı düzenleyenler (her satıra: Ad Soyad - Unvan)',y:'lines',w:1,d:O=>[(O.ad||'')+' - '+(O.brans?O.brans+' Öğretmeni':'Öğretmen'),O.myrd?O.myrd+' - Müdür Yardımcısı':''].filter(Boolean).join('\n')}]},
+    {k:'kisi',t:'Tutanağı düzenleyenler (her satıra: Ad Soyad - Unvan)',y:'lines',w:1,d:(F,O)=>[(O.ad||'')+' - '+(O.brans?O.brans+' Öğretmeni':'Öğretmen'),O.myrd?O.myrd+' - Müdür Yardımcısı':''].filter(Boolean).join('\n')}]},
   {id:'miz',g:'dil',t:'Mazeret İzni Dilekçesi',f:[{k:'tur',t:'İzin türü',y:'sel',o:['Mazeret izni','Evlilik izni','Babalık izni','Ölüm izni']},{k:'neden',t:'İzin nedeni',ph:'Örn. ailevi nedenler'},
     {k:'bas',t:'Başlangıç tarihi',y:'date'},{k:'bit',t:'Bitiş tarihi',y:'date'},{k:'gun',t:'Gün sayısı',y:'num'},{k:'tarih',t:'Dilekçe tarihi',y:'date',d:()=>_evToday()},
     {k:'adres',t:'İzin süresince adres',w:1},{k:'tel',t:'Telefon'},{k:'makam',t:'Hitap (makam)',d:(F,O)=>_evMakam(O),w:1}]},
@@ -29258,9 +29258,17 @@ const EV_KR={
 };
 /* ═════════ DURUM: alanlar + değişiklikler ═════════ */
 const EV={st:null,id:'zsb',view:'bil'};
+function _evProf(){ try{ const p=JSON.parse(localStorage.getItem('testamed_profile')||'{}'); return (p&&typeof p==='object')?p:{}; }catch(_){ return {}; } }
+/* branş tahmini: önce profildeki branş (Kimya, “Fizik Öğretmeni”…), yoksa testin ders adındaki ders (KİMYA 11. Sınıf → Kimya);
+   zümre bir derstir, sınıf ve “öğretmeni” branşa yazılmaz (eskiden “Kimya 11. sınıf zümresi”, “Kimya 11. sınıf öğretmeni” çıkıyordu) */
+function _evBransGuess(){ const low=v=>String(v||'').toLocaleLowerCase('tr-TR');
+  const pick=v=>{ v=low(v); if(!v.trim()) return ''; let best=''; EV_BR.forEach(b=>{ if(v.indexOf(low(b))>=0 && b.length>best.length) best=b; }); return best; };
+  const clean=v=>{ v=String(v||'').replace(/\s+(9|1[0-2])\b.*$/,'').replace(/\s*(öğretmeni|öğretmen|ÖĞRETMENİ|ÖĞRETMEN)\s*$/,'').trim(); return v?v.charAt(0).toLocaleUpperCase('tr-TR')+v.slice(1).toLocaleLowerCase('tr-TR'):''; };
+  const pb=String(_evProf().branch||'').trim(); let fl=''; try{ fl=String(($('f-lesson')||{}).value||'').trim(); }catch(_){}
+  return pick(pb)||clean(pb)||pick(fl)||clean(fl); }
 function _evO(){ const o=Object.assign({},EV.st.okul||{});
-  try{ if(!o.okul){ const v=($('f-school')||{}).value; if(v) o.okul=v; } if(!o.ad){ const v=($('f-teacher')||{}).value; if(v) o.ad=v; }
-    if(!o.brans){ const v=($('f-lesson')||{}).value; if(v) o.brans=v.charAt(0)+v.slice(1).toLocaleLowerCase('tr-TR'); } }catch(_){}
+  try{ if(!o.okul){ const v=($('f-school')||{}).value; if(v) o.okul=v; } if(!o.ad){ const v=($('f-teacher')||{}).value||_evProf().name; if(v) o.ad=v; }
+    if(!o.brans){ const b=_evBransGuess(); if(b) o.brans=b; } }catch(_){}
   if(!o.tur) o.tur='Anadolu Lisesi'; return o; }
 function _evDoc(id){ return EV_DOCS.find(d=>d.id===id)||EV_DOCS[0]; }
 function _evDS(id){ const S=EV.st; S.d=S.d||{}; return S.d[id]||(S.d[id]={f:{},ed:{}}); }
@@ -29556,7 +29564,9 @@ function _evSyncAg(){ const D=_evDoc(EV.id); if(!D.ag) return; const items=_evIt
   const k=document.querySelector('#ev-ag [data-ek]'); if(k && (_evDS(EV.id).ed||{}).k==null && k!==act) k.value=_evKarar(EV.id).join('\n'); }
 function _evInput(e){ const t=e.target; if(!t||!t.dataset) return; const s=_evDS(EV.id); s.ed=s.ed||{}; const ed=s.ed;
   if(t.dataset.o){ EV.st.okul[t.dataset.o]=t.value; _evSave(); _evSyncAg(); return _evPvSoon(); }
-  if(t.dataset.f){ s.f[t.dataset.f]=t.type==='checkbox'?(t.checked?'1':'0'):t.value; _evSave(); _evSyncAg(); return _evPvSoon(); }
+  if(t.dataset.f){ s.f[t.dataset.f]=t.type==='checkbox'?(t.checked?'1':'0'):t.value; _evSave(); _evSyncAg();
+    if(EV.id==='miz' && (t.dataset.f==='bas'||t.dataset.f==='bit') && !s.f.gun){ const g=document.querySelector('#ev-form [data-f="gun"]'); if(g) g.value=_evF('miz').gun||''; }
+    return _evPvSoon(); }
   if(t.dataset.ih!=null){ const i=t.dataset.ih; if(/^x/.test(i)){ (ed.extra[+i.slice(1)]||{}).h=t.value; } else { ed.h=ed.h||{}; ed.h[i]=t.value; } _evSave(); return _evPvSoon(); }
   if(t.dataset.ip!=null){ const i=t.dataset.ip; if(/^x/.test(i)){ (ed.extra[+i.slice(1)]||{}).p=t.value; } else { ed.p=ed.p||{}; ed.p[i]=t.value; } _evSave(); return _evPvSoon(); }
   if(t.dataset.ek){ ed.k=t.value; _evSave(); return _evPvSoon(); }
