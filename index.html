@@ -9599,7 +9599,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.18.4';
+const APP_VERSION='2026.12.18.5';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -22179,7 +22179,11 @@ function _covTable(X,x,y,w,heads,rows,col,f,fillHead){
   heads.forEach((h,j)=>X.text(h,x+j*cw+cw/2,y+5.4,3,'800',hc,'center',cw-2,f));
   rows.forEach((r,i)=>r.forEach((v,j)=>X.text(v,x+j*cw+cw/2,y+(i+1)*rh+5.5,3.4,'700','#111827','center',cw-2,f)));
   return rh*(rows.length+1); }
-function _covDersRows(d){ if(d.sections) return d.sections.map(s=>[s.name||'',String(s.n||''),s.time?s.time+' dk':'']); return [[d.lesson||d.kind,String(d.n),d.time?d.time+' dk':'—']]; }
+function _covDersRows(d){
+  if(d.sections){ const R=d.sections.map(s=>[s.name||'',String(s.n||''),s.time?s.time+' dk':'']);
+    if(d.time && !d.sections.some(s=>s.time)){ if(R.length===1) R[0][2]=d.time+' dk'; else R.push(['Toplam',String(d.sections.reduce((a,s)=>a+(+s.n||0),0)),d.time+' dk']); }
+    return R; }
+  return [[d.lesson||d.kind,String(d.n),d.time?d.time+' dk':'—']]; }
 function _covNotes(X,x,y,w,head,opt){
   opt=opt||{}; const d=X._d, g=X.g, mm=X.mm, f=opt.f||X.BODY, col=opt.col||X.D, tc=opt.tc||'#2b3138', s=opt.s||3.5, lh=s*1.55;
   const rows=d.notes.concat(opt.noEnd?[]:['Başarılar dileriz.']).map(t=>X.wrap(t,s,w-16,'500',f));
@@ -35727,13 +35731,15 @@ function _dnBank(row){
 function _dnSecs(){
   const R=_dnRows().filter(_dnOn), M=new Map(bankItems.map(r=>[r.id,r])), S=[];
   R.forEach(r=>{ const ids=(DN.picks[r.key]||[]).slice(0,_dnN(r)).filter(id=>M.has(id)); if(!ids.length) return;
-    let s=S.find(x=>x.sec===r.sec); if(!s){ s={sec:r.sec, k:r.secK, items:[]}; S.push(s); } ids.forEach(id=>s.items.push(M.get(id))); });
+    let s=S.find(x=>x.sec===r.sec); if(!s){ s={sec:r.sec, k:r.secK, items:[], rows:[]}; S.push(s); } s.rows.push(r); ids.forEach(id=>s.items.push(M.get(id))); });
+  const AR=_dnRows();   // tek ders seçilen çok dersli bölüm: kapakta, testte ve cevap anahtarında dersin adı
+  S.forEach(s=>{ if(s.rows.length===1 && AR.filter(x=>x.sec===s.sec).length>1 && s.rows[0].ad!==s.sec){ s.k=s.rows[0].ad; s.one=1; } });
   return S;
 }
 function _dnRecs(){
   const base=cfgNow(), nm=_dnName(), S=_dnSecs(), t0=Date.now();
   return S.map((s,i)=>({id:'t_'+(t0+i)+'_dn', name:nm+' · '+s.k, lesson:s.k, date:new Date().toLocaleDateString('tr-TR'), ts:t0+i,
-    qs:s.items.map(_bankToQ).map(qToRec), cfg:Object.assign({},base,{lesson:s.sec, kind:'Deneme', topic:nm, cols:2, yazili:false, info:false, sol:0, max:0, cover:false, optic:false, key:false})}));
+    qs:s.items.map(_bankToQ).map(qToRec), cfg:Object.assign({},base,{lesson:s.one?s.k:s.sec, kind:'Deneme', topic:nm, cols:2, yazili:false, info:false, sol:0, max:0, cover:false, optic:false, key:false})}));
 }
 async function dnPdf(){
   const T=_dnRecs(); if(!T.length) return toast('Önce soruları doldur',true);
