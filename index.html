@@ -2669,6 +2669,9 @@ body.dop-on>*:not(.dop-st):not(#toast){display:none!important}
 .sen-pw{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;padding:14px 16px calc(16px + var(--safe))}
 .sen-pw>b{font:800 15px var(--body)}
 .sen-pw>p{font:600 12.5px var(--body);color:var(--soft);margin:4px 0 8px}
+.sen-pw{display:flex;flex-direction:column}
+.sen-pw>.sen-qs{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:2px;margin:0 -2px}
+.sen-pw>.om-bt{flex:0 0 auto;margin-top:10px}
 .sen-qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .sen-qs label{position:relative;display:flex;flex-direction:column;gap:4px;padding:6px;border:2px solid var(--line);border-radius:12px;font:700 12px var(--body)}
 .sen-qs label.on{border-color:var(--or);background:#F0F8F3}
@@ -6188,7 +6191,7 @@ function drawTray(){
   $('cnt').textContent=qs.length;
   $('undo').disabled=!qs.length;
   $('t-next').disabled=!qs.length;
-  $('t-next').textContent=(editingTest?'Teste dön':'İleri')+' ('+qs.length+') →';
+  $('t-next').textContent=(typeof screen!=='undefined' && screen==='set')?'Oluştur →':(editingTest?'Teste dön':'İleri')+' ('+qs.length+') →';
   if(!qs.length){ t.innerHTML='<span class="empty">Sorunun etrafına kutu çiz</span>'; return; }
   qs.forEach((q,i)=>{
     const d=document.createElement('div'); d.className='th';
@@ -9599,7 +9602,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.18.5';
+const APP_VERSION='2026.12.18.6';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -12409,7 +12412,8 @@ function headerImage(cfg){
     if(g.roundRect){g.beginPath();g.roundRect(x0,y0,s,s,1*K);g.fill();}else g.fillRect(x0,y0,s,s);
     g.textAlign='left'; g.textBaseline='alphabetic';
     g.fillStyle=pal.a; g.font='600 '+(TS.tag*K)+'px '+DISP;
-    g.fillText(cfg.grade||'11',x0+1.4*K,y0+2.6*K);
+    const gr=cfg.grade||(lesson.match(/\b(9|1[0-2])\b/)||String(cfg.cls||'').match(/\b(9|1[0-2])\b/)||[])[1]||'';
+    if(gr) g.fillText(gr,x0+1.4*K,y0+2.6*K);
     g.textAlign='center'; g.fillStyle='#fff';
     const sym=(lesson||'Kİ').replace(/(.).*/,(m,a)=>a)+ (lesson.length>1?lesson[1].toLowerCase():'');
     g.font='800 '+(TS.lg*K)+'px '+DISP; g.fillText(sym,x0+s/2,y0+s*0.62);
@@ -34878,9 +34882,16 @@ if(typeof RD_IC!=='undefined') RD_IC.meb=RD_IC.meb||'<rect x="5" y="4" width="14
 function _mebGuess(){
   const L=String(($('f-lesson')&&$('f-lesson').value)||'').toLocaleLowerCase('tr-TR'), C=String(($('f-class')&&$('f-class').value)||'');
   const d=/kimya/.test(L)?'Kimya':/fizik/.test(L)?'Fizik':/biyo/.test(L)?'Biyoloji':/mat/.test(L)?'Matematik':null; if(d) MEB.d=d;
-  const n=+((C.match(/\b(9|1[0-2])\b/)||[])[1]||0); if(n) MEB.s=n;
+  const n=+((C.match(/\b(9|1[0-2])\b/)||L.match(/\b(9|1[0-2])\b/)||[])[1]||0); if(n) MEB.s=n;
 }
 function _mebG(){ return (MEB_KSDT[MEB.d]||{})[MEB.s]||null; }
+function _mebLow(v){ return String(v||'').trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' '); }
+/* alan hazır değerde mi (boş, uygulamanın varsayılanı ya da önceki senaryodan)? öğretmenin kendi yazdığı değer korunur */
+function _mebAutoL(v){ v=_mebLow(v); return !v || /^(kimya|fizik|biyoloji|matematik)( (9|1[0-2])\.? ?(sınıf|sınıflar)?)?$/.test(v); }
+function _mebAutoC(v){ v=_mebLow(v); return !v || /^(9|1[0-2])\.? ?(sınıf|sınıflar)?$/.test(v); }
+function _mebAutoK(v){ v=_mebLow(v); return !v || /^(test|deneme|tarama) ?\d*$/.test(v) || /^yazılı( sınav(ı)?)?$/.test(v) || /^\d\. dönem \d\. (ortak )?yazılı( sınav(ı)?)?$/.test(v); }
+/* ders adından ya da çıktı kodundan (KİM. FİZ. BİY. MAT.) ders */
+function _mebSub(t){ t=_mebLow(t); return /^kim\.|kimya/.test(t)?'kimya':/^fiz\.|fizik/.test(t)?'fizik':/^biy\.|biyo/.test(t)?'biyoloji':/^mat\.|matematik|^mat\b/.test(t)?'matematik':''; }
 function mebRows(){ const G=_mebG(); if(!G) return []; return G.r.map(r=>({tema:r[0],konu:r[1],oc:r[2],n:((MEB.y?r[4]:r[3])||[])[MEB.k]||0})).filter(x=>x.n>0); }
 function _mebSplit(oc){ const m=String(oc).match(/^((?:[A-ZÇĞİÖŞÜ]{2,4}\.)?\d+(?:\.\d+)+)\.?\s+(.*)$/); return m?{code:m[1],text:m[2]}:{code:'',text:String(oc)}; }
 /* puanlar: toplam soru başına eşit; yuvarlama farkı son satıra */
@@ -34925,10 +34936,13 @@ function mebApply(){
   const y=$('f-yazili'); if(y && !y.checked){ y.checked=true; try{ onYaziliToggle(); }catch(_){} }
   try{ const ft=$('f-total'); if(ft) ft.value=MEB.pt; if(typeof _senRepts==='function') _senRepts(); else spread(); }catch(_){}
   const pt=$('f-ptab'); if(pt) pt.checked=true;
-  const l=$('f-lesson'); if(l && !l.value.trim()) l.value=MEB.d==='Kimya'?'KİMYA':MEB.d==='Fizik'?'FİZİK':MEB.d==='Biyoloji'?'BİYOLOJİ':'MATEMATİK';
-  const c=$('f-class'); if(c && !c.value.trim()) c.value=MEB.s+'. Sınıf';
-  const kd=$('f-kind'); if(kd && !kd.value.trim()) kd.value='1. Dönem '+(MEB.y+1)+'. Ortak Yazılı Sınav';
+  const DU=MEB.d==='Kimya'?'KİMYA':MEB.d==='Fizik'?'FİZİK':MEB.d==='Biyoloji'?'BİYOLOJİ':'MATEMATİK';
+  const l=$('f-lesson'); if(l && _mebAutoL(l.value)) l.value=DU+' '+MEB.s+'. Sınıf';
+  const c=$('f-class'); if(c && _mebAutoC(c.value)) c.value=MEB.s+'. Sınıf';
+  const kd=$('f-kind'); if(kd && _mebAutoK(kd.value)) kd.value='1. Dönem '+(MEB.y+1)+'. Ortak Yazılı Sınav';
   try{ saveTmpl(); }catch(_){}
+  /* ana ekrandan kurulduysa yazılının Düzen ekranına geç: plan kapanınca öğretmen testin başında olur */
+  try{ if(typeof screen!=='undefined' && screen!=='set' && screen!=='prev') go('set'); }catch(e){ console.warn(e); }
   try{ preview(); }catch(_){}
   mebClose(); toast('Senaryo '+(MEB.k+1)+': '+plan.reduce((a,p)=>a+p.n,0)+' soru · '+MEB.pt+' puan — şimdi her öğrenme çıktısına soru ekle');
   setTimeout(()=>{ try{ senOpen(); }catch(e){ console.warn(e); } },120);
@@ -34937,13 +34951,18 @@ function mebApply(){
 async function mebBankPick(i,after){
   const p=senGet()[i]; if(!p) return; const label=[p.code,p.text].filter(Boolean).join(' ');
   let all=[]; try{ all=await DB.all('bank'); }catch(_){}
-  const fit=all.filter(r=>_senMatch(p,{oc:r.oc||''}) || (p.code && [r.topic,(r.tags||[]).join(' ')].join(' ').indexOf(p.code)>=0));
-  const L=String(($('f-lesson')&&$('f-lesson').value)||MEB.d).toLocaleLowerCase('tr-TR');
-  const rest=all.filter(r=>fit.indexOf(r)<0 && String(r.lesson||'').toLocaleLowerCase('tr-TR')===L);
+  /* testte olan sorular listede yok (aynı soru iki kez eklenmesin) */
+  const inT=new Set(qs.filter(q=>q && q.bid).map(q=>q.bid)), imT=new Set(qs.filter(q=>q && q.img).map(q=>q.img));
+  const av=all.filter(r=>!inT.has(r.id) && !imT.has(r.img)), hid=all.length-av.length;
+  const fit=av.filter(r=>_senMatch(p,{oc:r.oc||''}) || (p.code && [r.topic,(r.tags||[]).join(' ')].join(' ').indexOf(p.code)>=0));
+  /* dersin öbür soruları: ders adı yazımı farklı olsa da aynı ders (Kimya · KİMYA 11. Sınıf); önce çıktının sınıfındakiler, başka çıktıya bağlı olanlar sonra; başka dersin soruları yok */
+  const sub=_mebSub(p.code)||_mebSub(($('f-lesson')||{}).value)||_mebSub(MEB.d), cls=String((String(p.code||'').match(/\d+/)||[])[0]||MEB.s||'');
+  const rank=r=>{ const d=_mebSub(r.lesson); if(sub && d && d!==sub) return -1; return (d===sub?0:4)+(String(r.sinif||'')===cls?0:2)+(r.oc?1:0); };
+  const rest=av.filter(r=>fit.indexOf(r)<0).map(r=>[rank(r),r]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   const list=fit.concat(rest).slice(0,120);
   const ov=document.querySelector('#sen-ov')||document.body, w=document.createElement('div'); w.className='sen-pick';
-  w.innerHTML='<div class="sen-pw"><b>'+esc(label)+'</b><p>'+(all.length?(fit.length?fit.length+' soru bu öğrenme çıktısına bağlı. ':'Bu çıktıya bağlı soru yok; dersin sorularından seçebilirsin. ')+'Seçtiklerin teste eklenir ve çıktıya bağlanır.':'Bankan boş. Soruları Düzen → Sorular → Soruları bankaya kaydet ile eklersin.')+'</p>'+
-    '<div class="sen-qs">'+list.map((r,k)=>'<label class="'+(k<fit.length?'fit':'')+'"><input type="checkbox" data-r="'+k+'"/><img alt="" src="'+r.img+'"/><span>'+esc(r.topic||r.lesson||'')+(k<fit.length?' · ✓ çıktı':'')+'</span></label>').join('')+'</div>'+
+  w.innerHTML='<div class="sen-pw"><b>'+esc(label)+'</b><p>'+(list.length?(fit.length?fit.length+' soru bu öğrenme çıktısına bağlı. ':'Bu çıktıya bağlı soru yok; dersin sorularından seçebilirsin. ')+'Seçtiklerin teste eklenir ve çıktıya bağlanır.'+(hid?' Testteki sorular listede yok.':''):(all.length?(hid?'Bankandaki bu dersin soruları zaten testte. ':'Bankanda bu derse ait soru yok. '):'Bankan boş. ')+'Soruları Düzen → Sorular → Soruları bankaya kaydet ile eklersin.')+'</p>'+
+    '<div class="sen-qs">'+list.map((r,k)=>'<label class="'+(k<fit.length?'fit':'')+'"><input type="checkbox" data-r="'+k+'"/><img alt="" src="'+r.img+'"/><span>'+esc(r.topic||r.lesson||'')+(k<fit.length?' · ✓ çıktı':(/^\d+$/.test(String(r.sinif||''))?' · '+r.sinif+'. sınıf':''))+'</span></label>').join('')+'</div>'+
     '<div class="om-bt"><button type="button" class="om-cancel">Vazgeç</button><button type="button" class="om-save">Teste ekle</button></div></div>';
   ov.appendChild(w);
   w.addEventListener('change',ev=>{ const c=ev.target.closest('[data-r]'); if(c) c.closest('label').classList.toggle('on',c.checked); });
