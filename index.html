@@ -2955,6 +2955,11 @@ body.tk-open .rd-act-ov{z-index:10040}
 .tk-foot{display:flex;align-items:flex-start;gap:7px;font:600 12px/1.4 var(--body);color:var(--soft);border-top:1px dashed var(--line);margin:8px 4px 0;padding:10px 4px 4px}
 .tk-foot svg{flex:0 0 auto;margin-top:1px}
 @media(max-width:520px){ .tk-st{display:none} }
+.tk-st2{display:none;align-items:center;gap:6px;font:800 11.5px var(--body);font-style:normal;margin-top:1px}
+.tk-st2 i{width:7px;height:7px;border-radius:50%;background:#16A34A;flex:0 0 auto}
+.tk-st2.w{color:#92400E} .tk-st2.w i{background:#F59E0B}
+.tk-st2.ok{color:#166534}
+@media(max-width:520px){ .tk-st2{display:inline-flex} }
 /* ayrıntı (alt pencere) */
 .tk-sh{display:flex;gap:12px;align-items:flex-start;padding:2px 2px 12px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .tk-shb{flex:1;min-width:0}
@@ -9594,7 +9599,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.18.2';
+const APP_VERSION='2026.12.18.3';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -27344,11 +27349,17 @@ function tkOpen(){
 function tkClose(){ const ov=$('tk-ov'); if(ov) ov.remove(); document.body.classList.remove('tk-open'); if(!document.querySelector('.od-ov,.geo-ov')) document.body.classList.remove('showing'); }
 function _tkRow(p){
   const I=tkInfo(p);
-  const st=I.todo.length?'<em class="tk-st w">'+esc(I.todo[0].t)+'</em>':(I.linked?'<em class="tk-st ok">Hazır · '+(p.nq||0)+' soru</em>':'');
+  const sx=I.todo.length?['w',I.todo[0].t]:(I.linked?['ok','Hazır · '+(p.nq||0)+' soru']:null);
+  const st=sx?'<em class="tk-st '+sx[0]+'">'+esc(sx[1])+'</em>':'';
   return '<button type="button" class="tk-row" data-p="'+p.id+'"><span class="tk-ab" style="'+_tkCs(p)+'">'+esc(tkAbbr(p))+'</span>'+
-    '<span class="tk-rt"><b>'+esc(tkName(p))+'</b><small>'+esc([p.cls,_tkShort(p.date)+(p.time?' '+p.time:''),_tkLeft(I.n)].filter(Boolean).join(' · '))+'</small></span>'+st+'</button>';
+    '<span class="tk-rt"><b>'+esc(tkName(p))+'</b><small>'+esc([p.cls,_tkShort(p.date)+(p.time?' '+p.time:''),_tkLeft(I.n)].filter(Boolean).join(' · '))+'</small>'+
+    (sx?'<em class="tk-st2 '+sx[0]+'"><i></i>'+esc(sx[1])+'</em>':'')+'</span>'+st+'</button>';
 }
 const TK_TODO_GO={soru:'Hazırla',puan:'Aç',pdf:'Aç',not:'Not gir'};
+/* sıradaki sınav kartlarındaki durum: eksik varsa ilki (listedeki gibi), yoksa Hazır */
+function _tkStat(p,I){ const t=I.todo[0];
+  if(t) return '<i class="w"></i>'+esc(t.t.charAt(0).toLocaleUpperCase('tr-TR')+t.t.slice(1));
+  return I.linked?'<i></i>Hazır · '+(p.nq||0)+' soru':'<i class="w"></i>Soru seçilmedi'; }
 function _tkTodoRow(o){ const p=o.p;
   return '<button type="button" class="tk-row" data-p="'+p.id+'" data-todo="'+o.k+'"><span class="tk-ab" style="'+_tkCs(p)+'">'+esc(tkAbbr(p))+'</span>'+
     '<span class="tk-rt"><b>'+esc(tkName(p))+'</b><small>'+esc([p.cls,_tkShort(p.date)].filter(Boolean).join(' · '))+' · <span class="tk-w">'+esc(o.t)+'</span></small></span>'+
@@ -27359,7 +27370,7 @@ function _tkNext(p){
   return '<div class="tk-next"><small class="tk-nk">Sıradaki sınav</small><div class="tk-nn">'+num+'</div>'+
     '<div class="tk-nt">'+esc(tkName(p))+'</div>'+(tkSub(p)?'<div class="tk-ns">'+esc(tkSub(p))+'</div>':'')+
     '<div class="tk-np">'+rdIc('cal',16)+'<span>'+esc(_tkLong(p.date)+(p.time?' · '+p.time:''))+'</span></div>'+
-    '<div class="tk-nf"><span>'+(I.linked?'<i></i>Hazır · '+(p.nq||0)+' soru':'<i class="w"></i>Soru seçilmedi')+'</span>'+
+    '<div class="tk-nf"><span>'+_tkStat(p,I)+'</span>'+
     '<button type="button" data-k="'+(I.linked?'open':'prep')+'" data-p="'+p.id+'">'+(I.linked?'Aç':'Hazırla')+' ›</button></div></div>';
 }
 function tkDraw(){
@@ -27432,7 +27443,7 @@ function tkHome(){
   const more=[todos?todos+' yapılacak':'', up.length>1?(up.length-1)+' sınav daha':''].filter(Boolean).join(' · ');
   box.innerHTML='<div class="rd-sec">Sıradaki sınav</div><div class="tkh" data-k="cal" role="button" tabindex="0" aria-label="Sınav takvimini aç">'+
     '<div class="tkh-n">'+num+'</div><div class="tkh-t"><small>'+esc(_tkLong(p.date)+(p.time?' · '+p.time:''))+'</small><b>'+esc(tkName(p))+'</b>'+
-    '<span>'+(tkSub(p)?esc(tkSub(p))+' · ':'')+'<span class="tkh-st">'+(I.linked?'<i></i>Hazır · '+(p.nq||0)+' soru':'<i class="w"></i>Soru seçilmedi')+'</span></span>'+
+    '<span>'+(tkSub(p)?esc(tkSub(p))+' · ':'')+'<span class="tkh-st">'+_tkStat(p,I)+'</span></span>'+
     (more?'<em class="'+(todos?'':'ok')+'">'+esc(more)+' · takvim ›</em>':'')+'</div>'+
     '<button type="button" class="tkh-go" data-k="'+(I.linked?'open':'prep')+'">'+(I.linked?'Aç':'Hazırla')+' ›</button></div>';
 }
