@@ -9594,7 +9594,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.18.1';
+const APP_VERSION='2026.12.18.2';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -38402,13 +38402,38 @@ function _kbBoy(k){ return KB_BOY.find(b=>b.k===k)||KB_BOY[0]; }
 function _kbTur(k){ return KB_TUR.find(b=>b.k===k)||KB_TUR[0]; }
 const _kbUp=s=>String(s==null?'':s).toLocaleUpperCase('tr-TR');
 
+/* kapaktaki semboller ve formüller kitabın dersine göre (ders yazılmadıysa kitabın adından; ikisi de boşsa eskisi gibi) */
+function _kbAlan(t){ const d=String(t||'').trim().toLocaleLowerCase('tr-TR');
+  if(!d) return '';
+  if(/kimya/.test(d)) return 'kim'; if(/fizik/.test(d)) return 'fiz'; if(/biyoloji/.test(d)) return 'bio';
+  if(/geometri/.test(d)) return 'geo'; if(/matematik|(^|\s)mat(\s|$)/.test(d)) return 'mat'; if(/(^|\s)fen(\s|$)/.test(d)) return 'fen';
+  return 'genel'; }
+const KB_SYM={
+  mat:['π','Σ','√','∫','Δ','θ','∞','%','≈'],
+  geo:['∠','△','π','⊥','∥','°','≅','√','○'],
+  fiz:['F','λ','Ω','g','Δt','ω','μ','E','v'],
+  kim:[['H','1'],['C','6'],['N','7'],['O','8'],['Na','11'],['Mg','12'],['Cl','17'],['Fe','26'],['Cu','29']],
+  bio:['DNA','RNA','ATP','2n','n','O₂','CO₂','pH','H₂O'],
+  fen:['F','H₂O','DNA','λ','O₂','ATP','g','pH','CO₂'],
+  genel:['A','B','C','D','E','?','!','✓','%']};
+const KB_FORM={   /* kapakta sıra önemli: ilk dördü kısa, 7-8. sıradakiler uzun olabilir (yerleşim) */
+  mat:['π.r²','eˣ','2ˣ = 32','log₂8 = 3','a² + b² = c²','Δ = b² − 4ac','(a + b)² = a² + 2ab + b²','sin²x + cos²x = 1','x² − 4x + 4 = 0','n! = n.(n − 1)!','f(x) = 2x + 1','|x − 3| < 5'],
+  geo:['V = a³','90°','π.r²','A = a²','tan 45° = 1','m(∠A) = 90°','α + β + γ = 180°','a² + b² = c²','x² + y² = r²','△ABC ≅ △DEF','sin 30° = 0,5','Ç = 2.π.r'],
+  fiz:['F = m.a','E = m.c²','v = λ.f','W = F.x','V = I.R','p = m.v','Ek = ½.m.v²','Ep = m.g.h','P.V = n.R.T','F = k.x','q = I.t','ΣF = 0'],
+  kim:['H₂O','ΔH < 0','C₆H₁₂O₆','6,02.10²³','P.V = n.R.T','pH + pOH = 14','HCl + NaOH → NaCl + H₂O','CH₄ + 2O₂ → CO₂ + 2H₂O','NaCl → Na⁺ + Cl⁻','CaCO₃ → CaO + CO₂','2H₂ + O₂ → 2H₂O','N₂ + 3H₂ ⇌ 2NH₃'],
+  bio:['O₂','CO₂','mRNA','n = 23','2n = 46','Aa × Aa','6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂','DNA → RNA → protein','ATP → ADP + P','A – T, G – C','C₆H₁₂O₆','H₂O'],
+  fen:['H₂O','CO₂','DNA','O₂','F = m.a','V = I.R','2H₂ + O₂ → 2H₂O','W = F.x','NaCl','ATP','ΣF = 0','pH'],
+  genel:['A','B','C','D','E','?','!','“ ”','Aa','abc','✓','…']};
+const KB_RAKAM={mat:'Σ',geo:'△',fiz:'λ',kim:'H₂O',bio:'DNA',fen:'H₂O',genel:'Aa'};
+/* profildeki branş "Kimya Öğretmeni" yazılmışsa kitabın dersi "Kimya" olsun */
+function _kbBrans(b){ let s=String(b||'').trim(); if(/\s+öğretmen(i)?$/.test(s.toLocaleLowerCase('tr-TR'))) s=s.replace(/\s+\S+$/,''); return s; }
 /* kapaktaki yazılar */
 function _kbTx(B){
   const ad=String(B.ad||'').trim(), ders=String(B.ders||'').trim(), sinif=String(B.sinif||'').trim(), same=!!ders && _kbUp(ders)===_kbUp(ad);
   const m=sinif.match(/\d+/); let num='', numLbl='';
   if(m){ num=m[0]; numLbl='SINIF'; } else if(sinif && sinif.replace(/\s+/g,'').length<=4) num=_kbUp(sinif.replace(/\s+/g,''));
   return {ad:ad||'Kitap adı', AD:_kbUp(ad||'Kitap adı'), alt:String(B.alt||'').trim(), sinif, SINIF:_kbUp(sinif), ders, DERS:same?'':_kbUp(ders),
-    num, numLbl, tur:_kbTur(B.tur).b, yazar:String(B.yazar||'').trim(), rozet:String(B.rozet||'').trim(),
+    num, numLbl, alan:_kbAlan(ders||ad), tur:_kbTur(B.tur).b, yazar:String(B.yazar||'').trim(), rozet:String(B.rozet||'').trim(),
     ust:[_kbUp(sinif), same?'':_kbUp(ders)].filter(Boolean).join('  ·  ')};
 }
 
@@ -38487,11 +38512,15 @@ serit(g,W,H,T,X,u){
   if(X.alt) y=_kbText(g,X.alt,{x:x0,y:y+2*u,maxW:mw,px:4.4*u,min:3*u,w:600,fam:IG_FB,lines:2,col:'#4B5563',lh:1.25}).bottom;
   g.fillStyle=T.c; g.fillRect(x0,y+3*u,13*u,1.3*u);
   const top=Math.max(y+11*u,H*0.47), bot=H-17*u, gw=mw*0.74, cell=Math.max(5*u,Math.min(gw/3.36,(bot-top)/3.36)), gap=cell*0.18;
-  const sym=['π','Σ','√','∫','Δ','θ','∞','%','≈'], pal=[T.a,_kbMix(T.a,'#FFFFFF',0.86),T.c,_kbMix(T.a,'#FFFFFF',0.93),T.d];
+  const sym=KB_SYM[X.alan]||KB_SYM.mat, pal=[T.a,_kbMix(T.a,'#FFFFFF',0.86),T.c,_kbMix(T.a,'#FFFFFF',0.93),T.d];
   for(let i=0;i<9;i++){ const cx=x0+(i%3)*(cell+gap), cy=top+Math.floor(i/3)*(cell+gap), bg=pal[(i*2+1)%5];
     g.fillStyle=bg; _kbRR(g,cx,cy,cell,cell,cell*0.22); g.fill();
-    g.fillStyle=_kbLum(bg)>0.42?T.d:'rgba(255,255,255,.92)'; g.font=_kbF(700,cell*0.5,IG_FS); g.textAlign='center'; g.textBaseline='middle';
-    g.fillText(sym[i],cx+cell/2,cy+cell*0.54); g.textBaseline='alphabetic'; g.textAlign='left'; }
+    const sy=Array.isArray(sym[i])?sym[i]:[sym[i],''], ink=_kbLum(bg)>0.42?T.d:'rgba(255,255,255,.92)';
+    let px=cell*0.5; g.font=_kbF(700,px,IG_FS); const tw=g.measureText(sy[0]).width; if(tw>cell*0.76){ px*=cell*0.76/tw; g.font=_kbF(700,px,IG_FS); }
+    g.fillStyle=ink; g.textAlign='center'; g.textBaseline='middle';
+    g.fillText(sy[0],cx+cell/2,cy+cell*(sy[1]?0.6:0.54));
+    if(sy[1]){ g.textAlign='left'; g.textBaseline='alphabetic'; g.font=_kbF(700,cell*0.19,IG_FB); g.fillText(sy[1],cx+cell*0.13,cy+cell*0.27); }
+    g.textBaseline='alphabetic'; g.textAlign='left'; }
   if(X.rozet) _kbSeal(g,X.rozet,Math.max(x0+3.36*cell+10.5*u,W-14*u),top+cell*1.6,8.2*u,T.c,_kbOn(T.c));
   if(X.yazar){ g.fillStyle=T.a; g.fillRect(x0,H-11.6*u,6*u,0.6*u); g.fillStyle='#1F2937'; g.font=_kbF(700,3.1*u,IG_FB); g.fillText(X.yazar,x0,H-6.8*u); }
 },
@@ -38550,7 +38579,7 @@ koyu(g,W,H,T,X,u){
 },
 rakam(g,W,H,T,X,u){
   g.fillStyle=T.a; g.fillRect(0,0,W,H);
-  const on=_kbOn(T.a), num=X.num||'Σ';
+  const on=_kbOn(T.a), num=X.num||KB_RAKAM[X.alan]||'Σ';
   g.fillStyle=_kbRgba(on,0.16); for(let i=0;i<6;i++) for(let j=0;j<8;j++){ g.beginPath(); g.arc(W-6*u-i*4*u,8*u+j*4*u,0.55*u,0,Math.PI*2); g.fill(); }
   g.fillStyle=T.c; _kbFit(g,num,num.length>1?84*u:70*u,92*u,22*u,800,IG_FD); g.fillText(num,4*u,H*0.565);
   if(X.numLbl){ g.save(); g.translate(W-8.5*u,H*0.46); g.rotate(-Math.PI/2); _kbCaps(g,X.numLbl,0,0,4*u,on,1.3*u,'left',800,IG_FB); g.restore(); }
@@ -38671,9 +38700,12 @@ formul(g,W,H,T,X,u){
   g.fillStyle=T.a; g.fillRect(0,0,W,H);
   const on=_kbOn(T.a), rnd=_kbRnd(X.AD+'fm');
   g.strokeStyle=_kbRgba(on,0.07); g.lineWidth=Math.max(1,0.18*u); g.beginPath(); for(let x=5*u;x<W;x+=5*u){ g.moveTo(x,0); g.lineTo(x,H); } for(let y=5*u;y<H;y+=5*u){ g.moveTo(0,y); g.lineTo(W,y); } g.stroke();
-  const F=['F = m·a','E = mc²','PV = nRT','√(a² + b²)','Δx / Δt','π·r²','sin²x + cos²x = 1','H₂O','n = m / M','x² − 4x + 4 = 0','λ = h / p','2H₂ + O₂ → 2H₂O'];
+  const F=KB_FORM[X.alan]||['F = m·a','E = mc²','PV = nRT','√(a² + b²)','Δx / Δt','π·r²','sin²x + cos²x = 1','H₂O','n = m / M','x² − 4x + 4 = 0','λ = h / p','2H₂ + O₂ → 2H₂O'];
   g.fillStyle=_kbRgba(on,0.17);
-  F.forEach((f,i)=>{ const up=i%2===0, k=Math.floor(i/2); g.save(); g.translate(W*(0.05+((k*29)%70)/100),up?H*(0.06+(k%3)*0.07):H*(0.75+(k%3)*0.065)); g.rotate((rnd()-0.5)*0.26); g.font=_kbF('italic 400',(3.4+rnd()*1.8)*u,IG_FS); g.fillText(f,0,0); g.restore(); });
+  const FP=F.map((f,i)=>{ const up=i%2===0, k=Math.floor(i/2); return {f,x:W*(0.05+((k*29)%70)/100),y:up?H*(0.06+(k%3)*0.07):H*(0.75+(k%3)*0.065),r:(rnd()-0.5)*0.26,px:(3.4+rnd()*1.8)*u}; });
+  FP.forEach(p=>{ let lim=W-p.x-1.5*u; FP.forEach(q=>{ if(q!==p && Math.abs(q.y-p.y)<0.02*H && q.x>p.x) lim=Math.min(lim,q.x-p.x-2.2*u); });
+    g.save(); g.font=_kbF('italic 400',p.px,IG_FS); const w=g.measureText(p.f).width; if(w>lim) g.font=_kbF('italic 400',Math.max(2.4*u,p.px*lim/w),IG_FS);
+    g.translate(p.x,p.y); g.rotate(p.r); g.fillText(p.f,0,0); g.restore(); });
   const cx=8*u, cw=W-16*u, ix=cx+7*u, iw=cw-14*u, cy=H*0.29;
   const d=_kbText(g,X.AD,{x:ix,y:0,maxW:iw,px:12*u,min:5*u,lines:3,col:T.d,dry:1,lh:1.0});
   const da=X.alt?_kbText(g,X.alt,{x:ix,y:0,maxW:iw,px:4.2*u,min:3*u,w:600,fam:IG_FB,lines:2,dry:1,lh:1.25}):null;
@@ -38747,7 +38779,7 @@ const _kbId=()=>'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6
 function _kbNew(){
   const p=_kbProf();
   const v=id=>((document.getElementById(id)||{}).value||'').trim();
-  return {id:_kbId(),ad:'',yazar:String(p.name||'').trim(),alt:'',sinif:v('foy-sinif'),ders:String(p.branch||'').trim()||v('foy-ders')||v('f-lesson'),rozet:'',
+  return {id:_kbId(),ad:'',yazar:String(p.name||'').trim(),alt:'',sinif:v('foy-sinif'),ders:_kbBrans(p.branch)||v('foy-ders')||v('f-lesson'),rozet:'',
     tur:'sb',boy:'yay',tema:'lacivert',kapak:'serit',foto:null,bolumler:[{id:_kbId(),ad:'',items:[]}],ayar:Object.assign({},KB_AYAR0),t:Date.now()};
 }
 async function kbIdx(){ try{ const a=await KV.get('kitapidx'); return Array.isArray(a)?a:[]; }catch(_){ return []; } }
