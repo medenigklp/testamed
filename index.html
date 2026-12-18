@@ -9599,7 +9599,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.18.3';
+const APP_VERSION='2026.12.18.4';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -24775,10 +24775,38 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 const CL_K='testamed_classes';
 function clList(){ try{ const v=JSON.parse(localStorage.getItem(CL_K)||'[]'); return Array.isArray(v)?v:[]; }catch(_){ return []; } }
 function clSave(L){ try{ localStorage.setItem(CL_K,JSON.stringify(L)); }catch(_){ toast('Kaydedilemedi',true); } }
-function clParse(txt){ return String(txt||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{ const parts=l.split(/\s*[|\t;]\s*/); let main=parts[0], tel=(parts[1]||'').replace(/[^\d+]/g,'');
-  const m=main.match(/^(\d+)[\s.\-)]+(.+)$/)||main.match(/^(.+?)\s+(\d+)$/); let no='',name=main;
-  if(m){ if(/^\d+$/.test(m[1])){ no=m[1]; name=m[2]; } else { name=m[1]; no=m[2]; } }
-  return {no,name:name.trim(),tel}; }).filter(s=>s.name); }
+/* sınıf listesi satırları: “101 Ayşe Yılmaz | 0532 111 22 33” (dik çizgiden sonrası veli telefonu);
+   e-Okul ya da Excel'den yapıştırılan sekmeli (ya da ; ile ayrılmış) sütunlar: Sıra No · Okul No · Adı · Soyadı · Cinsiyeti · Veli telefonu.
+   Başlık satırı (Okul No · Adı · Soyadı) ve “Toplam” satırı atlanır; sıra no ile okul no birlikteyse uzun olan okul numarasıdır. */
+const _CL_HW=new Set(['s','sıra','sira','no','numara','numarası','numarasi','okul','öğrenci','ogrenci','ad','adı','adi','soyad','soyadı','soyadi','cinsiyet','cinsiyeti',
+  'sınıf','sınıfı','sinif','şube','şubesi','sube','veli','tel','telefon','telefonu','tc','t','c','kimlik','gsm','cep','adres','e-posta','eposta']);
+function _clTel(x){ let d=String(x||'').replace(/\D/g,''); if(d.length===12 && d.slice(0,2)==='90') d='0'+d.slice(2);
+  return (d.length===11 && d[0]==='0' && /[2-5]/.test(d[1])) || (d.length===10 && /[2-5]/.test(d[0])); }
+function _clTelCell(c){ const t=String(c||'').replace(/^(veli|anne|baba|tel(efon)?|gsm|cep)\b\.?\s*:?\s*/i,''); return /^[+\d\s().\-]+$/.test(t) && _clTel(t) ? t.replace(/[^\d+]/g,'') : ''; }
+function clParse(txt){ return String(txt||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+  const low=l.toLocaleLowerCase('tr-TR');
+  if(!/\d/.test(l) && low.split(/[\s|\t;,.:\/]+/).filter(Boolean).every(w=>_CL_HW.has(w))) return null;   // başlık satırı
+  if(/^(genel\s+)?toplam\b/.test(low)) return null;
+  let no='', name='', tel='';
+  if(/[\t;]/.test(l) && l.indexOf('|')<0){   // e-Okul / Excel sütunları
+    const nums=[], words=[];
+    l.split(/\s*[\t;]\s*/).map(c=>c.trim()).filter(Boolean).forEach(c=>{
+      const t=_clTelCell(c); if(t){ if(!tel) tel=t; return; }
+      const cn=c.replace(/\.$/,'');
+      if(/^\d{1,6}$/.test(cn)){ nums.push(cn); return; }
+      if(/^[\d\s]{7,}$/.test(c)) return;                     // kimlik no gibi uzun sayılar
+      if(/^(erkek|kız|kiz|e|k)$/i.test(c)) return;            // cinsiyet
+      words.push(c); });
+    name=words.join(' ');
+    if(nums.length) no=nums.reduce((a,b)=>b.length>=a.length?b:a);
+  } else {
+    const parts=l.split(/\s*\|\s*/); name=parts[0]; tel=(parts[1]||'').replace(/[^\d+]/g,'');
+  }
+  name=name.replace(/\s+/g,' ').trim();
+  if(!tel){ const m=name.match(/\s((?:\+?90[\s.\-]?)?0?[\s.\-]?\(?[2-5]\d{2}\)?[\s.\-]?\d{3}[\s.\-]?\d{2}[\s.\-]?\d{2})$/); if(m && _clTel(m[1])){ tel=m[1].replace(/[^\d+]/g,''); name=name.slice(0,m.index).trim(); } }
+  if(!no){ const m=name.match(/^(\d{1,6})[\s.\-)]+(.+)$/)||name.match(/^(.+?)\s+(\d{1,6})$/);
+    if(m){ if(/^\d+$/.test(m[1])){ no=m[1]; name=m[2]; } else { name=m[1]; no=m[2]; } } }
+  return {no,name:name.trim(),tel}; }).filter(s=>s && s.name && /\p{L}/u.test(s.name)); }
 const _rpN=s=>String(s||'').replace(/\([^)]*\)/g,' ').replace(/^\s*\d+\s*[·.\-)]?\s*/,'').replace(/\s*·\s*\d+\s*$/,'').trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' ');
 /* ── sınıflarım penceresi ── */
 function clOpen(){
