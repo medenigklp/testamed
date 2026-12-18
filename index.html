@@ -9602,7 +9602,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.18.8';
+const APP_VERSION='2026.12.18.9';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -36503,7 +36503,7 @@ GRF_PRESETS.forEach(p=>{ p.v=Object.assign({pts2:'',lab2:'',lab:'',smooth:0,drop
 function _grfIn(f,v,lb,ph,w){ return '<label class="grf-f'+(w?' w':'')+'"><span>'+lb+'</span><input data-f="'+f+'" value="'+esc(v==null?'':v)+'" placeholder="'+esc(ph||'')+'"/></label>'; }
 function _grfChk(f,v,lb){ return '<label class="grf-c"><input type="checkbox" data-f="'+f+'"'+(+v?' checked':'')+'/> '+lb+'</label>'; }
 function _grfForm(){
-  const sp=GRF.spec, F=$('grf-form'); if(!F) return;
+  const sp=GRF.spec, F=$('grf-form'); if(!F) return; const _gpL=(F.querySelector('.grf-pg')||{}).scrollLeft||0, _grL=(F.querySelector('.grf-pre')||{}).scrollLeft||0, _gpK=F._grfPg||'';
   document.querySelectorAll('#grf-kind button').forEach(b=>b.classList.toggle('on',b.dataset.k===sp.kind));
   const rat='<div class="grf-rat"><span>Oran</span>'+[['genis','Geniş'],['kare','Kare'],['dar','Dar']].map(r=>'<label><input type="radio" name="grf-r" data-f="ratio" value="'+r[0]+'"'+(sp.ratio===r[0]?' checked':'')+'/> '+r[1]+'</label>').join('')+'</div>';
   let h='';
@@ -36563,6 +36563,10 @@ function _grfForm(){
       '<div class="grf-ck">'+_grfChk('grid',sp.grid,'Yatay çizgiler')+_grfChk('nums',sp.nums,'Değerler')+'</div>';
   }
   F.innerHTML=h+((sp.kind==='pt'||sp.kind==='fn'||sp.kind==='bar')?rat:'');
+  const _gp=F.querySelector('.grf-pg'), _gr=F.querySelector('.grf-pre'), _gk=GRF.pg||'hepsi';
+  if(_gp){ _gp.scrollLeft=_gpL; const on=_gp.querySelector('button.on'); if(on){ const r=on.getBoundingClientRect(), q=_gp.getBoundingClientRect(); if(q.width>0){ if(r.left<q.left) _gp.scrollLeft-=q.left-r.left+8; else if(r.right>q.right) _gp.scrollLeft+=r.right-q.right+8; } } }
+  if(_gr) _gr.scrollLeft=(_gpK===_gk)?_grL:0;
+  F._grfPg=sp.kind==='pt'?_gk:'';   /* data-pg değil: formdaki her dokunuş [data-pg] olarak yakalanırdı */
 }
 function _grfRedraw(){ const c=$('grf-c'); if(!c||!GRF) return; const er=$('grf-err'); er.textContent='';
   if(GRF.spec.kind==='fn') (GRF.spec.fns||[]).forEach((f,i)=>{ if(!f.e) return; try{ grfParse(f.e); }catch(e){ er.textContent=(i+1)+'. fonksiyon: '+e.message; } });
