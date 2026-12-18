@@ -515,7 +515,7 @@ input,select,textarea{font:inherit}
 }
 
 /* Toast Uyarı */
-#toast{position:fixed;left:14px;right:14px;bottom:calc(16px + var(--safe));z-index:900;
+#toast{position:fixed;left:14px;right:14px;bottom:calc(16px + var(--safe));z-index:10060;
   background:var(--ink);color:#fff;border-radius:13px;padding:13px 16px;font-size:13.5px;
   font-weight:600;display:none;box-shadow:0 10px 34px rgba(14,26,23,.32);pointer-events:none;
   animation:rise .26s cubic-bezier(.2,.9,.3,1)}
@@ -1710,7 +1710,7 @@ body:not(.rd-flow) #top{padding-bottom:11px}
 .rd-sh-b > .foy-theme{background:var(--w);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
 
 /* alttan açılan seçim penceresi */
-.rd-act-ov{position:fixed;inset:0;z-index:920;background:rgba(14,26,23,.38);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .18s}
+.rd-act-ov{position:fixed;inset:0;z-index:10025;background:rgba(14,26,23,.38);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .18s}
 .rd-act-ov.on{opacity:1}
 .rd-act{width:100%;max-width:520px;background:var(--w);border-radius:20px 20px 0 0;padding:10px 14px calc(16px + var(--safe));transform:translateY(30px);transition:transform .2s}
 .rd-act-ov.on .rd-act{transform:none}
@@ -9602,7 +9602,7 @@ function qtOC(){ const q=_selQ(); openOC(q&&q.id); }
 /* ════════ Sürüm ve güncelleme ════════
    Ana ekrana eklenen uygulamada yenile düğmesi yok: açılışta ve uygulamaya geri dönüldüğünde
    sitedeki version.json okunur; daha yeni sürüm varsa üstte "Güncelle" şeridi çıkar. */
-const APP_VERSION='2026.12.18.9';
+const APP_VERSION='2026.12.18.10';
 function _verNum(v){ return String(v||'').split(/[.\-]/).slice(0,4).map(n=>parseInt(n,10)||0).reduce((a,n)=>a*1000+n,0); }
 function verLabel(v){ const p=String(v||'').split('.'); return p.length>=3?(p[2]+'.'+p[1]+'.'+p[0]+(p[3]&&p[3]!=='1'?' ('+p[3]+')':'')):String(v); }
 let _updLast=0, _updInfo=null;
@@ -25638,7 +25638,8 @@ function _geoRDP(P,eps){ if(P.length<3) return P.slice(); let dmax=0, idx=0; con
   return [a,b]; }
 function _geoAng(a,v,b){ const a1=Math.atan2(a.y-v.y,a.x-v.x), a2=Math.atan2(b.y-v.y,b.x-v.x); let d=Math.abs(a1-a2); if(d>Math.PI) d=2*Math.PI-d; return d*180/Math.PI; }
 function geoRecognize(P){
-  if(P.length<2) return null;
+  if(!P.length) return null;
+  if(P.length<2) return {t:'tap',x:P[0].x,y:P[0].y};   /* kıpırdamadan dokunuş */
   const xs=P.map(p=>p.x), ys=P.map(p=>p.y), bw=Math.max(...xs)-Math.min(...xs), bh=Math.max(...ys)-Math.min(...ys), diag=Math.hypot(bw,bh);
   let len=0; for(let i=1;i<P.length;i++) len+=_gd(P[i-1],P[i]);
   if(diag<10 && len<16) return {t:'tap',x:P[0].x,y:P[0].y};
